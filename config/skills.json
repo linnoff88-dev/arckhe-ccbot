@@ -1,0 +1,342 @@
+[
+  {
+    "command": "transcrever",
+    "fila": "texto",
+    "kind": "agent",
+    "prompt": "prompts/transcrever.md",
+    "artefato_exts": [
+      "txt",
+      "srt"
+    ],
+    "max_tentativas": 2,
+    "timeout_segundos": 3600,
+    "perfil": {
+      "modelo": "executor",
+      "esforco": "low"
+    },
+    "aceita_destino": false,
+    "descricao": "baixa o áudio do link e devolve o TEXTO do que é falado (Whisper local, via inemavox)",
+    "exemplo": "transcrever: https://vt.tiktok.com/XXXX"
+  },
+  {
+    "command": "dublar",
+    "fila": "texto",
+    "kind": "agent",
+    "prompt": "prompts/dublar.md",
+    "artefato_exts": [
+      "mp4"
+    ],
+    "max_tentativas": 2,
+    "timeout_segundos": 5400,
+    "perfil": {
+      "modelo": "executor",
+      "esforco": "low"
+    },
+    "aceita_destino": true,
+    "descricao": "traduz e dubla o vídeo do link via inemavox (sai um .mp4 dublado)",
+    "exemplo": "dublar: https://youtube.com/watch?v=XXXX | lives3"
+  },
+  {
+    "fila": "render",
+    "kind": "agent",
+    "artefato_exts": [
+      "mp4"
+    ],
+    "max_tentativas": 4,
+    "timeout_segundos": 7200,
+    "perfil": {
+      "modelo": "executor",
+      "esforco": "low"
+    },
+    "aceita_destino": true,
+    "aguarda_artefato": true,
+    "command": "explicativo",
+    "prompt": "prompts/explicativo.md",
+    "campos": {
+      "vertical": {
+        "tipo": "bandeira",
+        "padrao": "não",
+        "descricao": "9:16 em vez do formato padrão da skill"
+      }
+    },
+    "descricao": "vídeo explicativo PT-BR sobre um assunto (skill video-explicativo)",
+    "exemplo": "explicativo: O que é RAG | vertical | lives3"
+  },
+  {
+    "fila": "render",
+    "kind": "agent",
+    "artefato_exts": [
+      "mp4"
+    ],
+    "max_tentativas": 4,
+    "timeout_segundos": 7200,
+    "perfil": {
+      "modelo": "executor",
+      "esforco": "low"
+    },
+    "aceita_destino": true,
+    "aguarda_artefato": true,
+    "command": "curso",
+    "prompt": "prompts/curso.md",
+    "campos": {
+      "vertical": {
+        "tipo": "bandeira",
+        "padrao": "não",
+        "descricao": "9:16 em vez do formato padrão da skill"
+      },
+      "curso": {
+        "tipo": "texto",
+        "padrao": "",
+        "descricao": "rótulo do curso (sem espaço)"
+      },
+      "modulo": {
+        "tipo": "texto",
+        "padrao": "",
+        "descricao": "rótulo do módulo, ex.: t1m1"
+      }
+    },
+    "descricao": "vídeo de curso INEMA a partir do link (skill videos-cursos-inema)",
+    "exemplo": "curso: https://inematds.github.io/skillsx/ | curso skillsx | modulo t1m1"
+  },
+  {
+    "fila": "render",
+    "kind": "agent",
+    "artefato_exts": [
+      "mp4"
+    ],
+    "max_tentativas": 4,
+    "timeout_segundos": 7200,
+    "perfil": {
+      "modelo": "executor",
+      "esforco": "low"
+    },
+    "aceita_destino": true,
+    "aguarda_artefato": true,
+    "command": "demo",
+    "prompt": "prompts/demo.md",
+    "campos": {
+      "vertical": {
+        "tipo": "bandeira",
+        "padrao": "não",
+        "descricao": "9:16 em vez do formato padrão da skill"
+      }
+    },
+    "descricao": "vídeo demonstrativo de um app/site (skill video-demonstrativo)",
+    "exemplo": "demo: https://app.exemplo.com | lives7"
+  },
+  {
+    "fila": "render",
+    "kind": "agent",
+    "artefato_exts": [
+      "mp4"
+    ],
+    "max_tentativas": 4,
+    "timeout_segundos": 7200,
+    "perfil": {
+      "modelo": "executor",
+      "esforco": "low"
+    },
+    "aceita_destino": true,
+    "aguarda_artefato": true,
+    "command": "reel",
+    "prompt": "prompts/reel.md",
+    "campos": {
+      "visuais": {
+        "tipo": "bandeira",
+        "padrao": "não",
+        "descricao": "modo visuais em vez do explicador narrado"
+      },
+      "mover": {
+        "tipo": "bandeira",
+        "padrao": "não",
+        "descricao": "mover para o destino em vez de copiar",
+        "usa": "entrega"
+      }
+    },
+    "descricao": "reel 9:16 empilhado a partir do MP4 de um avatar HeyGen (skill reel-edita-inema)",
+    "exemplo": "reel: /home/user/avatar.mp4 | lives3",
+    "timeout_setup_segundos": 5400
+  },
+  {
+    "fila": "render",
+    "kind": "agent",
+    "artefato_exts": [
+      "mp4"
+    ],
+    "max_tentativas": 4,
+    "timeout_segundos": 7200,
+    "perfil": {
+      "modelo": "executor",
+      "esforco": "low"
+    },
+    "aceita_destino": true,
+    "aguarda_artefato": true,
+    "command": "reelpromo",
+    "prompt": "prompts/reelpromo.md",
+    "campos": {
+      "mover": {
+        "tipo": "bandeira",
+        "padrao": "não",
+        "descricao": "mover para o destino em vez de copiar",
+        "usa": "entrega"
+      }
+    },
+    "descricao": "reel 9:16 do promoavatar pelos motores do repo (skill reel-promoavatar)",
+    "exemplo": "reelpromo: /home/user/A23-jovens-v1.mp4 | lives22",
+    "timeout_setup_segundos": 5400
+  },
+  {
+    "fila": "render",
+    "kind": "agent",
+    "artefato_exts": [
+      "mp4"
+    ],
+    "max_tentativas": 4,
+    "timeout_segundos": 7200,
+    "perfil": {
+      "modelo": "executor",
+      "esforco": "low"
+    },
+    "aceita_destino": true,
+    "aguarda_artefato": true,
+    "command": "reelinematds",
+    "prompt": "prompts/reelinematds.md",
+    "campos": {
+      "mover": {
+        "tipo": "bandeira",
+        "padrao": "não",
+        "descricao": "mover para o destino em vez de copiar",
+        "usa": "entrega"
+      }
+    },
+    "descricao": "reel pessoal no estilo INEMATDS a partir de um bruto vertical (skill reel-edita-inematds)",
+    "exemplo": "reelinematds: /home/user/bruto.mp4 | lives3",
+    "timeout_setup_segundos": 5400
+  },
+  {
+    "command": "historia",
+    "fila": "cpu",
+    "kind": "agent",
+    "prompt": "prompts/historia.md",
+    "artefato_exts": [
+      "mp4"
+    ],
+    "max_tentativas": 3,
+    "timeout_segundos": 10800,
+    "perfil": {
+      "modelo": "executor",
+      "esforco": "low"
+    },
+    "aceita_destino": true,
+    "campos": {
+      "nome": {
+        "tipo": "texto",
+        "padrao": "",
+        "descricao": "nome curto da história (sem espaço); vazio = derivado do título"
+      }
+    },
+    "descricao": "história/conto → filme animado narrado (Agnes AI, US$ 0 · skill videos-agnes)",
+    "exemplo": "historia: Era uma vez três balões que queriam ver o mar... | nome=baloes"
+  },
+  {
+    "command": "imagem",
+    "fila": "io",
+    "kind": "agent",
+    "prompt": "prompts/imagem.md",
+    "artefato_exts": [
+      "png"
+    ],
+    "max_tentativas": 3,
+    "timeout_segundos": 900,
+    "perfil": {
+      "modelo": "executor",
+      "esforco": "low"
+    },
+    "aceita_destino": true,
+    "campos": {
+      "ratio": {
+        "tipo": "texto",
+        "padrao": "",
+        "descricao": "proporção, ex.: 16:9 ou 1:1"
+      },
+      "size": {
+        "tipo": "texto",
+        "padrao": "",
+        "descricao": "resolução: 1K, 2K ou 4K"
+      }
+    },
+    "descricao": "gera uma imagem pela API Agnes (US$ 0 · skill imagens-agnes)",
+    "exemplo": "imagem: uma raposa ruiva numa floresta nevada, cinematográfico | ratio=16:9"
+  },
+  {
+    "command": "analisevideo",
+    "fila": "io",
+    "kind": "function",
+    "repo": "analisevideo",
+    "artefato_exts": [
+      "md",
+      "json"
+    ],
+    "max_tentativas": 2,
+    "timeout_segundos": 1800,
+    "aceita_destino": false,
+    "descricao": "Análise visual/cinematográfica de vídeo (câmera, luz, montagem, trilha) com Gemini, arquivada num banco pesquisável.",
+    "exemplo": "analisevideo: https://youtube.com/watch?v=exemplo",
+    "comando": "bash {{repo}}/analisevideo.sh analisa {{input}}",
+    "aguarda_artefato": true
+  },
+  {
+    "command": "otimizevideo",
+    "fila": "cpu",
+    "kind": "function",
+    "comando": "bash {{repo}}/bot.sh {{input}} {{modo}} {{alvo}}",
+    "repo": "otimizevideo",
+    "artefato_exts": [
+      "mp4"
+    ],
+    "max_tentativas": 2,
+    "timeout_segundos": 5400,
+    "aceita_destino": true,
+    "aguarda_artefato": true,
+    "campos": {
+      "modo": {
+        "tipo": "texto",
+        "padrao": "A",
+        "usa": "prompt",
+        "descricao": "A = fala original (padrão); B = sem apresentador, narração TTS; C = só demo/gráfico; N = vídeo inteiro com narração"
+      },
+      "alvo": {
+        "tipo": "texto",
+        "padrao": "120",
+        "usa": "prompt",
+        "descricao": "duração alvo do corte, em segundos"
+      }
+    },
+    "descricao": "Vídeo longo (aula, podcast, 20–30 min) vira um corte de ~2 min com o melhor conteúdo, cortado por palavra (otv). Anexo só até 20 MB: mande link ou caminho.",
+    "exemplo": "otimizevideo: https://youtube.com/watch?v=xxxx | modo=A | alvo=120"
+  },
+  {
+    "command": "content2video",
+    "fila": "cpu",
+    "kind": "function",
+    "comando": "bash {{repo}}/bot.sh {{input}} {{horizontal}}",
+    "repo": "content2video",
+    "artefato_exts": [
+      "mp4"
+    ],
+    "max_tentativas": 2,
+    "timeout_segundos": 5400,
+    "aceita_destino": true,
+    "aguarda_artefato": true,
+    "campos": {
+      "horizontal": {
+        "tipo": "bandeira",
+        "padrao": "não",
+        "usa": "prompt",
+        "descricao": "16:9 (YouTube) em vez do 9:16 padrão"
+      }
+    },
+    "descricao": "Uma URL (artigo, página) vira um vídeo narrado de ~60 s em HyperFrames, com CTA INEMA.CLUB no fim; o Codex lê a fonte e escreve o roteiro (OAuth da assinatura, sem API key).",
+    "exemplo": "content2video: https://www.inema.club/ | horizontal"
+  }
+]

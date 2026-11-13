@@ -1,0 +1,130 @@
+{
+  "manifesto": 1,
+  "rota": "fluxo",
+  "command": "musicavideo",
+  "repo": {
+    "url": "https://github.com/inematds/musicavideo",
+    "commit": "24e46d8",
+    "pasta": "musicavideo"
+  },
+  "requer": {
+    "bin": [
+      "python3",
+      "ffmpeg"
+    ],
+    "chaves": [
+      "KIE_API_KEY",
+      "AGNES_API_KEY"
+    ],
+    "fontes": []
+  },
+  "descricao": "Uma frase vira música + capa + clipe, planejados juntos e executados em fases com portão de aprovação.",
+  "exemplo": "/musicavideo balada pop sobre recomeço",
+  "definicao": {
+    "flow": {
+      "nome": "musicavideo",
+      "prefixo": "MVD",
+      "versao_def": 1,
+      "alvos": {
+        "unico": {
+          "canal": "lives10",
+          "gatilho": "usuário pede uma música com capa e clipe a partir de uma frase"
+        }
+      },
+      "fases": [
+        {
+          "id": "plano",
+          "escopo": "fluxo",
+          "fila": "texto",
+          "kind": "function",
+          "tarefa": "cli.rodar",
+          "max_tentativas": 2,
+          "pausa_apos": true,
+          "portao": {
+            "mostrar": [
+              "{{artefato:plano}}"
+            ]
+          },
+          "comando": "bash {{repo}}/musicavideo.sh plano {{input}} --bruto"
+        },
+        {
+          "id": "musica",
+          "escopo": "fluxo",
+          "fila": "io",
+          "kind": "function",
+          "tarefa": "cli.rodar",
+          "max_tentativas": 2,
+          "pausa_apos": true,
+          "portao": {
+            "mostrar": [
+              "{{artefato:musica}}"
+            ]
+          },
+          "comando": "bash {{repo}}/musicavideo.sh faz {{anterior:slug}} musica --sim --sem-revisao --aprovar"
+        },
+        {
+          "id": "capa",
+          "escopo": "fluxo",
+          "fila": "io",
+          "kind": "function",
+          "tarefa": "cli.rodar",
+          "comando": "bash {{repo}}/musicavideo.sh faz {{anterior:slug}} capa --sim --sem-revisao --aprovar",
+          "max_tentativas": 2,
+          "pausa_apos": true,
+          "portao": {
+            "mostrar": [
+              "{{artefato:capa}}"
+            ]
+          }
+        },
+        {
+          "id": "clipe",
+          "escopo": "fluxo",
+          "fila": "render",
+          "kind": "function",
+          "tarefa": "cli.rodar",
+          "comando": "bash {{repo}}/musicavideo.sh faz {{anterior:slug}} clipe --sim --sem-revisao --aprovar",
+          "max_tentativas": 2,
+          "pausa_apos": true,
+          "espera": {
+            "intervalo": 60,
+            "timeout": 10800
+          },
+          "portao": {
+            "mostrar": [
+              "{{artefato:clipe}}"
+            ]
+          }
+        },
+        {
+          "id": "entrega",
+          "escopo": "fluxo",
+          "fila": "io",
+          "kind": "function",
+          "tarefa": "cli.rodar",
+          "max_tentativas": 2,
+          "pausa_apos": false,
+          "comando": "bash {{repo}}/musicavideo.sh pacote {{anterior:slug}}"
+        }
+      ],
+      "consultas": {
+        "lista": "bash {{repo}}/musicavideo.sh lista 10",
+        "busca": "bash {{repo}}/musicavideo.sh busca {{input}}",
+        "estilos": "python3 -c \"import json;d=json.load(open('{{repo}}/data/estilos.json'))['estilos'];print('\\n'.join(f\\\"{e['id']}  {', '.join(e.get('genero',[])[:2])}\\\" for e in d))\"",
+        "custo": "bash {{repo}}/musicavideo.sh custo {{input}}"
+      }
+    },
+    "prompts": {}
+  },
+  "gerado": {
+    "em": "2026-08-20",
+    "por": "claude",
+    "confianca": {
+      "definicao.flow.alvos": "chute",
+      "definicao.flow.prefixo": "chute",
+      "definicao.flow.fases": "chute",
+      "requer.chaves": "lido",
+      "requer.bin": "lido"
+    }
+  }
+}

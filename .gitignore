@@ -1,0 +1,29 @@
+node_modules/
+dist/
+.env
+*.db
+*.db-wal
+*.db-shm
+.superpowers/
+
+# Dados de execução: artefatos, mídia baixada, logs e backups do banco.
+# Nada aqui é fonte — e um render de 65 MB entrou no repo antes desta linha existir.
+state/
+backups/
+*.log
+
+# Nenhum .env entra no repo — um .env.bak vazou o BOT_TOKEN em 2026-08-08.
+.env*
+!.env.example
+
+# `doc/` (singular) é a pasta PRIVADA: anotação que não pode ser lida de fora,
+# porque o `origin` é público. `docs/` (plural) é a documentação que vai junto.
+# Um caractere separa as duas — daí o comentário.
+doc/
+
+# Backup que o `plugar-repo.sh` guarda antes de escrever (o `--desfazer` o
+# consome). É estado local de instalação, não fonte.
+config/*.bak-*
+
+# SIL Loop R (estado local do LOOP-R)
+.sil/
