@@ -10,7 +10,7 @@ Começou em 2026-08-13, com o repo já em produçêo: o histórico anterior est�
 
 ## 0.26.12 — 2026-11-05
 
-- **`/rtex` vira fluxo próprio e entra o `/rtexjp`** (Nei, 05/11/2026: "no inemaccbot pode ter
+- **`/rtex` vira fluxo próprio e entra o `/rtexjp`** (Nei, 05/11/2026: "no ARCKHÉccbot pode ter
   /rtex /rtexjp /r7ex"). Até aqui o `/rtex` era apelido do `/r7ex` (repo `r7ex`). Agora:
   `/r7ex` → repo `r7ex` (`RX#`, sem mudança); `/rtex` → repo `rtex` (`RT#`); `/rtexjp` → repo
   `rtexjp` (`RJ#`). Nada mudou no código do bot: só o catálogo (`config/fluxos.json`). Fases,
@@ -71,7 +71,7 @@ Começou em 2026-08-13, com o repo já em produçêo: o histórico anterior est�
 ## 0.22.11 — 2026-10-20
 
 - `reel.montar` entra na **fila única de GPU da máquina** (`~/projetos/wifi/scripts/gpu-fila`,
-  trava `~/.cache/inemaccbot/gpu.trava.1`, espera até 120 min). A fila `render` daqui só segurava
+  trava `~/.cache/ARCKHÉccbot/gpu.trava.1`, espera até 120 min). A fila `render` daqui só segurava
   os jobs do bot; às 3h de 20/10 r7ex, explicavideos e cadeias rodaram juntos por fora e
   esgotaram a memória (NVRM NO_MEMORY). Mesma ideia da trava do estúdio do HeyGen. Chamada
   aninhada (já dentro da fila) passa direto, sem trava eterna.
@@ -487,7 +487,7 @@ por silêncio do contrato.
   `node dist/index.js` solto (um `start.sh` esquecido continua disputando o
   `getUpdates` com a próxima subida). Recusa parar quando há job em voo —
   restart mata render em andamento —, e `--forcar` passa por cima.
-- Skill `analisevideo` plugada: análise visual/cinematográfica de vídeo com
+- Skill `analisevideo` plugada: análise visual/cARCKHÉtográfica de vídeo com
   Gemini, fila `io`.
 
 ## 0.7.1 — 2026-08-20
@@ -621,7 +621,7 @@ por silêncio do contrato.
 - O `opencode` **nêo** foi verificado contra a CLI real (nêo instalada na
   máquina). O doc traz o roteiro de verificaçêo e a tabela sintoma → conserto.
 - As skills que começam com "Use a skill X" (`explicativo`, `curso`, `demo`,
-  `reel`, `reelinematds`, `reelpromo`) sêo conceito de Claude Code e **falham em
+  `reel`, `reellinnoff88-dev`, `reelpromo`) sêo conceito de Claude Code e **falham em
   silêncio** em qualquer outro motor: elas improvisam em vez de dizer que nêo
   acharam a skill. Mantenha `"perfil": { "motor": "claude" }` nelas antes de
   mexer no `MOTOR_PADRAO`.
@@ -653,7 +653,7 @@ por silêncio do contrato.
   fluxo e passa `--cta` ao `montar-reel.py`. Sem `cta` declarado nada é
   passado, e vale o default do motor — comportamento inalterado para quem nêo
   declara.
-  Motivo: o clipe padrêo é um CTA ("saiba mais em inema.club") e a variante
+  Motivo: o clipe padrêo é um CTA ("saiba mais em ARCKHÉ AI") e a variante
   viral se organiza inteira em torno de UM pedido de engajamento; um segundo
   pedido três segundos depois compete com ele. O clipe do viral é só a marca.
 - **A variante escolhida fica gravada na definiçêo congelada** (`variante`),

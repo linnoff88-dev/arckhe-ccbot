@@ -3,14 +3,14 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 
 /**
- * Níveis de modelo do ecossistema INEMA — fonte única em ~/.config/inema/modelos.env
+ * Níveis de modelo do ecossistema ARCKHÉ — fonte única em ~/.config/ARCKHÉ/modelos.env
  * (doc: ~/projetos/wifi/MODELOS.md). Ordem: variável de ambiente → arquivo central.
  *
  * Nível neutro (`super|topo|executor|menor`) vira o ID de cada motor:
- * `INEMA_<MOTOR>_<NIVEL>` (modelo) e `INEMA_<MOTOR>_<NIVEL>_EFFORT` (esforço).
+ * `ARCKHÉ_<MOTOR>_<NIVEL>` (modelo) e `ARCKHÉ_<MOTOR>_<NIVEL>_EFFORT` (esforço).
  * SUPER vazio herda TOPO.
  */
-const ARQUIVO_CENTRAL = join(homedir(), '.config', 'inema', 'modelos.env');
+const ARQUIVO_CENTRAL = join(homedir(), '.config', 'ARCKHÉ', 'modelos.env');
 
 function lerCentral(chave: string): string | undefined {
   if (process.env[chave]) return process.env[chave];
@@ -31,8 +31,8 @@ export function ehNivel(s: unknown): s is Nivel {
 
 export function nivel(motor: 'claude' | 'codex', n: Nivel): { modelo?: string; esforco?: string } {
   const ler = (x: string) => ({
-    modelo: lerCentral(`INEMA_${motor.toUpperCase()}_${x}`),
-    esforco: lerCentral(`INEMA_${motor.toUpperCase()}_${x}_EFFORT`),
+    modelo: lerCentral(`ARCKHÉ_${motor.toUpperCase()}_${x}`),
+    esforco: lerCentral(`ARCKHÉ_${motor.toUpperCase()}_${x}_EFFORT`),
   });
   const r = ler(n.toUpperCase());
   return !r.modelo && n === 'super' ? ler('TOPO') : r;

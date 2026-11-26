@@ -2,7 +2,7 @@
 //
 // No v1 isso era hardcoded em DOIS lugares (`mkivideos/src/cli-lib.ts:171` com
 // `--model sonnet --effort low` para toda skill de render, e
-// `inemaccvbot/src/interpret.ts` com opus/low), entêo tarefas de dificuldade
+// `ARCKHÉccvbot/src/interpret.ts` com opus/low), entêo tarefas de dificuldade
 // muito diferente compartilhavam perfil por acidente e mudar exigia recompilar.
 //
 // Aqui é CONFIGURAÇêO, resolvida por precedência, e o perfil efetivo é gravado
@@ -16,7 +16,7 @@ export const MODELOS_RANK: Record<string, number> = {
   fable: 2,
   sonnet: 3,
   opus: 4,
-  // Níveis do central (~/.config/inema/modelos.env, doc wifi/MODELOS.md): o runner
+  // Níveis do central (~/.config/ARCKHÉ/modelos.env, doc wifi/MODELOS.md): o runner
   // troca pelo ID completo do motor. Rank = ordem de uso, nêo benchmark.
   menor: 3,
   executor: 4,

@@ -24,7 +24,7 @@ let registrados: FluxoRegistrado[];
 const t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-cf-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-cf-'));
   repo = join(dir, 'meudominio');
   mkdirSync(join(repo, 'prompts'), { recursive: true });
   writeFileSync(join(repo, 'prompts', 'a.md'), 'faça {{input}} em {{saida}}');
@@ -1640,7 +1640,7 @@ describe('validaçêo de `variantes` no flow.json', () => {
 });
 
 // O clipe de encerramento por variante. O clipe padrêo é um CTA ("saiba mais
-// em inema.club") e a variante viral se organiza em torno de UM pedido de
+// em ARCKHÉ AI") e a variante viral se organiza em torno de UM pedido de
 // engajamento — um segundo pedido 3s depois compete com ele.
 describe('cta por variante', () => {
   function comCta(): void {

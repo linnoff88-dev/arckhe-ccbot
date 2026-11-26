@@ -4,7 +4,7 @@
 //
 // Por que existe: a rota `| estudio` não usa API key nem OAuth — ela dirige um
 // Chromium dedicado, e a credencial é o COOKIE dentro de
-// `~/.cache/inemaccbot/perfil-heygen`. Login feito no seu navegador do dia a dia
+// `~/.cache/ARCKHÉccbot/perfil-heygen`. Login feito no seu navegador do dia a dia
 // é invisível para ele: são dois cofres separados. Este script abre EXATAMENTE
 // aquele perfil, com as mesmas flags do `heygen-estudio.mjs`, para que o cookie
 // que você criar seja o cookie que o bot vai usar.
@@ -27,7 +27,7 @@ const arg = (n, d) => {
   return i > 0 && process.argv[i + 1] ? process.argv[i + 1] : d;
 };
 
-const PERFIL = arg('perfil', join(homedir(), '.cache', 'inemaccbot', 'perfil-heygen'));
+const PERFIL = arg('perfil', join(homedir(), '.cache', 'ARCKHÉccbot', 'perfil-heygen'));
 const MINUTOS = Number(arg('minutos', '15'));
 
 // A MESMA prova que o `heygen-estudio.mjs` usa para decidir se está logado: a

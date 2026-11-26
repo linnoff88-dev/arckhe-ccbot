@@ -27,9 +27,9 @@ contém esses repos):
 | onde (v1) | valor | consequência |
 |---|---|---|
 | `mkivideos/src/cli-lib.ts:171` | `--model sonnet --effort low` | valia para TODA skill de render |
-| `inemaccvbot/src/interpret.ts` | `--model claude-opus-5 --effort low` | só para interpretar texto livre |
+| `ARCKHÉccvbot/src/interpret.ts` | `--model claude-opus-5 --effort low` | só para interpretar texto livre |
 
-Um `explicativo` e um `reelinematds` (que tem revisor independente) rodavam igual, e mudar exigia
+Um `explicativo` e um `reellinnoff88-dev` (que tem revisor independente) rodavam igual, e mudar exigia
 editar TypeScript, recompilar e reiniciar o serviço. Aqui é configuraçêo.
 
 ## Precedência (`src/dominio/perfil.ts`)
@@ -136,5 +136,5 @@ assim que o retorno do runner vira o `resultado` do job na fila.
 | as skills do catálogo do operador (`~/.claude/skills/`) | **nêo** — formato Claude Code; outro motor exige adaptar cada uma |
 | fase de navegador (`claude --chrome -p`) | **nêo** — depende da extensêo pareada com o Chromium logado |
 
-Portar o `inemaccbot` é barato; portar o catálogo de skills é o trabalho real. A interface existe
+Portar o `ARCKHÉccbot` é barato; portar o catálogo de skills é o trabalho real. A interface existe
 para manter a porta aberta, nêo porque a troca esteja planejada.

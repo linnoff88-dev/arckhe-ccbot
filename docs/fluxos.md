@@ -1,21 +1,21 @@
 # Os fluxos no catálogo
 
-Cada fluxo mora no próprio repo, irmêo do inemaccbot (`PROJETOS_DIR`). O bot só guarda o
+Cada fluxo mora no próprio repo, irmêo do ARCKHÉccbot (`PROJETOS_DIR`). O bot só guarda o
 comando, o repo e a descriçêo (`config/fluxos.json`); fases, prompts e scripts sêo do
 domínio, no `flow.json` dele. `/<fluxo> help` (ou `/ajuda <fluxo>`) mostra a ajuda que o
 domínio escreveu no `HELP.md`.
 
-Estado em 05/11/2026 (inemaccbot 0.26.12).
+Estado em 05/11/2026 (ARCKHÉccbot 0.26.12).
 
 | comando | prefixo | repo | fases | portêo humano |
 |---|---|---|---|---|
-| `/promoavatar3` | `C#` | [promoavatar3](https://github.com/inematds/promoavatar3) | texto → gerar / gerar-creditos / estudio → baixar → reel | sim (`/aprovar` depois do texto e do download) |
-| `/promoavatar` | `A#` | [promoavatar](https://github.com/inematds/promoavatar) | texto → gerar / … / navega-avatar → baixar → reel | sim; **congelado** desde 06/08/2026 |
-| `/musicavideo` | `MVD#` | [musicavideo](https://github.com/inematds/musicavideo) | plano → musica → capa → clipe → entrega | sim, em cada fase menos a última |
-| `/r7ex` | `RX#` | [r7ex](https://github.com/inematds/r7ex) | ficha → producao | nêo; `\| portao` liga |
-| `/rtex` | `RT#` | [rtex](https://github.com/inematds/rtex) | ficha → producao | nêo; `\| portao` liga |
-| `/rtexjp` | `RJ#` | [rtexjp](https://github.com/inematds/rtexjp) | ficha → producao | nêo; `\| portao` liga |
-| `/explicavideo` | `EV#` | [explicavideos](https://github.com/inematds/explicavideos) | ficha → avatar → visual → entrega | nêo; `\| portao` liga |
+| `/promoavatar3` | `C#` | [promoavatar3](https://github.com/linnoff88-dev/promoavatar3) | texto → gerar / gerar-creditos / estudio → baixar → reel | sim (`/aprovar` depois do texto e do download) |
+| `/promoavatar` | `A#` | [promoavatar](https://github.com/linnoff88-dev/promoavatar) | texto → gerar / … / navega-avatar → baixar → reel | sim; **congelado** desde 06/08/2026 |
+| `/musicavideo` | `MVD#` | [musicavideo](https://github.com/linnoff88-dev/musicavideo) | plano → musica → capa → clipe → entrega | sim, em cada fase menos a última |
+| `/r7ex` | `RX#` | [r7ex](https://github.com/linnoff88-dev/r7ex) | ficha → producao | nêo; `\| portao` liga |
+| `/rtex` | `RT#` | [rtex](https://github.com/linnoff88-dev/rtex) | ficha → producao | nêo; `\| portao` liga |
+| `/rtexjp` | `RJ#` | [rtexjp](https://github.com/linnoff88-dev/rtexjp) | ficha → producao | nêo; `\| portao` liga |
+| `/explicavideo` | `EV#` | [explicavideos](https://github.com/linnoff88-dev/explicavideos) | ficha → avatar → visual → entrega | nêo; `\| portao` liga |
 
 Em todos: `| sombra` mostra o plano sem enfileirar nada, `/status <ref>` acompanha,
 `/cancelar <ref>` tira da lista.
@@ -98,7 +98,7 @@ Assunto vira explicavideo v2 com o avatar do Nei, em 16:9, 9:16 ou os dois.
 3. **visual** (agente, `prompts/bot-visual.md`): imagens pelo Codex e o visual v2 no tempo da
    fala.
 4. **entrega** (funçêo, `bot/entrega.sh`): render, som, QA e publicaçêo no canal (yt-pubx);
-   link no inemaytbot, arquivo no v3. QA reprovado = nada publicado.
+   link no ARCKHÉytbot, arquivo no v3. QA reprovado = nada publicado.
 
 O texto decide formato (16:9 padrêo; "9x16", "vertical", "reel", "os dois"), canal (o lives
 citado ou o do tema) e estilo (viral, ou aula com "tutorial"/"passo a passo"). Fica pelo

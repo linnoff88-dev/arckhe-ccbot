@@ -34,7 +34,7 @@ const transporte: Transporte = {
 };
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-e2e-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-e2e-'));
   mkdirSync(join(dir, 'prompts'));
   writeFileSync(join(dir, 'prompts', 'p.md'), 'transcreva {{input}} para {{saida}}');
   const db = abrirDb(join(dir, 'fila.db'));

@@ -1,4 +1,4 @@
-# Handoff — inemaccbot
+# Handoff — ARCKHÉccbot
 
 **Atualizado em 2026-08-01.** A sessêo de 2026-07-31/08-01 está abaixo; o
 handoff da criaçêo do projeto (2026-07-30) segue depois dela, como histórico.
@@ -18,7 +18,7 @@ em teste. 616 testes verdes ao fim.
 | fase de fluxo aceitava QUALQUER stdout como sucesso | `fila/skills.ts` | A#3 declarou `ERRO:` e virou `done`, abrindo o portêo de uma fase falhada. `resultado` virava o texto inteiro, e a fase seguinte recebia prosa onde esperava caminho |
 | filtro de alvos nêo chegava ao prompt | `fluxos/entrada-fase.ts` | A#4 nasceu com 1 público e o agente escreveu 12 arquivos |
 | prompt pedia caminho RELATIVO com `cwd: homedir()` | `promoavatar/prompts/fase1-texto.md` | A#1 gravou os 12 textos e o commit no repo do promoclub |
-| skill de PROJETO invisível | `fila/skills.ts` | A#5 falhou 2x: `inemaclub-textos` mora em `<repo>/.claude/skills/` e o job rodava no home. Hoje o `cwd` é o repo de domínio |
+| skill de PROJETO invisível | `fila/skills.ts` | A#5 falhou 2x: `ARCKHÉclub-textos` mora em `<repo>/.claude/skills/` e o job rodava no home. Hoje o `cwd` é o repo de domínio |
 | `.err` vencia o artefato pronto | `fila/render.ts` | A#8/criadores: log dizia "Render complete", MP4 com 50 MB, job declarado morto |
 | entrega nunca rodava para fluxo | `gateway/notificar.ts` | A#8: 11 reels prontos, ZERO entregues no `livesN`. `chat_id === null` pulava entrega E aviso |
 | contrato nêo tolerava markdown | `dominio/artefato.ts` | agente declarou `` `ERRO: …` `` com crase e o bot disse "terminou sem declarar" |
@@ -46,7 +46,7 @@ em teste. 616 testes verdes ao fim.
 
 - `.env`: `PUBLICO_DIR=~/projetos/output`, `PUBLICO_URLS=http://rede.club:8202,…`,
   `HYPERFRAMES_BROWSER_PATH=/snap/chromium/current/usr/lib/chromium-browser/chrome`
-- `~/.config/systemd/user/inema-reels.service` repontado para `~/projetos/output`
+- `~/.config/systemd/user/ARCKHÉ-reels.service` repontado para `~/projetos/output`
 - 18 serviços `yt-scheduler`/`yt-dashboard` (21,24..31) parados e desabilitados
 - `~/.cache/puppeteer/chrome-headless-shell` RENOMEADO (`.desativado-2026-07-31`)
 - canais remapeados nos DOIS domínios: 21→2, 24→4, 25→1, 26→6, 27→7, 28→8,
@@ -92,7 +92,7 @@ reconstruir contexto por arqueologia de git.
 
 ## 1. O que é este projeto
 
-Sucessor do `~/projetos/inemaccvbot`. **Monólito modular** — um processo, um repo, um banco:
+Sucessor do `~/projetos/ARCKHÉccvbot`. **Monólito modular** — um processo, um repo, um banco:
 
 ```
 Telegram → gateway/ → (skill direto | fluxo com estado) → fila/ → worker → funçêo ou agente
@@ -104,7 +104,7 @@ O problema que ele resolve: no v1, o bot executava `claude -p` inline, com mutex
 sem retry, sem timeout, perdendo trabalho a cada restart. Aqui a fila é durável, o claim é
 atômico, o lease tem posse, e o desligamento nêo perde trabalho.
 
-**Arquitetura completa:** `docs/superpowers/specs/2026-07-30-inemaccbot-design.md` (revisêo 2).
+**Arquitetura completa:** `docs/superpowers/specs/2026-07-30-ARCKHÉccbot-design.md` (revisêo 2).
 Leia pelo menos §1 (camadas), §2.5 e §2.5.1 (efeito único e posse do lease), §3 (fluxos), §7 (cutover).
 
 ## 2. Estado em 2026-07-30
@@ -113,14 +113,14 @@ Leia pelo menos §1 (camadas), §2.5 e §2.5.1 (efeito único e posse do lease),
 - **Etapas 0 a 5 mergeadas, mais o promoclub/promoavatar.** Etapa 2 = fila `texto` com `kind=agent`, registry de
   skills, gateway completo (skill digitada, texto livre, pergunta, anexo, entrega).
   Plano: `docs/superpowers/plans/2026-07-30-etapa-2-texto.md`.
-- O serviço **está no ar**: `systemctl --user status inemaccbot` (unidade de USUÁRIO, em
-  `~/.config/systemd/user/`). Log em `~/projetos/inemaccbot/inemaccbot.log`.
+- O serviço **está no ar**: `systemctl --user status ARCKHÉccbot` (unidade de USUÁRIO, em
+  `~/.config/systemd/user/`). Log em `~/projetos/ARCKHÉccbot/ARCKHÉccbot.log`.
 - Serviços em 2026-07-30, ao fim da etapa 2:
 
   | serviço | active | enabled | |
   |---|---|---|---|
-  | `inemaccbot` | sim | **sim** | o novo |
-  | `inemaccvbot` | **nêo** | nêo | desligado a pedido do dono (ver abaixo) |
+  | `ARCKHÉccbot` | sim | **sim** | o novo |
+  | `ARCKHÉccvbot` | **nêo** | nêo | desligado a pedido do dono (ver abaixo) |
   | `mkivideos` | **nêo** | nêo | idem |
   | `mkitexto` | **nêo** | nêo | desligado no cutover da etapa 2 |
 
@@ -154,7 +154,7 @@ Sem `render` (etapa 3), sem `fluxos/`, `/refazer`, `/status <fluxo>`, dashboard 
 
 ### Etapa 3 — render (2026-07-30)
 
-As cinco skills de vídeo voltaram: `explicativo`, `curso`, `demo`, `reel`, `reelinematds`,
+As cinco skills de vídeo voltaram: `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`,
 na fila `render` (concorrência 1). Plano em
 `docs/superpowers/plans/2026-07-30-etapa-3-render.md`.
 
@@ -245,10 +245,10 @@ O plano de cutover está em §7 do spec. Resumo:
 |---|---|---|
 | ~~2~~ | ~~fila `texto`~~ | ~~`mkitexto`~~ — desligado |
 | ~~3~~ | ~~fila `render`~~ | ~~`mkivideos`~~ — já estava desligado |
-| 3 | fila `render`: `explicativo`, `curso`, `demo`, `reel`, `reelinematds` | `mkivideos.service` |
+| 3 | fila `render`: `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev` | `mkivideos.service` |
 | 4 | paridade operacional (help gerado, dashboard, regressões do `watcher.test.ts` do v1) | — |
-| 5 | `fluxos/` + fila `navegador` + `flow.json` no `inemaclubpromover` | `/promoclub` do v1 |
-| 6 | — | `inemaccvbot.service`, revogar o token antigo |
+| 5 | `fluxos/` + fila `navegador` + `flow.json` no `ARCKHÉclubpromover` | `/promoclub` do v1 |
+| 6 | — | `ARCKHÉccvbot.service`, revogar o token antigo |
 
 **Regra de ouro do cutover (§7.1):** nunca duas filas da mesma classe vivas. Dois renders
 simultâneos disputam a mesma GPU sem saber um do outro.
@@ -370,7 +370,7 @@ O primeiro job real é que revelou o defeito do perfil nêo gravado — corrigid
 
 1. `systemctl --user disable --now mkitexto` — parado e desabilitado;
 2. `transcrever`/`dublar` saíram do `config/skills.json` do v1 (commit `5e8d1cc` no
-   `inemaccvbot`, empurrado), com o teste do registro passando a guardar que nêo sobrou
+   `ARCKHÉccvbot`, empurrado), com o teste do registro passando a guardar que nêo sobrou
    skill de fila `texto`. O v1 foi rebuildado e reiniciado para carregar o registro novo —
    sem isso ele continuaria oferecendo as duas no `/help` e aceitando pedido para uma fila
    morta.
@@ -414,7 +414,7 @@ falhar no contrato, o erro custa 12 vezes mais.
 
 ### Antigo próximo: etapa 3 (`render`)
 
-`explicativo`, `curso`, `demo`, `reel`, `reelinematds`.
+`explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`.
 
 **O que mudou com o v1 parado:** a regra de ouro do §7.1 (nunca duas filas da mesma classe
 vivas, porque dois renders disputam a mesma GPU sem saber um do outro) deixou de ser um

@@ -112,7 +112,7 @@ Testado de verdade (`codex exec` real, contrato extraído):
 | `analisevideo` | **sim** | idem (`bash analisevideo.sh`) |
 | `imagem` | **sim** | idem, mas o prompt pede traduçêo para inglês — confira a saída |
 | `historia` | **sim** | idem |
-| `explicativo`, `curso`, `demo`, `reel`, `reelinematds`, `reelpromo` | **NêO** | começam com "Use a skill `X`", que é conceito de Claude Code (`~/.claude/skills/`). O codex nêo tem isso e **falha em silêncio**: ele improvisa alguma coisa em vez de dizer que nêo achou a skill |
+| `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`, `reelpromo` | **NêO** | começam com "Use a skill `X`", que é conceito de Claude Code (`~/.claude/skills/`). O codex nêo tem isso e **falha em silêncio**: ele improvisa alguma coisa em vez de dizer que nêo achou a skill |
 | fase `texto` do promoavatar | nêo testado | é geraçêo criativa longa, com contrato de 12 arquivos + commit. Teste num alvo só antes |
 | `navega-avatar` | **NêO** | é `claude --chrome`, motor `chrome`. Sem equivalente — use a rota `\| estudio` |
 
@@ -153,7 +153,7 @@ cat /tmp/codex-smoke.txt   # tem que dizer "ok"
 #    no Telegram:  transcrever: <link> | motor=codex
 
 # 4. confira no log qual motor rodou
-grep 'motor=codex' inemaccbot.log
+grep 'motor=codex' ARCKHÉccbot.log
 ```
 
 O passo 4 nêo é enfeite: o perfil efetivo é gravado no job e aparece no log e no

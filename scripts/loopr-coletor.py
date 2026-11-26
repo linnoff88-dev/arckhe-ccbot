@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""LOOP-R do inemaccbot, camada "medir": falhas e avaliações → SIL Loop R.
+"""LOOP-R do ARCKHÉccbot, camada "medir": falhas e avaliações → SIL Loop R.
 
 Lê o banco do bot SÓ PARA LEITURA (o bot roda em WAL ao lado), agrupa:
   - jobs que falharam, por tarefa + erro normalizado;
@@ -88,7 +88,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--dias', type=int, default=7)
     ap.add_argument('--minimo', type=int, default=2, help='repetições para virar ocorrência (padrêo 2)')
-    ap.add_argument('--db', default=str(RAIZ / 'inemaccbot.db'))
+    ap.add_argument('--db', default=str(RAIZ / 'ARCKHÉccbot.db'))
     ap.add_argument('--sem-sil', action='store_true')
     ap.add_argument('--visto', action='store_true')
     a = ap.parse_args()
@@ -116,7 +116,7 @@ def main():
         criadas.append(o['id'])
         return f" → **{o['id']} nova**"
 
-    L = [f'# LOOP-R inemaccbot — {hoje} (últimos {a.dias} dias)', '']
+    L = [f'# LOOP-R ARCKHÉccbot — {hoje} (últimos {a.dias} dias)', '']
     L += ['## Jobs que falharam', '']
     for (tarefa, erro), ids in sorted(jobs.items(), key=lambda x: -len(x[1])):
         marca = ''

@@ -10,7 +10,7 @@ import { criarReelMontar, montarComando } from './reel.js';
 const VIGIA = { intervaloMs: 10, estavelMs: 20 };
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-reel-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-reel-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 function ctx(input: string, over: Partial<ContextoTarefa> = {}): ContextoTarefa {

@@ -12,7 +12,7 @@ Formato vertical 9:16 (Shorts/Reels)? {{vertical}} — se for "nêo", use o form
 padrêo da skill (16:9).
 
 Rode de forma AUTÔNOMA: sem pedir confirmaçêo de frames, sem qualquer interaçêo.
-Assuma os defaults do usuário (PT-BR, dark premium âmbar, CTA INEMA.CLUB).
+Assuma os defaults do usuário (PT-BR, dark premium âmbar, CTA ARCKHÉ AI).
 
 ## Como entregar
 
@@ -22,7 +22,7 @@ Assuma os defaults do usuário (PT-BR, dark premium âmbar, CTA INEMA.CLUB).
    segundo plano destacado, gravando EXATAMENTE em {{saida}}:
 
    ```
-   nohup bash -c 'echo $$ > "{{saida}}.pid"; bash ~/.claude/skills/reel-edita-inema/scripts/hf.sh render --quality high --output "{{saida}}" || touch "{{saida}}.err"' >"{{saida}}.log" 2>&1 &
+   nohup bash -c 'echo $$ > "{{saida}}.pid"; bash ~/.claude/skills/reel-edita-ARCKHÉ/scripts/hf.sh render --quality high --output "{{saida}}" || touch "{{saida}}.err"' >"{{saida}}.log" 2>&1 &
    ```
 
    Repare que o PID é gravado DE DENTRO do `bash -c`, com `echo $$` na primeira

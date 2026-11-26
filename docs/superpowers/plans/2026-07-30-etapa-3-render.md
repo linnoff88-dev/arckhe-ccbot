@@ -1,4 +1,4 @@
-# Etapa 3 — fila `render` (`explicativo`, `curso`, `demo`, `reel`, `reelinematds`)
+# Etapa 3 — fila `render` (`explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`)
 
 Data: 2026-07-30. Spec: §7.2 (etapa 3), §2.3 (filas), §2.5 (idempotência), §1.3 (drain).
 Estado de partida: `master` em `07b0474`, 322 testes verdes, etapa 2 no ar.
@@ -99,7 +99,7 @@ primeiro achando que era retentativa. O nome bonito é da ENTREGA.
 
 ### 2.3 `reel` entrega por CÓPIA
 
-As skills `reel-edita-inema`/`reel-edita-inematds` gravam em
+As skills `reel-edita-ARCKHÉ`/`reel-edita-linnoff88-dev` gravam em
 `~/projetos/output/reels/<slug>/`, e o v1 nunca passava `--pasta` nelas: o watcher COPIAVA
 para `livesN` e deixava o original. A entrega da etapa 2 já copia — entêo isto é herança de
 graça, mas ganha teste próprio, porque foi um bug real lá. Campo `| mover` para o caso
@@ -123,7 +123,7 @@ Fica para a etapa 4: dashboard, métricas ricas por curso e as regressões do `w
 | 1 | branch + backup do DB |
 | 2 | `campos` no registry (declaraçêo + validaçêo) e na gramática |
 | 3 | tarefa `render.dirigir`: alvo determinístico, adoçêo, dispara agente, vigia alvo/`.err` |
-| 4 | os 5 prompts (`explicativo`, `curso`, `demo`, `reel`, `reelinematds`) + entradas no registry |
+| 4 | os 5 prompts (`explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`) + entradas no registry |
 | 5 | nome de entrega `<curso>-<modulo>-<fmt>` + `| mover` no reel |
 | 6 | duraçêo no `/status` e na conclusêo; `/refazer <id>` |
 | 7 | teste de restart: render disparado, serviço cai, segunda tentativa NêO redispara |

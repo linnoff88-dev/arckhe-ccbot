@@ -1,7 +1,7 @@
-# Unit systemd do inemaccbot — task 11 (etapa 1).
+# Unit systemd do ARCKHÉccbot — task 11 (etapa 1).
 #
 # CORRIGIDO ao instalar de verdade (2026-07-31): esta e uma unidade de USUARIO
-# (~/.config/systemd/user), igual as do inemaccvbot/mkivideos. Por isso:
+# (~/.config/systemd/user), igual as do ARCKHÉccvbot/mkivideos. Por isso:
 #   - alvo e `default.target`, nao `multi-user.target` (que so existe no escopo
 #     de sistema — habilitar contra ele emite aviso e nao liga no boot da sessao);
 #   - nao existe `User=` (a unidade ja roda como o usuario da sessao);
@@ -23,7 +23,7 @@
 #     vence o arquivo quando os dois definem a mesma chave.
 
 [Unit]
-Description=inemaccbot — gateway Telegram + fila durável
+Description=ARCKHÉccbot — gateway Telegram + fila durável
 After=network-online.target
 # A rota `| estudio` dirige um Chromium COM JANELA (o HeyGen barra headless —
 # ver o comentário no `scripts/heygen-estudio.mjs`), e a janela precisa de uma
@@ -35,8 +35,8 @@ After=stack99.service
 
 [Service]
 Type=simple
-WorkingDirectory=%h/projetos/inemaccbot
-EnvironmentFile=%h/projetos/inemaccbot/.env
+WorkingDirectory=%h/projetos/ARCKHÉccbot
+EnvironmentFile=%h/projetos/ARCKHÉccbot/.env
 # A tela onde o Chromium da fase de estúdio abre. Sem `DISPLAY` o script cai no
 # headless de antes — que é o que se quer numa VPS sem Xvfb, e o que NÃO se quer
 # aqui.

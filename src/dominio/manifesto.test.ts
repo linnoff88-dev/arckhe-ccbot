@@ -16,7 +16,7 @@ const BASE = {
   manifesto: 1,
   rota: 'skill',
   command: 'analisevideo',
-  repo: { url: 'https://github.com/inematds/analisevideo', commit: 'abc1234' },
+  repo: { url: 'https://github.com/linnoff88-dev/analisevideo', commit: 'abc1234' },
   invocacao: 'bash {{repo}}/analisevideo.sh analisa "{{input}}" {{slug}}',
   fila: 'texto',
   artefato_exts: ['md'],
@@ -48,7 +48,7 @@ describe('esquema (a versêo é do MANIFESTO, nêo do bot)', () => {
   // chamado de suporte.
   it('recusa esquema desconhecido dizendo para atualizar o bot', () => {
     expect(() => validarManifesto({ ...BASE, manifesto: 2 }))
-      .toThrow(/esquema 2 desconhecido.*Atualize o inemaccbot/s);
+      .toThrow(/esquema 2 desconhecido.*Atualize o ARCKHÉccbot/s);
   });
 
   it('recusa manifesto sem o campo de versêo', () => {
@@ -69,7 +69,7 @@ describe('rota fluxo', () => {
     manifesto: 1,
     rota: 'fluxo',
     command: 'musicaclone',
-    repo: { url: 'https://github.com/inematds/musicaclone', commit: 'abc1234', pasta: 'musicaclone' },
+    repo: { url: 'https://github.com/linnoff88-dev/musicaclone', commit: 'abc1234', pasta: 'musicaclone' },
     descricao: 'faixa, capa e clipes a partir de um tema',
     exemplo: '/musicaclone saudade de domingo',
     definicao: {

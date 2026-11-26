@@ -261,7 +261,7 @@ function resolverOpcoes(def: FlowDef, repo: string, opcoes: OpcoesDoFluxo): Flow
   const textoCta = temClipe
     ? `use o clipe pronto ${clipe} — 1080x1920, 3s, com áudio. Concatene-o no FIM, `
       + 'sem re-desenhar CTA nenhum e sem recodificar o resto do reel'
-    : 'desenhe o CTA "Saiba mais no inema.club", fixo e legível';
+    : 'desenhe o CTA "Saiba mais no ARCKHÉ AI", fixo e legível';
   // A descriçêo segue `promoavatar/docs/legenda.md` — se ela mudar lá, muda
   // aqui. (Esta prosa só alcança fase `kind: agent`; onde o reel é funçêo,
   // quem manda é o `montar-reel.py`, que já tem o mesmo desenho no código.)

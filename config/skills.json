@@ -15,7 +15,7 @@
       "esforco": "low"
     },
     "aceita_destino": false,
-    "descricao": "baixa o áudio do link e devolve o TEXTO do que é falado (Whisper local, via inemavox)",
+    "descricao": "baixa o áudio do link e devolve o TEXTO do que é falado (Whisper local, via ARCKHÉvox)",
     "exemplo": "transcrever: https://vt.tiktok.com/XXXX"
   },
   {
@@ -33,7 +33,7 @@
       "esforco": "low"
     },
     "aceita_destino": true,
-    "descricao": "traduz e dubla o vídeo do link via inemavox (sai um .mp4 dublado)",
+    "descricao": "traduz e dubla o vídeo do link via ARCKHÉvox (sai um .mp4 dublado)",
     "exemplo": "dublar: https://youtube.com/watch?v=XXXX | lives3"
   },
   {
@@ -95,8 +95,8 @@
         "descricao": "rótulo do módulo, ex.: t1m1"
       }
     },
-    "descricao": "vídeo de curso INEMA a partir do link (skill videos-cursos-inema)",
-    "exemplo": "curso: https://inematds.github.io/skillsx/ | curso skillsx | modulo t1m1"
+    "descricao": "vídeo de curso ARCKHÉ a partir do link (skill videos-cursos-ARCKHÉ)",
+    "exemplo": "curso: https://linnoff88-dev.github.io/arckhe-/ | curso skillsx | modulo t1m1"
   },
   {
     "fila": "render",
@@ -153,7 +153,7 @@
         "usa": "entrega"
       }
     },
-    "descricao": "reel 9:16 empilhado a partir do MP4 de um avatar HeyGen (skill reel-edita-inema)",
+    "descricao": "reel 9:16 empilhado a partir do MP4 de um avatar HeyGen (skill reel-edita-ARCKHÉ)",
     "exemplo": "reel: /home/user/avatar.mp4 | lives3",
     "timeout_setup_segundos": 5400
   },
@@ -199,8 +199,8 @@
     },
     "aceita_destino": true,
     "aguarda_artefato": true,
-    "command": "reelinematds",
-    "prompt": "prompts/reelinematds.md",
+    "command": "reellinnoff88-dev",
+    "prompt": "prompts/reellinnoff88-dev.md",
     "campos": {
       "mover": {
         "tipo": "bandeira",
@@ -209,8 +209,8 @@
         "usa": "entrega"
       }
     },
-    "descricao": "reel pessoal no estilo INEMATDS a partir de um bruto vertical (skill reel-edita-inematds)",
-    "exemplo": "reelinematds: /home/user/bruto.mp4 | lives3",
+    "descricao": "reel pessoal no estilo linnoff88-dev a partir de um bruto vertical (skill reel-edita-linnoff88-dev)",
+    "exemplo": "reellinnoff88-dev: /home/user/bruto.mp4 | lives3",
     "timeout_setup_segundos": 5400
   },
   {
@@ -266,7 +266,7 @@
       }
     },
     "descricao": "gera uma imagem pela API Agnes (US$ 0 · skill imagens-agnes)",
-    "exemplo": "imagem: uma raposa ruiva numa floresta nevada, cinematográfico | ratio=16:9"
+    "exemplo": "imagem: uma raposa ruiva numa floresta nevada, cARCKHÉtográfico | ratio=16:9"
   },
   {
     "command": "analisevideo",
@@ -280,7 +280,7 @@
     "max_tentativas": 2,
     "timeout_segundos": 1800,
     "aceita_destino": false,
-    "descricao": "Análise visual/cinematográfica de vídeo (câmera, luz, montagem, trilha) com Gemini, arquivada num banco pesquisável.",
+    "descricao": "Análise visual/cARCKHÉtográfica de vídeo (câmera, luz, montagem, trilha) com Gemini, arquivada num banco pesquisável.",
     "exemplo": "analisevideo: https://youtube.com/watch?v=exemplo",
     "comando": "bash {{repo}}/analisevideo.sh analisa {{input}}",
     "aguarda_artefato": true
@@ -336,7 +336,7 @@
         "descricao": "16:9 (YouTube) em vez do 9:16 padrêo"
       }
     },
-    "descricao": "Uma URL (artigo, página) vira um vídeo narrado de ~60 s em HyperFrames, com CTA INEMA.CLUB no fim; o Codex lê a fonte e escreve o roteiro (OAuth da assinatura, sem API key).",
-    "exemplo": "content2video: https://www.inema.club/ | horizontal"
+    "descricao": "Uma URL (artigo, página) vira um vídeo narrado de ~60 s em HyperFrames, com CTA ARCKHÉ AI no fim; o Codex lê a fonte e escreve o roteiro (OAuth da assinatura, sem API key).",
+    "exemplo": "content2video: https://www.ARCKHÉ AI/ | horizontal"
   }
 ]

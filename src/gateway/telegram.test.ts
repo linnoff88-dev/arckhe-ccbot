@@ -3,7 +3,7 @@ import type { Bot } from 'grammy';
 import { cortar, rotear, criarBot, enviarPedacos } from './telegram.js';
 import type { Config } from '../config.js';
 
-// --- cortar: portado de inemaccvbot/src/reply.ts (splitForTelegram), mesma suíte ---
+// --- cortar: portado de ARCKHÉccvbot/src/reply.ts (splitForTelegram), mesma suíte ---
 
 describe('cortar', () => {
   it('texto curto vira um único chunk, sem alterar o conteúdo', () => {

@@ -17,7 +17,7 @@ let fila: FilaSqlite;
 let t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
   t = 1_000;
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);

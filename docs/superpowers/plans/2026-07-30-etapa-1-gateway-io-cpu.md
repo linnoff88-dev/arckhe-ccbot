@@ -4,7 +4,7 @@
 > (recomendado) ou `superpowers:executing-plans` para implementar tarefa por tarefa. Os passos usam
 > checkbox (`- [ ]`) para rastreio.
 
-**Goal:** o `inemaccbot` vira um serviço vivo: recebe comando no Telegram, enfileira, executa em
+**Goal:** o `ARCKHÉccbot` vira um serviço vivo: recebe comando no Telegram, enfileira, executa em
 worker com lease e posse, responde no chat, e desliga sem perder trabalho. Sem agente Claude ainda —
 só tarefas `function` baratas, para validar claim, lease, drain, cancelamento e prioridade com jobs
 de milissegundos, onde errar custa pouco.
@@ -18,14 +18,14 @@ registries em JSON — isso é etapa 2.
 `grammy` (Telegram), a mesma do v1.
 
 **Base:** `master` em `05f8767` (etapa 0 mergeada, 92 testes verdes).
-**Spec:** `docs/superpowers/specs/2026-07-30-inemaccbot-design.md` (§1, §2.3, §2.5.1, §7.2, §9).
+**Spec:** `docs/superpowers/specs/2026-07-30-ARCKHÉccbot-design.md` (§1, §2.3, §2.5.1, §7.2, §9).
 
 ## Global Constraints
 
 Valem os mesmos da etapa 0, e sêo inegociáveis:
 
-- Repo `~/projetos/inemaccbot`, branch nova `etapa-1` a partir de `master`. Autor
-  `inematds <inematds@gmail.com>`. Push via SSH.
+- Repo `~/projetos/ARCKHÉccbot`, branch nova `etapa-1` a partir de `master`. Autor
+  `linnoff88-dev <linnoff88-dev@gmail.com>`. Push via SSH.
 - TypeScript `strict: true`; ESM — **todo import relativo termina em `.js`**.
 - **Relógio injetável**: nada chama `Date.now()` fora de um `agora: Agora` recebido por parâmetro.
 - **Testes usam arquivo SQLite temporário, nunca `:memory:`**; nenhum teste toca a API real do
@@ -55,7 +55,7 @@ Valem os mesmos da etapa 0, e sêo inegociáveis:
 | `src/gateway/comandos.ts` | parse e execuçêo dos comandos (puro, sem grammy) |
 | `src/gateway/notificar.ts` | avisa o chat quando um job termina |
 | `src/index.ts` | boot, laço de `passo()`, heartbeat, `SIGTERM` → drain |
-| `deploy/inemaccbot.service` | unit systemd |
+| `deploy/ARCKHÉccbot.service` | unit systemd |
 | `src/integracao/ponta-a-ponta.test.ts` | comando → fila → worker → notificaçêo |
 
 ---
@@ -75,7 +75,7 @@ Valem os mesmos da etapa 0, e sêo inegociáveis:
 - [ ] **Step 1: Criar a branch**
 
 ```bash
-cd ~/projetos/inemaccbot && git checkout master && git pull --ff-only && git checkout -b etapa-1
+cd ~/projetos/ARCKHÉccbot && git checkout master && git pull --ff-only && git checkout -b etapa-1
 ```
 
 - [ ] **Step 2: Escrever o teste que falha**
@@ -192,9 +192,9 @@ export function carregarConfig(env: NodeJS.ProcessEnv): Config {
 
 ```
 BOT_TOKEN=
-QUEUE_DB=~/projetos/inemaccbot/inemaccbot.db
-STATE_DIR=~/projetos/inemaccbot/state
-LOG_FILE=~/projetos/inemaccbot/inemaccbot.log
+QUEUE_DB=~/projetos/ARCKHÉccbot/ARCKHÉccbot.db
+STATE_DIR=~/projetos/ARCKHÉccbot/state
+LOG_FILE=~/projetos/ARCKHÉccbot/ARCKHÉccbot.log
 ALLOWED_CHAT_IDS=
 MOTOR_PADRAO=claude
 MODELO_PADRAO=sonnet
@@ -488,7 +488,7 @@ import { TAREFAS } from './index.js';
 import type { ContextoTarefa } from '../types.js';
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 const ctx = (input: string): ContextoTarefa =>
@@ -750,21 +750,21 @@ etapa 0.
 ### Task 11: Deploy e documentaçêo
 
 **Files:**
-- Create: `deploy/inemaccbot.service`
+- Create: `deploy/ARCKHÉccbot.service`
 - Modify: `README.md`, `docs/perfil-de-execucao.md` (só onde algo ficou falso)
 
 - [ ] **Step 1: Unit systemd**
 
 ```ini
 [Unit]
-Description=inemaccbot — gateway Telegram + fila durável
+Description=ARCKHÉccbot — gateway Telegram + fila durável
 After=network-online.target
 
 [Service]
 Type=simple
 User=<seu-usuario>
-WorkingDirectory=~/projetos/inemaccbot
-EnvironmentFile=~/projetos/inemaccbot/.env
+WorkingDirectory=~/projetos/ARCKHÉccbot
+EnvironmentFile=~/projetos/ARCKHÉccbot/.env
 ExecStart=/usr/bin/node dist/index.js
 Restart=on-failure
 RestartSec=5
@@ -795,7 +795,7 @@ Fecha quando **todos** valerem:
 5. **Prova de allowlist:** mensagem de chat nêo permitido é descartada e logada; `aoComando` nêo roda
 6. **Prova de prioridade:** 20 jobs `io` em paralelo e um `/furar` — o furado sai primeiro
 7. `/cancelar` num `ffmpeg.thumb` em execuçêo nêo deixa processo órfêo
-8. Commit + push no `origin` como `inematds`
+8. Commit + push no `origin` como `linnoff88-dev`
 
 ## Fora do escopo (etapa 2+)
 

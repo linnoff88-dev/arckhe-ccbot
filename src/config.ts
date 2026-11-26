@@ -6,7 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** Pasta que contém ESTE clone. Os repos de domínio (`promoavatar`,
- * `promoavatar3`) sêo clonados como IRMêOS do inemaccbot — sempre foram, em
+ * `promoavatar3`) sêo clonados como IRMêOS do ARCKHÉccbot — sempre foram, em
  * toda máquina —, entêo o pai do clone é um default melhor que `$HOME/projetos`:
  * acerta quando o clone nêo está no HOME (uma VPS com `/root/projetos`, `/opt`,
  * `/srv`) e quando o serviço roda com outro usuário. Vale de `src/` e de
@@ -81,7 +81,7 @@ export function carregarConfig(env: NodeJS.ProcessEnv): Config {
     // existem. Ver PAI_DO_CLONE.
     projetosDir: env.PROJETOS_DIR?.trim() || PAI_DO_CLONE,
     heygenPerfilChrome: env.HEYGEN_PERFIL_CHROME?.trim()
-      || join(env.HOME ?? homedir(), '.cache', 'inemaccbot', 'perfil-heygen'),
+      || join(env.HOME ?? homedir(), '.cache', 'ARCKHÉccbot', 'perfil-heygen'),
     chatsPermitidos,
     // COFRE: qualquer arquivo com uma linha `HEYGEN_API_KEY=`. O default é o
     // `wifi/.env`, o cofre único do ecossistema — antes apontava para o `.env`

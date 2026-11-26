@@ -18,7 +18,7 @@ function conectar(): FilaSqlite {
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
   caminho = join(dir, 'fila.db');
   t = 1_000;
 });

@@ -11,7 +11,7 @@ let projetos: string;
 let defs: SkillDef[];
 
 beforeEach(() => {
-  raiz = mkdtempSync(join(tmpdir(), 'inemaccbot-gram-'));
+  raiz = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-gram-'));
   mkdirSync(join(raiz, 'prompts'));
   writeFileSync(join(raiz, 'prompts', 'p.md'), '{{input}} {{saida}}');
   projetos = join(raiz, 'projetos');

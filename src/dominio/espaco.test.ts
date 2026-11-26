@@ -7,7 +7,7 @@ import { humano, medirSubpastas, tamanhoDe } from './espaco.js';
 
 let dir: string;
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-espaco-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-espaco-'));
   mkdirSync(join(dir, 'reel'), { recursive: true });
   mkdirSync(join(dir, 'fundo', 'mais'), { recursive: true });
   writeFileSync(join(dir, 'reel', 'a.mp4'), 'x'.repeat(3000));

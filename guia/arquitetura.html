@@ -4,8 +4,8 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Arquitetura — inemaccbot, promoavatar e promoavatar3</title>
-<meta content="Diagramas de fluxo do inemaccbot e dos dois domínios (promoavatar, promoavatar3): as cinco camadas, os arquivos de configuraçêo e onde alterar cada coisa." name="description"/>
+<title>Arquitetura — ARCKHÉccbot, promoavatar e promoavatar3</title>
+<meta content="Diagramas de fluxo do ARCKHÉccbot e dos dois domínios (promoavatar, promoavatar3): as cinco camadas, os arquivos de configuraçêo e onde alterar cada coisa." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
@@ -38,8 +38,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .ARCKHÉ:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -86,15 +86,15 @@
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px 6px}
 </style>
-<link href="https://inematds.github.io/inemaccbot/guia/arquitetura.html" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/inemaccbot/guia/en/arquitetura.html" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/inemaccbot/guia/es/arquitetura.html" hreflang="es" rel="alternate"/></head>
-<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="arquitetura.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="en/arquitetura.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="es/arquitetura.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-/guia/arquitetura.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/guia/en/arquitetura.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-/guia/es/arquitetura.html" hreflang="es" rel="alternate"/></head>
+<body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="arquitetura.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="en/arquitetura.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="es/arquitetura.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <nav><div class="wrap">
-<a class="brand" href="#top"><span class="emoji">🗺️</span> inemaccbot</a>
+<a class="brand" href="#top"><span class="emoji">🗺️</span> ARCKHÉccbot</a>
 <span class="sep">|</span>
 <span class="clubpro">
-<a class="inema" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
+<a class="ARCKHÉ" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
 <span class="sep">-</span>
-<a class="pro" href="https://inema.pro" rel="noopener" target="_blank">PRO</a>
+<a class="pro" href="https://ARCKHÉ.pro" rel="noopener" target="_blank">PRO</a>
 </span>
 <div class="links">
 <a class="sec" href="#visao">Visêo geral</a>
@@ -105,7 +105,7 @@
 <a class="sec" href="#reel">Motor do reel</a>
 <a class="sec" href="#alterar">Onde alterar</a>
 <button aria-label="Alternar tema" class="tgl" id="themeToggle" title="Alternar tema">🌙</button>
-<a class="btn" href="https://github.com/inematds/inemaccbot" rel="noopener" target="_blank">GitHub</a>
+<a class="btn" href="https://github.com/linnoff88-dev/ARCKHÉccbot" rel="noopener" target="_blank">GitHub</a>
 </div>
 </div></nav>
 <header class="hero" id="top">
@@ -113,7 +113,7 @@
 <div class="wrap">
 <span class="chip">Mapa do sistema · três repos</span>
 <h1>Como o sistema funciona — e <span class="amb">onde se mexe</span> em cada coisa.</h1>
-<p class="lead">Um bot (<code>inemaccbot</code>) que nêo sabe nada sobre vídeo, e dois domínios (<code>promoavatar</code>, <code>promoavatar3</code>) que nêo sabem nada sobre filas. Esta página tem o diagrama de cada um, o mapa dos arquivos de configuraçêo e a tabela de "quero mudar X, mexo onde".</p>
+<p class="lead">Um bot (<code>ARCKHÉccbot</code>) que nêo sabe nada sobre vídeo, e dois domínios (<code>promoavatar</code>, <code>promoavatar3</code>) que nêo sabem nada sobre filas. Esta página tem o diagrama de cada um, o mapa dos arquivos de configuraçêo e a tabela de "quero mudar X, mexo onde".</p>
 <div class="cta">
 <a class="btn" href="#visao">Ver os diagramas</a>
 <a class="btn ghost" href="index.html">Guia de uso</a>
@@ -126,7 +126,7 @@
 <h2>Cinco camadas, uma regra</h2>
 <p class="sub">A regra que sustenta o desenho está escrita no topo do <code>src/fluxos/runtime.ts</code>: <strong>quem orquestra nêo trabalha, quem trabalha nêo decide.</strong> O worker executa um job e o marca <code>done</code>/<code>failed</code>; quem lê isso e escolhe a próxima fase é o runtime — e faz isso dentro da mesma transaçêo do ack, para que "fase feita" e "próxima fase enfileirada" nunca existam separadas.</p>
 <figure class="dg">
-<svg aria-label="Diagrama das cinco camadas do inemaccbot" role="img" viewbox="0 0 1080 592">
+<svg aria-label="Diagrama das cinco camadas do ARCKHÉccbot" role="img" viewbox="0 0 1080 592">
 <defs>
 <marker id="a1" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
 <path d="M0,0 L10,5 L0,10 z" fill="var(--amb)"></path>
@@ -278,7 +278,7 @@
       </style>
 <rect class="p" height="430" rx="12" width="500" x="20" y="20"></rect>
 <rect class="p" height="430" rx="12" width="500" x="560" y="20"></rect>
-<text class="h" x="40" y="48">REPO DO BOT · ~/projetos/inemaccbot</text>
+<text class="h" x="40" y="48">REPO DO BOT · ~/projetos/ARCKHÉccbot</text>
 <text class="d" x="40" y="66">público · TypeScript · nêo conhece nenhum domínio</text>
 <text class="ha" x="580" y="48">REPO DE DOMÍNIO · ~/projetos/promoavatar3</text>
 <text class="d" x="580" y="66">irmêo, nêo submódulo · JSON + prompts + Python</text>
@@ -299,7 +299,7 @@
 <text class="n" x="54" y="352">.env</text>
 <text class="d" x="54" y="370">TELEGRAM_TOKEN · ALLOWED_CHAT_IDS · HEYGEN_API_KEY · PROJETOS_DIR</text>
 <rect class="f" height="42" rx="8" width="460" x="40" y="394"></rect>
-<text class="n" x="54" y="414">state/ · inemaccbot.db</text>
+<text class="n" x="54" y="414">state/ · ARCKHÉccbot.db</text>
 <text class="d" x="54" y="430">fila, estado dos fluxos e artefatos — nêo se edita à mêo</text>
 <!-- domain files -->
 <rect class="fa" height="52" rx="8" width="460" x="580" y="84"></rect>
@@ -772,22 +772,22 @@ JSON
 <span class="pill">Playwright</span><span class="pill">HeyGen</span>
 </div>
 <p>
-<a href="https://github.com/inematds/inemaccbot" rel="noopener" target="_blank">github.com/inematds/inemaccbot</a>
+<a href="https://github.com/linnoff88-dev/ARCKHÉccbot" rel="noopener" target="_blank">github.com/linnoff88-dev/ARCKHÉccbot</a>
        ·  <a href="index.html">Guia de uso</a>
-       ·  <a class="inema" href="https://inema.club" rel="noopener" style="color:var(--sky)" target="_blank">INEMA.CLUB</a>
+       ·  <a class="ARCKHÉ" href="https://ARCKHÉ AI" rel="noopener" style="color:var(--sky)" target="_blank">ARCKHÉ AI</a>
 </p>
 </div>
 </footer>
 <script>
   (function () {
     var b = document.body, t = document.getElementById('themeToggle');
-    var saved = localStorage.getItem('inema-theme');
+    var saved = localStorage.getItem('ARCKHÉ-theme');
     if (saved === 'light') { b.classList.add('light'); t.textContent = '☀️'; }
     t.addEventListener('click', function () {
       b.classList.toggle('light');
       var light = b.classList.contains('light');
       t.textContent = light ? '☀️' : '🌙';
-      localStorage.setItem('inema-theme', light ? 'light' : 'dark');
+      localStorage.setItem('ARCKHÉ-theme', light ? 'light' : 'dark');
     });
   })();
 </script>

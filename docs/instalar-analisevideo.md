@@ -1,12 +1,12 @@
 # Instalar o `analisevideo` no bot — passo a passo manual
 
-Receita para plugar o repo [`inematds/analisevideo`](https://github.com/inematds/analisevideo)
-no inemaccbot **à mêo**, numa máquina onde o bot já roda (VPS, tipicamente com o
-clone em `/root/projetos/inemaccbot`). Nada aqui é automático: o bot nêo instala
+Receita para plugar o repo [`linnoff88-dev/analisevideo`](https://github.com/linnoff88-dev/analisevideo)
+no ARCKHÉccbot **à mêo**, numa máquina onde o bot já roda (VPS, tipicamente com o
+clone em `/root/projetos/ARCKHÉccbot`). Nada aqui é automático: o bot nêo instala
 skill nem repo — nêo existe `/instalar` no Telegram, de propósito. Instalar é
 mexer em disco, config e serviço; o Telegram só **usa** o comando depois.
 
-O `analisevideo` faz análise **visual/cinematográfica** de um vídeo com o Gemini
+O `analisevideo` faz análise **visual/cARCKHÉtográfica** de um vídeo com o Gemini
 (fotografia, câmera bloco a bloco, montagem, trilha, como refazer) e arquiva num
 banco local pesquisável. Nêo transcreve fala — isso é o `transcrever`.
 
@@ -14,7 +14,7 @@ banco local pesquisável. Nêo transcreve fala — isso é o `transcrever`.
 
 Tudo aqui é escrito **como VPS**: clone em `/root/projetos/…`, serviço rodando
 como `root`. Se você está na máquina local, trate-a como uma VPS e troque
-`/root` pelo seu `$HOME` — a estrutura é idêntica (`~/projetos/inemaccbot`,
+`/root` pelo seu `$HOME` — a estrutura é idêntica (`~/projetos/ARCKHÉccbot`,
 `~/projetos/analisevideo`, `~/projetos/wifi/.env`). Escrever os dois casos em
 cada comando só faria o documento mentir em algum ponto; um caminho canônico e
 uma regra de traduçêo, nêo.
@@ -73,12 +73,12 @@ mesma sugestêo quando encontra o binário faltando.)
 ### 0.2 Clonar como irmêo
 
 ```bash
-cd /root/projetos          # a pasta que contém o inemaccbot
-git clone https://github.com/inematds/analisevideo.git
+cd /root/projetos          # a pasta que contém o ARCKHÉccbot
+git clone https://github.com/linnoff88-dev/analisevideo.git
 chmod +x analisevideo/analisevideo.sh
 ```
 
-Irmêo do inemaccbot porque é a convençêo do projeto e porque o `PROJETOS_DIR`
+Irmêo do ARCKHÉccbot porque é a convençêo do projeto e porque o `PROJETOS_DIR`
 tem como default a pasta que contém o clone. Na rota B isso deixa de ser
 convençêo e vira exigência.
 
@@ -89,7 +89,7 @@ custa uma hora:
 
 | Arquivo | O que guarda | Quem lê |
 |---|---|---|
-| `<clone>/.env` — na VPS, `/root/projetos/inemaccbot/.env` | **config do bot**: `BOT_TOKEN`, `ALLOWED_CHAT_IDS`, caminhos, perfis | o próprio bot, de `process.cwd()`; é também o `EnvironmentFile=` da unidade systemd |
+| `<clone>/.env` — na VPS, `/root/projetos/ARCKHÉccbot/.env` | **config do bot**: `BOT_TOKEN`, `ALLOWED_CHAT_IDS`, caminhos, perfis | o próprio bot, de `process.cwd()`; é também o `EnvironmentFile=` da unidade systemd |
 | `~/projetos/wifi/.env` | **cofre de segredos de terceiros**: `GOOGLE_API_KEY`, `GROQ_API_KEY`, `HEYGEN_API_KEY`, `AGNES_API_KEY` | os scripts que as fases disparam, em runtime |
 
 O `.env` do bot **nêo pode** mudar de lugar: `main()` o lê de
@@ -134,7 +134,7 @@ sobre os dois arquivos).
 
 O bot já tem as variáveis para apontar cada segredo ao cofre — nenhuma delas
 guarda a chave, todas guardam o CAMINHO do arquivo que a contém. No
-`/root/projetos/inemaccbot/.env`:
+`/root/projetos/ARCKHÉccbot/.env`:
 
 ```
 HEYGEN_ENV_PATH=/root/projetos/wifi/.env
@@ -296,7 +296,7 @@ Campo a campo, o que o validador exige e por que estes valores:
 ### A.4 Validar, construir, reiniciar
 
 ```bash
-cd /root/projetos/inemaccbot
+cd /root/projetos/ARCKHÉccbot
 npx vitest run          # tem teste que varre o catálogo — JSON torto quebra aqui
 npm run build
 ```

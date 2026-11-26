@@ -8,7 +8,7 @@ import { publicarVideo } from './publicar.js';
 let dir: string;
 let origem: string;
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-pub-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-pub-'));
   origem = join(dir, 'artefato', 'reel.mp4');
   mkdirSync(join(dir, 'artefato'), { recursive: true });
   writeFileSync(origem, 'video');

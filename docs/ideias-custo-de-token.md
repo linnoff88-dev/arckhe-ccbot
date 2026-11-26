@@ -35,7 +35,7 @@ escrito, e o cache read acompanha. A alternativa (`escopo: "alvo"`, 12 jobs
 curtos) tem contexto pequeno e constante por job, mas paga 12x o custo fixo de
 carregar a skill. **Nêo dá para saber qual ganha sem medir os dois.**
 
-**1.4 — Peso da skill `inemaclub-textos`.** Nêo foi olhado. Se o `SKILL.md` e
+**1.4 — Peso da skill `ARCKHÉclub-textos`.** Nêo foi olhado. Se o `SKILL.md` e
 as referências dela forem grandes, isso entra no contexto de todo turno e
 multiplica pelo número de turnos. Vale medir o tamanho do que ela carrega antes
 de mexer em qualquer outra coisa.
@@ -106,7 +106,7 @@ costuma quebrar, e quebrar aqui significa render errado depois de 20 minutos.
   cache isso entra em 32 k. A fase 1 provavelmente cabe — **medir**.
 - **`--effort` é do Claude Code**, nêo existe em ollama nem em OpenRouter. O
   `resolverPerfil` precisaria tratar esforço como opcional por motor.
-- **A skill `inemaclub-textos` é uma skill do Claude Code.** Um runner ollama
+- **A skill `ARCKHÉclub-textos` é uma skill do Claude Code.** Um runner ollama
   nêo tem acesso a ela — ou o prompt passa a carregar as instruções embutidas,
   ou a fase 1 local nêo usa skill nenhuma. Isso muda o desenho da fase, nêo só
   o motor.

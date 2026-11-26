@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Gera o MANIFESTO de integraçêo de um repo, com um modelo lendo o repo.
 #
-#   ./scripts/gerar-manifesto.sh https://github.com/inematds/analisevideo
+#   ./scripts/gerar-manifesto.sh https://github.com/linnoff88-dev/analisevideo
 #   ./scripts/gerar-manifesto.sh ~/projetos/analisevideo        # repo já no disco
 #
 # Com PARA_REPO=1 (é o que o `preparar-repo.sh` faz), grava DENTRO do repo alvo
 # em vez de dentro do bot: o repo passa a declarar como ser plugado, e qualquer
-# instalaçêo do inemaccbot o pluga só com o nome.
+# instalaçêo do ARCKHÉccbot o pluga só com o nome.
 #
 # É a metade CARA do par, e roda UMA vez por repo: ler o script de um projeto e
 # decidir fila, timeout, extensêo de saída e — principalmente — o prompt com as
@@ -101,7 +101,7 @@ titulo "2. Leitura pelo modelo"
 # JSON e um markdown na mesma resposta costuma sair com o markdown escapado
 # dentro do JSON, e aí um erro de escape estraga os dois.
 PROMPT_MANIFESTO="$(cat <<FIM
-Você está lendo o repositório em $FONTE para PLUGÁ-LO num bot de fila (inemaccbot).
+Você está lendo o repositório em $FONTE para PLUGÁ-LO num bot de fila (ARCKHÉccbot).
 Leia o SKILL.md, o README e — principalmente — o CÓDIGO do script executável:
 é lá que estêo as armadilhas que a documentaçêo nêo conta.
 

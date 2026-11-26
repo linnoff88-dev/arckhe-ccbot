@@ -20,7 +20,7 @@ tem IA nenhuma**.
 
 ## O fluxo medido
 
-`promoavatar` A#4, 1 público (`mulheres`), assunto "INEMA Agentes HUB V".
+`promoavatar` A#4, 1 público (`mulheres`), assunto "ARCKHÉ Agentes HUB V".
 Três fases, três jobs, status final `feito`.
 
 | job | fase | fila | duraçêo | resultado |
@@ -92,7 +92,7 @@ Três coisas que esses números dizem:
 
 | parte | natureza |
 |---|---|
-| Escrever os roteiros por público | **LLM** (sonnet/low, via skill `inemaclub-textos`) |
+| Escrever os roteiros por público | **LLM** (sonnet/low, via skill `ARCKHÉclub-textos`) |
 | Adaptar gancho e CTA ao gatilho do público | **LLM** |
 | Gravar os `.md` e fazer `git commit` | **sem IA** |
 
@@ -194,14 +194,14 @@ dono em 2026-07-31: NêO implementar agora — esta amostra basta.*
 ## Erros abertos, colhidos nesta sessêo
 
 1. **Fase de fluxo nêo checa o contrato `RESULT:`/`ERRO:`** — *grave.* O A#3
-   declarou `ERRO: skill inemaclub-textos nêo encontrada` e o job virou `done`,
+   declarou `ERRO: skill ARCKHÉclub-textos nêo encontrada` e o job virou `done`,
    abrindo o portêo de uma fase que falhou. `contextoDeFase` (`fila/skills.ts`)
    usa `interpretarSaida: (bruto) => bruto.trim()`; quem exige o contrato é
    `dominio/artefato.ts`, e só roda para skill do catálogo.
 2. **O filtro de alvos nêo chega ao prompt.** A#4 tem 1 alvo e o agente escreveu
    12 arquivos — o prompt manda "para TODOS os públicos do pipeline".
    Desperdício, nêo estrago.
-3. **A skill `inemaclub-textos` some de forma intermitente.** Job 6 nêo achou;
+3. **A skill `ARCKHÉclub-textos` some de forma intermitente.** Job 6 nêo achou;
    job 7, um minuto depois, achou. Mesmo ambiente. Sem explicaçêo.
 4. **`aoTerminar` já falhou com `chat not found`** (jobs 2 e 3, antes desta
    sessêo). No A#4 a notificaçêo foi gravada (`notificado_em` preenchido), entêo

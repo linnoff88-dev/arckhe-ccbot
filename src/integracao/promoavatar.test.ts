@@ -31,7 +31,7 @@ const eventos: { chatId: number; texto: string; anexo?: string }[] = [];
 const t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-promoavatar-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-promoavatar-'));
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
   fila = new FilaSqlite(db, () => t);
@@ -127,7 +127,7 @@ describe('a fase de texto recebe a pasta ditada pelo bot', () => {
   const promptDaFase1 = async (): Promise<string> => (await ctxDaFase1()).prompt;
 
   /**
-   * O A#5 falhou DUAS vezes com "skill inemaclub-textos nêo encontrada": ela é
+   * O A#5 falhou DUAS vezes com "skill ARCKHÉclub-textos nêo encontrada": ela é
    * skill de PROJETO (`<repo>/.claude/skills/`) e o job rodava em `homedir()`.
    * É também o diretório onde o prompt manda commitar.
    */

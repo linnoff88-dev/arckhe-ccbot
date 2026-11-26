@@ -202,7 +202,7 @@ function contextoDeFase(job: Job, opts: OpcoesSkills, motorForcado?: string): Co
     // O MESMO contrato das skills do catálogo, e nêo `bruto.trim()`.
     //
     // Sem isto a fase aceitava qualquer stdout como sucesso, e aconteceu em
-    // produçêo: o A#3 respondeu `ERRO: skill inemaclub-textos nêo encontrada`,
+    // produçêo: o A#3 respondeu `ERRO: skill ARCKHÉclub-textos nêo encontrada`,
     // o job virou `done` e o portêo abriu numa fase que tinha falhado. Pior
     // ainda em silêncio: `resultado` virava o texto inteiro do agente, e é ele
     // que a fase SEGUINTE recebe como `anterior` — a fase de reel ganhava um

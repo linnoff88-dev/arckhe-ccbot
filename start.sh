@@ -8,8 +8,8 @@
 #   ./start.sh --forcar    # sobe mesmo assim
 #
 # Para o dia a dia, o serviço é melhor:
-#   systemctl --user start|stop|restart inemaccbot
-#   journalctl --user -u inemaccbot -f
+#   systemctl --user start|stop|restart ARCKHÉccbot
+#   journalctl --user -u ARCKHÉccbot -f
 
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
@@ -29,15 +29,15 @@ fi
 # Dois processos no MESMO BOT_TOKEN disputam o getUpdates do Telegram e as
 # mensagens somem alternadamente. O sintoma é "o bot ignora metade do que eu
 # mando", que é caro de diagnosticar — daí a recusa explícita.
-if [ "$FORCAR" = 0 ] && systemctl --user is-active --quiet inemaccbot 2>/dev/null; then
+if [ "$FORCAR" = 0 ] && systemctl --user is-active --quiet ARCKHÉccbot 2>/dev/null; then
   cat >&2 <<'FIM'
-o serviço systemd inemaccbot JÁ está rodando.
+o serviço systemd ARCKHÉccbot JÁ está rodando.
 
 Subir um segundo processo no mesmo BOT_TOKEN faz os dois brigarem pelo
 getUpdates, e o bot passa a perder mensagens. Escolha um:
 
-  systemctl --user stop inemaccbot && ./start.sh   # depurar aqui no terminal
-  journalctl --user -u inemaccbot -f               # só acompanhar o serviço
+  systemctl --user stop ARCKHÉccbot && ./start.sh   # depurar aqui no terminal
+  journalctl --user -u ARCKHÉccbot -f               # só acompanhar o serviço
   ./start.sh --forcar                              # subir assim mesmo
 FIM
   exit 1

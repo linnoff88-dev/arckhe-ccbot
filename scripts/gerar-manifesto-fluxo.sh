@@ -3,7 +3,7 @@
 # lendo o repo e DESENHANDO a máquina de estados.
 #
 #   ./scripts/gerar-manifesto-fluxo.sh ~/projetos/musicaclone
-#   ./scripts/gerar-manifesto-fluxo.sh https://github.com/inematds/musicaclone
+#   ./scripts/gerar-manifesto-fluxo.sh https://github.com/linnoff88-dev/musicaclone
 #
 # Irmêo do `gerar-manifesto.sh` (rota de skill), separado pelo mesmo motivo que
 # `plugar-fluxo.sh` é separado do `plugar-repo.sh`: o que sai daqui nêo é um
@@ -117,7 +117,7 @@ titulo "2. Desenho pelo modelo"
 # desenha a máquina de estados; a segunda escreve os prompts das fases.
 PROMPT_FLOW="$(cat <<FIM
 Você está lendo o repositório em $FONTE para transformá-lo num FLUXO (repo de
-domínio) do inemaccbot. Leia o README e o CÓDIGO dos scripts executáveis.
+domínio) do ARCKHÉccbot. Leia o README e o CÓDIGO dos scripts executáveis.
 
 Um FLUXO é uma máquina de estados com fases; o bot fornece fila, portêo humano,
 retomada e notificaçêo. O repo fornece a DEFINIÇêO.

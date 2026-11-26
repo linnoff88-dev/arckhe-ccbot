@@ -75,7 +75,7 @@ ctx = await abrirPerfil(chromium, PERFIL, {
   // Sem isto a sessão do HeyGen parece deslogada.
   args: ['--password-store=basic', '--no-first-run', '--no-default-browser-check'],
   viewport: { width: 1440, height: 900 },
-}, `inemaccbot envio "${TITULO}"`);
+}, `ARCKHÉccbot envio "${TITULO}"`);
 const pg = ctx.pages()[0] ?? await ctx.newPage();
 pg.setDefaultTimeout(45_000);
 const BUSCA = 'input[placeholder*="esquisar" i], input[placeholder*="earch" i]';

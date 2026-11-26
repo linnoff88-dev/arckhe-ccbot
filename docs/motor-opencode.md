@@ -100,7 +100,7 @@ nêo o motor:
 | skill | roda? | por quê |
 |---|---|---|
 | `transcrever`, `dublar`, `analisevideo`, `imagem`, `historia` | **deve rodar** | o prompt manda rodar UM comando fixo e copiar o arquivo |
-| `explicativo`, `curso`, `demo`, `reel`, `reelinematds`, `reelpromo` | **NêO** | começam com "Use a skill `X`", conceito de Claude Code. O opencode nêo tem isso e **falha em silêncio**, improvisando |
+| `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`, `reelpromo` | **NêO** | começam com "Use a skill `X`", conceito de Claude Code. O opencode nêo tem isso e **falha em silêncio**, improvisando |
 | fase `texto` do promoavatar | testar num alvo só | geraçêo longa com contrato de 12 arquivos + commit |
 | `navega-avatar` | **NêO** | é `claude --chrome`. Use a rota `\| estudio` |
 
@@ -143,7 +143,7 @@ Se o passo 2 falhar, olhe **o quê** falhou antes de mexer no bot:
 #    no Telegram:  transcrever: <link> | motor=opencode
 
 # 4. confira no log qual motor rodou
-grep 'motor=opencode' inemaccbot.log
+grep 'motor=opencode' ARCKHÉccbot.log
 ```
 
 ## Ruído no stdout

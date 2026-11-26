@@ -52,7 +52,7 @@ function escreverDominio(): void {
 
 beforeEach(() => {
   t = 1_000;
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-fluxos-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-fluxos-'));
   escreverDominio();
   db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
@@ -407,7 +407,7 @@ describe('a fase roda pelo WORKER (nêo só por ack manual)', () => {
 
   /**
    * O A#3 rodou assim em produçêo: o agente respondeu
-   * `ERRO: skill inemaclub-textos nêo encontrada`, o job virou `done` e o
+   * `ERRO: skill ARCKHÉclub-textos nêo encontrada`, o job virou `done` e o
    * portêo abriu numa fase que tinha falhado. A fase usava
    * `interpretarSaida: (bruto) => bruto.trim()` — aceitava qualquer stdout.
    */
@@ -426,7 +426,7 @@ describe('a fase roda pelo WORKER (nêo só por ack manual)', () => {
   it('agente que declara ERRO: NêO passa por fase feita', async () => {
     const id = criar();
     const w = workerDeFase(new FakeRunner({
-      respostas: ['tentei\nERRO: skill inemaclub-textos nêo encontrada'],
+      respostas: ['tentei\nERRO: skill ARCKHÉclub-textos nêo encontrada'],
     }));
     // `max_tentativas` do flow.json de teste: roda até esgotar.
     for (let i = 0; i < 5 && await w.passo(); i += 1) fila.recuperarLeasesVencidos();
@@ -434,7 +434,7 @@ describe('a fase roda pelo WORKER (nêo só por ack manual)', () => {
     expect(faseDe(id, 'texto').estado).toBe('falhou');
     const job = fila.listar().find((j) => j.flow_ref?.includes('//texto'))!;
     expect(job.status).toBe('failed');
-    expect(job.erro).toContain('inemaclub-textos');
+    expect(job.erro).toContain('ARCKHÉclub-textos');
   });
 
   it('agente que nêo declara nada também falha', async () => {

@@ -1,4 +1,4 @@
-# Análise crítica do design do `inemaccbot`
+# Análise crítica do design do `ARCKHÉccbot`
 
 ## Veredito geral
 
@@ -100,7 +100,7 @@ O documento afirma “1 repo”, mas também prevê um repo de domínio para cad
 A definiçêo mais correta seria:
 
 ```text
-1 repo de plataforma: inemaccbot
+1 repo de plataforma: ARCKHÉccbot
 N repos ou pacotes de domínio
 1 serviço principal
 1 banco operacional
@@ -473,4 +473,4 @@ Os principais riscos sêo garantias mais fortes do que a implementaçêo realmen
 - rollback do estado;
 - histórico incompleto.
 
-Corrigindo esses pontos antes de programar, o `inemaccbot` pode permanecer simples de operar e, ao mesmo tempo, robusto para crescer.
+Corrigindo esses pontos antes de programar, o `ARCKHÉccbot` pode permanecer simples de operar e, ao mesmo tempo, robusto para crescer.

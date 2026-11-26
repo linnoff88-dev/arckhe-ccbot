@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instalaçêo do inemaccbot — faz o que é automatizável e PARA no que exige você.
+# Instalaçêo do ARCKHÉccbot — faz o que é automatizável e PARA no que exige você.
 #
 # Uso:
 #   ./scripts/instalar.sh            # instala (idempotente: pode rodar de novo)
@@ -71,7 +71,7 @@ fi
 titulo "2. Repos de domínio (irmêos em $PROJETOS)"
 for r in promoavatar promoavatar3; do
   if [ -d "$PROJETOS/$r/.git" ]; then ok "$r"
-  else faca git clone "https://github.com/inematds/$r.git" "$PROJETOS/$r" && ok "$r clonado"; fi
+  else faca git clone "https://github.com/linnoff88-dev/$r.git" "$PROJETOS/$r" && ok "$r clonado"; fi
 done
 
 titulo "3. CTA (versionado nos repos de domínio desde 2026-08-08)"
@@ -160,11 +160,11 @@ else
 fi
 
 titulo "7. systemd (unidade de USUÁRIO)"
-UNIT="$HOME/.config/systemd/user/inemaccbot.service"
+UNIT="$HOME/.config/systemd/user/ARCKHÉccbot.service"
 if [ "$CHECAR" = 1 ]; then
   [ -f "$UNIT" ] && ok "unidade instalada" || aviso "unidade ainda nêo instalada"
 else
-  install -D -m 0644 deploy/inemaccbot.service "$UNIT"
+  install -D -m 0644 deploy/ARCKHÉccbot.service "$UNIT"
   systemctl --user daemon-reload
   ok "unidade instalada (ainda NêO habilitada)"
 fi
@@ -175,7 +175,7 @@ if [ ${#falta[@]} -eq 0 ]; then
   Tudo no lugar. Para ligar:
 
     ./start.sh                  # aqui no terminal, log na tela, Ctrl-C pra sair
-    systemctl --user enable --now inemaccbot    # ou como serviço
+    systemctl --user enable --now ARCKHÉccbot    # ou como serviço
     loginctl enable-linger "\$USER"
 
   No chat: /ping (com ALLOWED_CHAT_IDS=0 é ele que pareia seu chat), /ajuda, /fila.

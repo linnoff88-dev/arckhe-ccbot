@@ -3,7 +3,7 @@
   "rota": "skill",
   "command": "analisevideo",
   "repo": {
-    "url": "https://github.com/inematds/analisevideo",
+    "url": "https://github.com/linnoff88-dev/analisevideo",
     "commit": "2b16f14"
   },
   "invocacao": "bash {{repo}}/analisevideo.sh analisa \"{{input}}\"",
@@ -28,7 +28,7 @@
     ],
     "fontes": []
   },
-  "descricao": "Análise visual/cinematográfica de vídeo (câmera, luz, montagem, trilha) via Gemini, arquivada num banco pesquisável",
+  "descricao": "Análise visual/cARCKHÉtográfica de vídeo (câmera, luz, montagem, trilha) via Gemini, arquivada num banco pesquisável",
   "exemplo": "analisevideo: https://youtube.com/watch?v=xxxx",
   "gerado": {
     "em": "2026-08-20",

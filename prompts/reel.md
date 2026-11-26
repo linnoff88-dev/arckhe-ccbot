@@ -1,4 +1,4 @@
-Use a skill `reel-edita-inema` (em `~/.claude/skills/reel-edita-inema`, SOMENTE
+Use a skill `reel-edita-ARCKHÉ` (em `~/.claude/skills/reel-edita-ARCKHÉ`, SOMENTE
 LEITURA — nêo edite nada lá dentro) para montar um REEL 9:16 empilhado
 (topo headline · meio avatar · base explicativo).
 
@@ -51,7 +51,7 @@ e pare. Quem decide o que entra nesta máquina é o dono dela.
    segundo plano destacado, gravando EXATAMENTE em {{saida}}:
 
    ```
-   nohup bash -c 'echo $$ > "{{saida}}.pid"; bash ~/.claude/skills/reel-edita-inema/scripts/hf.sh render --quality high --output "{{saida}}" || touch "{{saida}}.err"' >"{{saida}}.log" 2>&1 &
+   nohup bash -c 'echo $$ > "{{saida}}.pid"; bash ~/.claude/skills/reel-edita-ARCKHÉ/scripts/hf.sh render --quality high --output "{{saida}}" || touch "{{saida}}.err"' >"{{saida}}.log" 2>&1 &
    ```
 
    Repare que o PID é gravado DE DENTRO do `bash -c`, com `echo $$` na primeira

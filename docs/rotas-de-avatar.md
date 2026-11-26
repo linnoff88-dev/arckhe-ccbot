@@ -6,7 +6,7 @@
 > escolher uma rota, nêo de quem está instalando.
 >
 > O que é de DOMÍNIO (público, gatilho, canal, template) mora no repo do domínio:
-> [`promoavatar3`](https://github.com/inematds/promoavatar3).
+> [`promoavatar3`](https://github.com/linnoff88-dev/promoavatar3).
 
 
 Quem decide de onde sai o custo **nêo é um parâmetro no corpo do POST — é a
@@ -64,7 +64,7 @@ enviou e já cobrou.
 
 **O ponto frágil da rota `| estudio` é a sessêo.** Ela usa um perfil de Chromium
 já logado no HeyGen (`HEYGEN_PERFIL_CHROME`, default
-`~/.cache/inemaccbot/perfil-heygen`) — uma cópia dos cookies do Chromium do
+`~/.cache/ARCKHÉccbot/perfil-heygen`) — uma cópia dos cookies do Chromium do
 `:99`. Quando a sessêo expirar, a fase falha com *"a sessêo do HeyGen nêo está
 logada neste perfil"* e o conserto é recopiar o perfil.
 

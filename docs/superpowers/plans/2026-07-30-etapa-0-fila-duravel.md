@@ -4,7 +4,7 @@
 > (recomendado) ou `superpowers:executing-plans` para implementar tarefa por tarefa. Os passos usam
 > checkbox (`- [ ]`) para rastreio.
 
-**Goal:** entregar o núcleo do `inemaccbot` — fila SQLite durável com claim atômico, lease com
+**Goal:** entregar o núcleo do `ARCKHÉccbot` — fila SQLite durável com claim atômico, lease com
 heartbeat, retry com backoff, idempotência, drain no `SIGTERM`, migrations com checksum, backup
 consistente — e a camada de **perfil de execuçêo** (motor/modelo/esforço) plugável e documentada.
 
@@ -14,14 +14,14 @@ execuçêo). **Nenhum comando de Telegram** — o gateway é a etapa 1. O motor 
 conceitualmente do `mkivideos` (que é `ports & adapters`), com o claim reescrito para ser atômico.
 
 **Tech Stack:** Node 22+, TypeScript ESM (`module: NodeNext`), `better-sqlite3`, `vitest`. Testes
-colocados ao lado do código (`src/**/*.test.ts`), padrêo do `inemaccvbot`.
+colocados ao lado do código (`src/**/*.test.ts`), padrêo do `ARCKHÉccvbot`.
 
-**Spec:** `docs/superpowers/specs/2026-07-30-inemaccbot-design.md` (revisêo 2 + §1.4/§1.5).
+**Spec:** `docs/superpowers/specs/2026-07-30-ARCKHÉccbot-design.md` (revisêo 2 + §1.4/§1.5).
 
 ## Global Constraints
 
-- Repo: `~/projetos/inemaccbot`, remoto `git@github.com:inematds/inemaccbot.git`, branch `master`.
-- Autor de todo commit: `inematds <inematds@gmail.com>` (já configurado localmente). Push via SSH.
+- Repo: `~/projetos/ARCKHÉccbot`, remoto `git@github.com:linnoff88-dev/ARCKHÉccbot.git`, branch `master`.
+- Autor de todo commit: `linnoff88-dev <linnoff88-dev@gmail.com>` (já configurado localmente). Push via SSH.
 - TypeScript `strict: true`. ESM: **todo import relativo termina em `.js`** (`./types.js`).
 - `better-sqlite3` é a única dependência de runtime nesta etapa.
 - **Relógio injetável**: nada chama `Date.now()` fora de um `agora: Agora` recebido por parâmetro.
@@ -33,7 +33,7 @@ colocados ao lado do código (`src/**/*.test.ts`), padrêo do `inemaccvbot`.
 - Nomes de env sem nome de produto: `QUEUE_DB`, `BOT_TOKEN`, `MODELO_PADRAO`, `ESFORCO_PADRAO`,
   `MOTOR_PADRAO`.
 - Nomenclatura de domínio em português (`fila`, `tarefa`, `tentativas`, `disponivel_em`), como no v1.
-- Nenhum arquivo do `inemaccvbot` ou do `mkivideos` é modificado. Este repo é independente.
+- Nenhum arquivo do `ARCKHÉccvbot` ou do `mkivideos` é modificado. Este repo é independente.
 
 ## Estrutura de arquivos desta etapa
 
@@ -78,7 +78,7 @@ colocados ao lado do código (`src/**/*.test.ts`), padrêo do `inemaccvbot`.
 
 ```json
 {
-  "name": "inemaccbot",
+  "name": "ARCKHÉccbot",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -133,7 +133,7 @@ export default defineConfig({
 - [ ] **Step 4: Instalar e verificar**
 
 ```bash
-cd ~/projetos/inemaccbot && touch src/.gitkeep && npm install && npm run typecheck && npm test
+cd ~/projetos/ARCKHÉccbot && touch src/.gitkeep && npm install && npm run typecheck && npm test
 ```
 
 Esperado: `typecheck` sem erro; `vitest` termina com "No test files found" e código 0
@@ -183,7 +183,7 @@ describe('migrations', () => {
   let caminho: string;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
+    dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
     caminho = join(dir, 'teste.db');
   });
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
@@ -359,7 +359,7 @@ import { abrirDb } from './abrir.js';
 import { MIGRATIONS, aplicarMigrations } from './migrations.js';
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 it('migration 001 cria jobs com todas as colunas do spec', () => {
@@ -548,7 +548,7 @@ function novaFila(): FilaSqlite {
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
   t = 1_000;
   fila = novaFila();
 });
@@ -718,7 +718,7 @@ function conectar(): FilaSqlite {
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
   caminho = join(dir, 'fila.db');
   t = 1_000;
 });
@@ -854,7 +854,7 @@ let fila: FilaSqlite;
 let t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
   t = 1_000;
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
@@ -992,7 +992,7 @@ let fila: FilaSqlite;
 let t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
   t = 1_000;
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
@@ -1211,7 +1211,7 @@ let fila: FilaSqlite;
 let t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
   t = 1_000;
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
@@ -1455,7 +1455,7 @@ Esperado: FAIL — `Cannot find module './perfil.js'`.
 //
 // No v1 isso era hardcoded em DOIS lugares (`mkivideos/src/cli-lib.ts:171` com
 // `--model sonnet --effort low` para toda skill de render, e
-// `inemaccvbot/src/interpret.ts` com opus/low), entêo tarefas de dificuldade
+// `ARCKHÉccvbot/src/interpret.ts` com opus/low), entêo tarefas de dificuldade
 // muito diferente compartilhavam perfil por acidente e mudar exigia recompilar.
 //
 // Aqui é CONFIGURAÇêO, resolvida por precedência, e o perfil efetivo é gravado
@@ -1928,7 +1928,7 @@ function novoWorker(over: Partial<ConstructorParameters<typeof Worker>[1]> = {})
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
   t = 1_000;
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
@@ -2204,7 +2204,7 @@ import { FilaSqlite } from '../fila/store.js';
 let dir: string;
 const t = 1_000;
 
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 it('backup carrega os jobs e o arquivo restaurado é operacional', async () => {
@@ -2391,9 +2391,9 @@ No sistema anterior o perfil era **hardcoded em dois lugares**:
 | onde (v1) | valor | consequência |
 |---|---|---|
 | `mkivideos/src/cli-lib.ts:171` | `--model sonnet --effort low` | valia para TODA skill de render |
-| `inemaccvbot/src/interpret.ts` | `--model claude-opus-5 --effort low` | só para interpretar texto livre |
+| `ARCKHÉccvbot/src/interpret.ts` | `--model claude-opus-5 --effort low` | só para interpretar texto livre |
 
-Um `explicativo` e um `reelinematds` (que tem revisor independente) rodavam igual, e mudar exigia
+Um `explicativo` e um `reellinnoff88-dev` (que tem revisor independente) rodavam igual, e mudar exigia
 editar TypeScript, recompilar e reiniciar o serviço. Aqui é configuraçêo.
 
 ## Precedência (`src/dominio/perfil.ts`)
@@ -2475,25 +2475,25 @@ Checklist de um runner novo:
 | as ~118 skills em `~/.claude/skills/` | **nêo** — formato Claude Code; outro motor exige adaptar cada uma |
 | fase de navegador (`claude --chrome -p`) | **nêo** — depende da extensêo pareada com o Chromium logado |
 
-Portar o `inemaccbot` é barato; portar o catálogo de skills é o trabalho real. A interface existe
+Portar o `ARCKHÉccbot` é barato; portar o catálogo de skills é o trabalho real. A interface existe
 para manter a porta aberta, nêo porque a troca esteja planejada.
 ````
 
 - [ ] **Step 2: Escrever `README.md`**
 
 ```markdown
-# inemaccbot
+# ARCKHÉccbot
 
-Gateway Telegram + fila durável + runtime de fluxos. Sucessor do `inemaccvbot`.
+Gateway Telegram + fila durável + runtime de fluxos. Sucessor do `ARCKHÉccvbot`.
 
 **Estado:** etapa 0 — núcleo da fila. Ainda sem comandos de Telegram (etapa 1).
 
 ## Documentos
 
-- Arquitetura: `docs/superpowers/specs/2026-07-30-inemaccbot-design.md`
+- Arquitetura: `docs/superpowers/specs/2026-07-30-ARCKHÉccbot-design.md`
 - Perfil de execuçêo (motor/modelo/esforço): `docs/perfil-de-execucao.md`
 - Plano da etapa 0: `docs/superpowers/plans/2026-07-30-etapa-0-fila-duravel.md`
-- Crítica externa ao design (respondida na §13 do spec): `docs/analise_critica_inemaccbot_design.md`
+- Crítica externa ao design (respondida na §13 do spec): `docs/analise_critica_ARCKHÉccbot_design.md`
 
 ## Desenvolvimento
 
@@ -2546,7 +2546,7 @@ A etapa fecha quando **todos** valem:
 7. **Prova de drain** (Task 11): durante o drain o lease é renovado e nenhum job novo é pego
 8. **Prova de restore** (Task 12): fila operacional no arquivo restaurado do backup
 9. Nenhum `TODO`/`FIXME` novo sem issue
-10. Push no `origin`, autor `inematds <inematds@gmail.com>`
+10. Push no `origin`, autor `linnoff88-dev <linnoff88-dev@gmail.com>`
 
 Fora do escopo desta etapa (etapa 1+): qualquer coisa de Telegram, `interpret`, registries em
 `config/*.json`, runtime de fluxos, dashboard, systemd unit, tarefas `function` reais
@@ -2563,7 +2563,7 @@ reimplementado aqui em `src/fila/` (o `mkivideos` serviu de referência de desen
 adapters — e como fonte do erro a corrigir: claim nêo atômico). O `mkivideos.service` continua
 rodando intacto até a etapa 3 do cutover e depois é desligado.
 
-Por isso **nêo se renomeia o `mkivideos`**: o `inemaccvbot` em produçêo referencia o binário e os
+Por isso **nêo se renomeia o `mkivideos`**: o `ARCKHÉccvbot` em produçêo referencia o binário e os
 paths (`MKIVIDEOS_DIR`, `MKIVIDEOS_DB`, `mkivideos add …`), e renomear quebraria o v1 durante a
 coexistência — que é justamente o que a decisêo "nêo mexer no v1" protege. O nome genérico já vive
 no repo novo (`src/fila/`, sem produto no nome). Se um dia a fila precisar ser reusada por outro

@@ -13,7 +13,7 @@ describe('migrations', () => {
   let caminho: string;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
+    dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
     caminho = join(dir, 'teste.db');
   });
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
@@ -100,7 +100,7 @@ describe('migrations', () => {
 
 describe('migration 3 (notificado_em)', () => {
   let dir: string;
-  beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-m3-')); });
+  beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-m3-')); });
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
   // Sem o backfill, todo job terminal que JÁ existe entra na varredura de

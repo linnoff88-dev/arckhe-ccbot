@@ -10,7 +10,7 @@ import type { ContextoTarefa } from '../types.js';
 let dir: string;
 let raiz: string;
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
   raiz = dir; // usa o próprio dir como raiz permitida para testes
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
@@ -49,7 +49,7 @@ describe('ffmpeg.thumb', () => {
   });
 
   it('rejeita arquivo fora da raiz permitida, sem chamar o binário', async () => {
-    const fora = mkdtempSync(join(tmpdir(), 'inemaccbot-fora-'));
+    const fora = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-fora-'));
     try {
       const entrada = join(fora, 'v.mp4');
       writeFileSync(entrada, 'x');

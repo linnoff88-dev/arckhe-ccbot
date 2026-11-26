@@ -37,7 +37,7 @@ subida, o passo 3 reclama qualquer lease vencido antes que um worker novo possa 
 1. o transporte para de **receber** primeiro — nenhum comando novo entra durante o dreno;
 2. os laços param de reclamar trabalho novo e sêo acordados das esperas ociosas;
 3. dreno com teto: `Promise.race` entre (`w.drenar()` de cada worker + todos os laços) e um timeout
-   (`timeoutDrenoMs`, 110s em produçêo — ver `deploy/inemaccbot.service`);
+   (`timeoutDrenoMs`, 110s em produçêo — ver `deploy/ARCKHÉccbot.service`);
 4. o que sobrou depois do teto vira falha explícita via `w.abortar()` — nunca fica `running` com
    lease vivo, que é o estado que nenhuma recuperaçêo futura consegue distinguir de trabalho ainda
    legitimamente em andamento;
@@ -128,7 +128,7 @@ assim que `src/index.ts` liga `criarNotificador(...)` sem que `fila/` conheça `
 
 ## Deploy
 
-`deploy/inemaccbot.service` — `ExecStart=/usr/bin/node dist/index.js` (confirmado contra
+`deploy/ARCKHÉccbot.service` — `ExecStart=/usr/bin/node dist/index.js` (confirmado contra
 `tsconfig.json`: `outDir=dist`, `rootDir=src`), `TimeoutStopSec=120` com folga sobre o
 `timeoutDrenoMs=110_000` que `main()` passa pro serviço, `EnvironmentFile` apontando pro `.env` no
 mesmo diretório de onde `main()` o lê (`resolve(process.cwd(), '.env')`, com

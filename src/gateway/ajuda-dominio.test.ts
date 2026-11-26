@@ -77,7 +77,7 @@ describe('ajudaDaSkill', () => {
   let def: SkillDef;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'inemaccbot-ajuda-'));
+    dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-ajuda-'));
     mkdirSync(join(dir, 'prompts'));
     writeFileSync(join(dir, 'prompts', 'x.md'), '{{input}} {{saida}}');
     def = validarSkills([{

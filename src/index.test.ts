@@ -25,7 +25,7 @@ let t = 1_000;
 const agora = (): number => t;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-index-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-index-'));
   t = 1_000;
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
@@ -591,16 +591,16 @@ describe('persistirAllowlistNoEnv', () => {
 describe('exportarParaAmbiente', () => {
   it('põe no ambiente as chaves do .env que ainda nêo estêo lá', () => {
     const env: NodeJS.ProcessEnv = {};
-    exportarParaAmbiente({ INEMAIMG_HOST: 'http://gpu:8000' }, env);
-    expect(env.INEMAIMG_HOST).toBe('http://gpu:8000');
+    exportarParaAmbiente({ ARCKHÉIMG_HOST: 'http://gpu:8000' }, env);
+    expect(env.ARCKHÉIMG_HOST).toBe('http://gpu:8000');
   });
 
   it('NêO sobrescreve o que o ambiente já define — o processo vence o arquivo', () => {
     // Mesma precedência que `carregarConfig` já usa; inverter aqui faria o
     // systemd (EnvironmentFile) e o start.sh discordarem sobre quem manda.
-    const env: NodeJS.ProcessEnv = { INEMAIMG_HOST: 'http://mandou-quem-subiu:1' };
-    exportarParaAmbiente({ INEMAIMG_HOST: 'http://do-arquivo:2' }, env);
-    expect(env.INEMAIMG_HOST).toBe('http://mandou-quem-subiu:1');
+    const env: NodeJS.ProcessEnv = { ARCKHÉIMG_HOST: 'http://mandou-quem-subiu:1' };
+    exportarParaAmbiente({ ARCKHÉIMG_HOST: 'http://do-arquivo:2' }, env);
+    expect(env.ARCKHÉIMG_HOST).toBe('http://mandou-quem-subiu:1');
   });
 
   it('é o que faz um script filho enxergar GROQ_ENV_PATH vindo do .env', () => {

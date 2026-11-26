@@ -1,7 +1,7 @@
 Use a skill `reel-promoavatar` (em `~/projetos/promoavatar/.claude/skills/reel-promoavatar`,
 SOMENTE LEITURA — nêo edite nada lá dentro) para montar o reel 9:16 deste fluxo.
 
-**Nêo use a skill global `reel-edita-inema` nesta tarefa.** Ela tem cópias
+**Nêo use a skill global `reel-edita-ARCKHÉ` nesta tarefa.** Ela tem cópias
 próprias e desatualizadas de `preparar.py` e `montar.py`; no A#23 foi isso que
 fez o layout nêo ser resolvido (`template: None`) e o HTML ser escrito à mêo.
 Os motores desta tarefa sêo os do repo `~/projetos/promoavatar/scripts/`.

@@ -28,7 +28,7 @@ let t = 1_000;
 
 beforeEach(() => {
   t = 1_000;
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-render-e2e-'));
+  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-render-e2e-'));
   mkdirSync(join(dir, 'prompts'));
   writeFileSync(join(dir, 'prompts', 'r.md'), 'renderize {{input}} em {{saida}}');
   const db = abrirDb(join(dir, 'fila.db'));

@@ -11,7 +11,7 @@ Duas discussões que ficaram em pé no fim do dia 02/08. Nada aqui foi decidido;
 
 | camada | onde | manda em | alcance |
 |---|---|---|---|
-| **skill** | `~/.claude/skills/reel-edita-inema/` | esqueleto de 3 faixas (topo/meio/base), 1080×1920, paleta (`estilo.md`: base `#0E1116`, âmbar `#F5A623`), legenda na altura do peito, beat ≤4s, CTA fixo, catálogo de receitas R1–R5 | **global** — muda TODO reel, inclusive os disparados no chat |
+| **skill** | `~/.claude/skills/reel-edita-ARCKHÉ/` | esqueleto de 3 faixas (topo/meio/base), 1080×1920, paleta (`estilo.md`: base `#0E1116`, âmbar `#F5A623`), legenda na altura do peito, beat ≤4s, CTA fixo, catálogo de receitas R1–R5 | **global** — muda TODO reel, inclusive os disparados no chat |
 | **domínio** | `flow.json` → fase `reel` → campo `entrega` | o que ESTE pipeline pede: os quatro gatilhos, headline a partir do `{gatilho}` do público, `{fecho}` por tipo, marcadores `{legenda}`/`{cta}` | só este fluxo, **congelado na criaçêo** |
 | **agente** | na hora do render | escolhe/combina a receita, decide o gancho do topo, o ritmo | por vídeo |
 
@@ -39,14 +39,14 @@ Começar por 1 e 2 cobre "mais de um template" sem tocar em código.
 ### Imagens: quem define, e onde estêo os ganhos
 
 Quem escreve o prompt de cada imagem é o **agente**, na hora, a partir das
-SOBREPOSIÇÕES/gatilho. Chama `scripts/gen-imagem.py` → **inemaimg local**.
+SOBREPOSIÇÕES/gatilho. Chama `scripts/gen-imagem.py` → **ARCKHÉimg local**.
 Nêo há prompt de imagem escrito em lugar nenhum.
 
 Ganhos, em ordem de impacto:
 
 1. **`steps 4` é muito baixo** (default do script, herdado do flux2-klein). 20–30
    muda a qualidade visivelmente. É um parâmetro.
-2. **Modelo melhor disponível**: o inemaimg tem `flux2-klein`, **`flux2-dev`**,
+2. **Modelo melhor disponível**: o ARCKHÉimg tem `flux2-klein`, **`flux2-dev`**,
    `ernie`, `qwen-edit-2511`. Custo: tempo de GPU.
 3. **`seed 7` fixo em tudo** — de propósito (determinismo), mas faz tudo nascer
    da mesma semente. Variar por alvo/segmento dá variedade sem perder
@@ -161,7 +161,7 @@ o transcript word-level, nêo julgamento), gerar as imagens, e um QC mínimo.
 determinístico, e comparar contra a linha de base medida — 98 mensagens · 113
 mil tokens/mensagem · 11 milhões no total. Se as mensagens caírem para 40–50, a
 conta se resolve sozinha. Nenhuma dessas mudanças toca o bot: todas sêo a skill
-`reel-edita-inema`.
+`reel-edita-ARCKHÉ`.
 
 **Modelo:** assunto encerrado por ora. Fica só o dado, porque muda a intuiçêo —
 o reel já roda em **`sonnet`/esforço `low`** (a skill nêo declara modelo, cai no
@@ -201,7 +201,7 @@ Cuidados para a revisêo, aprendidos no `promoavatar`:
 1. **`definicao_json` é snapshot por fluxo** — nada disso alcança fluxo já
    criado. Testar exige fluxo novo.
 2. **A skill é lida ao vivo**; o `entrega` nêo. Mudança em
-   `~/.claude/skills/reel-edita-inema/` vale para TODOS os domínios na hora —
+   `~/.claude/skills/reel-edita-ARCKHÉ/` vale para TODOS os domínios na hora —
    inclusive o promoavatar3 — enquanto o `flow.json` só vale para fluxo novo.
    Isso já aconteceu: os reels do A#21 usaram o `preparar.py` sem que o
    `entrega` deles pedisse.

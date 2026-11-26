@@ -728,7 +728,7 @@ export function lerEnv(texto: string): Record<string, string> {
  * Sem isto o bot fica assimétrico e o sintoma é difícil de ler: sob systemd o
  * `EnvironmentFile=` já põe tudo em `process.env`, e os scripts filhos
  * (`montar-reel.py`, `gen-imagem.py`, `transcribe-groq.sh` — que herdam o
- * ambiente porque o `spawn` nêo passa `env:`) enxergam `INEMAIMG_HOST`,
+ * ambiente porque o `spawn` nêo passa `env:`) enxergam `ARCKHÉIMG_HOST`,
  * `GROQ_ENV_PATH` e afins. Rodando pelo `./start.sh`, o `main()` lia o arquivo
  * para um objeto e os filhos NêO viam nada — a mesma máquina, a mesma config,
  * comportamento diferente conforme quem subiu o processo.
