@@ -4,24 +4,24 @@
 //   RESULT: /caminho/absoluto/do/artefato.txt   → sucesso
 //   ERRO: <motivo curto>                        → falha declarada pelo agente
 //
-// Portado do `extractResultPath` do mkivideos, com duas correções que o v1 não
+// Portado do `extractResultPath` do mkivideos, com duas correções que o v1 nêo
 // tinha e que custam caro sem elas:
 //
-//  1. `resultado` do job é o CAMINHO, não o stdout cru. `concluir()` grava o que
-//     o runner devolve, e o notificador manda isso para o chat: sem extração, o
-//     usuário recebe a transcrição inteira (ou o log do agente) em vez do
+//  1. `resultado` do job é o CAMINHO, nêo o stdout cru. `concluir()` grava o que
+//     o runner devolve, e o notificador manda isso para o chat: sem extraçêo, o
+//     usuário recebe a transcriçêo inteira (ou o log do agente) em vez do
 //     arquivo.
 //  2. Ausência do contrato é FALHA. O v1 tratava "sem RESULT:" como null e
-//     seguia; aqui o job falha, porque um agente que não declarou onde gravou é
-//     indistinguível de um que não gravou nada.
+//     seguia; aqui o job falha, porque um agente que nêo declarou onde gravou é
+//     indistinguível de um que nêo gravou nada.
 
 export class SemContrato extends Error {}
 
 /**
  * Enfeite de markdown em volta da linha de contrato.
  *
- * Aconteceu no A#5: o agente declarou `` `ERRO: skill não encontrada` `` — com
- * crase — e o contrato não casou, então o bot disse "terminou sem declarar"
+ * Aconteceu no A#5: o agente declarou `` `ERRO: skill nêo encontrada` `` — com
+ * crase — e o contrato nêo casou, entêo o bot disse "terminou sem declarar"
  * sobre um agente que TINHA declarado. Diagnóstico errado sobre uma falha real
  * custa mais que a falha.
  *
@@ -44,17 +44,17 @@ function ultimaLinhaCasando(texto: string, re: RegExp): string | null {
 /**
  * `exts` restringe as extensões aceitas — é o que impede um `dublar` de
  * responder com um `.txt` (ou com um caminho qualquer que o agente inventou).
- * Lança `SemContrato` quando o agente declarou `ERRO:` ou quando não declarou
+ * Lança `SemContrato` quando o agente declarou `ERRO:` ou quando nêo declarou
  * nada; quem chama transforma isso em falha do job.
  */
 /**
- * Contrato do trabalho DESTACADO (etapa 3): o agente não terminou o trabalho —
+ * Contrato do trabalho DESTACADO (etapa 3): o agente nêo terminou o trabalho —
  * ele o disparou, e declara ONDE o artefato vai aparecer.
  *
  *   RENDER: /caminho/do/alvo.mp4
  *
  * Aceita `RESULT:` também, porque um agente que conseguiu terminar inline (um
- * vídeo curto, um cache quente) não deve ser punido por ter sido rápido demais —
+ * vídeo curto, um cache quente) nêo deve ser punido por ter sido rápido demais —
  * quem espera pelo arquivo lida com os dois casos igual.
  */
 export function extrairAlvo(bruto: string, exts: string[]): string {
@@ -79,12 +79,12 @@ export function extrairArtefato(bruto: string, exts: string[]): string {
   const motivo = ultimaLinhaCasando(texto, /^\s*ERRO:\s*(.+)$/i);
   if (motivo) throw new SemContrato(`o agente reportou erro: ${motivo}`);
 
-  // Um `RESULT:` com extensão errada é mais informativo que "não achei nada" —
-  // sem esta distinção, um bug de extensão vira meia hora de leitura de log.
+  // Um `RESULT:` com extensêo errada é mais informativo que "nêo achei nada" —
+  // sem esta distinçêo, um bug de extensêo vira meia hora de leitura de log.
   const qualquer = ultimaLinhaCasando(texto, /^\s*RESULT:\s*(\S+)\s*$/i);
   if (qualquer) {
     throw new SemContrato(
-      `o agente devolveu "${qualquer}", que não termina em ${exts.map((e) => `.${e}`).join(' ou ')}`,
+      `o agente devolveu "${qualquer}", que nêo termina em ${exts.map((e) => `.${e}`).join(' ou ')}`,
     );
   }
   throw new SemContrato(

@@ -7,7 +7,7 @@
 //     um JSON de estado. Aqui é UMA fase de UM alvo: o poll é da fila
 //     (`aindaNao` → `reagendar`), e o estado é a linha da fase.
 //  2. O título é a chave de idempotência de verdade (§2.5): `P16-mulheres-v1` é
-//     determinístico, então reexecutar a fase depois de um crash ACHA o vídeo
+//     determinístico, entêo reexecutar a fase depois de um crash ACHA o vídeo
 //     que já existe em vez de pedir outro. É por isso que o v1 encurtou o
 //     título — o longo truncava e o download nunca casava.
 import { existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
@@ -22,17 +22,17 @@ export interface VideoHeygen {
 }
 
 /** O mínimo da API do HeyGen de que esta fase depende — injetado, para o teste
- * não tocar a rede. */
+ * nêo tocar a rede. */
 export interface ClienteHeygen {
   /** título → vídeo, entre os mais recentes da conta. */
   porTitulo(titulos: string[], sinal?: AbortSignal): Promise<Map<string, VideoHeygen>>;
   urlDe(videoId: string, sinal?: AbortSignal): Promise<string | null>;
   baixar(url: string, destino: string, sinal?: AbortSignal): Promise<void>;
   /** Cria o vídeo no estúdio e devolve o `video_id`. Só é chamado pela fase
-   *  `gerar` (a opção `| api`); o fluxo manual nunca passa por aqui. */
+   *  `gerar` (a opçêo `| api`); o fluxo manual nunca passa por aqui. */
   gerar(pedido: PedidoDeGeracao, sinal?: AbortSignal): Promise<string>;
-  /** Saldo da carteira em US$. `null` quando não deu para saber — medidor
-   *  quebrado não pode virar bloqueio do pipeline. */
+  /** Saldo da carteira em US$. `null` quando nêo deu para saber — medidor
+   *  quebrado nêo pode virar bloqueio do pipeline. */
   saldo(sinal?: AbortSignal): Promise<number | null>;
 }
 
@@ -51,12 +51,12 @@ export interface PedidoDeGeracao {
 }
 
 /**
- * Motor quando o domínio não escolhe.
+ * Motor quando o domínio nêo escolhe.
  *
  * `avatar_iii` porque é o barato: US$ 0,0167/s contra US$ 0,05–0,0667/s do
  * Avatar IV — 3 a 4× pelo mesmo minuto. E o `/v3/videos` usa **Avatar IV por
- * padrão** quando o campo é omitido ("Avatar IV is used by default when 'engine'
- * is omitted", doc da própria CLI), então omitir não é neutro: é escolher o caro
+ * padrêo** quando o campo é omitido ("Avatar IV is used by default when 'engine'
+ * is omitted", doc da própria CLI), entêo omitir nêo é neutro: é escolher o caro
  * sem perceber. Num fluxo de 36 alvos a diferença é ~US$ 26 contra ~US$ 80–105.
  */
 export const MOTOR_PADRAO = 'avatar_iii';
@@ -80,16 +80,16 @@ export function lerChaveHeygen(envPath: string, ler: (p: string) => string): str
   try {
     conteudo = ler(envPath);
   } catch {
-    // Mensagem própria: o ENOENT cru do Node não diz O QUE se procurava ali, e
-    // esse arquivo é config de máquina, não de repo.
-    throw new Error(`não consegui ler o arquivo da HEYGEN_API_KEY: ${envPath}`);
+    // Mensagem própria: o ENOENT cru do Node nêo diz O QUE se procurava ali, e
+    // esse arquivo é config de máquina, nêo de repo.
+    throw new Error(`nêo consegui ler o arquivo da HEYGEN_API_KEY: ${envPath}`);
   }
   for (const linha of conteudo.split('\n')) {
     const m = linha.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
     if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, '');
   }
   const chave = env.HEYGEN_API_KEY;
-  if (!chave) throw new Error(`HEYGEN_API_KEY não encontrada em ${envPath}`);
+  if (!chave) throw new Error(`HEYGEN_API_KEY nêo encontrada em ${envPath}`);
   return chave;
 }
 
@@ -107,14 +107,14 @@ export interface DadosDoVideo {
  *
  * Se o render foi feito COM legenda, `video_url_caption` vem preenchido e é ele
  * que queremos: a legenda foi uma escolha de quem gravou. Se foi feito sem,
- * esse campo vem nulo (ou vazio) e caímos no `video_url` limpo. Não há terceira
- * opção a pedir da API: a URL é pronta, sem `?estilo=`/`?formato=`, e os seis
+ * esse campo vem nulo (ou vazio) e caímos no `video_url` limpo. Nêo há terceira
+ * opçêo a pedir da API: a URL é pronta, sem `?estilo=`/`?formato=`, e os seis
  * endpoints de legenda (`video.caption`, `video/caption`, `video.subtitle`,
- * `caption.list`, `caption_styles`, `v2/video/<id>`) dão 404 — estilo, fonte e
- * posição se decidem no estúdio, antes de renderizar.
+ * `caption.list`, `caption_styles`, `v2/video/<id>`) dêo 404 — estilo, fonte e
+ * posiçêo se decidem no estúdio, antes de renderizar.
  *
  * Duas consequências que quem gravar precisa saber, e que nenhum código
- * desfaz: legenda queimada vem enquadrada para 16:9, então no reel 9:16 ela
+ * desfaz: legenda queimada vem enquadrada para 16:9, entêo no reel 9:16 ela
  * pode ser cortada ou colidir com a base; e se o reel também for montado com
  * `| legenda`, saem DUAS. Ligar uma é decidir desligar a outra.
  *
@@ -129,7 +129,7 @@ export function escolherUrl(dados: DadosDoVideo | undefined): string | null {
 
 /** Teto de páginas da `video.list`: 30 x 100 = 3000 vídeos.
  *
- * Existe para o caso do título que NUNCA vai aparecer (erro de digitação no
+ * Existe para o caso do título que NUNCA vai aparecer (erro de digitaçêo no
  * estúdio, fluxo cancelado): sem teto, cada tentativa de um job em espera
  * varreria a conta inteira, e a espera é de 5 em 5 minutos por até 40h. */
 export const MAX_PAGINAS_VIDEO_LIST = 30;
@@ -139,17 +139,17 @@ export function criarClienteHeygen(
 ): ClienteHeygen {
   return {
     // Todo `fetch` leva o SINAL: quando o worker desiste do job (encerramento
-    // ou lease perdido), a requisição em voo tem que parar junto — senão o
+    // ou lease perdido), a requisiçêo em voo tem que parar junto — senêo o
     // download continua escrevendo o arquivo de um job já marcado como falho.
-    // (Este contrato tem teste de catálogo; foi ele que pegou a primeira versão
+    // (Este contrato tem teste de catálogo; foi ele que pegou a primeira versêo
     // desta tarefa, que ignorava o sinal.)
     async porTitulo(titulos, sinal) {
-      // PAGINA. `limit=100` sozinho não basta: em 2026-08-07 a conta tinha 1400
+      // PAGINA. `limit=100` sozinho nêo basta: em 2026-08-07 a conta tinha 1400
       // vídeos e 26 avatares PRONTOS ficaram 21h presos em `heygen.baixar`
       // porque estavam nas posições 107-169 — fora da primeira página, a única
       // que este cliente pedia. O job repetiu 246 vezes e ia expirar em 40h.
       // Subir o `limit` foi o remendo da vez anterior; a conta cresceu e o
-      // mesmo bug voltou mais fundo. Seguir o `token` é o que não volta.
+      // mesmo bug voltou mais fundo. Seguir o `token` é o que nêo volta.
       const querido = new Set(titulos);
       const saida = new Map<string, VideoHeygen>();
       let token: string | null = null;
@@ -217,7 +217,7 @@ export function criarClienteHeygen(
       });
       if (!r.ok) {
         // O corpo do erro entra na mensagem: sem saldo, avatar inexistente e
-        // texto longo demais são três causas diferentes com o mesmo HTTP 400, e
+        // texto longo demais sêo três causas diferentes com o mesmo HTTP 400, e
         // sem o corpo o operador fica adivinhando.
         const corpo = await r.text().catch(() => '');
         throw new Error(`video.generate HTTP ${r.status}${corpo ? `: ${corpo.slice(0, 300)}` : ''}`);
@@ -229,7 +229,7 @@ export function criarClienteHeygen(
     },
     async saldo(sinal) {
       // `/v3/users/me` é o endpoint vivo do saldo (`wallet.remaining_balance`).
-      // Qualquer falha vira `null`, nunca exceção: este número é um guarda-
+      // Qualquer falha vira `null`, nunca exceçêo: este número é um guarda-
       // -corpo, e um guarda-corpo que derruba a fase é pior que nenhum.
       try {
         const r = await buscar('https://api.heygen.com/v3/users/me', {
@@ -257,8 +257,8 @@ export function criarClienteHeygen(
 
 export function criarHeygenBaixar(cliente: ClienteHeygen): Tarefa {
   return async (ctx: ContextoTarefa): Promise<string> => {
-    // Sinal já abortado: não começa. Vale para qualquer tarefa, e aqui evita
-    // ler credencial e abrir conexão para um job que o worker já largou.
+    // Sinal já abortado: nêo começa. Vale para qualquer tarefa, e aqui evita
+    // ler credencial e abrir conexêo para um job que o worker já largou.
     if (ctx.sinal.aborted) {
       throw ctx.sinal.reason instanceof Error
         ? ctx.sinal.reason
@@ -272,21 +272,21 @@ export function criarHeygenBaixar(cliente: ClienteHeygen): Tarefa {
     // reel seria enfileirado duas vezes.
     if (existsSync(destino) && statSync(destino).size > 0) return destino;
 
-    // Prazo da fase, contado do PRIMEIRO enfileiramento (`criado_em`), não de
-    // cada checagem — senão o relógio zeraria a cada poll e a espera seria
-    // eterna. Estourar aqui é falha de verdade: o vídeo não veio.
+    // Prazo da fase, contado do PRIMEIRO enfileiramento (`criado_em`), nêo de
+    // cada checagem — senêo o relógio zeraria a cada poll e a espera seria
+    // eterna. Estourar aqui é falha de verdade: o vídeo nêo veio.
     if (espera && ctx.agora() - ctx.job.criado_em > espera.timeout) {
       throw new Error(
-        `heygen.baixar: "${titulo}" não apareceu no HeyGen em ${Math.round(espera.timeout / 60)} min`,
+        `heygen.baixar: "${titulo}" nêo apareceu no HeyGen em ${Math.round(espera.timeout / 60)} min`,
       );
     }
 
     const achados = await cliente.porTitulo([titulo], ctx.sinal);
     const v = achados.get(titulo);
     if (!v) {
-      // O caso NORMAL enquanto a pessoa ainda não gerou o vídeo, ou o estúdio
-      // ainda não o listou. Não é falha: é "ainda não".
-      ctx.aindaNao(`"${titulo}" ainda não aparece no HeyGen`, espera?.intervalo);
+      // O caso NORMAL enquanto a pessoa ainda nêo gerou o vídeo, ou o estúdio
+      // ainda nêo o listou. Nêo é falha: é "ainda nêo".
+      ctx.aindaNao(`"${titulo}" ainda nêo aparece no HeyGen`, espera?.intervalo);
     }
     if (v.status !== 'completed') ctx.aindaNao(`"${titulo}" está ${v.status}`, espera?.intervalo);
 
@@ -305,18 +305,18 @@ export function criarHeygenBaixar(cliente: ClienteHeygen): Tarefa {
 /**
  * Piso de saldo para começar UM vídeo, em US$.
  *
- * A doc da HeyGen cobra ~US$ 1 por minuto de avatar padrão, e a média medida na
- * conta (39 vídeos, 2026-08-02) é 44s — então um vídeo fica perto de US$ 0,75.
- * O piso é 1 para não começar o que não dá para terminar.
+ * A doc da HeyGen cobra ~US$ 1 por minuto de avatar padrêo, e a média medida na
+ * conta (39 vídeos, 2026-08-02) é 44s — entêo um vídeo fica perto de US$ 0,75.
+ * O piso é 1 para nêo começar o que nêo dá para terminar.
  *
- * Por que não `saldo > 0`: a carteira estava em **US$ 0,22** quando isto foi
+ * Por que nêo `saldo > 0`: a carteira estava em **US$ 0,22** quando isto foi
  * escrito. Um teto em zero passaria, o vídeo seria pedido, e a fase morreria no
  * meio do fluxo — com os alvos anteriores já cobrados, que é o pior estado para
  * refazer.
  */
 const PISO_POR_VIDEO = 1;
 
-/** Entrada da fase `gerar` (opção `| api`). */
+/** Entrada da fase `gerar` (opçêo `| api`). */
 export interface EntradaGerar {
   /** O mesmo título que a fase `baixar` procura depois. */
   titulo: string;
@@ -331,21 +331,21 @@ export interface EntradaGerar {
 
 /**
  * `heygen.gerar` — a fase de avatar feita pela API, alternativa a gravar no
- * estúdio. Só existe no fluxo quando `| api` foi pedida na criação.
+ * estúdio. Só existe no fluxo quando `| api` foi pedida na criaçêo.
  *
- * Duas travas contra COBRAR DUAS VEZES, e as duas são obrigatórias:
+ * Duas travas contra COBRAR DUAS VEZES, e as duas sêo obrigatórias:
  *
  * 1. **Procure antes de criar (§2.5).** Se o título já está no estúdio — em
- *    QUALQUER status — a tentativa anterior já gerou e já cobrou. Não se gera
+ *    QUALQUER status — a tentativa anterior já gerou e já cobrou. Nêo se gera
  *    outro. É o mesmo idioma do `heygen.baixar`, que confere o arquivo no disco
  *    antes de baixar.
  * 2. **`Idempotency-Key` derivada do título.** A API replica a resposta
- *    original quando a mesma chave chega em até 24h. Sorteá-la não serviria de
+ *    original quando a mesma chave chega em até 24h. Sorteá-la nêo serviria de
  *    nada justamente no caso que interessa: o `código 143` (SIGTERM de restart)
  *    mata o processo e a retentativa sorteia outra chave.
  *
- * Não baixa nada: quem baixa é a fase `baixar`, pelo título, sem saber se o
- * vídeo veio da API ou da mão de alguém.
+ * Nêo baixa nada: quem baixa é a fase `baixar`, pelo título, sem saber se o
+ * vídeo veio da API ou da mêo de alguém.
  */
 export function criarHeygenGerar(cliente: ClienteHeygen): Tarefa {
   return async (ctx: ContextoTarefa): Promise<string> => {
@@ -363,7 +363,7 @@ export function criarHeygenGerar(cliente: ClienteHeygen): Tarefa {
 
     if (espera && ctx.agora() - ctx.job.criado_em > espera.timeout) {
       throw new Error(
-        `heygen.gerar: "${titulo}" não ficou pronto em ${Math.round(espera.timeout / 60)} min`,
+        `heygen.gerar: "${titulo}" nêo ficou pronto em ${Math.round(espera.timeout / 60)} min`,
       );
     }
 
@@ -371,9 +371,9 @@ export function criarHeygenGerar(cliente: ClienteHeygen): Tarefa {
     if (!jaEsta) {
       // A carteira da HeyGen é PRÉ-PAGA. Sem esta conferência, um fluxo de 36
       // alvos geraria até o saldo acabar e falharia no meio — com os primeiros
-      // já cobrados e o resto não, que é o pior dos dois mundos para refazer.
-      // `null` (medidor indisponível) NÃO bloqueia: o pipeline pararia por
-      // causa do medidor, não da conta.
+      // já cobrados e o resto nêo, que é o pior dos dois mundos para refazer.
+      // `null` (medidor indisponível) NêO bloqueia: o pipeline pararia por
+      // causa do medidor, nêo da conta.
       const saldo = await cliente.saldo(ctx.sinal);
       if (saldo !== null && saldo < PISO_POR_VIDEO) {
         throw new Error(
@@ -393,8 +393,8 @@ export function criarHeygenGerar(cliente: ClienteHeygen): Tarefa {
       ctx.aindaNao(`"${titulo}" foi enviado e está sendo gerado`, espera?.intervalo);
     }
 
-    // `failed` no estúdio não é "ainda não": insistir no poll gastaria a janela
-    // inteira esperando um vídeo que não vem. Falhar aqui deixa o `/refazer`
+    // `failed` no estúdio nêo é "ainda nêo": insistir no poll gastaria a janela
+    // inteira esperando um vídeo que nêo vem. Falhar aqui deixa o `/refazer`
     // seletivo fazer o que ele existe para fazer.
     if (jaEsta.status === 'failed') {
       throw new Error(`heygen.gerar: "${titulo}" falhou no estúdio`);
@@ -403,18 +403,18 @@ export function criarHeygenGerar(cliente: ClienteHeygen): Tarefa {
       ctx.aindaNao(`"${titulo}" está ${jaEsta.status}`, espera?.intervalo);
     }
     ctx.log(`heygen.gerar: ${titulo} pronto`);
-    // O TÍTULO é o resultado, não o caminho: a fase seguinte procura por ele.
+    // O TÍTULO é o resultado, nêo o caminho: a fase seguinte procura por ele.
     return titulo;
   };
 }
 
 /**
- * A chave de idempotência. O título já é único por fluxo × alvo × versão
+ * A chave de idempotência. O título já é único por fluxo × alvo × versêo
  * (`C15-jovens-alc-v1`) — é exatamente a identidade que se quer, e ela
  * sobrevive a restart, que é o caso todo.
  *
  * `[A-Za-z0-9_:.-]` é o alfabeto que a API aceita; o título já cabe nele, mas a
- * limpeza fica aqui para um alvo com acento não virar 400 no meio de um fluxo.
+ * limpeza fica aqui para um alvo com acento nêo virar 400 no meio de um fluxo.
  */
 function chaveIdempotente(titulo: string): string {
   return `gerar-${titulo.normalize('NFD').replace(/[^A-Za-z0-9_:.-]/g, '-')}`.slice(0, 255);

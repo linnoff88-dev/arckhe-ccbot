@@ -59,7 +59,7 @@ describe('passo', () => {
   // O erro gravado vai verbatim para o chat e para o log. Com `kind=agent` ele
   // passa a ser stderr de um `claude -p` — prompt, caminhos, possivelmente
   // segredos (risco 3 do handoff). O saneamento tem que acontecer ANTES da
-  // gravação; redigir só na notificação deixaria o segredo durável no banco.
+  // gravaçêo; redigir só na notificaçêo deixaria o segredo durável no banco.
   it('grava o erro já redigido — o texto cru nunca chega ao banco', async () => {
     const job = fila.enfileirar({
       fila: 'io', kind: 'function', tarefa: 'vaza', input: '',
@@ -81,13 +81,13 @@ describe('passo', () => {
     expect(fila.obter(job.id)!.erro).toContain('boom');
   });
 
-  it('falha o job quando a tarefa não existe no catálogo', async () => {
+  it('falha o job quando a tarefa nêo existe no catálogo', async () => {
     const job = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'inexistente', input: '' });
     await novoWorker().passo();
     expect(fila.obter(job.id)!.erro).toMatch(/tarefa desconhecida/i);
   });
 
-  it('falha o job quando o motor não está registrado', async () => {
+  it('falha o job quando o motor nêo está registrado', async () => {
     const job = fila.enfileirar({
       fila: 'io', kind: 'agent', tarefa: 'x', input: '',
       perfil: { motor: 'motor-que-nao-existe', modelo: 'sonnet', esforco: 'low' },
@@ -96,14 +96,14 @@ describe('passo', () => {
     expect(fila.obter(job.id)!.erro).toMatch(/motor desconhecido/i);
   });
 
-  it('devolve false quando não há nada na fila', async () => {
+  it('devolve false quando nêo há nada na fila', async () => {
     expect(await novoWorker().passo()).toBe(false);
   });
 
   it('entrega à tarefa um contexto com job, fila e relógio', async () => {
-    // Identidade, não forma: uma tarefa que recebesse outra instância do store
-    // veria o mesmo banco mas não a mesma sessão, e um teste de forma (ex.:
-    // "tem método obter") não distinguiria os dois casos.
+    // Identidade, nêo forma: uma tarefa que recebesse outra instância do store
+    // veria o mesmo banco mas nêo a mesma sessêo, e um teste de forma (ex.:
+    // "tem método obter") nêo distinguiria os dois casos.
     let visto: { id: number; mesmaFila: boolean; agora: number } | undefined;
     const w = novoWorker({
       tarefas: {
@@ -170,7 +170,7 @@ describe('drain', () => {
 
     const emCurso = w.passo();
     const drenando = w.drenar();
-    expect(await w.passo()).toBe(false);            // drain: não pega mais
+    expect(await w.passo()).toBe(false);            // drain: nêo pega mais
 
     liberar!();
     await emCurso;
@@ -180,7 +180,7 @@ describe('drain', () => {
     expect(fila.obter(j2.id)!.status).toBe('queued'); // nunca foi pego
   });
 
-  it('abortar cancela a execução em voo e devolve/falha o job', async () => {
+  it('abortar cancela a execuçêo em voo e devolve/falha o job', async () => {
     const runner = new FakeRunner({ respostas: ['nunca'], travar: true });
     const w = novoWorker({ runners: { fake: runner }, tarefas: {} });
     const job = fila.enfileirar({
@@ -198,9 +198,9 @@ describe('drain', () => {
 
   // `abortar()` e o catch de `passo()` disputavam o MESMO job: os dois chamavam
   // `falhar`, e quem ganhava era ordem de microtask. O conjunto `abortados` dá
-  // a palavra final a `abortar` — o catch não pode nem tentar falhar de novo,
+  // a palavra final a `abortar` — o catch nêo pode nem tentar falhar de novo,
   // nem registrar um "failed: cancelado" fantasma no log.
-  it('abortar tem a palavra final: o catch de passo não falha o job de novo', async () => {
+  it('abortar tem a palavra final: o catch de passo nêo falha o job de novo', async () => {
     const runner = new FakeRunner({ respostas: ['nunca'], travar: true });
     const linhas: string[] = [];
     const w = novoWorker({ runners: { fake: runner }, tarefas: {}, log: (m) => linhas.push(m) });
@@ -218,7 +218,7 @@ describe('drain', () => {
       .toEqual([]);
   });
 
-  it('renova o lease durante o drain (não solta o job em voo)', async () => {
+  it('renova o lease durante o drain (nêo solta o job em voo)', async () => {
     let liberar: (() => void) | undefined;
     const w = novoWorker({
       leaseSegundos: 60,
@@ -250,8 +250,8 @@ describe('drain', () => {
     const emCurso = w.passo();
     await Promise.resolve(); // deixa passo() registrar o job em ativos antes de checar
 
-    // Com concorrencia:2 e só 1 job em voo, o portão de concorrência (ativos.size >= concorrencia)
-    // NÃO está saturado — então só a flag de drenagem pode explicar a recusa abaixo.
+    // Com concorrencia:2 e só 1 job em voo, o portêo de concorrência (ativos.size >= concorrencia)
+    // NêO está saturado — entêo só a flag de drenagem pode explicar a recusa abaixo.
     expect(w.emVoo).toBe(1);
 
     const drenando = w.drenar();
@@ -272,19 +272,19 @@ describe('drain', () => {
     });
     const job = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'lento', input: '' });
     const emCurso = w.passo();
-    await Promise.resolve(); // job entra em ativos como null (tarefa function não tem Execucao)
+    await Promise.resolve(); // job entra em ativos como null (tarefa function nêo tem Execucao)
 
     await w.abortar();
 
     expect(fila.obter(job.id)!.status).not.toBe('running');
     expect(fila.obter(job.id)!.erro).toMatch(/encerramento do serviço/);
 
-    liberar!(); // libera a promise pendente pra não deixar handle solto
+    liberar!(); // libera a promise pendente pra nêo deixar handle solto
     await emCurso;
   });
 
   // Sem sinal, um `ffmpeg` gerado por tarefa `function` sobrevive ao processo:
-  // vira órfão do init e escreve a saída de um job que o banco diz `failed`.
+  // vira órfêo do init e escreve a saída de um job que o banco diz `failed`.
   it('abortar dispara ctx.sinal da tarefa function em voo', async () => {
     let liberar: (() => void) | undefined;
     let sinal: AbortSignal | undefined;
@@ -313,7 +313,7 @@ describe('drain', () => {
     await emCurso;
   });
 
-  it('lease perdido também dispara ctx.sinal (job roubado não pode deixar filho vivo)', async () => {
+  it('lease perdido também dispara ctx.sinal (job roubado nêo pode deixar filho vivo)', async () => {
     let liberar: (() => void) | undefined;
     let sinal: AbortSignal | undefined;
     const w = novoWorker({
@@ -364,7 +364,7 @@ describe('drain', () => {
 
     expect(sinal!.aborted).toBe(true);
     expect(w.emVoo).toBe(0);
-    // E o log não pode chamar isto de "lease perdido": foi o operador.
+    // E o log nêo pode chamar isto de "lease perdido": foi o operador.
     expect(logs.some((l) => /CANCELADO pelo operador/.test(l))).toBe(true);
 
     liberar!();
@@ -372,7 +372,7 @@ describe('drain', () => {
     expect(fila.obter(job.id)!.status).toBe('canceled');
   });
 
-  it('NÃO dispara ctx.sinal no caminho de conclusão normal', async () => {
+  it('NêO dispara ctx.sinal no caminho de conclusêo normal', async () => {
     let sinal: AbortSignal | undefined;
     const w = novoWorker({
       tarefas: { ok: async (ctx) => { sinal = ctx.sinal; return 'pronto'; } },
@@ -404,14 +404,14 @@ describe('aoTerminar', () => {
     expect(vistos[0]!.erro).toMatch(/boom/);
   });
 
-  it('NÃO é chamado quando o job foi reenfileirado para nova tentativa', async () => {
+  it('NêO é chamado quando o job foi reenfileirado para nova tentativa', async () => {
     const vistos: Job[] = [];
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'explode', input: '', max_tentativas: 2 });
     await novoWorker({ aoTerminar: async (j) => { vistos.push(j); } }).passo();
     expect(vistos).toHaveLength(0);
   });
 
-  it('exceção dentro de aoTerminar não impede o próximo passo()', async () => {
+  it('exceçêo dentro de aoTerminar nêo impede o próximo passo()', async () => {
     const logs: string[] = [];
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'ok', input: '' });
     const job2 = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'ok', input: '' });
@@ -425,7 +425,7 @@ describe('aoTerminar', () => {
     expect(logs.some((l) => l.includes('falha ao notificar'))).toBe(true);
   });
 
-  // §8 não abre exceção por caminho: `abortar()` é a OUTRA transição terminal —
+  // §8 nêo abre exceçêo por caminho: `abortar()` é a OUTRA transiçêo terminal —
   // e o catch de `passo()` a pula de propósito (o id está em `abortados`).
   it('abortar() no encerramento também notifica (failed), e o await termina dentro dele', async () => {
     const vistos: Job[] = [];
@@ -434,7 +434,7 @@ describe('aoTerminar', () => {
     const w = novoWorker({
       tarefas: { lento: () => new Promise<string>((r) => { liberar = () => r('fim'); }) },
       aoTerminar: async (j) => {
-        // Um tick real: se `abortar()` não aguardasse, o `process.exit(0)` de
+        // Um tick real: se `abortar()` nêo aguardasse, o `process.exit(0)` de
         // `main()` cortaria a mensagem exatamente aqui.
         await new Promise((r) => setTimeout(r, 5));
         vistos.push(j);
@@ -464,10 +464,10 @@ describe('aoTerminar', () => {
   });
 });
 
-// O C#77 falhou com "terminou sem declarar RESULT:" e não sobrou nada para
+// O C#77 falhou com "terminou sem declarar RESULT:" e nêo sobrou nada para
 // diagnosticar: o stdout do agente morria na pilha quando `interpretarSaida`
 // lançava. Sem a evidência, recusa do modelo, limite de uso e sandbox negando
-// escrita são a MESMA mensagem.
+// escrita sêo a MESMA mensagem.
 describe('saída bruta de agente que quebrou o contrato', () => {
   const promptDe = async (job: Job) => ({
     prompt: job.input, cwd: '/tmp',
@@ -487,7 +487,7 @@ describe('saída bruta de agente que quebrou o contrato', () => {
     expect(fila.obter(job.id)!.erro).toBe(`sem RESULT: — saída do agente em /tmp/${job.id}.log`);
   });
 
-  it('erro ao guardar não substitui o erro do agente', async () => {
+  it('erro ao guardar nêo substitui o erro do agente', async () => {
     const job = fila.enfileirar({ fila: 'io', kind: 'agent', tarefa: 'x', input: 'p' });
     await novoWorker({
       promptDe,

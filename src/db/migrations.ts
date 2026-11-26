@@ -60,19 +60,19 @@ export const MIGRATIONS: Migration[] = [
   {
     version: 3,
     nome: 'notificado_em',
-    // Quando a notificação de término foi ENTREGUE. NULL num job terminal com
-    // `chat_id` significa "o dono ainda não sabe" — e é o que a varredura de
+    // Quando a notificaçêo de término foi ENTREGUE. NULL num job terminal com
+    // `chat_id` significa "o dono ainda nêo sabe" — e é o que a varredura de
     // reentrega procura.
     //
-    // Isto fecha um buraco que o v1 não tinha: lá, se a notificação falhasse, o
+    // Isto fecha um buraco que o v1 nêo tinha: lá, se a notificaçêo falhasse, o
     // job continuava pendente e a próxima passagem do watcher reentregava
     // exatamente uma vez (`watcher.test.ts` tinha caso dedicado). No v2 o
     // `aoTerminar` que falhava só ia para o log, e a mensagem sumia para
     // sempre — silêncio, que a §8 proíbe.
-    // O backfill não é detalhe: sem ele, TODO job terminal que já existe no
+    // O backfill nêo é detalhe: sem ele, TODO job terminal que já existe no
     // banco entra na varredura de reentrega no primeiro tick depois do deploy.
-    // No banco de produção isso é imediato — os jobs de verificação foram
-    // enfileirados com `chat_id: 0`, que não é NULL e portanto passa no filtro,
+    // No banco de produçêo isso é imediato — os jobs de verificaçêo foram
+    // enfileirados com `chat_id: 0`, que nêo é NULL e portanto passa no filtro,
     // e cujo envio falha SEMPRE ("chat not found"). Seriam duas chamadas
     // condenadas à API do Telegram a cada 20 segundos, para sempre. E num chat
     // de verdade seria pior: uma enxurrada de "Job N concluído" de jobs velhos.
@@ -90,11 +90,11 @@ export const MIGRATIONS: Migration[] = [
     version: 4,
     nome: 'fluxos',
     // Estado de fluxo no MESMO banco da fila (§3.3). É isso que torna "marcar a
-    // fase como feita + enfileirar a próxima" uma transação só — e elimina por
-    // construção o dispatch duplicado que o v1 tinha com o watcher.
+    // fase como feita + enfileirar a próxima" uma transaçêo só — e elimina por
+    // construçêo o dispatch duplicado que o v1 tinha com o watcher.
     //
     // `fluxo_fases.alvo` usa '' (string vazia) como sentinela para fase de
-    // escopo `fluxo`: NULL não funciona em chave primária, e a revisão 1 da
+    // escopo `fluxo`: NULL nêo funciona em chave primária, e a revisêo 1 da
     // spec já registrou esse defeito de modelagem.
     sql: `
       CREATE TABLE fluxos (
@@ -132,7 +132,7 @@ export const MIGRATIONS: Migration[] = [
       CREATE INDEX idx_fases_job ON fluxo_fases (job_id);
 
       -- Histórico: \`fluxo_fases\` guarda o estado ATUAL; cada tentativa está nas
-      -- linhas de \`jobs\` com aquele flow_ref, que nunca são deletadas (§3.5).
+      -- linhas de \`jobs\` com aquele flow_ref, que nunca sêo deletadas (§3.5).
       -- A view junta os dois sem criar uma segunda escrita do mesmo fato.
       CREATE VIEW fluxo_historico AS
         SELECT f.fluxo_id, f.fase, f.alvo, f.estado,
@@ -148,12 +148,12 @@ export const MIGRATIONS: Migration[] = [
   {
     version: 5,
     nome: 'avaliacoes',
-    // O que o dono disse no portão (LOOP-R, camada "medir"). Antes, `/aprovar`
-    // passava a fase de `aguardando-ok` para `feito` sem nota nem motivo: não
+    // O que o dono disse no portêo (LOOP-R, camada "medir"). Antes, `/aprovar`
+    // passava a fase de `aguardando-ok` para `feito` sem nota nem motivo: nêo
     // havia como saber se um fluxo saiu bom ou só passável, nem por que se
-    // refez. `definicao_hash` é a versão da definição congelada do fluxo — é
+    // refez. `definicao_hash` é a versêo da definiçêo congelada do fluxo — é
     // por ela que se compara "antes" e "depois" de mudar um prompt de fase.
-    // Job de SKILL avulsa (`prompts/*.md`) fica fora: não passa por portão.
+    // Job de SKILL avulsa (`prompts/*.md`) fica fora: nêo passa por portêo.
     sql: `
       CREATE TABLE avaliacoes (
         id             INTEGER PRIMARY KEY AUTOINCREMENT,

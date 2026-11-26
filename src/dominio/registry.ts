@@ -2,13 +2,13 @@
 // (spec §9 — `tarefa` só pode ser um nome presente aqui; texto livre do usuário
 // nunca vira nome de comando).
 //
-// No v1 isto era um `skills.json` sem validação nenhuma: um campo errado só
-// aparecia quando o job já estava rodando e o CLI reclamava. Aqui a validação é
+// No v1 isto era um `skills.json` sem validaçêo nenhuma: um campo errado só
+// aparecia quando o job já estava rodando e o CLI reclamava. Aqui a validaçêo é
 // forte e roda no BOOT — registry inválido derruba o serviço, do mesmo jeito que
-// checksum de migration divergente. Subir com um catálogo que não entendemos é
-// pior do que não subir.
+// checksum de migration divergente. Subir com um catálogo que nêo entendemos é
+// pior do que nêo subir.
 //
-// Vale para skills (uma etapa, sem estado). Fluxos são outro registry, etapa 5.
+// Vale para skills (uma etapa, sem estado). Fluxos sêo outro registry, etapa 5.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { isAbsolute, resolve } from 'node:path';
 
@@ -21,21 +21,21 @@ export interface SkillDef {
   fila: Fila;
   kind: Kind;
   /** Caminho do arquivo de prompt, relativo à raiz do repo. Vazio quando a
-   *  skill declara `comando` — aí não há agente para instruir. */
+   *  skill declara `comando` — aí nêo há agente para instruir. */
   prompt: string;
   /**
    * O COMANDO da skill, quando quem roda é o BOT (`kind: function`).
    *
    * Marcadores: `{{repo}}` (obrigatório), `{{input}}` (obrigatório), `{{saida}}`
-   * e os `campos` declarados. Todos entram ASPADOS — texto do chat não vira
+   * e os `campos` declarados. Todos entram ASPADOS — texto do chat nêo vira
    * comando. É a mesma ideia do `comando` de fase (`dominio/flow.ts`), na rota
    * de skill.
    */
   comando?: string;
   /**
    * Pasta do repo EXTERNO que esta skill dirige (quando ela veio de um
-   * manifesto de integração). É NOME DE PASTA, nunca caminho absoluto: quem
-   * resolve contra o `PROJETOS_DIR` é a execução — o mesmo contrato dos fluxos,
+   * manifesto de integraçêo). É NOME DE PASTA, nunca caminho absoluto: quem
+   * resolve contra o `PROJETOS_DIR` é a execuçêo — o mesmo contrato dos fluxos,
    * e o que faz o `config/skills.json` versionado valer noutra máquina.
    *
    * Serve ao `{{repo}}` do prompt: o gerador de manifesto manda o prompt citar
@@ -46,7 +46,7 @@ export interface SkillDef {
   /** Extensões aceitas no `RESULT:` — a primeira é a preferida. */
   artefato_exts: string[];
   max_tentativas: number;
-  /** Teto de parede da execução. Sem isto um agente travado ocupa um slot da
+  /** Teto de parede da execuçêo. Sem isto um agente travado ocupa um slot da
    * fila para sempre: o heartbeat renova o lease e nada notifica. */
   timeout_segundos: number;
   /** Perfil desta skill (precedência 3 do §1.5); campos ausentes caem no default. */
@@ -56,14 +56,14 @@ export interface SkillDef {
   /**
    * Campos que ESTA skill aceita no comando, além de destino e perfil.
    *
-   * Existe para não repetir o erro do v1: lá o parser conhecia `vertical`,
+   * Existe para nêo repetir o erro do v1: lá o parser conhecia `vertical`,
    * `pesquisa`, `narracao`, `visuais` e `mover` por nome, e cada skill nova
    * exigia editá-lo. Aqui quem declara é a skill, e o parser só confere contra a
-   * declaração.
+   * declaraçêo.
    *
-   * Todo valor chega ao prompt como string (bandeira vira `sim`/`não`), e
-   * `renderizarPrompt` FALHA se o template não usar uma variável declarada —
-   * então campo declarado e esquecido no prompt é erro de teste, não silêncio.
+   * Todo valor chega ao prompt como string (bandeira vira `sim`/`nêo`), e
+   * `renderizarPrompt` FALHA se o template nêo usar uma variável declarada —
+   * entêo campo declarado e esquecido no prompt é erro de teste, nêo silêncio.
    */
   campos: Record<string, CampoDef>;
   /**
@@ -77,9 +77,9 @@ export interface SkillDef {
    * material e DISPARAR o passo destacado (o prazo do trabalho em si é o
    * `timeout_segundos`).
    *
-   * Precisa ser por skill, não uma constante: em `explicativo` o agente monta o
+   * Precisa ser por skill, nêo uma constante: em `explicativo` o agente monta o
    * HTML e sai em minutos, mas em `reel` ele roda o pipeline criativo inteiro
-   * INLINE (corte, B-roll, composição, revisor) e só o render final vai
+   * INLINE (corte, B-roll, composiçêo, revisor) e só o render final vai
    * destacado — um teto de 20 min mataria todo job de reel antes de ele
    * disparar qualquer coisa.
    */
@@ -89,25 +89,25 @@ export interface SkillDef {
 }
 
 /**
- * `bandeira`: presente no comando = ligada (`| vertical`). Vira `sim`/`não`.
+ * `bandeira`: presente no comando = ligada (`| vertical`). Vira `sim`/`nêo`.
  * `texto`: `| curso skillsx` ou `| curso=skillsx`. Sem espaço no valor — estes
  * valores viram nome de arquivo na entrega, e espaço ali quebra tudo que
  * re-splita argv (regra que o v1 já aplicava a `curso`/`modulo`).
  */
 export interface CampoDef {
   tipo: 'bandeira' | 'texto';
-  /** Usado quando o campo não vem no comando. Bandeira: `sim`/`não`. */
+  /** Usado quando o campo nêo vem no comando. Bandeira: `sim`/`nêo`. */
   padrao: string;
   /**
    * Quem consome o campo:
    *   `prompt`  (default) — vira variável do template, e o teste do registry
    *                         EXIGE que o prompt a use;
-   *   `entrega` — é decisão do gateway depois do job pronto (`mover`), e o
-   *               prompt NÃO deve conhecê-la: o agente não move arquivo.
+   *   `entrega` — é decisêo do gateway depois do job pronto (`mover`), e o
+   *               prompt NêO deve conhecê-la: o agente nêo move arquivo.
    *
-   * A distinção nasceu de um teste vermelho: sem ela, `mover` teria de aparecer
+   * A distinçêo nasceu de um teste vermelho: sem ela, `mover` teria de aparecer
    * no prompt do reel só para satisfazer a guarda, dando ao agente uma
-   * instrução que não é dele.
+   * instruçêo que nêo é dele.
    */
   usa?: 'prompt' | 'entrega';
   descricao?: string;
@@ -178,8 +178,8 @@ function validarCampos(v: unknown, i: number, command: string): Record<string, C
     const tipo = exigirTexto(c.tipo, i, `campos.${nome}.tipo`);
     if (!TIPOS_CAMPO.has(tipo)) erro(i, `campos.${nome}.tipo`, `"${tipo}" — use bandeira ou texto`);
     const padrao = typeof c.padrao === 'string' ? c.padrao : '';
-    if (tipo === 'bandeira' && !['sim', 'não'].includes(padrao)) {
-      erro(i, `campos.${nome}.padrao`, 'bandeira aceita só "sim" ou "não"');
+    if (tipo === 'bandeira' && !['sim', 'nêo'].includes(padrao)) {
+      erro(i, `campos.${nome}.padrao`, 'bandeira aceita só "sim" ou "nêo"');
     }
     if (/\s/.test(padrao)) erro(i, `campos.${nome}.padrao`, 'sem espaço (o valor vira nome de arquivo)');
     const usa = c.usa === undefined ? 'prompt' : exigirTexto(c.usa, i, `campos.${nome}.usa`);
@@ -199,9 +199,9 @@ function validarCampos(v: unknown, i: number, command: string): Record<string, C
  * exercitar cada regra sem escrever arquivo no disco.
  *
  * `raiz` é usada só para conferir que o arquivo de prompt EXISTE — o conteúdo é
- * lido na hora do job, para que editar um prompt não exija reiniciar o serviço.
- * (Fluxo é diferente: lá a definição é congelada, §3.4. Skill não tem estado, e
- * "rodar de novo do zero" é aceitável por definição — §1.1.)
+ * lido na hora do job, para que editar um prompt nêo exija reiniciar o serviço.
+ * (Fluxo é diferente: lá a definiçêo é congelada, §3.4. Skill nêo tem estado, e
+ * "rodar de novo do zero" é aceitável por definiçêo — §1.1.)
  */
 export function validarSkills(dados: unknown, raiz: string): SkillDef[] {
   if (!Array.isArray(dados)) throw new Error('registry de skills: o arquivo precisa ser um array');
@@ -223,13 +223,13 @@ export function validarSkills(dados: unknown, raiz: string): SkillDef[] {
 
     const fila = exigirTexto(d.fila, i, 'fila') as Fila;
     if (!FILAS_VALIDAS.has(fila)) {
-      erro(i, 'fila', `"${fila}" não existe (válidas: ${[...FILAS_VALIDAS].join(', ')})`);
+      erro(i, 'fila', `"${fila}" nêo existe (válidas: ${[...FILAS_VALIDAS].join(', ')})`);
     }
     const kind = exigirTexto(d.kind, i, 'kind') as Kind;
-    if (!KINDS_VALIDOS.has(kind)) erro(i, 'kind', `"${kind}" não existe (agent | function)`);
+    if (!KINDS_VALIDOS.has(kind)) erro(i, 'kind', `"${kind}" nêo existe (agent | function)`);
 
     // SKILL COM COMANDO: a rota `cli.rodar` da rota de skill. Quando a skill
-    // declara `comando`, quem executa é o BOT — não há prompt, não há agente.
+    // declara `comando`, quem executa é o BOT — nêo há prompt, nêo há agente.
     //
     // O caso que motivou: o `analisevideo` pagava um modelo para montar UMA
     // linha de bash, e o modelo mandava o script para segundo plano (proibido
@@ -241,13 +241,13 @@ export function validarSkills(dados: unknown, raiz: string): SkillDef[] {
     if (comando !== undefined) {
       if (kind !== 'function') erro(i, 'kind', 'skill com `comando` é kind=function — quem roda é o bot');
       if (!comando.includes('{{repo}}')) {
-        erro(i, 'comando', 'precisa citar {{repo}} — caminho fixo não sobrevive a outra máquina');
+        erro(i, 'comando', 'precisa citar {{repo}} — caminho fixo nêo sobrevive a outra máquina');
       }
       if (!comando.includes('{{input}}')) {
         erro(i, 'comando', 'precisa citar {{input}} — sem a entrada do usuário o comando é sempre o mesmo');
       }
       if (d.repo === undefined) erro(i, 'repo', 'skill com `comando` precisa dizer em que repo ele roda');
-      if (d.prompt !== undefined) erro(i, 'prompt', 'skill com `comando` não tem prompt: quem roda é o bot');
+      if (d.prompt !== undefined) erro(i, 'prompt', 'skill com `comando` nêo tem prompt: quem roda é o bot');
     }
     const prompt = comando === undefined ? exigirTexto(d.prompt, i, 'prompt') : '';
     if (isAbsolute(prompt) || prompt.includes('..')) {
@@ -265,11 +265,11 @@ export function validarSkills(dados: unknown, raiz: string): SkillDef[] {
     }
 
     if (!Array.isArray(d.artefato_exts) || d.artefato_exts.length === 0) {
-      erro(i, 'artefato_exts', 'precisa ser um array não vazio (ex.: ["txt","srt"])');
+      erro(i, 'artefato_exts', 'precisa ser um array nêo vazio (ex.: ["txt","srt"])');
     }
     const artefato_exts = (d.artefato_exts as unknown[]).map((e, k) => {
       const ext = exigirTexto(e, i, `artefato_exts[${k}]`).replace(/^\./, '').toLowerCase();
-      if (!/^[a-z0-9]{1,5}$/.test(ext)) erro(i, `artefato_exts[${k}]`, `extensão inválida: "${ext}"`);
+      if (!/^[a-z0-9]{1,5}$/.test(ext)) erro(i, `artefato_exts[${k}]`, `extensêo inválida: "${ext}"`);
       return ext;
     });
 
@@ -301,7 +301,7 @@ export function carregarSkills(caminhoJson: string, raiz: string): SkillDef[] {
   try {
     texto = readFileSync(caminhoJson, 'utf8');
   } catch {
-    throw new Error(`registry de skills: não consegui ler ${caminhoJson}`);
+    throw new Error(`registry de skills: nêo consegui ler ${caminhoJson}`);
   }
   let dados: unknown;
   try {
@@ -312,8 +312,8 @@ export function carregarSkills(caminhoJson: string, raiz: string): SkillDef[] {
   return validarSkills(dados, raiz);
 }
 
-/** Busca por comando. `undefined` (e não exceção) porque quem chama é o gateway,
- * que trata "não é skill" como texto livre, não como erro. */
+/** Busca por comando. `undefined` (e nêo exceçêo) porque quem chama é o gateway,
+ * que trata "nêo é skill" como texto livre, nêo como erro. */
 export function acharSkill(defs: SkillDef[], command: string): SkillDef | undefined {
   return defs.find((d) => d.command === command);
 }

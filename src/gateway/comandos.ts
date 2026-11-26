@@ -25,17 +25,17 @@ export type Comando =
   | { tipo: 'skills' }
   /** Um pedido de skill do catálogo (`transcrever: <link> | lives3`). */
   | { tipo: 'skill'; pedido: PedidoSkill }
-  /** Texto que NÃO casou com nada — quem decide o que fazer com ele é o
-   * chamador (na etapa 2, o `interpret`); aqui ele só não vira comando. */
+  /** Texto que NêO casou com nada — quem decide o que fazer com ele é o
+   * chamador (na etapa 2, o `interpret`); aqui ele só nêo vira comando. */
   | { tipo: 'livre'; texto: string }
-  /** Erro de gramática, com mensagem NOSSA (não eco da entrada do usuário). */
+  /** Erro de gramática, com mensagem NOSSA (nêo eco da entrada do usuário). */
   | { tipo: 'erro'; mensagem: string }
   | { tipo: 'desconhecido'; texto: string };
 
 export interface DepsComando {
   fila: FilaSqlite;
   /** Raízes que o `/espaco` mede. Injetadas porque quem sabe onde ficam é o
-   * boot (`STATE_DIR`, `PUBLICO_DIR`), não este módulo. */
+   * boot (`STATE_DIR`, `PUBLICO_DIR`), nêo este módulo. */
   areas?: { rotulo: string; caminho: string; doBot: boolean }[];
   chatId: number;
   agora: Agora;
@@ -46,17 +46,17 @@ export interface DepsComando {
   perfilPadrao?: Perfil;
 }
 
-// Prioridade "furada": bem acima de qualquer valor manual plausível, pra não
+// Prioridade "furada": bem acima de qualquer valor manual plausível, pra nêo
 // depender de descobrir o máximo atual (evita corrida entre leitura e escrita).
 const PRIORIDADE_FURO = 1_000_000;
 
-/** Só para quem não passa `perfilPadrao` (testes de comando de serviço). Em
- * produção o valor vem do `.env`, via index.ts. */
+/** Só para quem nêo passa `perfilPadrao` (testes de comando de serviço). Em
+ * produçêo o valor vem do `.env`, via index.ts. */
 const PERFIL_PADRAO_FALLBACK: Perfil = { motor: 'claude', modelo: 'sonnet', esforco: 'low' };
 
 /** Só um inteiro estritamente numérico é um id deste bot. `V#5`/`T#7` (formato
  * do bot antigo) e lixo tipo "abc" caem fora daqui de propósito — spec §5.1:
- * ids do bot antigo não podem ser resolvidos por acidente contra este banco. */
+ * ids do bot antigo nêo podem ser resolvidos por acidente contra este banco. */
 function parseId(arg: string | undefined): number | undefined {
   if (arg === undefined || arg === '') return undefined;
   if (!/^-?\d+$/.test(arg)) return undefined;
@@ -65,7 +65,7 @@ function parseId(arg: string | undefined): number | undefined {
 
 /**
  * `defs`/`projetosDir` habilitam a SEGUNDA porta (§1.1): sem eles, todo texto
- * que não é comando de barra cai em `desconhecido`, que é o comportamento da
+ * que nêo é comando de barra cai em `desconhecido`, que é o comportamento da
  * etapa 1. Com eles, `transcrever: <link>` vira pedido de skill e o resto vira
  * `livre` — o material do `interpret`.
  */
@@ -74,7 +74,7 @@ export function parseComando(texto: string, defs: SkillDef[] = [], projetosDir =
   const [bruto, ...resto] = t.split(/\s+/);
   const arg = resto.join(' ');
   // Só o VERBO é normalizado. Teclado de celular capitaliza a primeira letra
-  // sozinho, e `/Ping` cair em "comando não reconhecido" é atrito puro. O
+  // sozinho, e `/Ping` cair em "comando nêo reconhecido" é atrito puro. O
   // argumento fica intocado de propósito: caminho de arquivo e URL diferenciam
   // maiúscula de minúscula, e baixá-los quebraria `thumb`/`http`.
   const cmd = (bruto ?? '').toLowerCase();
@@ -89,15 +89,15 @@ export function parseComando(texto: string, defs: SkillDef[] = [], projetosDir =
       return { tipo: 'espaco' };
     case '/ajuda':
     case '/help':
-      // `tudo` e `comandos` são palavras RESERVADAS da ajuda: qualquer outro
+      // `tudo` e `comandos` sêo palavras RESERVADAS da ajuda: qualquer outro
       // argumento é nome de domínio e nem chega aqui (`mensagem.ts` intercepta).
       return AJUDA_COMPLETA.has(arg.toLowerCase()) ? { tipo: 'ajuda', tudo: true } : { tipo: 'ajuda' };
     case '/skills':
       return { tipo: 'skills' };
     case '/status':
     case '/jobs': {
-      // Sem argumento NÃO é erro: é a pergunta mais comum que existe ("o que
-      // está rolando?"). Mandar isso para "comando não reconhecido" foi um
+      // Sem argumento NêO é erro: é a pergunta mais comum que existe ("o que
+      // está rolando?"). Mandar isso para "comando nêo reconhecido" foi um
       // defeito real, achado no primeiro uso pelo chat.
       if (arg === '') return { tipo: 'lista' };
       const id = parseId(arg);
@@ -120,8 +120,8 @@ export function parseComando(texto: string, defs: SkillDef[] = [], projetosDir =
     case 'thumb':
       return arg === '' ? { tipo: 'desconhecido', texto: t } : { tipo: 'thumb', entrada: arg };
     default: {
-      // Comando de barra que não existe continua sendo `desconhecido`: um
-      // `/xyz` é claramente uma tentativa de comando, não conversa.
+      // Comando de barra que nêo existe continua sendo `desconhecido`: um
+      // `/xyz` é claramente uma tentativa de comando, nêo conversa.
       if (cmd.startsWith('/')) return { tipo: 'desconhecido', texto: t };
       if (defs.length === 0) return { tipo: 'desconhecido', texto: t };
       const a = analisar(t, defs, projetosDir);
@@ -129,19 +129,19 @@ export function parseComando(texto: string, defs: SkillDef[] = [], projetosDir =
       if (a.tipo === 'livre') return { tipo: 'livre', texto: a.texto };
       // Erro de GRAMÁTICA é diferente de comando desconhecido: aqui o usuário
       // acertou a skill e errou um campo, e a mensagem tem que dizer qual —
-      // ela é gerada por nós, não é eco da entrada dele.
+      // ela é gerada por nós, nêo é eco da entrada dele.
       return { tipo: 'erro', mensagem: a.mensagem };
     }
   }
 }
 
 /**
- * A ajuda em SEÇÕES, não em lista corrida.
+ * A ajuda em SEÇÕES, nêo em lista corrida.
  *
  * Eram 18 linhas seguidas, e `/status` aparecia duas vezes com descrições que
  * se contradiziam ("lista os jobs" e "os fluxos abertos") — sobra do dia em que
  * `/status` deixou de ser a lista de jobs e virou o painel de fluxos, sem que a
- * linha velha saísse. Uma lista desse tamanho sem agrupamento não é lida: quem
+ * linha velha saísse. Uma lista desse tamanho sem agrupamento nêo é lida: quem
  * chega no chat quer saber PRIMEIRO o que está acontecendo, depois como agir.
  */
 const AJUDA_SECOES: Array<{ titulo: string; linhas: Array<{ uso: string; descricao: string }> }> = [
@@ -163,7 +163,7 @@ const AJUDA_SECOES: Array<{ titulo: string; linhas: Array<{ uso: string; descric
       { uso: '/pausar <ref>', descricao: 'para de enfileirar; o que roda termina' },
       { uso: '/retomar <ref>', descricao: 'volta a enfileirar' },
       { uso: '/prioridade <ref>', descricao: 'fura a fila' },
-      { uso: '/pronto [ref]', descricao: 'libera o portão' },
+      { uso: '/pronto [ref]', descricao: 'libera o portêo' },
       { uso: '/refazer <ref>', descricao: 'retenta o que falhou' },
       { uso: '/cancelar <ref>', descricao: 'cancela job ou fluxo' },
       { uso: '/furar <id>', descricao: 'fura a fila' },
@@ -178,7 +178,7 @@ const AJUDA_SECOES: Array<{ titulo: string; linhas: Array<{ uso: string; descric
     ],
   },
   {
-    titulo: 'Manutenção',
+    titulo: 'Manutençêo',
     linhas: [
       { uso: '/espaco', descricao: 'disco por área' },
       { uso: '/limpar <escopo>', descricao: 'A#8 · tudo · artefatos' },
@@ -195,8 +195,8 @@ const AJUDA_SECOES: Array<{ titulo: string; linhas: Array<{ uso: string; descric
  * transforma uma lista alinhada num bloco de texto. Foi o que aconteceu com a
  * ajuda antiga: `/pronto [ref] — terminei minha parte — libera o fluxo parado
  * (sem ref, se só um espera). Também: /aprovar…` tinha 120 colunas e voltava em
- * quatro linhas. Descrição que não cabe aqui é descrição comprida demais: o
- * detalhe mora no `/ajuda <nome>`, não nesta lista.
+ * quatro linhas. Descriçêo que nêo cabe aqui é descriçêo comprida demais: o
+ * detalhe mora no `/ajuda <nome>`, nêo nesta lista.
  */
 const LARGURA_CHAT = 42;
 
@@ -207,12 +207,12 @@ function naLargura(texto: string, limite = LARGURA_CHAT): string {
 }
 
 /**
- * A ajuda tem DOIS níveis, e o curto é o padrão.
+ * A ajuda tem DOIS níveis, e o curto é o padrêo.
  *
  * O completo tem 4 seções mais o catálogo de skills — passa de 30 linhas, e no
  * celular isso é uma tela inteira de comando que ninguém pediu. Quem digita
  * `/ajuda` quase sempre quer uma de quatro coisas: ver o que está rolando,
- * liberar um portão, descobrir o que dá pra pedir, ou achar o nome de uma skill.
+ * liberar um portêo, descobrir o que dá pra pedir, ou achar o nome de uma skill.
  * O resto é consulta, e consulta se chama: `/ajuda tudo`.
  */
 export const AJUDA_COMPLETA = new Set(['tudo', 'comandos', 'completa', 'all']);
@@ -222,7 +222,7 @@ function respostaAjudaCurta(): string {
   return [
     'O básico:',
     '  /status — o que está rolando',
-    '  /pronto — libera o portão',
+    '  /pronto — libera o portêo',
     '  /skills — o que dá pra pedir',
     '  /fluxos — pipelines com estado',
     '',
@@ -238,21 +238,21 @@ function respostaAjudaCurta(): string {
 }
 
 /** A ajuda mistura os comandos FIXOS (serviço) com as skills do REGISTRY — a
- * lista de skills nunca é escrita à mão aqui, senão ela envelhece calada. */
+ * lista de skills nunca é escrita à mêo aqui, senêo ela envelhece calada. */
 function respostaAjuda(defs: SkillDef[]): string {
   const linhas: string[] = [];
   for (const secao of AJUDA_SECOES) {
     if (linhas.length) linhas.push('');
     linhas.push(`${secao.titulo}:`);
-    // `naLargura` aqui é cinto e suspensório: a descrição já é escrita curta,
-    // mas uma linha nova comprida não pode desalinhar a lista inteira sem que
+    // `naLargura` aqui é cinto e suspensório: a descriçêo já é escrita curta,
+    // mas uma linha nova comprida nêo pode desalinhar a lista inteira sem que
     // ninguém perceba.
     for (const l of secao.linhas) linhas.push(naLargura(`  ${l.uso} — ${l.descricao}`));
   }
   linhas.push('', 'Esta lista: /ajuda tudo (ou /help tudo)', 'O resumo: /ajuda');
   if (defs.length) {
     linhas.push('', 'Skills (skill: entrada | campo):');
-    // A descrição vem do registry e pode ter qualquer tamanho — cortar aqui é
+    // A descriçêo vem do registry e pode ter qualquer tamanho — cortar aqui é
     // o que impede uma skill nova de desalinhar a lista inteira.
     for (const d of defs) linhas.push(naLargura(`  ${d.command} — ${d.descricao}`));
     linhas.push('', 'Campos: livesN · modelo= · esforco=');
@@ -261,11 +261,11 @@ function respostaAjuda(defs: SkillDef[]): string {
   return linhas.join('\n');
 }
 
-// Job não encontrado neste banco: recusa honesta, nunca age. Cobre tanto id
+// Job nêo encontrado neste banco: recusa honesta, nunca age. Cobre tanto id
 // inexistente quanto formatos do bot antigo (`V#5`, `T#7`) que já caem em
 // `desconhecido` no parse — esta mensagem é só pro caso "parece um id, mas
-// não existe aqui".
-const MSG_ID_DESCONHECIDO = 'id não existe neste bot (não é deste bot ou já não existe mais).';
+// nêo existe aqui".
+const MSG_ID_DESCONHECIDO = 'id nêo existe neste bot (nêo é deste bot ou já nêo existe mais).';
 
 function exigirJob(fila: FilaSqlite, id: number): Job | undefined {
   return fila.obter(id);
@@ -273,7 +273,7 @@ function exigirJob(fila: FilaSqlite, id: number): Job | undefined {
 
 /**
  * `45s` · `14m` · `1h2m`. `undefined` quando falta um dos carimbos — nunca
- * inventa duração (regra portada do `formatDuration` do v1).
+ * inventa duraçêo (regra portada do `formatDuration` do v1).
  */
 export function duracao(inicio: number | null, fim: number | null): string | undefined {
   if (inicio === null || fim === null) return undefined;
@@ -295,12 +295,12 @@ function fmtStatus(job: Job): string {
     `tentativas: ${job.tentativas}/${job.max_tentativas}`,
   ];
   // §1.5: com que perfil este job rodou. Só aparece em job de agente — em
-  // `function` as colunas são nulas e uma linha "modelo: -" seria ruído.
+  // `function` as colunas sêo nulas e uma linha "modelo: -" seria ruído.
   if (job.modelo) linhas.push(`perfil: ${job.motor}/${job.modelo}/${job.esforco}`);
   // Com render de 15 min a 2h, "quanto tempo levou" deixa de ser curiosidade e
-  // vira a informação que diz se vale mudar o perfil da skill.
+  // vira a informaçêo que diz se vale mudar o perfil da skill.
   const d = duracao(job.iniciado_em, job.terminado_em);
-  if (d) linhas.push(`duração: ${d}`);
+  if (d) linhas.push(`duraçêo: ${d}`);
   if (job.resultado) linhas.push(`resultado: ${job.resultado}`);
   if (job.erro) linhas.push(`erro: ${job.erro}`);
   return linhas.join('\n');
@@ -309,7 +309,7 @@ function fmtStatus(job: Job): string {
 const JANELA_ERRO_SEGUNDOS = 24 * 60 * 60;
 /**
  * Janela e teto das consultas do painel. `jobs` nunca é purgado (é o
- * histórico), então varrer a tabela inteira a cada `/fila` fica mais caro para
+ * histórico), entêo varrer a tabela inteira a cada `/fila` fica mais caro para
  * sempre. 30 dias e 500 linhas cobrem qualquer pergunta operacional — e um job
  * específico continua acessível por `/status <id>`, que busca por id.
  */
@@ -328,7 +328,7 @@ function linhaLista(job: Job, agora: number): string {
     ? duracao(job.iniciado_em ?? job.criado_em, agora)
     : duracao(job.iniciado_em, job.terminado_em);
   const entrada = resumoEntrada(job.input);
-  // `j13` e não `13`: o número solto no começo da linha se confunde com
+  // `j13` e nêo `13`: o número solto no começo da linha se confunde com
   // contagem, e o prefixo separa visualmente do id de FLUXO (`A#9`), que é
   // outra coisa. Do chat real: "o que é 13 reel?".
   //
@@ -340,7 +340,7 @@ function linhaLista(job: Job, agora: number): string {
 }
 
 /** Um pedaço curto do que foi pedido, para reconhecer o job na lista. O input é
- * JSON do gateway; job criado por outro caminho não quebra a lista. */
+ * JSON do gateway; job criado por outro caminho nêo quebra a lista. */
 function resumoEntrada(input: string): string {
   let entrada = '';
   try {
@@ -355,11 +355,11 @@ function resumoEntrada(input: string): string {
 
 /**
  * Um job `running` há muito mais tempo que o normal daquela tarefa. É O alarme
- * desta fila: com render de até 2h, "rodando" não diz nada sozinho — o que
- * distingue trabalho legítimo de job preso é a comparação com o histórico da
- * MESMA tarefa (um `explicativo` de 3h é suspeito; um de 20 min não).
+ * desta fila: com render de até 2h, "rodando" nêo diz nada sozinho — o que
+ * distingue trabalho legítimo de job preso é a comparaçêo com o histórico da
+ * MESMA tarefa (um `explicativo` de 3h é suspeito; um de 20 min nêo).
  *
- * Sem histórico suficiente, não acusa: inventar um limite seria alarme falso, e
+ * Sem histórico suficiente, nêo acusa: inventar um limite seria alarme falso, e
  * alarme falso ensina o operador a ignorar o painel.
  */
 const FATOR_PRESO = 3;
@@ -382,7 +382,7 @@ function jobsPresos(jobs: Job[], agora: number): Job[] {
   });
 }
 
-/** Média de duração por tarefa, só das que terminaram bem. */
+/** Média de duraçêo por tarefa, só das que terminaram bem. */
 function mediasPorTarefa(jobs: Job[]): string[] {
   const por = new Map<string, number[]>();
   for (const j of jobs) {
@@ -416,17 +416,17 @@ function resumoFila(fila: FilaSqlite, nome: Fila, agora: number): string {
     (j) => j.terminado_em !== null && j.terminado_em >= janela && (j.status === 'done' || j.status === 'failed'),
   );
   const falhas24h = terminados24h.filter((j) => j.status === 'failed').length;
-  // Sem terminado nenhum na janela: taxa de erro não existe, não é zero — não
-  // divide por zero, e "0%" seria uma afirmação falsa de "está tudo bem".
+  // Sem terminado nenhum na janela: taxa de erro nêo existe, nêo é zero — nêo
+  // divide por zero, e "0%" seria uma afirmaçêo falsa de "está tudo bem".
   const taxaErro =
     terminados24h.length === 0 ? '—' : `${Math.round((falhas24h / terminados24h.length) * 100)}%`;
 
   // Retentativas: um job que rodou mais de uma vez custou o dobro em GPU e
-  // token, e isso não aparece em nenhum outro número do painel.
+  // token, e isso nêo aparece em nenhum outro número do painel.
   const retentados = jobs.filter((j) => j.tentativas > 1).length;
   const presos = jobsPresos(jobs, agora);
 
-  // Uma fila sem NADA a dizer não merece uma linha: com três das cinco zeradas,
+  // Uma fila sem NADA a dizer nêo merece uma linha: com três das cinco zeradas,
   // elas ocupavam o mesmo espaço da única que importava e empurravam a manchete
   // (30 pendentes há uma hora) para o meio da tela.
   const temTaxa = falhas24h > 0;
@@ -435,7 +435,7 @@ function resumoFila(fila: FilaSqlite, nome: Fila, agora: number): string {
   }
 
   // Sem trabalho AGORA, mas com história (erro ou retentativa) na janela: a
-  // linha existe pelo histórico, então "0 rodando · 0 na fila" é ruído — o que
+  // linha existe pelo histórico, entêo "0 rodando · 0 na fila" é ruído — o que
   // se quer ler ali embaixo é a taxa de erro.
   const partes = rodando === 0 && pendentes.length === 0
     ? ['ocioso']
@@ -456,7 +456,7 @@ function resumoFila(fila: FilaSqlite, nome: Fila, agora: number): string {
   if (tempo.length) linhas.push(`  ${tempo.join(' · ')}`);
 
   // Taxa de erro SEM denominador engana nos dois sentidos: "50%" pode ser 1 de
-  // 2 (ruído) ou 100 de 200 (incêndio), e quem lê não tem como saber qual.
+  // 2 (ruído) ou 100 de 200 (incêndio), e quem lê nêo tem como saber qual.
   const detalhe: string[] = [];
   if (terminados24h.length) {
     detalhe.push(`erro 24h: ${taxaErro} (${falhas24h} de ${terminados24h.length})`);
@@ -476,8 +476,8 @@ function resumoFila(fila: FilaSqlite, nome: Fila, agora: number): string {
  *
  * Existe porque a conta estava sendo deixada para o leitor: o painel já
  * mostrava "30 pendentes" e "reel: 16m (58x)" em blocos diferentes, e ninguém
- * multiplica de cabeça. Sem média da tarefa não há estimativa — inventar um
- * número seria pior que não ter, porque um ETA errado vira decisão errada
+ * multiplica de cabeça. Sem média da tarefa nêo há estimativa — inventar um
+ * número seria pior que nêo ter, porque um ETA errado vira decisêo errada
  * ("dá tempo de reiniciar o serviço").
  */
 function estimativaDeVazao(nome: Fila, pendentes: Job[], jobs: Job[]): string | undefined {
@@ -507,13 +507,13 @@ export function executar(cmd: Comando, deps: DepsComando): string {
 
     case 'espaco': {
       const areas = deps.areas ?? [];
-      if (!areas.length) return 'não sei quais áreas medir (config sem PUBLICO_DIR/STATE_DIR?).';
+      if (!areas.length) return 'nêo sei quais áreas medir (config sem PUBLICO_DIR/STATE_DIR?).';
       const linhas: string[] = [];
       for (const a of areas) {
         const total = tamanhoDe(a.caminho);
         linhas.push(
           `${a.rotulo}: ${humano(total.bytes)} · ${total.arquivos} arquivo(s)`
-          + (a.doBot ? '' : '  (não é só do bot)'),
+          + (a.doBot ? '' : '  (nêo é só do bot)'),
         );
         for (const p of medirSubpastas(a.caminho)) {
           linhas.push(`   ${p.nome}: ${humano(p.bytes)} · ${p.arquivos}`);
@@ -529,14 +529,14 @@ export function executar(cmd: Comando, deps: DepsComando): string {
       const agora = deps.agora();
       const porFila = FILAS.map((f) => ({ nome: f, texto: resumoFila(deps.fila, f, agora) }));
       const linhas = porFila.filter((f) => f.texto).map((f) => f.texto);
-      // As ociosas não somem — some o espaço que ocupavam. Sumir de vez faria o
-      // painel esconder que a fila existe, e "não aparece" viraria "não sobe".
+      // As ociosas nêo somem — some o espaço que ocupavam. Sumir de vez faria o
+      // painel esconder que a fila existe, e "nêo aparece" viraria "nêo sobe".
       const ociosas = porFila.filter((f) => !f.texto).map((f) => f.nome);
       if (ociosas.length) linhas.push(`ociosas: ${ociosas.join(', ')}`);
       const medias = mediasPorTarefa(
         deps.fila.listar({ desde: agora - JANELA_PAINEL_SEGUNDOS, limite: TETO_PAINEL }),
       );
-      if (medias.length) linhas.push('', 'Duração média:', ...medias.map((m) => `  ${m}`));
+      if (medias.length) linhas.push('', 'Duraçêo média:', ...medias.map((m) => `  ${m}`));
       return linhas.join('\n');
     }
 
@@ -578,11 +578,11 @@ export function executar(cmd: Comando, deps: DepsComando): string {
       const job = exigirJob(deps.fila, cmd.id);
       if (!job) return MSG_ID_DESCONHECIDO;
       if (job.status !== 'queued') {
-        return `nada mudou: job ${cmd.id} não está pendente (status atual: ${job.status}).`;
+        return `nada mudou: job ${cmd.id} nêo está pendente (status atual: ${job.status}).`;
       }
       const furou = deps.fila.priorizar(cmd.id, PRIORIDADE_FURO);
       if (!furou) {
-        return `nada mudou: job ${cmd.id} não está mais pendente.`;
+        return `nada mudou: job ${cmd.id} nêo está mais pendente.`;
       }
       return `job ${cmd.id} furado — vai na frente da fila.`;
     }
@@ -615,12 +615,12 @@ export function executar(cmd: Comando, deps: DepsComando): string {
     case 'skill': {
       const def = (deps.defs ?? []).find((d) => d.command === cmd.pedido.command);
       // Catálogo fechado (§9) checado TAMBÉM aqui: `parseComando` só produz
-      // `skill` a partir do registry, mas `executar` é público e não pode
+      // `skill` a partir do registry, mas `executar` é público e nêo pode
       // depender de quem o chamou ter feito a checagem.
-      if (!def) return `skill "${cmd.pedido.command}" não está registrada. Veja /skills.`;
+      if (!def) return `skill "${cmd.pedido.command}" nêo está registrada. Veja /skills.`;
       // §1.5: o perfil EFETIVO é gravado no job. Resolver isto só na hora de
       // executar (dentro de `promptDe`) deixava as colunas `motor/modelo/esforco`
-      // nulas, e então o log e o `/status` mostravam `modelo=-` — justamente a
+      // nulas, e entêo o log e o `/status` mostravam `modelo=-` — justamente a
       // pergunta que o perfil em config existe para responder ("com que modelo
       // esse job rodou?"). Um perfil inválido também passa a ser recusado AQUI,
       // com o usuário na frente, em vez de queimar uma tentativa depois.
@@ -655,7 +655,7 @@ export function executar(cmd: Comando, deps: DepsComando): string {
     case 'refazer': {
       const job = exigirJob(deps.fila, cmd.id);
       if (!job) return MSG_ID_DESCONHECIDO;
-      // Job vivo não se refaz: reenfileirar agora deixaria dois jobs fazendo o
+      // Job vivo nêo se refaz: reenfileirar agora deixaria dois jobs fazendo o
       // mesmo trabalho — e, em render, dois processos na mesma GPU.
       if (job.status === 'queued' || job.status === 'running') {
         return `job ${cmd.id} ainda está ${job.status} — nada a refazer.`;
@@ -683,11 +683,11 @@ export function executar(cmd: Comando, deps: DepsComando): string {
       // `executar` (é assíncrono e este módulo é síncrono de propósito).
       // Chegar aqui significa que ninguém tratou: responder algo honesto é
       // melhor que silêncio.
-      return 'não entendi. Veja /ajuda ou /skills.';
+      return 'nêo entendi. Veja /ajuda ou /skills.';
 
     case 'desconhecido':
-      // NUNCA ecoar cmd.texto de volta: é entrada do usuário, e a instrução é
-      // explícita — a resposta aponta pro /ajuda, não repete o que foi digitado.
-      return 'comando não reconhecido. Veja /ajuda.';
+      // NUNCA ecoar cmd.texto de volta: é entrada do usuário, e a instruçêo é
+      // explícita — a resposta aponta pro /ajuda, nêo repete o que foi digitado.
+      return 'comando nêo reconhecido. Veja /ajuda.';
   }
 }

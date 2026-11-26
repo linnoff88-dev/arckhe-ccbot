@@ -1,14 +1,14 @@
 // Quanto disco cada área está ocupando.
 //
-// Existe porque a limpeza precisava virar decisão informada, e não chute. A
-// medição de 2026-08-01 mostrou o que ninguém esperava:
+// Existe porque a limpeza precisava virar decisêo informada, e nêo chute. A
+// mediçêo de 2026-08-01 mostrou o que ninguém esperava:
 //
 //   área do BOT (state/artefatos)   1,1 GB   ← ele é dono, sabe o que é lixo
 //   área das SKILLS (~/projetos/output)  159 GB   ← de vários projetos
 //
-// Dentro dos 159 GB, uma pasta que não tem nada a ver com este bot (`criancas`)
+// Dentro dos 159 GB, uma pasta que nêo tem nada a ver com este bot (`criancas`)
 // sozinha tinha 105 GB. Ou seja: a área do bot é 0,7% do problema, e o peso
-// está onde ele NÃO é dono. Por isso as duas áreas são medidas separadas, e por
+// está onde ele NêO é dono. Por isso as duas áreas sêo medidas separadas, e por
 // isso a limpeza automática só pode nascer na primeira.
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -20,7 +20,7 @@ export interface Pasta {
 }
 
 /** Soma recursiva, tolerante: pasta ilegível ou que sumiu no meio da varredura
- * conta zero em vez de derrubar o comando. Medir não pode falhar. */
+ * conta zero em vez de derrubar o comando. Medir nêo pode falhar. */
 export function tamanhoDe(caminho: string): { bytes: number; arquivos: number } {
   let bytes = 0;
   let arquivos = 0;

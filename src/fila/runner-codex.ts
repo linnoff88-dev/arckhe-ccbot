@@ -1,15 +1,15 @@
-// Motor `codex`: a CLI da OpenAI em modo não-interativo (`codex exec`).
+// Motor `codex`: a CLI da OpenAI em modo nêo-interativo (`codex exec`).
 //
-// Existe como ALTERNATIVA ao motor `claude`, não como substituto: nada aqui
+// Existe como ALTERNATIVA ao motor `claude`, nêo como substituto: nada aqui
 // muda o caminho de quem pede `claude`. O worker escolhe o motor pelo NOME
-// (`RUNNERS[ctx.perfil.motor]`), então basta este arquivo ser importado para
-// que `| motor=codex` passe a funcionar — e basta não pedir por ele para que
+// (`RUNNERS[ctx.perfil.motor]`), entêo basta este arquivo ser importado para
+// que `| motor=codex` passe a funcionar — e basta nêo pedir por ele para que
 // tudo siga como antes.
 //
 // Toda a maquinaria de processo (process group próprio, timeout de parede, teto
-// de saída, matar a ÁRVORE no cancelamento) é herdada do `ClaudeRunner`: ela não
+// de saída, matar a ÁRVORE no cancelamento) é herdada do `ClaudeRunner`: ela nêo
 // tem nada de Claude, é o contrato de executar UM binário de agente. O que muda
-// de motor para motor é só a tradução do perfil em flags — a função pura abaixo.
+// de motor para motor é só a traduçêo do perfil em flags — a funçêo pura abaixo.
 //
 // Ver `docs/motor-codex.md`.
 import { ehNivel, nivel } from '../modelos.js';
@@ -17,19 +17,19 @@ import { ClaudeRunner } from './runner-claude.js';
 import { RUNNERS, type ContextoExecucao } from './runner.js';
 
 /**
- * Tradução alias → modelo real do codex, lida de `CODEX_MODELOS`.
+ * Traduçêo alias → modelo real do codex, lida de `CODEX_MODELOS`.
  *
  * Formato: `CODEX_MODELOS="sonnet=gpt-5.1-codex,opus=gpt-5.6-sol"`.
  *
- * **Vazio por padrão, de propósito.** Os aliases do sistema (`haiku`, `fable`,
- * `sonnet`, `opus`) são vocabulário da Claude; chutar um id da OpenAI para cada
+ * **Vazio por padrêo, de propósito.** Os aliases do sistema (`haiku`, `fable`,
+ * `sonnet`, `opus`) sêo vocabulário da Claude; chutar um id da OpenAI para cada
  * um deles faria todo job falhar no dia em que a OpenAI renomeasse um modelo —
- * uma quebra causada por um default que ninguém pediu. Sem mapa, o `--model` não
+ * uma quebra causada por um default que ninguém pediu. Sem mapa, o `--model` nêo
  * é passado e vale o `model` do `~/.codex/config.toml`, que é onde o dono da
  * máquina já declarou o que usa.
  *
- * `MODELOS_RANK` em `dominio/perfil.ts` NÃO muda: o alias continua sendo o
- * vocabulário do bot, e a tradução para o id do motor mora aqui.
+ * `MODELOS_RANK` em `dominio/perfil.ts` NêO muda: o alias continua sendo o
+ * vocabulário do bot, e a traduçêo para o id do motor mora aqui.
  */
 export function mapaModelos(env: NodeJS.ProcessEnv = process.env): Record<string, string> {
   const bruto = env.CODEX_MODELOS?.trim();
@@ -52,14 +52,14 @@ export function esforcoCodex(esforco: string): string {
 }
 
 /**
- * Traduz o perfil nas flags do `codex exec`. Função pura, igual à
- * `argumentosClaude` — é o ponto de comparação entre os motores.
+ * Traduz o perfil nas flags do `codex exec`. Funçêo pura, igual à
+ * `argumentosClaude` — é o ponto de comparaçêo entre os motores.
  *
  * Por que cada flag:
- * - `exec` — modo não-interativo. Sem ele a CLI abre a TUI e o job pendura.
+ * - `exec` — modo nêo-interativo. Sem ele a CLI abre a TUI e o job pendura.
  * - `--skip-git-repo-check` — o `cwd` de uma skill é uma pasta de artefatos, que
  *   quase nunca é um repo git. Sem isto o codex recusa sair da largada.
- * - `-s danger-full-access` — EXPLÍCITO, e não herdado do `config.toml`: os
+ * - `-s danger-full-access` — EXPLÍCITO, e nêo herdado do `config.toml`: os
  *   prompts rodam `python3`, `ffmpeg` e gravam fora do `cwd`. Deixar isso
  *   depender de um arquivo de config do usuário é a mesma armadilha que o
  *   `CLAUDE_BIN` já custou caro (ver `config.ts`) — o comportamento do serviço
@@ -71,7 +71,7 @@ export function argumentosCodex(
   ctx: ContextoExecucao,
   mapa: Record<string, string> = mapaModelos(),
 ): string[] {
-  // Mapa CODEX_MODELOS primeiro; senão, nível central (`INEMA_CODEX_<NIVEL>`).
+  // Mapa CODEX_MODELOS primeiro; senêo, nível central (`INEMA_CODEX_<NIVEL>`).
   const alias = ctx.perfil.modelo;
   const modelo = mapa[alias] ?? (ehNivel(alias) ? nivel('codex', alias).modelo : undefined);
   return [

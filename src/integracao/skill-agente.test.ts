@@ -2,7 +2,7 @@
 // `texto` → agente (fake) → contrato `RESULT:` → artefato entregue no chat.
 //
 // É o teste que amarra as camadas que os unitários cobrem separadas, e o mais
-// próximo que dá de automatizar a aceitação do §7.4 — a prova real ("mesma
+// próximo que dá de automatizar a aceitaçêo do §7.4 — a prova real ("mesma
 // entrada nos dois bots, saída equivalente") custa GPU e token e é manual.
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -99,7 +99,7 @@ describe('skill de agente, ponta a ponta', () => {
     expect(job.status).toBe('done');
     // O resultado é o CAMINHO, nunca o stdout do agente.
     expect(job.resultado).toBe(saida);
-    // E o chat recebeu o CONTEÚDO — o caminho no disco não serve no celular.
+    // E o chat recebeu o CONTEÚDO — o caminho no disco nêo serve no celular.
     expect(enviados.join('\n')).toContain('foi isso que a pessoa falou');
     expect(anexos).toEqual([]);
 
@@ -108,12 +108,12 @@ describe('skill de agente, ponta a ponta', () => {
     expect(runner.chamadas[0]!.timeoutMs).toBe(60_000);
   });
 
-  it('agente que não cumpre o contrato falha o job e AVISA no chat', async () => {
+  it('agente que nêo cumpre o contrato falha o job e AVISA no chat', async () => {
     await mandar('transcrever: https://exemplo/video');
 
     // Primeira tentativa: sem `RESULT:` nem `ERRO:`. Como max_tentativas=2, isso
-    // volta pra fila com backoff — retentativa não é conclusão, e por isso o
-    // chat NÃO é avisado ainda (§8 fala de término, não de tropeço).
+    // volta pra fila com backoff — retentativa nêo é conclusêo, e por isso o
+    // chat NêO é avisado ainda (§8 fala de término, nêo de tropeço).
     await worker(new FakeRunner({ respostas: ['terminei, tudo certo!'] })).passo();
     expect(fila.obter(1)!.status).toBe('queued');
     expect(enviados).toEqual([]);
@@ -130,18 +130,18 @@ describe('skill de agente, ponta a ponta', () => {
 
   it('agente que declara ERRO: falha com o motivo dele', async () => {
     await mandar('transcrever: https://exemplo/video');
-    await worker(new FakeRunner({ respostas: ['ERRO: yt-dlp não achou o vídeo'] })).passo();
+    await worker(new FakeRunner({ respostas: ['ERRO: yt-dlp nêo achou o vídeo'] })).passo();
     expect(fila.obter(1)!.erro).toContain('yt-dlp');
   });
 });
 
 // Skill plugada de um repo externo (`plugar-repo.sh`): o prompt gerado cita
 // `{{repo}}/script.sh` em vez de um caminho de máquina, porque `config/` é
-// versionado e roda também na VPS. Quem dá valor ao placeholder é a execução,
+// versionado e roda também na VPS. Quem dá valor ao placeholder é a execuçêo,
 // resolvendo o NOME da pasta contra o `PROJETOS_DIR` do boot.
 //
 // Sem isso o job morria em "placeholder sem valor: repo" no PRIMEIRO uso —
-// depois de a instalação inteira ter dito "plugado".
+// depois de a instalaçêo inteira ter dito "plugado".
 describe('skill de repo externo', () => {
   it('resolve {{repo}} contra o PROJETOS_DIR', async () => {
     writeFileSync(join(dir, 'prompts', 'ext.md'), 'rode bash {{repo}}/x.sh "{{input}}" > {{saida}}');

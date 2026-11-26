@@ -5,15 +5,15 @@
 # Uso:
 #   ./atualizar.sh              # atualiza; recusa reiniciar com job rodando
 #   ./atualizar.sh --agora      # reinicia mesmo com job rodando (você assume)
-#   ./atualizar.sh --sem-restart  # atualiza e compila, mas não encosta no serviço
-#   ./atualizar.sh --sem-dominios # não atualiza promoavatar/promoavatar3
+#   ./atualizar.sh --sem-restart  # atualiza e compila, mas nêo encosta no serviço
+#   ./atualizar.sh --sem-dominios # nêo atualiza promoavatar/promoavatar3
 #
 # Atualiza o BOT **e os REPOS DE DOMÍNIO** declarados em `config/fluxos.json`. O
 # domínio carrega o flow.json, os prompts, os templates e o motor do reel — bot
 # novo com domínio velho roda prompt antigo e produz vídeo errado, sem erro
 # nenhum no boot.
 #
-# AVISO: edições locais NÃO commitadas deste repo vão para o `git stash` antes do
+# AVISO: edições locais NêO commitadas deste repo vêo para o `git stash` antes do
 # pull (recupere com `git stash pop`). Inclusive edições neste próprio arquivo.
 #
 # Funciona nos dois modos de serviço: unidade de USUÁRIO (máquina de trabalho) e
@@ -29,7 +29,7 @@ for a in "$@"; do
     --agora) FORCAR=1 ;;
     --sem-restart) RESTART=0 ;;
     --sem-dominios) DOMINIOS=0 ;;
-    *) echo "opção desconhecida: $a (use --agora, --sem-restart ou --sem-dominios)" >&2; exit 2 ;;
+    *) echo "opçêo desconhecida: $a (use --agora, --sem-restart ou --sem-dominios)" >&2; exit 2 ;;
   esac
 done
 
@@ -37,13 +37,13 @@ amarelo(){ printf '\033[33m%s\033[0m\n' "$1"; }
 verde()  { printf '\033[32m%s\033[0m\n' "$1"; }
 erro()   { printf '\033[31m%s\033[0m\n' "$1" >&2; }
 
-echo; amarelo "=== inemaccbot — atualização ==="; echo
+echo; amarelo "=== inemaccbot — atualizaçêo ==="; echo
 
-[ -d .git ] || { erro "isto não parece um clone do inemaccbot (sem .git)"; exit 1; }
+[ -d .git ] || { erro "isto nêo parece um clone do inemaccbot (sem .git)"; exit 1; }
 
 # --- como este serviço roda aqui? -------------------------------------------
-# Sem isto o script serviria a uma máquina só. `systemctl --user` não existe
-# numa VPS rodando como root, e `sudo systemctl` não é o certo no desktop.
+# Sem isto o script serviria a uma máquina só. `systemctl --user` nêo existe
+# numa VPS rodando como root, e `sudo systemctl` nêo é o certo no desktop.
 CTL=""
 if systemctl --user list-unit-files inemaccbot.service >/dev/null 2>&1 \
    && systemctl --user list-unit-files inemaccbot.service | grep -q inemaccbot; then
@@ -60,7 +60,7 @@ fi
 # --- edições locais ----------------------------------------------------------
 # O .env é git-ignored e nunca aparece aqui.
 if ! git diff --quiet || ! git diff --cached --quiet; then
-  amarelo "Há edições locais não commitadas:"
+  amarelo "Há edições locais nêo commitadas:"
   git diff --name-only HEAD | sed 's/^/  - /'
   echo "Guardando com 'git stash' (recupere com: git stash pop)."
   git stash push -q -m "atualizar.sh $(git rev-parse --short HEAD)"
@@ -71,20 +71,20 @@ RAMO="$(git rev-parse --abbrev-ref HEAD)"
 git fetch --quiet origin
 
 # --- clone da história VELHA? -------------------------------------------------
-# Em 2026-08-08 o repo foi partido: o público renasceu de um commit órfão, sem
+# Em 2026-08-08 o repo foi partido: o público renasceu de um commit órfêo, sem
 # ancestral comum com o histórico anterior. Quem clonou antes disso tem duas
 # árvores paralelas — `git pull` aqui ou recusa ("unrelated histories") ou
 # confunde, e nunca traz o código novo. O sintoma que o usuário vê é "puxei e
-# não veio nada", com arquivos novos (start.sh) simplesmente ausentes.
+# nêo veio nada", com arquivos novos (start.sh) simplesmente ausentes.
 if ! git merge-base HEAD "origin/$RAMO" >/dev/null 2>&1; then
   echo
-  erro "Este clone é ANTERIOR à partição do repositório (2026-08-08)."
+  erro "Este clone é ANTERIOR à partiçêo do repositório (2026-08-08)."
   cat >&2 <<FIM
 
-O histórico daqui e o do origin não têm ancestral comum, então nenhum \`git pull\`
-vai trazer o código novo — não é falha sua nem do comando.
+O histórico daqui e o do origin nêo têm ancestral comum, entêo nenhum \`git pull\`
+vai trazer o código novo — nêo é falha sua nem do comando.
 
-Migração (o histórico velho NÃO se perde: está em inematds/inemaccbotx, privado):
+Migraçêo (o histórico velho NêO se perde: está em inematds/inemaccbotx, privado):
 
   cd "$(dirname "$PWD")"
   mkdir -p ~/salvos-inemaccbot
@@ -116,8 +116,8 @@ fi
 # --- repos de domínio ---------------------------------------------------------
 # Atualizar só o bot deixa a metade que decide COMO o trabalho é feito parada:
 # flow.json, prompts, templates, o motor do reel e o adaptador de imagem moram
-# nos domínios. Um bot novo com domínio velho roda prompt antigo e não conhece
-# IMG_PROVEDOR — e o sintoma aparece no vídeo, não no boot.
+# nos domínios. Um bot novo com domínio velho roda prompt antigo e nêo conhece
+# IMG_PROVEDOR — e o sintoma aparece no vídeo, nêo no boot.
 #
 # A lista sai de config/fluxos.json, que é a MESMA fonte que o bot lê para
 # carregar os fluxos: manter uma segunda lista aqui divergiria no primeiro
@@ -132,10 +132,10 @@ print(' '.join(sorted({f['repo'] for f in json.load(open('config/fluxos.json')) 
 " 2>/dev/null); do
     dir="$RAIZ/$repo"
     if [ ! -d "$dir/.git" ]; then
-      erro "  $repo: não está clonado em $dir — os fluxos dele quebram na primeira fase"
+      erro "  $repo: nêo está clonado em $dir — os fluxos dele quebram na primeira fase"
       continue
     fi
-    # Domínio sujo NÃO leva stash: ali dentro moram os textos gerados pelos
+    # Domínio sujo NêO leva stash: ali dentro moram os textos gerados pelos
     # fluxos, e mexer neles às cegas é perder trabalho de verdade.
     if [ -n "$(git -C "$dir" status --porcelain)" ]; then
       amarelo "  $repo: tem mudanças locais — PULADO (commite ou descarte e rode de novo)"
@@ -159,12 +159,12 @@ NODE_ENV=development npm ci --include=dev
 npm run build
 verde "build ok"
 
-[ "$RESTART" = 0 ] && { echo; verde "pronto (serviço não foi tocado)."; exit 0; }
+[ "$RESTART" = 0 ] && { echo; verde "pronto (serviço nêo foi tocado)."; exit 0; }
 
 # --- job em voo? -------------------------------------------------------------
 # Reiniciar com render rodando mata o processo com SIGTERM e queima uma
-# tentativa do job. A consulta não é opcional — é a razão de este script existir
-# em vez de um `git pull && systemctl restart` na mão.
+# tentativa do job. A consulta nêo é opcional — é a razêo de este script existir
+# em vez de um `git pull && systemctl restart` na mêo.
 EMVOO=""
 if command -v sqlite3 >/dev/null && [ -f inemaccbot.db ]; then
   EMVOO="$(sqlite3 inemaccbot.db \
@@ -195,7 +195,7 @@ sleep 2
 if $CTL is-active --quiet inemaccbot; then
   verde "serviço reiniciado e ativo."
 else
-  erro "o serviço NÃO subiu. Veja o log:"
+  erro "o serviço NêO subiu. Veja o log:"
   [ "$CTL" = "sudo systemctl" ] && echo "  sudo journalctl -u inemaccbot -n 50" >&2 \
                                 || echo "  journalctl --user -u inemaccbot -n 50" >&2
   exit 1

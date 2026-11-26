@@ -1,5 +1,5 @@
-// Notificação de término de job. No v1 isso era um watcher separado varrendo
-// o banco; aqui worker e gateway vivem no mesmo processo, então o worker
+// Notificaçêo de término de job. No v1 isso era um watcher separado varrendo
+// o banco; aqui worker e gateway vivem no mesmo processo, entêo o worker
 // chama isto direto via `WorkerOpts.aoTerminar` — sem que `fila/` conheça
 // `gateway/` (o callback é injetado, ver src/index.ts).
 import type { Transporte } from './telegram.js';
@@ -10,22 +10,22 @@ import type { Job } from '../fila/types.js';
 /**
  * Telegram já corta em ~4000 chars (ver `cortar` em telegram.ts), mas um erro
  * de 1000+ linhas de stack técnica é ruído no chat mesmo cabendo inteiro numa
- * mensagem — o operador não lê isso, só precisa saber ONDE olhar (job_id) e um
+ * mensagem — o operador nêo lê isso, só precisa saber ONDE olhar (job_id) e um
  * indício do quê. 300 chars é o suficiente pra reconhecer a causa (mensagem de
- * exceção + início do stack) sem virar parede de texto.
+ * exceçêo + início do stack) sem virar parede de texto.
  */
 const LIMITE_ERRO = 300;
 
 export interface DepsNotificador {
   /** Segunda barreira do §9: o erro já foi redigido pelo worker ANTES de ser
    * gravado; aplicar de novo na saída custa nada e cobre o caminho em que a
-   * linha veio de outro lugar (recuperação de lease no boot, por exemplo). */
+   * linha veio de outro lugar (recuperaçêo de lease no boot, por exemplo). */
   redigir?: (texto: string) => string;
   /** Como entregar ESTE job: destino, nome final, copiar ou mover. Injetado
-   * porque quem sabe o formato do input e o registry é o boot, não este módulo. */
+   * porque quem sabe o formato do input e o registry é o boot, nêo este módulo. */
   entregaDe?: (job: Job) => OpcoesEntrega;
   /** true quando o resultado do job é um CAMINHO de artefato a entregar (skills)
-   * e não um texto já pronto (`http.get`). */
+   * e nêo um texto já pronto (`http.get`). */
   temArtefato?: (job: Job) => boolean;
   log?: (m: string) => void;
 }
@@ -33,8 +33,8 @@ export interface DepsNotificador {
 /**
  * spec §8: falha SEMPRE notifica (job_id + trecho do erro) — silêncio nunca é
  * estado válido. `done` notifica o resultado. Qualquer outro status (queued
- * de retentativa, running, canceled) não é término e não gera mensagem — uma
- * retentativa não é conclusão, e um cancelamento já foi confirmado no chat
+ * de retentativa, running, canceled) nêo é término e nêo gera mensagem — uma
+ * retentativa nêo é conclusêo, e um cancelamento já foi confirmado no chat
  * pelo próprio comando que o disparou.
  */
 export function criarNotificador(
@@ -45,10 +45,10 @@ export function criarNotificador(
   const log = deps.log ?? ((): void => {});
 
   return async (job: Job): Promise<void> => {
-    // ENTREGAR e AVISAR são coisas diferentes, e estavam coladas: o `return`
+    // ENTREGAR e AVISAR sêo coisas diferentes, e estavam coladas: o `return`
     // por `chat_id === null` pulava as duas. Job de FASE de fluxo tem chat nulo
-    // de propósito (senão um fluxo de 12 públicos mandaria 48 mensagens), então
-    // nenhum reel de fluxo chegava ao `livesN` — o destino de publicação, que o
+    // de propósito (senêo um fluxo de 12 públicos mandaria 48 mensagens), entêo
+    // nenhum reel de fluxo chegava ao `livesN` — o destino de publicaçêo, que o
     // `flow.json` configura por público e que o job carregava no `input`.
     // Descoberto com o A#8: 11 reels prontos, zero entregues.
     if (job.chat_id === null) {
@@ -68,8 +68,8 @@ export function criarNotificador(
         await transporte.responder(job.chat_id, `✅ Job ${job.id} concluído.\n${bruto}`);
         return;
       }
-      // Entrega pode falhar por causa do DISCO (destino sumiu, permissão), e
-      // isso não pode virar silêncio: o job está `done` de verdade, então o
+      // Entrega pode falhar por causa do DISCO (destino sumiu, permissêo), e
+      // isso nêo pode virar silêncio: o job está `done` de verdade, entêo o
       // chat tem que receber ao menos o caminho.
       let entrega;
       try {
@@ -89,7 +89,7 @@ export function criarNotificador(
         } catch (e) {
           // O caminho já foi para o chat na mensagem acima — perder o anexo é
           // ruim, derrubar o worker por isso seria pior.
-          log(`[job ${job.id}] anexo não pôde ser enviado: ${(e as Error).message}`);
+          log(`[job ${job.id}] anexo nêo pôde ser enviado: ${(e as Error).message}`);
         }
       }
       return;

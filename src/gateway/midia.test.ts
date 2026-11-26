@@ -6,7 +6,7 @@ import { rotearAnexo } from './telegram.js';
 describe('nomeAnexo', () => {
   it('mata traversal, espaço e acento', () => {
     expect(nomeAnexo('../../etc/passwd')).toBe('passwd');
-    expect(nomeAnexo('minha gravação.MP4')).toBe('minha-gravacao.mp4');
+    expect(nomeAnexo('minha gravaçêo.MP4')).toBe('minha-gravacao.mp4');
   });
 
   // O caminho vira parte do `input` de um job; um nome começando com "--" seria
@@ -16,7 +16,7 @@ describe('nomeAnexo', () => {
     expect(nomeAnexo('   ')).toBe('arquivo');
   });
 
-  it('carimba o nome para não colidir', () => {
+  it('carimba o nome para nêo colidir', () => {
     expect(caminhoAnexo('/m', 'a.mp4', 1_700)).toBe('/m/1700-a.mp4');
   });
 });
@@ -37,7 +37,7 @@ describe('comandoDeAnexo', () => {
     expect(comandoDeAnexo('transcrever: http://x', '/a/b.mp4')).toBe('transcrever: http://x');
   });
 
-  it('sem legenda não inventa comando', () => {
+  it('sem legenda nêo inventa comando', () => {
     expect(comandoDeAnexo('', '/a/b.mp4')).toBe('');
   });
 });
@@ -73,7 +73,7 @@ describe('rotearAnexo', () => {
     const r = await rotearAnexo({ ...base, legenda: '' }, {
       permitido: () => true,
       baixar: async () => '/midia/1-a.mp4',
-      aoComando: async () => 'não deveria ser chamado',
+      aoComando: async () => 'nêo deveria ser chamado',
       log,
     });
     expect(r.join('')).toContain('/midia/1-a.mp4');
@@ -88,10 +88,10 @@ describe('rotearAnexo', () => {
       log,
     });
     expect(r.join('')).not.toContain('SEGREDO');
-    expect(r.join('')).toContain('não consegui baixar');
+    expect(r.join('')).toContain('nêo consegui baixar');
   });
 
-  // `capa` é a exceção: a legenda diz ONDE a imagem vai e o anexo É a imagem.
+  // `capa` é a exceçêo: a legenda diz ONDE a imagem vai e o anexo É a imagem.
   it('capa mantém o caminho do anexo como campo', () => {
     expect(comandoDeAnexo('capa: A#22 jovens', '/midia/x.png'))
       .toBe('capa: A#22 jovens | arquivo=/midia/x.png');
@@ -104,7 +104,7 @@ describe('rotearAnexo', () => {
 
 // O teto de 20 MB existia e era INALCANÇÁVEL: o `getFile` responde 400 para
 // arquivo grande, e o `throw` do 400 vinha ANTES da linha que checa
-// `file_size`. O dono mandou um vídeo pelo chat em 2026-08-24 e recebeu "não
+// `file_size`. O dono mandou um vídeo pelo chat em 2026-08-24 e recebeu "nêo
 // consegui baixar esse arquivo" — genérica para um limite conhecido.
 describe('anexo grande demais', () => {
   it('o 400 do getFile explica o limite, em vez de virar erro genérico', async () => {

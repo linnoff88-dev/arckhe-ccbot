@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Instalação do inemaccbot — faz o que é automatizável e PARA no que exige você.
+# Instalaçêo do inemaccbot — faz o que é automatizável e PARA no que exige você.
 #
 # Uso:
 #   ./scripts/instalar.sh            # instala (idempotente: pode rodar de novo)
-#   ./scripts/instalar.sh --checar   # não muda nada, só diz o que falta
+#   ./scripts/instalar.sh --checar   # nêo muda nada, só diz o que falta
 #   ./scripts/instalar.sh --sem-chromium   # pula o download do Chromium (~400 MB)
 #
-# O que ele NÃO faz, de propósito: instalar Node (é decisão de máquina), escrever
-# BOT_TOKEN, logar no Claude, logar no HeyGen e copiar o CTA. Esses quatro são
+# O que ele NêO faz, de propósito: instalar Node (é decisêo de máquina), escrever
+# BOT_TOKEN, logar no Claude, logar no HeyGen e copiar o CTA. Esses quatro sêo
 # segredo ou ativo seu — o script lista cada um no fim, com o que quebra sem ele.
 
 set -euo pipefail
@@ -20,7 +20,7 @@ for a in "$@"; do
   case "$a" in
     --checar) CHECAR=1 ;;
     --sem-chromium) CHROMIUM=0 ;;
-    *) echo "opção desconhecida: $a" >&2; exit 2 ;;
+    *) echo "opçêo desconhecida: $a" >&2; exit 2 ;;
   esac
 done
 
@@ -46,7 +46,7 @@ for bin in ffmpeg python3 bash git; do
 done
 command -v sqlite3 >/dev/null && ok "sqlite3" || aviso "sqlite3 ausente — só perde o diagnóstico manual da fila"
 
-# `claude` é o motor padrão dos jobs de agente: instalado NÃO basta, tem que estar logado.
+# `claude` é o motor padrêo dos jobs de agente: instalado NêO basta, tem que estar logado.
 if command -v claude >/dev/null; then
   # A saída vem em JSON indentado ("loggedIn": true) — o grep tolera o espaço.
   if claude auth status 2>/dev/null | grep -qE '"loggedIn": *true'; then ok "claude logado"
@@ -68,7 +68,7 @@ else
   ok "devDependencies presentes (tsc)"
 fi
 
-titulo "2. Repos de domínio (irmãos em $PROJETOS)"
+titulo "2. Repos de domínio (irmêos em $PROJETOS)"
 for r in promoavatar promoavatar3; do
   if [ -d "$PROJETOS/$r/.git" ]; then ok "$r"
   else faca git clone "https://github.com/inematds/$r.git" "$PROJETOS/$r" && ok "$r clonado"; fi
@@ -85,14 +85,14 @@ if [ "$CHROMIUM" = 0 ]; then aviso "pulado por --sem-chromium"
 elif npx playwright install --dry-run chromium >/dev/null 2>&1 \
      && [ -d "${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}" ]; then ok "já instalado"
 else
-  # SEM --with-deps de propósito: ele carrega uma lista de pacotes por versão de
-  # SO e não conhece o Ubuntu 26.04 — era exatamente o que travava a instalação
+  # SEM --with-deps de propósito: ele carrega uma lista de pacotes por versêo de
+  # SO e nêo conhece o Ubuntu 26.04 — era exatamente o que travava a instalaçêo
   # lá. Aqui baixamos só o browser; se faltar biblioteca do sistema, o erro
   # aparece no launch, e quem sabe a lista (quando sabe) é o `install-deps`.
   faca npx playwright install chromium
   if [ "$CHECAR" = 0 ] && ! node -e "require('playwright').chromium.launch().then(b=>b.close())" >/dev/null 2>&1; then
-    aviso "Chromium baixado mas não sobe — provavelmente falta biblioteca do sistema."
-    aviso "Tente: npx playwright install-deps   (em SO muito novo ele pode não ter receita)"
+    aviso "Chromium baixado mas nêo sobe — provavelmente falta biblioteca do sistema."
+    aviso "Tente: npx playwright install-deps   (em SO muito novo ele pode nêo ter receita)"
     aviso "Afeta SÓ a rota | estudio; o resto do bot funciona sem isso."
   fi
 fi
@@ -118,7 +118,7 @@ else
 fi
 
 titulo "5.1 Cofre de segredos (~/projetos/wifi/.env)"
-# Segredo de TERCEIRO não mora no .env do bot: mora no cofre único do
+# Segredo de TERCEIRO nêo mora no .env do bot: mora no cofre único do
 # ecossistema, um arquivo por MÁQUINA (nunca versionado, nunca copiado por git).
 # É o default de HEYGEN_ENV_PATH, e o que os scripts das fases procuram.
 # O script cria o esqueleto e para: preencher é seu, porque é segredo.
@@ -134,7 +134,7 @@ else
     umask 077
     cat > "$COFRE" <<'FIM'
 # Cofre de segredos desta MÁQUINA. Uma linha por chave, sem aspas.
-# Não versione, não copie entre máquinas: cada uma tem o seu.
+# Nêo versione, nêo copie entre máquinas: cada uma tem o seu.
 # Quem lê: o bot (HEYGEN_ENV_PATH aponta para cá por default) e os scripts
 # das fases (GROQ_ENV_PATH, IMG_ENV_PATH).
 HEYGEN_API_KEY=
@@ -152,7 +152,7 @@ if [ -f "$COFRE" ]; then
 fi
 
 titulo "6. Testes e build"
-if [ "$CHECAR" = 1 ]; then aviso "(--checar) não roda a suíte"
+if [ "$CHECAR" = 1 ]; then aviso "(--checar) nêo roda a suíte"
 else
   npm test
   npm run build
@@ -162,11 +162,11 @@ fi
 titulo "7. systemd (unidade de USUÁRIO)"
 UNIT="$HOME/.config/systemd/user/inemaccbot.service"
 if [ "$CHECAR" = 1 ]; then
-  [ -f "$UNIT" ] && ok "unidade instalada" || aviso "unidade ainda não instalada"
+  [ -f "$UNIT" ] && ok "unidade instalada" || aviso "unidade ainda nêo instalada"
 else
   install -D -m 0644 deploy/inemaccbot.service "$UNIT"
   systemctl --user daemon-reload
-  ok "unidade instalada (ainda NÃO habilitada)"
+  ok "unidade instalada (ainda NêO habilitada)"
 fi
 
 titulo "Resultado"
@@ -181,7 +181,7 @@ if [ ${#falta[@]} -eq 0 ]; then
   No chat: /ping (com ALLOWED_CHAT_IDS=0 é ele que pareia seu chat), /ajuda, /fila.
 FIM
 else
-  echo "  Falta $((${#falta[@]})) coisa(s) — cada uma é sua, não do script:"
+  echo "  Falta $((${#falta[@]})) coisa(s) — cada uma é sua, nêo do script:"
   for f in "${falta[@]}"; do echo "   · $f"; done
   echo
   echo "  Resolva e rode de novo: ./scripts/instalar.sh --checar"

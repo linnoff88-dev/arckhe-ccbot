@@ -2,10 +2,10 @@
 //
 // Um fluxo novo = 1 entrada aqui + 1 repo de domínio, zero linha de código
 // (§3.9). É o teste do desenho: se um fluxo novo exigir mexer no bot, o motor
-// não ficou genérico.
+// nêo ficou genérico.
 //
 // Separado do registry de skills de propósito: skill é uma etapa sem estado e
-// mora no catálogo do bot; fluxo tem estado e a definição mora no repo de
+// mora no catálogo do bot; fluxo tem estado e a definiçêo mora no repo de
 // domínio, que é de quem entende do assunto.
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { isAbsolute, resolve } from 'node:path';
@@ -28,7 +28,7 @@ function erro(i: number, campo: string, detalhe: string): never {
 /**
  * `raizPadrao` resolve caminhos relativos (`~/projetos` na prática). O repo
  * precisa EXISTIR: §9 exige `cwd` validado contra a lista de repos de domínio
- * registrados, e um caminho que não existe é erro de config, não de execução.
+ * registrados, e um caminho que nêo existe é erro de config, nêo de execuçêo.
  */
 export function validarFluxos(dados: unknown, raizPadrao: string): FluxoRegistrado[] {
   if (!Array.isArray(dados)) throw new Error('registry de fluxos: precisa ser um array');
@@ -49,10 +49,10 @@ export function validarFluxos(dados: unknown, raizPadrao: string): FluxoRegistra
     if (!repoBruto) erro(i, 'repo', 'faltando');
     const repo = isAbsolute(repoBruto) ? repoBruto : resolve(raizPadrao, repoBruto);
     if (!existsSync(repo) || !statSync(repo).isDirectory()) {
-      erro(i, 'repo', `diretório não existe: ${repo}`);
+      erro(i, 'repo', `diretório nêo existe: ${repo}`);
     }
     if (!existsSync(resolve(repo, 'flow.json'))) {
-      erro(i, 'repo', `não há flow.json em ${repo}`);
+      erro(i, 'repo', `nêo há flow.json em ${repo}`);
     }
 
     return {
@@ -69,7 +69,7 @@ export function carregarFluxos(caminhoJson: string, raizPadrao: string): FluxoRe
   try {
     texto = readFileSync(caminhoJson, 'utf8');
   } catch {
-    // Ausente = nenhum fluxo registrado. Não é erro: o bot roda só com skills.
+    // Ausente = nenhum fluxo registrado. Nêo é erro: o bot roda só com skills.
     return [];
   }
   try {

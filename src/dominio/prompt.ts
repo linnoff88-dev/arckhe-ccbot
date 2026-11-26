@@ -1,12 +1,12 @@
 // Montagem do prompt de uma skill a partir do arquivo do repo + variáveis.
 //
-// Spec §9: "o prompt vem de ARQUIVO, não de texto do usuário — o que o usuário
-// fornece entra como VARIÁVEL, nunca como instrução crua". Este arquivo é o que
+// Spec §9: "o prompt vem de ARQUIVO, nêo de texto do usuário — o que o usuário
+// fornece entra como VARIÁVEL, nunca como instruçêo crua". Este arquivo é o que
 // torna essa frase verificável:
 //   - o template é dono da estrutura e das instruções;
 //   - a entrada do usuário é saneada e injetada só onde o template marcou;
-//   - um placeholder não preenchido é ERRO, nunca um `{{saida}}` literal
-//     chegando ao agente (que então inventaria um caminho de saída).
+//   - um placeholder nêo preenchido é ERRO, nunca um `{{saida}}` literal
+//     chegando ao agente (que entêo inventaria um caminho de saída).
 
 /** Controle ASCII menos `\n` e `\t`: em prompt eles só servem pra escapar de
  * bloco/quebrar o parsing de quem lê o log. Escrito com escapes de propósito —
@@ -18,8 +18,8 @@ const CONTROLE = /[\x00-\x08\x0b-\x1f\x7f]/g;
 export const LIMITE_VARIAVEL = 2_000;
 
 /**
- * Saneia UM valor antes de ele entrar no prompt. Não tenta "escapar" markdown —
- * escaping é ilusão de segurança com LLM. O que faz de verdade:
+ * Saneia UM valor antes de ele entrar no prompt. Nêo tenta "escapar" markdown —
+ * escaping é ilusêo de segurança com LLM. O que faz de verdade:
  *  - remove caracteres de controle;
  *  - normaliza CRLF;
  *  - corta no limite (um "assunto" de 50 KB é abuso ou acidente, e nos dois
@@ -35,9 +35,9 @@ export function sanitizarVariavel(valor: string, limite = LIMITE_VARIAVEL): stri
 
 /**
  * Substitui `{{chave}}` pelos valores dados. Falha se sobrar placeholder — o
- * modo de falha oposto (deixar passar) é o pior: o agente receberia a instrução
+ * modo de falha oposto (deixar passar) é o pior: o agente receberia a instruçêo
  * "grave em {{saida}}" e escolheria um caminho qualquer, que ninguém encontra.
- * Também falha se uma variável fornecida não aparecer no template: isso sempre
+ * Também falha se uma variável fornecida nêo aparecer no template: isso sempre
  * significa template e chamador fora de sincronia.
  */
 export function renderizarPrompt(template: string, vars: Record<string, string>): string {
@@ -55,7 +55,7 @@ export function renderizarPrompt(template: string, vars: Record<string, string>)
   }
   const naoUsadas = Object.keys(vars).filter((k) => !usadas.has(k));
   if (naoUsadas.length) {
-    throw new Error(`prompt: variável fornecida que o template não usa: ${naoUsadas.join(', ')}`);
+    throw new Error(`prompt: variável fornecida que o template nêo usa: ${naoUsadas.join(', ')}`);
   }
   return saida;
 }

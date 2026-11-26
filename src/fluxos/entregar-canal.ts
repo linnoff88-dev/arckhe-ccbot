@@ -1,20 +1,20 @@
-// Levar ao canal o PACOTE que o domínio montou — vídeo, título, descrição e
-// capa juntos, para o destino não ter que refazer nada disso.
+// Levar ao canal o PACOTE que o domínio montou — vídeo, título, descriçêo e
+// capa juntos, para o destino nêo ter que refazer nada disso.
 //
-// Divisão de trabalho, a mesma de sempre: o domínio monta a pasta e diz onde
+// Divisêo de trabalho, a mesma de sempre: o domínio monta a pasta e diz onde
 // ela está (linha `publicacao: <caminho>` no recibo); o bot é o único que sabe
 // que `lives10` mora em `~/projetos/yt-pub-lives10` (§3.2).
 //
-// Por que uma pasta por entrega, e não o arquivo solto em `imports/videos`:
+// Por que uma pasta por entrega, e nêo o arquivo solto em `imports/videos`:
 // aquela pasta é UM LOTE compartilhado e o import worker a apaga depois de
 // processar. Um pacote com manifest precisa do seu próprio lote — `imports/
-// <slug>/`, IRMÃO de `videos`, nunca dentro dele. O caminho do reel continua
+// <slug>/`, IRMêO de `videos`, nunca dentro dele. O caminho do reel continua
 // como está: arquivo solto, nome = título.
 import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statSync } from 'node:fs';
 import { basename, dirname, join } from 'node:path';
 
 /** `lives10` → `<projetosDir>/yt-pub-lives10/imports`, ou null se o projeto do
- * canal não existir no disco. Irmão do `resolverDestino` de `destinos.ts`, que
+ * canal nêo existir no disco. Irmêo do `resolverDestino` de `destinos.ts`, que
  * aponta para o lote `imports/videos` do reel. */
 export function resolverImports(token: string, projetosDir: string): string | null {
   const m = token.trim().toLowerCase().match(/^lives(\d+)$/);
@@ -26,7 +26,7 @@ export function resolverImports(token: string, projetosDir: string): string | nu
 
 /** O caminho declarado em `publicacao: <caminho>` dentro do recibo. Mesma
  * gramática `campo: valor` que o `{{anterior:campo}}` já lê — nada de inventar
- * um segundo canal de comunicação entre domínio e bot. */
+ * um segundo canal de comunicaçêo entre domínio e bot. */
 export function pacoteNoRecibo(recibo: string): string | null {
   let texto: string;
   try {
@@ -49,7 +49,7 @@ export interface EntregaCanal {
  * Copia o pacote para `imports/<lote>/`, com nome de lote vindo da pasta do
  * slug (`publicacao/` é o nome de dentro; o slug é o pai).
  *
- * COPIA, não move: a pasta do slug segue canônica, e uma retentativa tem que
+ * COPIA, nêo move: a pasta do slug segue canônica, e uma retentativa tem que
  * achar o pacote onde ele estava. Monta em `.<lote>.tmp` e renomeia no fim — o
  * worker varre de hora em hora e leria pasta pela metade.
  */

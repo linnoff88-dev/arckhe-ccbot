@@ -44,7 +44,7 @@ describe('validarSkills', () => {
     expect(d.aceita_destino).toBe(false);
   });
 
-  it('recusa array vazio — um catálogo sem skill nenhuma é erro de config, não estado válido', () => {
+  it('recusa array vazio — um catálogo sem skill nenhuma é erro de config, nêo estado válido', () => {
     expect(() => validarSkills([], raiz)).toThrow(/vazio/);
   });
 
@@ -56,7 +56,7 @@ describe('validarSkills', () => {
     expect(() => validarSkills([base({ kind: 'plan' })], raiz)).toThrow(/kind/);
   });
 
-  it('recusa comando com espaço, ":" ou "|" — são os separadores da gramática', () => {
+  it('recusa comando com espaço, ":" ou "|" — sêo os separadores da gramática', () => {
     for (const c of ['dois pontos', 'a:b', 'a|b', 'MAIUSCULO']) {
       expect(() => validarSkills([base({ command: c })], raiz)).toThrow(/command/);
     }
@@ -66,7 +66,7 @@ describe('validarSkills', () => {
     expect(() => validarSkills([base(), base()], raiz)).toThrow(/duplicado/);
   });
 
-  it('recusa prompt ausente no disco — o erro tem que aparecer no boot, não no primeiro job', () => {
+  it('recusa prompt ausente no disco — o erro tem que aparecer no boot, nêo no primeiro job', () => {
     expect(() => validarSkills([base({ prompt: 'prompts/nao-existe.md' })], raiz)).toThrow(/ausente/);
   });
 
@@ -80,12 +80,12 @@ describe('validarSkills', () => {
     expect(() => validarSkills([base({ prompt: '/etc/passwd' })], raiz)).toThrow(/relativo/);
   });
 
-  it('recusa artefato_exts vazio ou com extensão inválida', () => {
+  it('recusa artefato_exts vazio ou com extensêo inválida', () => {
     expect(() => validarSkills([base({ artefato_exts: [] })], raiz)).toThrow(/artefato_exts/);
     expect(() => validarSkills([base({ artefato_exts: ['mp 4'] })], raiz)).toThrow(/artefato_exts/);
   });
 
-  it('recusa max_tentativas/timeout não-inteiro-positivo', () => {
+  it('recusa max_tentativas/timeout nêo-inteiro-positivo', () => {
     expect(() => validarSkills([base({ max_tentativas: 0 })], raiz)).toThrow(/max_tentativas/);
     expect(() => validarSkills([base({ timeout_segundos: -1 })], raiz)).toThrow(/timeout_segundos/);
     expect(() => validarSkills([base({ timeout_segundos: '60' })], raiz)).toThrow(/timeout_segundos/);
@@ -108,13 +108,13 @@ describe('carregarSkills', () => {
     const arq = join(raiz, 'skills.json');
     writeFileSync(arq, '{quebrado');
     expect(() => carregarSkills(arq, raiz)).toThrow(/JSON inválido/);
-    expect(() => carregarSkills(join(raiz, 'nada.json'), raiz)).toThrow(/não consegui ler/);
+    expect(() => carregarSkills(join(raiz, 'nada.json'), raiz)).toThrow(/nêo consegui ler/);
   });
 });
 
 describe('o registry REAL do repo', () => {
   // Sem isto, `config/skills.json` poderia ficar inválido sem nada acusar até o
-  // boot em produção — o teste do validador passaria verde sobre fixtures.
+  // boot em produçêo — o teste do validador passaria verde sobre fixtures.
   const repo = new URL('../..', import.meta.url).pathname;
   const defs = carregarSkills(join(repo, 'config', 'skills.json'), repo);
 
@@ -123,25 +123,25 @@ describe('o registry REAL do repo', () => {
       ['analisevideo', 'content2video', 'curso', 'demo', 'dublar', 'explicativo', 'historia',
         'imagem', 'otimizevideo', 'reel', 'reelinematds', 'reelpromo', 'transcrever'],
     );
-    // `otimizevideo` e `content2video` são 15 a 40 min de ffmpeg e Codex sem
+    // `otimizevideo` e `content2video` sêo 15 a 40 min de ffmpeg e Codex sem
     // GPU: ficam na `cpu` pelo mesmo motivo da `historia` — em `render`
     // segurariam os reels, em `io` dois renders brigariam pelo processador.
     expect(acharSkill(defs, 'otimizevideo')?.fila).toBe('cpu');
     expect(acharSkill(defs, 'content2video')?.fila).toBe('cpu');
     expect(acharSkill(defs, 'transcrever')?.fila).toBe('texto');
     expect(acharSkill(defs, 'explicativo')?.fila).toBe('render');
-    // `historia` fica na fila `cpu`, NÃO em `render`: ela roda de 30 min a
+    // `historia` fica na fila `cpu`, NêO em `render`: ela roda de 30 min a
     // horas (rate limit de 5 req/min no vídeo da Agnes) e, em `render`, um
     // filme seguraria a fila dos reels do promoavatar a tarde inteira.
     expect(acharSkill(defs, 'historia')?.fila).toBe('cpu');
     // `imagem` é uma chamada de API de segundos — vai para `io`, que tem 10
-    // simultâneos, e não fica atrás de um filme de duas horas.
+    // simultâneos, e nêo fica atrás de um filme de duas horas.
     expect(acharSkill(defs, 'imagem')?.fila).toBe('io');
     expect(acharSkill(defs, 'inexistente')).toBeUndefined();
   });
 
   // Toda skill de render precisa esperar artefato: sem isso o agente seguraria
-  // a sessão por 2h e um restart mataria o trabalho (plano da etapa 3, §1).
+  // a sessêo por 2h e um restart mataria o trabalho (plano da etapa 3, §1).
   it('toda skill da fila render espera artefato', () => {
     for (const d of defs.filter((x) => x.fila === 'render')) {
       expect(d.aguarda_artefato, d.command).toBe(true);
@@ -151,7 +151,7 @@ describe('o registry REAL do repo', () => {
 
   // Um teto de setup curto demais mata a skill antes de ela disparar qualquer
   // coisa. Em reel o agente roda o pipeline criativo INLINE — só o render final
-  // é destacado —, então ele precisa de folga bem maior que o default.
+  // é destacado —, entêo ele precisa de folga bem maior que o default.
   it('as skills que trabalham inline declaram teto de setup próprio', () => {
     for (const nome of ['reel', 'reelinematds', 'reelpromo']) {
       const d = acharSkill(defs, nome)!;
@@ -160,8 +160,8 @@ describe('o registry REAL do repo', () => {
     }
   });
 
-  // SKILL COM `comando` não tem prompt: quem roda é o bot, não há agente para
-  // instruir. As regras abaixo são todas sobre o texto do prompt, então só
+  // SKILL COM `comando` nêo tem prompt: quem roda é o bot, nêo há agente para
+  // instruir. As regras abaixo sêo todas sobre o texto do prompt, entêo só
   // valem para as skills de agente — e o contrato equivalente da rota de
   // comando é testado logo depois.
   for (const d of defs.filter((x) => x.comando)) {
@@ -174,13 +174,13 @@ describe('o registry REAL do repo', () => {
       // Todo campo declarado tem que aparecer no comando — a mesma regra do
       // prompt, no outro lado da rota.
       for (const nome of Object.keys(d.campos)) {
-        expect(d.comando!.includes(`{{${nome}}}`), `campo "${nome}" declarado e não usado no comando`).toBe(true);
+        expect(d.comando!.includes(`{{${nome}}}`), `campo "${nome}" declarado e nêo usado no comando`).toBe(true);
       }
     });
   }
 
   // O contrato prometido no plano: declarar um campo e esquecê-lo no prompt é
-  // erro de teste, não comportamento silencioso. Vale nos dois sentidos.
+  // erro de teste, nêo comportamento silencioso. Vale nos dois sentidos.
   for (const d of defs.filter((x) => !x.comando)) {
     it(`${d.command}: campos declarados e variáveis do prompt batem`, () => {
       const template = readFileSync(join(repo, d.prompt), 'utf8');
@@ -190,25 +190,25 @@ describe('o registry REAL do repo', () => {
       const declaradas = new Set([
         'input', 'saida',
         // Skill plugada de repo externo: o prompt cita `{{repo}}` e quem dá
-        // valor é a execução, resolvendo `repo` contra o PROJETOS_DIR.
+        // valor é a execuçêo, resolvendo `repo` contra o PROJETOS_DIR.
         ...(d.repo === undefined ? [] : ['repo']),
         ...Object.keys(d.campos),
       ]);
 
       for (const [nome, c] of Object.entries(d.campos)) {
         if (c.usa === 'entrega') {
-          // O agente não move arquivo: campo de entrega no prompt é instrução
-          // dada a quem não a executa.
-          expect(usadas.has(nome), `campo de entrega "${nome}" não deveria estar em ${d.prompt}`).toBe(false);
+          // O agente nêo move arquivo: campo de entrega no prompt é instruçêo
+          // dada a quem nêo a executa.
+          expect(usadas.has(nome), `campo de entrega "${nome}" nêo deveria estar em ${d.prompt}`).toBe(false);
           continue;
         }
-        expect(usadas.has(nome), `campo "${nome}" declarado mas não usado em ${d.prompt}`).toBe(true);
+        expect(usadas.has(nome), `campo "${nome}" declarado mas nêo usado em ${d.prompt}`).toBe(true);
       }
       for (const nome of usadas) {
-        expect(declaradas.has(nome), `${d.prompt} usa {{${nome}}}, que a skill não declara`).toBe(true);
+        expect(declaradas.has(nome), `${d.prompt} usa {{${nome}}}, que a skill nêo declara`).toBe(true);
       }
-      expect(usadas.has('saida'), `${d.prompt} não diz onde gravar`).toBe(true);
-      expect(usadas.has('input'), `${d.prompt} não usa a entrada do usuário`).toBe(true);
+      expect(usadas.has('saida'), `${d.prompt} nêo diz onde gravar`).toBe(true);
+      expect(usadas.has('input'), `${d.prompt} nêo usa a entrada do usuário`).toBe(true);
     });
 
     if (d.aguarda_artefato) {

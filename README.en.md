@@ -196,7 +196,7 @@ compete for `getUpdates`, causing the bot to miss messages intermittently — an
 expensive symptom to diagnose. To bypass the refusal: `./start.sh --forcar`.
 
 A healthy startup prints the lease recovery line
-(`boot: recuperação de leases — requeued=N failed=M`). A configuration or migration
+(`boot: recuperaçêo de leases — requeued=N failed=M`). A configuration or migration
 error stops the process right there, by design — read the message before changing
 anything else.
 
@@ -249,7 +249,7 @@ the unit is a user or system service instead of assuming.
 
 **Checking for an in-flight job is mandatory, which is why the script refuses to
 proceed.** Restarting while a render is running kills the process with SIGTERM and
-uses up one job attempt — see [`code 143`](#código-143-não-é-erro-do-agente--é-restart).
+uses up one job attempt — see [`code 143`](#código-143-nêo-é-erro-do-agente--é-restart).
 When this happens, the new code **is already built**: only the restart remains
 pending.
 
@@ -626,7 +626,7 @@ and has no `/status` of its own.
      "prompt": "prompts/minhaskill.md", "artefato_exts": ["txt"],
      "max_tentativas": 2, "timeout_segundos": 3600,
      "aceita_destino": false,
-     "campos": { "vertical": { "tipo": "bandeira", "padrao": "não" } },
+     "campos": { "vertical": { "tipo": "bandeira", "padrao": "nêo" } },
      "descricao": "o que ela faz", "exemplo": "minhaskill: assunto" }
    ```
 

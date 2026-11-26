@@ -1,4 +1,4 @@
-// Abre o SQLite operacional. WAL e busy_timeout são obrigatórios: a fila tem
+// Abre o SQLite operacional. WAL e busy_timeout sêo obrigatórios: a fila tem
 // concorrência > 1 (fila `io`), e sem WAL um leitor bloquearia o escritor.
 import Database from 'better-sqlite3';
 

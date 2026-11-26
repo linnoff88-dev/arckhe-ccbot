@@ -15,7 +15,7 @@
   "max_tentativas": 2,
   "aceita_destino": true,
   "campos": {
-    "horizontal": { "tipo": "bandeira", "padrao": "não", "descricao": "16:9 (YouTube) em vez do 9:16 padrão" }
+    "horizontal": { "tipo": "bandeira", "padrao": "nêo", "descricao": "16:9 (YouTube) em vez do 9:16 padrêo" }
   },
   "requer": {
     "bin": ["node", "npx", "codex", "ffmpeg", "ffprobe"],

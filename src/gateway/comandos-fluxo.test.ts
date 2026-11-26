@@ -61,19 +61,19 @@ function deps(): DepsMensagem {
 const manda = (texto: string) => tratarMensagem(9, texto, deps());
 
 // `tudo` atravessa o roteamento de ajuda de DOMÍNIO — que só existe quando há
-// fluxos ligados. Sem a palavra reservada, `/ajuda tudo` responderia "não
+// fluxos ligados. Sem a palavra reservada, `/ajuda tudo` responderia "nêo
 // conheço \"tudo\"", porque o nome cairia na busca por skill/fluxo.
 describe('/ajuda em dois níveis', () => {
-  it('o resumo não lista tudo, mas ensina como pedir o resto', async () => {
+  it('o resumo nêo lista tudo, mas ensina como pedir o resto', async () => {
     const r = await manda('/ajuda');
     expect(r).toContain('/ajuda tudo');
     expect(r).not.toContain('/furar');
   });
 
-  it('/ajuda tudo devolve a lista inteira, não "não conheço"', async () => {
+  it('/ajuda tudo devolve a lista inteira, nêo "nêo conheço"', async () => {
     const r = await manda('/ajuda tudo');
     expect(r).toContain('/furar');
-    expect(r).not.toContain('não conheço');
+    expect(r).not.toContain('nêo conheço');
   });
 
   it('/ajuda <fluxo> continua sendo a ajuda daquele fluxo', async () => {
@@ -99,7 +99,7 @@ describe('criar fluxo', () => {
     expect(fila.listar()).toHaveLength(1);
   });
 
-  it('assunto vazio é recusado com o exemplo da própria definição', async () => {
+  it('assunto vazio é recusado com o exemplo da própria definiçêo', async () => {
     expect(await manda('/brinquedo')).toContain('/brinquedo Assunto');
     expect(fila.listar()).toHaveLength(0);
   });
@@ -116,18 +116,18 @@ describe('criar fluxo', () => {
     expect(r).toContain('um');
   });
 
-  // `estudio` estava em CAMPOS e BANDEIRAS mas faltava na alternação de
-  // `campo=valor`, então `| estudio=nao` era recusado como campo desconhecido.
+  // `estudio` estava em CAMPOS e BANDEIRAS mas faltava na alternaçêo de
+  // `campo=valor`, entêo `| estudio=nao` era recusado como campo desconhecido.
   it('| estudio=nao é aceito como as outras bandeiras', async () => {
     expect(await manda('/brinquedo Assunto | estudio=nao')).not.toMatch(/campo desconhecido/);
   });
 
-  it('campo desconhecido não vira silêncio', async () => {
+  it('campo desconhecido nêo vira silêncio', async () => {
     expect(await manda('/brinquedo Assunto | vertical')).toMatch(/campo desconhecido/);
   });
 
   // §7.5: é assim que se confere um flow.json novo antes de gastar GPU.
-  it('| sombra imprime o plano e NÃO enfileira nada', async () => {
+  it('| sombra imprime o plano e NêO enfileira nada', async () => {
     const r = await manda('/brinquedo Assunto | sombra');
     expect(r).toContain('NADA foi enfileirado');
     expect(r).toContain('texto');
@@ -137,39 +137,39 @@ describe('criar fluxo', () => {
   });
 
   // Aconteceu no chat: `| sombra.` morria como "campo desconhecido: sombra.".
-  // Ponto no fim é hábito de quem escreve frase, não erro de uso.
-  it('pontuação no fim do campo é aparada', async () => {
+  // Ponto no fim é hábito de quem escreve frase, nêo erro de uso.
+  it('pontuaçêo no fim do campo é aparada', async () => {
     const r = await manda('/brinquedo Assunto | sombra.');
     expect(r).toContain('NADA foi enfileirado');
     expect(fila.listar()).toHaveLength(0);
   });
 
-  it('pontuação é aparada também no campo com valor', async () => {
+  it('pontuaçêo é aparada também no campo com valor', async () => {
     await manda('/brinquedo Assunto | alvos=um,dois;');
     const visao = fluxos.status(1)!;
     const alvos = new Set(visao.fases.filter((f) => f.alvo).map((f) => f.alvo));
     expect(alvos).toEqual(new Set(['um', 'dois']));
   });
 
-  // O assunto é `partes.shift()` e não passa pela aparagem — a pontuação DELE
+  // O assunto é `partes.shift()` e nêo passa pela aparagem — a pontuaçêo DELE
   // é conteúdo, e o assunto de debate ("isso é bom ou ruim?") vive disso.
-  it('a pontuação do ASSUNTO fica intacta', async () => {
+  it('a pontuaçêo do ASSUNTO fica intacta', async () => {
     await manda('/brinquedo Isso é bom ou ruim? | sombra');
     await manda('/brinquedo Isso é bom ou ruim?');
     expect(fluxos.status(1)!.fluxo.assunto).toBe('Isso é bom ou ruim?');
   });
 
-  it('flow.json quebrado é recusado na criação, não no primeiro job', async () => {
+  it('flow.json quebrado é recusado na criaçêo, nêo no primeiro job', async () => {
     writeFileSync(join(repo, 'flow.json'), '{"nome": "sem o resto"}');
     const r = await manda('/brinquedo Assunto');
-    expect(r).toMatch(/não consegui ler a definição/);
+    expect(r).toMatch(/nêo consegui ler a definiçêo/);
     expect(fila.listar()).toHaveLength(0);
   });
 });
 
 /**
  * O defeito que motivou isto: `/promoavatar <assunto> alvos=mulheres` — sem a
- * barra — não filtrou nada. O `alvos=mulheres` virou TEXTO do assunto, o fluxo
+ * barra — nêo filtrou nada. O `alvos=mulheres` virou TEXTO do assunto, o fluxo
  * nasceu com os 12 públicos, e o agente ainda leu aquilo como ordem e gerou um
  * público só. Três comportamentos errados e nenhum aviso.
  */
@@ -186,14 +186,14 @@ describe('campo escrito sem o separador', () => {
     expect(r).toContain('--alvos=valor');
   });
 
-  it('pega versao= e de= também, não só alvos=', async () => {
+  it('pega versao= e de= também, nêo só alvos=', async () => {
     expect(await manda('/brinquedo Assunto versao=2')).toContain('ficou dentro do assunto');
     expect(await manda('/brinquedo Assunto de=render')).toContain('ficou dentro do assunto');
   });
 
-  // A guarda não pode passar a recusar assunto legítimo: `=` em texto corrido é
+  // A guarda nêo pode passar a recusar assunto legítimo: `=` em texto corrido é
   // comum, e só os NOMES de campo conhecidos disparam.
-  it('não confunde um "=" qualquer no assunto com campo', async () => {
+  it('nêo confunde um "=" qualquer no assunto com campo', async () => {
     const r = await manda('/brinquedo Aula sobre por que 2+2=4 e outras somas');
     expect(r).toContain('B#1');
   });
@@ -201,10 +201,10 @@ describe('campo escrito sem o separador', () => {
 
 /**
  * As duas flags novas. A regra que rege as duas: DESLIGADAS, o fluxo é byte por
- * byte o de hoje — nem a fase `gerar` entra na definição, nem o portão sai.
+ * byte o de hoje — nem a fase `gerar` entra na definiçêo, nem o portêo sai.
  */
 describe('| api e | sem-portao', () => {
-  /** Repo de brinquedo com a fase `gerar` declarada e um portão depois do texto. */
+  /** Repo de brinquedo com a fase `gerar` declarada e um portêo depois do texto. */
   function comGerarEPortao(): void {
     writeFileSync(join(repo, 'flow.json'), JSON.stringify({
       nome: 'brinquedo', prefixo: 'B', versao_def: 3,
@@ -224,17 +224,17 @@ describe('| api e | sem-portao', () => {
   beforeEach(() => { comGerarEPortao(); });
 
   describe('sem flag nenhuma: o comportamento de hoje', () => {
-    it('a fase `gerar` NÃO entra no fluxo', async () => {
+    it('a fase `gerar` NêO entra no fluxo', async () => {
       await manda('/brinquedo Assunto');
       expect(fasesDe(1)).not.toContain('gerar');
       expect(fasesDe(1)).toContain('texto');
     });
 
-    it('o | sombra também não mostra a fase gerar', async () => {
+    it('o | sombra também nêo mostra a fase gerar', async () => {
       expect(await manda('/brinquedo Assunto | sombra')).not.toContain('gerar');
     });
 
-    it('o portão continua de pé', async () => {
+    it('o portêo continua de pé', async () => {
       await manda('/brinquedo Assunto');
       const fase = fluxos.status(1)!.fases.find((f) => f.fase === 'texto')!;
       expect(fluxos.status(1)!.fluxo.definicao_json).toContain('pausa_apos');
@@ -259,8 +259,8 @@ describe('| api e | sem-portao', () => {
       expect(fasesDe(1)).toContain('gerar');
     });
 
-    // O portão fica: com a API, um texto ruim que passa direto custa dinheiro.
-    it('NÃO tira o portão sozinho', async () => {
+    // O portêo fica: com a API, um texto ruim que passa direto custa dinheiro.
+    it('NêO tira o portêo sozinho', async () => {
       await manda('/brinquedo Assunto | api');
       expect(fluxos.status(1)!.fluxo.definicao_json).toContain('pausa_apos');
     });
@@ -284,13 +284,13 @@ describe('| api e | sem-portao', () => {
 
     beforeEach(() => { comAsDuasRotas(); });
 
-    it('põe a fase de créditos, e NÃO a de api', async () => {
+    it('põe a fase de créditos, e NêO a de api', async () => {
       await manda('/brinquedo Assunto | creditos');
       expect(fasesDe(1)).toContain('gerar-creditos');
       expect(fasesDe(1)).not.toContain('gerar');
     });
 
-    it('| api põe a de api, e não a de créditos', async () => {
+    it('| api põe a de api, e nêo a de créditos', async () => {
       await manda('/brinquedo Assunto | api');
       expect(fasesDe(1)).toContain('gerar');
       expect(fasesDe(1)).not.toContain('gerar-creditos');
@@ -313,7 +313,7 @@ describe('| api e | sem-portao', () => {
     // A fase de navegador dirige o Chromium EXCLUSIVO do display `:99`; a fila
     // `navegador` tem concorrência 1 por causa disso. Se ela caísse na fila
     // errada, dois jobs disputariam o mesmo navegador.
-    it('| navega deixa a fase na fila `navegador` na definição congelada', async () => {
+    it('| navega deixa a fase na fila `navegador` na definiçêo congelada', async () => {
       await manda('/brinquedo Assunto | navega');
       const def = JSON.parse(fluxos.status(1)!.fluxo.definicao_json) as {
         fases: { id: string; fila: string }[];
@@ -331,7 +331,7 @@ describe('| api e | sem-portao', () => {
       expect(fluxos.status(1)).toBeUndefined();
     });
 
-    // A exclusão é por CONTAGEM, não par a par: com três rotas, testar só
+    // A exclusêo é por CONTAGEM, nêo par a par: com três rotas, testar só
     // `api+creditos` deixaria os outros dois pares passarem calados.
     it.each([
       ['| api | navega'],
@@ -346,17 +346,17 @@ describe('| api e | sem-portao', () => {
   });
 
   describe('| sem-portao', () => {
-    it('tira a pausa da definição congelada', async () => {
+    it('tira a pausa da definiçêo congelada', async () => {
       await manda('/brinquedo Assunto | sem-portao');
       expect(fluxos.status(1)!.fluxo.definicao_json).not.toContain('pausa_apos');
     });
 
-    it('não liga a API por tabela', async () => {
+    it('nêo liga a API por tabela', async () => {
       await manda('/brinquedo Assunto | sem-portao');
       expect(fasesDe(1)).not.toContain('gerar');
     });
 
-    it('as duas juntas: gera e não para', async () => {
+    it('as duas juntas: gera e nêo para', async () => {
       await manda('/brinquedo Assunto | api | sem-portao');
       expect(fasesDe(1)).toContain('gerar');
       expect(fluxos.status(1)!.fluxo.definicao_json).not.toContain('pausa_apos');
@@ -370,7 +370,7 @@ describe('| api e | sem-portao', () => {
   });
 });
 
-// O ESPELHO do `| sem-portao` (0.25.11): fluxo que nasce SEM portão (r7ex,
+// O ESPELHO do `| sem-portao` (0.25.11): fluxo que nasce SEM portêo (r7ex,
 // explicavideo) e quem quer aprovar liga com `| portao`. A pausa entra só nas
 // fases que já declaram `portao` — elas dizem o que mostrar na pausa.
 describe('| portao', () => {
@@ -394,7 +394,7 @@ describe('| portao', () => {
     expect(pausaDe('texto')).toBeUndefined();
   });
 
-  it.each(['| portao', '| portão', '| com-portao', '--portao'])('%s põe a pausa na fase que declara portão (menos na última)', async (flag) => {
+  it.each(['| portao', '| portêo', '| com-portao', '--portao'])('%s põe a pausa na fase que declara portêo (menos na última)', async (flag) => {
     await manda(`/brinquedo Assunto ${flag}`);
     expect(pausaDe('texto')).toBe(true);
     expect(pausaDe('render')).toBeUndefined();
@@ -411,7 +411,7 @@ describe('| portao', () => {
     expect(fluxos.status(1)).toBeUndefined();
   });
 
-  it('o help oferece | portao quando há portão que só mostra', async () => {
+  it('o help oferece | portao quando há portêo que só mostra', async () => {
     const r = await manda('/brinquedo help');
     expect(r).toContain('| portao');
     expect(r).not.toContain('| sem-portao');
@@ -430,24 +430,24 @@ describe('--alvo=x, a forma de bandeira', () => {
     expect([...alvos].sort()).toEqual(['dois', 'um']);
   });
 
-  it('--alvos=a,b também, e a vírgula solta não vira alvo vazio', async () => {
+  it('--alvos=a,b também, e a vírgula solta nêo vira alvo vazio', async () => {
     await manda('/brinquedo Assunto --alvo=um, --alvo=dois');
     const alvos = new Set(fluxos.status(1)!.fases.map((f) => f.alvo).filter(Boolean));
     expect([...alvos].sort()).toEqual(['dois', 'um']);
   });
 
-  it('a bandeira sai do assunto — não sobra no texto que vai ao agente', async () => {
+  it('a bandeira sai do assunto — nêo sobra no texto que vai ao agente', async () => {
     await manda('/brinquedo Lançamento de março --alvo=um');
     expect(fluxos.status(1)!.fluxo.assunto).toBe('Lançamento de março');
   });
 
-  it('--sombra não enfileira nada', async () => {
+  it('--sombra nêo enfileira nada', async () => {
     const r = await manda('/brinquedo Assunto --sombra');
     expect(r).toContain('NADA foi enfileirado');
     expect(fila.listar()).toHaveLength(0);
   });
 
-  it('bandeira sem valor é erro nomeado, não alvo vazio', async () => {
+  it('bandeira sem valor é erro nomeado, nêo alvo vazio', async () => {
     const r = await manda('/brinquedo Assunto --alvo=');
     expect(r).toContain('precisa de um valor');
     expect(fila.listar()).toHaveLength(0);
@@ -457,20 +457,20 @@ describe('--alvo=x, a forma de bandeira', () => {
 // A MESMA armadilha da ajuda, com a palavra que todo mundo digita primeiro.
 // Em 2026-08-21 o `/musicavideo status` criou o MVD#88 — um fluxo de verdade,
 // com o assunto "status", que rodou a fase de plano e falhou. Perguntar pelo
-// andamento não pode custar um fluxo.
+// andamento nêo pode custar um fluxo.
 // Copiar e colar a mensagem anterior traz o `/comando` junto, e ele virava a
 // primeira palavra do ASSUNTO: no MVD#90 (2026-08-21) o texto que foi para o
 // planejador começava com "/musicavideo Para a música...", e o domínio planejou
 // uma música sobre isso.
 // `/status 90` era JOB, sempre. Só que o painel logo acima lista `MVD#90`, e
 // digitar o número que se acabou de ler é o reflexo: a resposta vinha sobre um
-// job antigo de mesmo id, e parecia que "o /status não mostra as fases".
+// job antigo de mesmo id, e parecia que "o /status nêo mostra as fases".
 // A fila `render` tem UMA vaga: dois fluxos grandes se revezam por horas, e
 // escolher qual termina antes era impossível pelo chat. A única saída era
 // `/cancelar`, que mata e marca as fases como puladas, sem volta.
 // CONSULTAS: os domínios já sabiam responder (`lista`, `busca`, `estilos`
 // existem nos CLIs deles), e faltava poder perguntar do celular. Quem declara o
-// que dá para perguntar é o flow.json — não o bot.
+// que dá para perguntar é o flow.json — nêo o bot.
 describe('/<fluxo> <consulta>', () => {
   it('nome declarado roda o comando do domínio', async () => {
     const flow = JSON.parse(readFileSync(join(repo, 'flow.json'), 'utf8')) as Record<string, unknown>;
@@ -478,18 +478,18 @@ describe('/<fluxo> <consulta>', () => {
     writeFileSync(join(repo, 'flow.json'), JSON.stringify(flow));
     const r = await manda('/brinquedo lista');
     expect(r).toContain('item-um');
-    // E NÃO criou fluxo nenhum: consulta é leitura.
+    // E NêO criou fluxo nenhum: consulta é leitura.
     expect(fila.listar()).toHaveLength(0);
   });
 
-  it('nome NÃO declarado continua virando assunto de fluxo', async () => {
+  it('nome NêO declarado continua virando assunto de fluxo', async () => {
     await manda('/brinquedo lista | alvos=um');
     expect(fluxos.status(1)!.fluxo.assunto).toBe('lista');
   });
 });
 
 describe('/pausar, /retomar e /prioridade', () => {
-  it('pausar tira da fila o que não começou e não enfileira mais nada', async () => {
+  it('pausar tira da fila o que nêo começou e nêo enfileira mais nada', async () => {
     await manda('/brinquedo Assunto | alvos=um');
     const antes = fila.listar().filter((j) => j.status === 'queued').length;
     const r = await manda('/pausar B#1');
@@ -507,7 +507,7 @@ describe('/pausar, /retomar e /prioridade', () => {
     expect(fila.listar().some((j) => j.status === 'queued')).toBe(true);
   });
 
-  // PAUSADO não se recalcula: sem a guarda, o primeiro ack devolveria o fluxo
+  // PAUSADO nêo se recalcula: sem a guarda, o primeiro ack devolveria o fluxo
   // para `rodando` e a pausa duraria até o próximo evento.
   it('a pausa sobrevive ao término da fase em curso', async () => {
     await manda('/brinquedo Assunto | alvos=um');
@@ -520,15 +520,15 @@ describe('/pausar, /retomar e /prioridade', () => {
     expect(fluxos.status(1)!.fluxo.status).toBe('pausado');
   });
 
-  it('prioridade avisa quando não há job ESPERANDO', async () => {
+  it('prioridade avisa quando nêo há job ESPERANDO', async () => {
     await manda('/brinquedo Assunto | alvos=um');
     const job = fila.listar()[0]!;
     fila.pegar(job.fila, 600, 'W');           // sai da fila: vira running
-    expect(await manda('/prioridade B#1')).toContain('não tem job ESPERANDO');
+    expect(await manda('/prioridade B#1')).toContain('nêo tem job ESPERANDO');
   });
 
-  it('ref inexistente é recusada, e não em silêncio', async () => {
-    expect(await manda('/pausar B#99')).toContain('não existe');
+  it('ref inexistente é recusada, e nêo em silêncio', async () => {
+    expect(await manda('/pausar B#99')).toContain('nêo existe');
   });
 });
 
@@ -541,14 +541,14 @@ describe('/status <número>', () => {
     expect(r).toContain('/jobs 1');
   });
 
-  it('número que não é fluxo continua indo para o tratador de job', async () => {
+  it('número que nêo é fluxo continua indo para o tratador de job', async () => {
     const r = await manda('/status 4242');
     expect(r).not.toContain('B#');
   });
 });
 
 describe('/<fluxo> com o comando ecoado no texto', () => {
-  it('o eco do comando não vira parte do assunto', async () => {
+  it('o eco do comando nêo vira parte do assunto', async () => {
     await manda('/brinquedo /brinquedo Lançamento de março | alvos=um');
     const fluxo = fluxos.status(1)!.fluxo;
     expect(fluxo.assunto).toBe('Lançamento de março');
@@ -560,8 +560,8 @@ describe('/<fluxo> com o comando ecoado no texto', () => {
   });
 });
 
-describe('/<fluxo> status — a situação do último fluxo do domínio', () => {
-  it('não cria fluxo nenhum', async () => {
+describe('/<fluxo> status — a situaçêo do último fluxo do domínio', () => {
+  it('nêo cria fluxo nenhum', async () => {
     await manda('/brinquedo status');
     expect(fila.listar()).toHaveLength(0);
   });
@@ -573,15 +573,15 @@ describe('/<fluxo> status — a situação do último fluxo do domínio', () => 
     expect(r).toContain('texto');   // as fases, que é o que se foi ver
   });
 
-  it('status, situação e andamento são a mesma coisa', async () => {
+  it('status, situaçêo e andamento sêo a mesma coisa', async () => {
     await manda('/brinquedo Assunto de verdade | alvos=um');
-    for (const forma of ['status', 'situacao', 'situação', 'andamento']) {
+    for (const forma of ['status', 'situacao', 'situaçêo', 'andamento']) {
       expect(await manda(`/brinquedo ${forma}`)).toContain('B#1');
     }
     expect(fila.listar()).toHaveLength(1);   // nenhum fluxo a mais
   });
 
-  // Sem fluxo nenhum, a resposta ensina a começar em vez de dizer "não existe".
+  // Sem fluxo nenhum, a resposta ensina a começar em vez de dizer "nêo existe".
   it('sem fluxo do domínio, aponta o exemplo do registro', async () => {
     const r = await manda('/brinquedo status');
     expect(r).toContain('nenhum fluxo');
@@ -595,7 +595,7 @@ describe('/<fluxo> help — a ajuda mora no DOMÍNIO', () => {
     expect(await manda('/brinquedo help')).toContain('quem entende do assunto');
   });
 
-  it('help, ajuda e ? são a mesma coisa', async () => {
+  it('help, ajuda e ? sêo a mesma coisa', async () => {
     writeFileSync(join(repo, 'HELP.md'), 'MINHA AJUDA');
     for (const forma of ['help', 'ajuda', '?']) {
       expect(await manda(`/brinquedo ${forma}`)).toContain('MINHA AJUDA');
@@ -604,12 +604,12 @@ describe('/<fluxo> help — a ajuda mora no DOMÍNIO', () => {
 
   // Sem isto, quem digita `/brinquedo help` esperando ajuda DISPARA um fluxo
   // com o assunto "help" — e gasta agente por engano.
-  it('não cria fluxo nenhum ao pedir ajuda', async () => {
+  it('nêo cria fluxo nenhum ao pedir ajuda', async () => {
     await manda('/brinquedo help');
     expect(fila.listar()).toHaveLength(0);
   });
 
-  // O fallback não é texto fixo: é derivado do flow.json, então o mínimo nunca
+  // O fallback nêo é texto fixo: é derivado do flow.json, entêo o mínimo nunca
   // mente mesmo que ninguém escreva ajuda nenhuma.
   it('sem HELP.md, gera a ajuda a partir do próprio flow.json', async () => {
     const r = await manda('/brinquedo help');
@@ -620,7 +620,7 @@ describe('/<fluxo> help — a ajuda mora no DOMÍNIO', () => {
     expect(r).toContain('| sombra');
   });
 
-  it('a ajuda gerada anuncia o portão só quando o fluxo tem portão', async () => {
+  it('a ajuda gerada anuncia o portêo só quando o fluxo tem portêo', async () => {
     expect(await manda('/brinquedo help')).not.toContain('/aprovar');
   });
 });
@@ -628,7 +628,7 @@ describe('/<fluxo> help — a ajuda mora no DOMÍNIO', () => {
 describe('| de=<fase>', () => {
   it('começa no meio e LISTA os títulos esperados no estúdio', async () => {
     const r = await manda('/brinquedo Assunto | alvos=um | de=render');
-    // Sem os títulos, quem gera o material fora não tem como acertar o nome —
+    // Sem os títulos, quem gera o material fora nêo tem como acertar o nome —
     // e o download procura exatamente por ele.
     expect(r).toContain('começando em "render"');
     expect(r).toContain('B1-um-v1');
@@ -637,17 +637,17 @@ describe('| de=<fase>', () => {
 
   it('fase inexistente é recusada, sem criar fluxo', async () => {
     const r = await manda('/brinquedo Assunto | de=inventada');
-    expect(r).toMatch(/não existe neste fluxo/);
+    expect(r).toMatch(/nêo existe neste fluxo/);
     expect(fila.listar()).toHaveLength(0);
   });
 
-  it('sem `de`, não polui a resposta com títulos', async () => {
+  it('sem `de`, nêo polui a resposta com títulos', async () => {
     expect(await manda('/brinquedo Assunto')).not.toContain('Títulos esperados');
   });
 });
 
 describe('/status P#N', () => {
-  it('mostra fase × alvo e a versão da definição congelada', async () => {
+  it('mostra fase × alvo e a versêo da definiçêo congelada', async () => {
     await manda('/brinquedo Assunto');
     const r = await manda('/status B#1');
     expect(r).toContain('B#1');
@@ -655,26 +655,26 @@ describe('/status P#N', () => {
     expect(r).toContain('def v3');
   });
 
-  // `P#16` e `B#16` são fluxos diferentes: agir no errado seria pior que não agir.
-  it('prefixo errado é recusado, não resolvido para o mais parecido', async () => {
+  // `P#16` e `B#16` sêo fluxos diferentes: agir no errado seria pior que nêo agir.
+  it('prefixo errado é recusado, nêo resolvido para o mais parecido', async () => {
     await manda('/brinquedo Assunto');
-    expect(await manda('/status P#1')).toContain('não existe');
+    expect(await manda('/status P#1')).toContain('nêo existe');
   });
 
   it('referência inexistente é recusada', async () => {
-    expect(await manda('/status B#99')).toContain('não existe');
+    expect(await manda('/status B#99')).toContain('nêo existe');
   });
 
   // O verbo é o mesmo; o argumento é que diz se é job ou fluxo.
-  it('/status com número continua sendo job, não fluxo', async () => {
+  it('/status com número continua sendo job, nêo fluxo', async () => {
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'x', input: '{}' });
     expect(await manda('/status 1')).toContain('job j1');
   });
 
   // MUDANÇA DELIBERADA: `/status` sozinho era a lista de jobs e virou o painel
-  // dos fluxos. A pergunta que se faz no chat é "quais assuntos estão em pé e o
+  // dos fluxos. A pergunta que se faz no chat é "quais assuntos estêo em pé e o
   // que cada um espera de mim" — job solto é detalhe de máquina. A lista de
-  // jobs não sumiu: `/jobs` é o mesmo comando, e o painel aponta para ela.
+  // jobs nêo sumiu: `/jobs` é o mesmo comando, e o painel aponta para ela.
   describe('/status sozinho — o painel dos fluxos', () => {
     it('sem fluxo aberto, diz isso e aponta as duas saídas', async () => {
       const r = await manda('/status');
@@ -683,10 +683,10 @@ describe('/status P#N', () => {
       expect(r).toContain('/jobs');
     });
 
-    // Job de SKILL (sem fluxo) não aparecia em lugar nenhum do painel. Quem
+    // Job de SKILL (sem fluxo) nêo aparecia em lugar nenhum do painel. Quem
     // manda um `analisevideo:` e digita `/status` está perguntando o que o bot
-    // está FAZENDO — e via um painel que não mencionava o trabalho em curso.
-    it('mostra os jobs de skill vivos, que não têm fluxo', async () => {
+    // está FAZENDO — e via um painel que nêo mencionava o trabalho em curso.
+    it('mostra os jobs de skill vivos, que nêo têm fluxo', async () => {
       fila.enfileirar({ tarefa: 'brinquedo', fila: 'io', kind: 'agent', input: '{}', chat_id: 9 });
       const r = await manda('/status');
       expect(r).toContain('Skills:');
@@ -698,7 +698,7 @@ describe('/status P#N', () => {
       expect(r).not.toContain('Skills:');
     });
 
-    it('lista o número, a situação e o assunto de cada fluxo aberto', async () => {
+    it('lista o número, a situaçêo e o assunto de cada fluxo aberto', async () => {
       await manda('/brinquedo Primeiro assunto');
       await manda('/brinquedo Segundo assunto');
       const r = await manda('/status');
@@ -714,7 +714,7 @@ describe('/status P#N', () => {
       await manda('/brinquedo Segundo assunto');
       const r = await manda('/status');
       expect(r).toContain('def v');
-      // O atalho aparece UMA vez, no rodapé — não uma vez por fluxo.
+      // O atalho aparece UMA vez, no rodapé — nêo uma vez por fluxo.
       expect(r.match(/\/refazer/g)?.length).toBe(1);
     });
 
@@ -723,8 +723,8 @@ describe('/status P#N', () => {
     });
 
     // O rodapé dizia `/status C#12` com o número CRAVADO no código, e o C#12 já
-    // nem estava aberto — o painel mandava agir num fluxo que não era o seu.
-    describe('o rodapé usa o ref REAL, não um número de exemplo', () => {
+    // nem estava aberto — o painel mandava agir num fluxo que nêo era o seu.
+    describe('o rodapé usa o ref REAL, nêo um número de exemplo', () => {
       it('com um fluxo aberto, o atalho é o dele', async () => {
         await manda('/brinquedo Assunto único');
         const r = await manda('/status');
@@ -740,7 +740,7 @@ describe('/status P#N', () => {
         expect(r).not.toMatch(/C#12/);
       });
 
-      it('/completos também não crava número', async () => {
+      it('/completos também nêo crava número', async () => {
         expect(await manda('/completos')).not.toMatch(/C#12/);
       });
     });
@@ -749,8 +749,8 @@ describe('/status P#N', () => {
   // O C#15 tem 36 alvos: `baixar:` e `reel:` viravam duas paredes de
   // `✅ nome ·` que o Telegram quebrava no meio das palavras
   // (`pessoa-`/`comum-pro`). O que se lê de relance é a CONTAGEM; nome de alvo
-  // só interessa quando é exceção — o que falhou e o que espera você.
-  describe('fase com muitos alvos: conta, e nomeia só a exceção', () => {
+  // só interessa quando é exceçêo — o que falhou e o que espera você.
+  describe('fase com muitos alvos: conta, e nomeia só a exceçêo', () => {
     const fase = (nome: string, alvo: string, estado: string, erro: string | null = null) =>
       ({ fase: nome, alvo, estado, erro } as never);
     const visaoCom = (fases: unknown[]) => ({
@@ -774,15 +774,15 @@ describe('/status P#N', () => {
     });
 
     // Mudou em 2026-08-13: a falha deixou de ser nomeada NA LINHA DA FASE e
-    // passou a ter seção própria, agrupada por causa — só no detalhe. No painel
+    // passou a ter seçêo própria, agrupada por causa — só no detalhe. No painel
     // fica a contagem, que é o pedido de quem olha vários fluxos de relance.
-    it('o que FALHOU aparece no detalhe, na seção de falhas', () => {
+    it('o que FALHOU aparece no detalhe, na seçêo de falhas', () => {
       const r = tabelaFluxo(visaoCom([...trinta('feito'), fase('reel', 'jovens-aut', 'falhou')]), true);
       expect(r).toContain('jovens-aut');
       expect(r).toContain('Falhas (1)');
     });
 
-    it('o que FALHOU NÃO é nomeado no painel — lá é contagem', () => {
+    it('o que FALHOU NêO é nomeado no painel — lá é contagem', () => {
       const r = tabelaFluxo(visaoCom([...trinta('feito'), fase('reel', 'jovens-aut', 'falhou')]), false);
       expect(r).not.toContain('jovens-aut');
       expect(r).toMatch(/1 ❌/);
@@ -798,13 +798,13 @@ describe('/status P#N', () => {
       expect(r).toContain('profissionais-aut');
     });
 
-    it('...e NÃO é nomeado no painel — lá é só número', () => {
+    it('...e NêO é nomeado no painel — lá é só número', () => {
       const r = tabelaFluxo(visaoCom([...trinta('feito'), fase('reel', 'profissionais-aut', 'rodando')]), false);
       expect(r).not.toContain('profissionais-aut');
       expect(r).toMatch(/01 ▶️/);
     });
 
-    // O contrário do pedido: `pendente` NÃO é nomeado. Com 35 na fila a lista
+    // O contrário do pedido: `pendente` NêO é nomeado. Com 35 na fila a lista
     // vira a parede de nomes que a contagem existe para evitar.
     it('o que está na FILA continua só contado', () => {
       const r = tabelaFluxo(visaoCom([...trinta('feito'), fase('reel', 'so-na-fila', 'pendente')]), false);
@@ -814,7 +814,7 @@ describe('/status P#N', () => {
     // Nomear sem teto reintroduz a parede: 20 rodando ao mesmo tempo (a fila
     // `io` roda em paralelo) sairiam em uma linha só, quebrada no meio da
     // palavra pelo Telegram.
-    it('nomeação tem teto, e diz quantos ficaram de fora', () => {
+    it('nomeaçêo tem teto, e diz quantos ficaram de fora', () => {
       const muitos = Array.from({ length: 20 }, (_, i) => fase('reel', `alvo-rodando-${i}`, 'rodando'));
       const r = tabelaFluxo(visaoCom([...trinta('feito'), ...muitos]), true);
       expect(r).toContain('alvo-rodando-0');
@@ -827,9 +827,9 @@ describe('/status P#N', () => {
       expect(r).toContain('mulheres-pro');
     });
 
-    // No painel a linha "⏸️ esperando você em <fase>" continua — ela é a AÇÃO,
-    // não a lista. O que sai é a enumeração dos alvos.
-    it('no painel, quem espera vira número mais a linha de ação', () => {
+    // No painel a linha "⏸️ esperando você em <fase>" continua — ela é a AÇêO,
+    // nêo a lista. O que sai é a enumeraçêo dos alvos.
+    it('no painel, quem espera vira número mais a linha de açêo', () => {
       const r = tabelaFluxo(visaoCom([...trinta('feito'), fase('reel', 'mulheres-pro', 'aguardando-ok')]), false);
       expect(r).not.toContain('mulheres-pro');
       expect(r).toContain('esperando você em "reel"');
@@ -848,12 +848,12 @@ describe('/status P#N', () => {
       expect(r).toContain('02/02 ✅');
     });
 
-    // O ✅ é AFIRMAÇÃO, não enfeite da contagem. Ele vinha colado sempre, e
+    // O ✅ é AFIRMAÇêO, nêo enfeite da contagem. Ele vinha colado sempre, e
     // `capa-clipe 00/01 ✅ · 01 ❌` dizia visto-e-erro na mesma linha: quem
     // varre o painel lê o verde primeiro e conclui que aquilo está pronto.
     // Com DOIS alvos a contagem volta a fazer sentido — com um só, ela é ruído
     // (ver "fluxo de um alvo só" mais abaixo).
-    it('fase incompleta NÃO leva ✅ — só os números e o que está acontecendo', () => {
+    it('fase incompleta NêO leva ✅ — só os números e o que está acontecendo', () => {
       const r = tabelaFluxo(visaoCom([
         fase('render', 'um', 'falhou'), fase('render', 'dois', 'falhou'),
       ]), false);
@@ -862,7 +862,7 @@ describe('/status P#N', () => {
       expect(r).toContain('❌');
     });
 
-    it('fase pela metade também não leva ✅', () => {
+    it('fase pela metade também nêo leva ✅', () => {
       const r = tabelaFluxo(visaoCom([
         fase('render', 'um', 'feito'), fase('render', 'dois', 'rodando'),
       ]), false);
@@ -872,7 +872,7 @@ describe('/status P#N', () => {
     });
 
     // PROGRESSO DENTRO DA FASE. Uma fase de uma hora aparecia como "▶️ rodando"
-    // do começo ao fim: não dava para saber se tinha avançado 2 ou 40 shots,
+    // do começo ao fim: nêo dava para saber se tinha avançado 2 ou 40 shots,
     // nem se estava viva (dono, 2026-08-22: "poderia ter os clips 23/40").
     it('fase em curso mostra o progresso que o domínio declarou', () => {
       const r = tabelaFluxo(
@@ -882,8 +882,8 @@ describe('/status P#N', () => {
       expect(r).toContain('▶️ 23/47 shots');
     });
 
-    // A FALHADA é onde o número mais importa: a causa diz "não terminou em 180
-    // min" e não diz que 11 dos 47 clipes ficaram prontos — que é o dado para
+    // A FALHADA é onde o número mais importa: a causa diz "nêo terminou em 180
+    // min" e nêo diz que 11 dos 47 clipes ficaram prontos — que é o dado para
     // decidir se vale retomar. Excluí-la foi erro, corrigido em 2026-08-22.
     it('fase falhada mostra ONDE parou', () => {
       const r = tabelaFluxo(
@@ -893,8 +893,8 @@ describe('/status P#N', () => {
       expect(r).toContain('estourou o teto');
     });
 
-    // A feita não mostra: ali o número seria o total repetido.
-    it('fase feita não repete o total', () => {
+    // A feita nêo mostra: ali o número seria o total repetido.
+    it('fase feita nêo repete o total', () => {
       const feita = tabelaFluxo(visaoCom([fase('render', '', 'feito')]), false, () => '47/47 shots');
       expect(feita).not.toContain('47/47 shots');
     });
@@ -904,7 +904,7 @@ describe('/status P#N', () => {
     // 6 alvos o detalhe caía num ramo mais antigo, que listava os alvos e
     // devolvia a linha ANTES de olhar o progresso. `/status MVD#98` mostrava
     // "clipe 🔄 (todos)" por quatro horas de render (dono, 2026-08-23: "no
-    // status não apresenta o número de shots").
+    // status nêo apresenta o número de shots").
     it('DETALHE de fluxo de um alvo também mostra o progresso', () => {
       const r = tabelaFluxo(
         visaoCom([fase('clipe', '', 'rodando')]), true, () => '23/47 shots',
@@ -927,17 +927,17 @@ describe('/status P#N', () => {
       expect(r).toContain('jovens');
     });
 
-    it('domínio que não declara progresso não muda nada', () => {
+    it('domínio que nêo declara progresso nêo muda nada', () => {
       const r = tabelaFluxo(visaoCom([fase('render', '', 'rodando')]), false, () => undefined);
       expect(r).toContain('▶️');
     });
 
-    // `pulado` significava duas coisas e o mesmo ⏭️ contava as duas: "não entrou
-    // neste fluxo" (fase opcional, `| de=`) e "não chegou a rodar porque a
+    // `pulado` significava duas coisas e o mesmo ⏭️ contava as duas: "nêo entrou
+    // neste fluxo" (fase opcional, `| de=`) e "nêo chegou a rodar porque a
     // anterior quebrou". Num fluxo FALHADO o segundo é o que importa, e ⏭️ lido
     // como "pulei de propósito" fazia o painel parecer mais saudável do que
     // estava (dono, 2026-08-22: "se falhou e parou, as fases posteriores...").
-    it('em fluxo falhado, fase posterior aparece BLOQUEADA, não pulada', () => {
+    it('em fluxo falhado, fase posterior aparece BLOQUEADA, nêo pulada', () => {
       const visao = visaoCom([fase('render', '', 'falhou', 'estourou o teto')]);
       const comFalha = {
         ...(visao as unknown as Record<string, unknown>),
@@ -952,8 +952,8 @@ describe('/status P#N', () => {
       expect(r).not.toContain('⏭️');
     });
 
-    // E num fluxo que NÃO falhou, `pulado` continua sendo ⏭️: ali ele é escolha
-    // (fase opcional que não entrou), não consequência.
+    // E num fluxo que NêO falhou, `pulado` continua sendo ⏭️: ali ele é escolha
+    // (fase opcional que nêo entrou), nêo consequência.
     it('em fluxo saudável, pulado continua sendo ⏭️', () => {
       const r = tabelaFluxo(visaoCom([fase('gerar', '', 'pulado')]), false);
       expect(r).toContain('⏭️');
@@ -972,15 +972,15 @@ describe('/status P#N', () => {
     // A legenda saiu daqui: com três fluxos, apareciam três legendas idênticas
     // separando justamente o que se quer comparar. Ela vive uma vez só, no fim
     // do painel inteiro.
-    it('a tabela de um fluxo NÃO carrega a legenda', () => {
+    it('a tabela de um fluxo NêO carrega a legenda', () => {
       const r = tabelaFluxo(visaoCom([fase('render', '', 'feito')]), false);
       expect(r).not.toContain('feito · ▶️ rodando');
     });
 
     // FLUXO DE UM ALVO SÓ: contagem é ruído. `capa-clipe 00/01 · 01 ❌` faz o
     // leitor decodificar dois números para descobrir o que um ícone já diz — e
-    // o que ele veio buscar, POR QUE falhou, não estava em lugar nenhum da
-    // tela. Reclamação do dono em 2026-08-22, olhando três fluxos falhados.
+    // o que ele veio buscar, POR QUE falhou, nêo estava em lugar nenhum da
+    // tela. Reclamaçêo do dono em 2026-08-22, olhando três fluxos falhados.
     it('com um alvo só, a linha é o estado — sem contagem', () => {
       const r = tabelaFluxo(visaoCom([fase('render', '', 'rodando')]), false);
       expect(r).toContain('▶️');
@@ -990,19 +990,19 @@ describe('/status P#N', () => {
     it('e na falha, a CAUSA vem junto', () => {
       const r = tabelaFluxo(visaoCom([
         fase('render', '', 'falhou',
-          'o render não terminou em 180 min — alvo /art/fluxos/B1/render.txt'),
+          'o render nêo terminou em 180 min — alvo /art/fluxos/B1/render.txt'),
       ]), false);
       expect(r).toContain('❌');
-      expect(r).toContain('o render não terminou em 180 min');
-      // O caminho interno que o bot nomeou serve ao log, não ao painel: ocupa
+      expect(r).toContain('o render nêo terminou em 180 min');
+      // O caminho interno que o bot nomeou serve ao log, nêo ao painel: ocupa
       // metade da linha e empurra a causa para fora do corte.
       expect(r).not.toContain('/art/fluxos');
     });
 
-    // O NÚMERO DO PASSO. Sem ele a pilha diz o que aconteceu, mas não ONDE o
-    // fluxo está: "capa-clipe ❌" não conta que isso é o passo 3 de 4, nem que
-    // sobrou um (dono, 2026-08-22: "não aparece os números dos passos").
-    it('cada fase mostra a posição dela no fluxo', () => {
+    // O NÚMERO DO PASSO. Sem ele a pilha diz o que aconteceu, mas nêo ONDE o
+    // fluxo está: "capa-clipe ❌" nêo conta que isso é o passo 3 de 4, nem que
+    // sobrou um (dono, 2026-08-22: "nêo aparece os números dos passos").
+    it('cada fase mostra a posiçêo dela no fluxo', () => {
       const r = tabelaFluxo(visaoCom([
         fase('texto', '', 'feito'), fase('render', '', 'rodando'), fase('entregar', '', 'pendente'),
       ]), false);
@@ -1012,16 +1012,16 @@ describe('/status P#N', () => {
     });
 
     // `pendente` sozinho era `·`, o mesmo caractere do separador da linha —
-    // não significava nada no painel.
-    it('fase que ainda vai rodar aparece como fila, não como ponto', () => {
+    // nêo significava nada no painel.
+    it('fase que ainda vai rodar aparece como fila, nêo como ponto', () => {
       const r = tabelaFluxo(visaoCom([fase('render', '', 'pendente')]), false);
       expect(r).toContain('⏳');
     });
 
     // O rabo que aponta para arquivo INTERNO do bot sai — nas duas formas que
-    // ele tem — e a sobra de corte também: um travessão pendurado no fim é o
+    // ele tem — e a sobra de corte também: um travessêo pendurado no fim é o
     // cadáver do trecho que acabou de sair, e lê-se como frase interrompida.
-    it('a causa não termina em travessão órfão', () => {
+    it('a causa nêo termina em travessêo órfêo', () => {
       const r = tabelaFluxo(visaoCom([
         fase('render', '', 'falhou',
           'o agente terminou sem declarar RESULT — saída do agente em ~/state/saidas/1-t2.log'),
@@ -1057,7 +1057,7 @@ describe('/status P#N', () => {
     });
 
     // O celular quebra por volta de 40 colunas. O assunto tem uma linha só para
-    // ele (cortado), e as linhas de estado não passam da largura — senão o
+    // ele (cortado), e as linhas de estado nêo passam da largura — senêo o
     // painel volta pela metade e deixa de ser varrível com o olho.
     it('cada linha cabe na largura do chat', () => {
       const fases = [
@@ -1066,16 +1066,16 @@ describe('/status P#N', () => {
       ];
       const v = visaoCom(fases) as { fluxo: { assunto: string } };
       v.fluxo.assunto = 'KIMI K3 mal saiu detonando todos e agora ja vem o K4. '
-        + 'A China está entregando IA de ponta em código aberto. MINHA POSIÇÃO: '
-        + 'aberto hoje não é garantia de aberto amanhã.';
+        + 'A China está entregando IA de ponta em código aberto. MINHA POSIÇêO: '
+        + 'aberto hoje nêo é garantia de aberto amanhê.';
       const linhas = tabelaFluxo(v as never, false).split('\n');
       for (const l of linhas) expect(l.length).toBeLessThanOrEqual(42);
     });
 
     // O cabeçalho da lista já corta o assunto em `…`; o detalhe despejava o
-    // parágrafo inteiro (posição, pergunta para os comentários) antes de
+    // parágrafo inteiro (posiçêo, pergunta para os comentários) antes de
     // qualquer estado.
-    it('o assunto do detalhe é cortado, não despejado inteiro', () => {
+    it('o assunto do detalhe é cortado, nêo despejado inteiro', () => {
       const gigante = 'A'.repeat(400);
       const v = visaoCom([fase('texto', '', 'feito')]) as { fluxo: { assunto: string } };
       v.fluxo.assunto = gigante;
@@ -1092,7 +1092,7 @@ describe('/status P#N', () => {
       expect(r).toContain('/status');
     });
 
-    it('não mostra fluxo aberto', async () => {
+    it('nêo mostra fluxo aberto', async () => {
       await manda('/brinquedo Assunto aberto');
       expect(await manda('/completos')).toContain('Nenhum fluxo completo ainda');
     });
@@ -1117,30 +1117,30 @@ describe('/refazer e /cancelar de fluxo', () => {
 /**
  * `/refazer A6 jovens` (sem o `#`) caía calado: `refazerFluxo` devolvia
  * `undefined`, o texto escorregava para o tratador de JOB, que espera número, e
- * morria como comando desconhecido. O `/aprovar` já avisava; estes dois não.
+ * morria como comando desconhecido. O `/aprovar` já avisava; estes dois nêo.
  */
 describe('referência de fluxo malformada', () => {
-  // O `#` deixou de ser obrigatório: `B1` é tão inequívoco quanto `B#1`, e
+  // O `#` deixou de ser obrigatório: `B1` é têo inequívoco quanto `B#1`, e
   // exigi-lo custou uma tentativa perdida no chat real (31/07). Agora só o que
-  // NÃO é referência nem número vira aviso.
+  // NêO é referência nem número vira aviso.
   it('sem o # é aceito como referência', async () => {
     await manda('/brinquedo Assunto | alvos=um');
     expect(await manda('/status B1')).toContain('B#1');
     expect(await manda('/status b1')).toContain('B#1');
   });
 
-  it('referência de fluxo que não existe diz isso, e não "não entendi"', async () => {
-    expect(await manda('/refazer B9 um')).toContain('não existe neste bot');
+  it('referência de fluxo que nêo existe diz isso, e nêo "nêo entendi"', async () => {
+    expect(await manda('/refazer B9 um')).toContain('nêo existe neste bot');
   });
 
-  it('texto que não é referência nem número avisa', async () => {
-    expect(await manda('/cancelar xyz')).toContain('não entendi');
+  it('texto que nêo é referência nem número avisa', async () => {
+    expect(await manda('/cancelar xyz')).toContain('nêo entendi');
   });
 
   // Número continua sendo JOB — o fallthrough é intencional aí.
   it('número segue para o tratador de job', async () => {
     const r = await manda('/status 13');
-    expect(r).not.toContain('não entendi');
+    expect(r).not.toContain('nêo entendi');
   });
 
   it('referência certa continua funcionando', async () => {
@@ -1152,8 +1152,8 @@ describe('referência de fluxo malformada', () => {
 /**
  * O caso real: depois de um `/refazer`, o fluxo já estava trabalhando, mas a
  * resposta era só a contagem e vinha silêncio por minutos. A pessoa insistiu no
- * `/aprovar`, ouviu "não está esperando aprovação" — verdade que não ajuda — e
- * acabou criando um fluxo NOVO por engano, gastando um avatar gravado à mão.
+ * `/aprovar`, ouviu "nêo está esperando aprovaçêo" — verdade que nêo ajuda — e
+ * acabou criando um fluxo NOVO por engano, gastando um avatar gravado à mêo.
  */
 describe('o bot diz o que está fazendo', () => {
   async function comFaseFalhada(): Promise<void> {
@@ -1170,15 +1170,15 @@ describe('o bot diz o que está fazendo', () => {
     expect(r).toMatch(/job \d+/);
   });
 
-  it('/refazer avisa que NÃO precisa aprovar', async () => {
+  it('/refazer avisa que NêO precisa aprovar', async () => {
     await comFaseFalhada();
-    expect(await manda('/refazer B#1')).toContain('Não precisa aprovar');
+    expect(await manda('/refazer B#1')).toContain('Nêo precisa aprovar');
   });
 
-  it('/aprovar num fluxo que está trabalhando diz o que ele faz, não só "não"', async () => {
+  it('/aprovar num fluxo que está trabalhando diz o que ele faz, nêo só "nêo"', async () => {
     await manda('/brinquedo Assunto | alvos=um');
     const r = await manda('/aprovar B#1');
-    expect(r).toContain('não está esperando aprovação');
+    expect(r).toContain('nêo está esperando aprovaçêo');
     expect(r).toContain('Está trabalhando');
     expect(r).toContain('texto');
   });
@@ -1198,11 +1198,11 @@ describe('o bot diz o que está fazendo', () => {
 });
 
 /**
- * Do chat real, 31/07 22:46: `/aprovado` → "comando não reconhecido";
+ * Do chat real, 31/07 22:46: `/aprovado` → "comando nêo reconhecido";
  * `/aprovar` sem referência → "diga qual: /aprovar P#16" com UM único fluxo
- * esperando no portão. O bot sabia a resposta e mandou a pessoa caçar o número.
+ * esperando no portêo. O bot sabia a resposta e mandou a pessoa caçar o número.
  */
-describe('liberar o portão sem atrito', () => {
+describe('liberar o portêo sem atrito', () => {
   async function noPortao(): Promise<void> {
     await manda('/brinquedo Assunto | alvos=um');
     const job = fila.listar()[0]!;
@@ -1211,11 +1211,11 @@ describe('liberar o portão sem atrito', () => {
   }
 
   it.each(['/aprovar', '/aprovado', '/pronto', '/ok'])('%s sozinho libera o único fluxo esperando', async (verbo) => {
-    // O flow.json de brinquedo não tem portão; forço o estado de espera.
+    // O flow.json de brinquedo nêo tem portêo; forço o estado de espera.
     await manda('/brinquedo Assunto | alvos=um');
     const visao = fluxos.status(1)!;
-    // Sem portão declarado, nada está aguardando: a resposta tem que dizer isso,
-    // não "diga qual".
+    // Sem portêo declarado, nada está aguardando: a resposta tem que dizer isso,
+    // nêo "diga qual".
     expect(await manda(verbo)).toContain('nenhum fluxo esperando');
     void visao; void noPortao;
   });
@@ -1231,16 +1231,16 @@ describe('liberar o portão sem atrito', () => {
   });
 
   it('referência inválida ensina o formato certo', async () => {
-    expect(await manda('/pronto xyz')).toContain('não entendi');
+    expect(await manda('/pronto xyz')).toContain('nêo entendi');
   });
 });
 
 
 /**
- * Legenda é decisão de quem publica: o default é NÃO, e quem quer liga na
- * criação. O CTA vira um clipe pronto do próprio domínio, editável sem tocar
- * no bot. Os dois ficam resolvidos na definição CONGELADA — o fluxo nasce com
- * a regra e não muda no meio do caminho.
+ * Legenda é decisêo de quem publica: o default é NêO, e quem quer liga na
+ * criaçêo. O CTA vira um clipe pronto do próprio domínio, editável sem tocar
+ * no bot. Os dois ficam resolvidos na definiçêo CONGELADA — o fluxo nasce com
+ * a regra e nêo muda no meio do caminho.
  */
 describe('legenda e CTA como opções do fluxo', () => {
   function entregaDoFluxo(id: number): string {
@@ -1258,16 +1258,16 @@ describe('legenda e CTA como opções do fluxo', () => {
     writeFileSync(join(repo, 'flow.json'), JSON.stringify(flow));
   });
 
-  // Default INVERTIDO em 2026-08-07: o pipeline passou a legendar. A versão
+  // Default INVERTIDO em 2026-08-07: o pipeline passou a legendar. A versêo
   // anterior deste teste exigia o oposto — ver a nota em `resolverOpcoes`.
   it('sem pedir, o reel JÁ sai com legenda', async () => {
     await manda('/brinquedo Assunto | alvos=um');
     const e = entregaDoFluxo(1);
     expect(e).toContain('UMA palavra por vez');
-    expect(e).not.toContain('NÃO gere legenda');
+    expect(e).not.toContain('NêO gere legenda');
   });
 
-  it('| legenda=sim liga (redundante, mas não é erro)', async () => {
+  it('| legenda=sim liga (redundante, mas nêo é erro)', async () => {
     await manda('/brinquedo Assunto | alvos=um | legenda=sim');
     expect(entregaDoFluxo(1)).toContain('UMA palavra por vez');
   });
@@ -1277,7 +1277,7 @@ describe('legenda e CTA como opções do fluxo', () => {
     expect(entregaDoFluxo(1)).toContain('UMA palavra por vez');
   });
 
-  it('a legenda encosta na base da faixa do avatar, não no terço inferior', async () => {
+  it('a legenda encosta na base da faixa do avatar, nêo no terço inferior', async () => {
     await manda('/brinquedo Assunto | alvos=um');
     const e = entregaDoFluxo(1);
     expect(e).toContain('BASE da faixa do avatar');
@@ -1285,27 +1285,27 @@ describe('legenda e CTA como opções do fluxo', () => {
 
   it('| legenda=nao desliga explicitamente', async () => {
     await manda('/brinquedo Assunto | alvos=um | legenda=nao');
-    expect(entregaDoFluxo(1)).toContain('NÃO gere legenda');
+    expect(entregaDoFluxo(1)).toContain('NêO gere legenda');
   });
 
-  // E a decisão fica GRAVADA na definição, não só na prosa da `entrega`: é o
-  // único caminho para uma fase de FUNÇÃO (`reel.montar`), que não lê prompt.
-  it('| legenda=nao fica gravado na definição congelada', async () => {
+  // E a decisêo fica GRAVADA na definiçêo, nêo só na prosa da `entrega`: é o
+  // único caminho para uma fase de FUNÇêO (`reel.montar`), que nêo lê prompt.
+  it('| legenda=nao fica gravado na definiçêo congelada', async () => {
     await manda('/brinquedo Assunto | alvos=um | legenda=nao');
     const def = JSON.parse(fluxos.status(1)!.fluxo.definicao_json) as { legenda?: boolean };
     expect(def.legenda).toBe(false);
   });
 
-  // Com legenda (o default) o campo NEM APARECE: a definição de um fluxo normal
-  // continua idêntica à de antes de a opção existir, como no `pausa_apos`.
-  it('com legenda, a definição não ganha campo nenhum', async () => {
+  // Com legenda (o default) o campo NEM APARECE: a definiçêo de um fluxo normal
+  // continua idêntica à de antes de a opçêo existir, como no `pausa_apos`.
+  it('com legenda, a definiçêo nêo ganha campo nenhum', async () => {
     await manda('/brinquedo Assunto | alvos=um');
     const def = JSON.parse(fluxos.status(1)!.fluxo.definicao_json) as { legenda?: boolean };
     expect(def.legenda).toBeUndefined();
   });
 
   // Sem clipe no domínio, o CTA volta a ser desenhado — nunca aponta para um
-  // arquivo que não existe.
+  // arquivo que nêo existe.
   it('sem clipe no repo, o CTA é desenhado pelo agente', async () => {
     await manda('/brinquedo Assunto | alvos=um');
     expect(entregaDoFluxo(1)).toContain('desenhe o CTA');
@@ -1327,7 +1327,7 @@ describe('legenda e CTA como opções do fluxo', () => {
 describe('capa — trocar a imagem de um segmento pela enviada no chat', () => {
   const MD = [
     '## IMAGENS',
-    'IMAGEM 1 — "primeira frase" [ATENÇÃO/capa]',
+    'IMAGEM 1 — "primeira frase" [ATENÇêO/capa]',
     'um prompt qualquer',
     '',
     'IMAGEM 2 — "segunda frase"',
@@ -1372,25 +1372,25 @@ describe('capa — trocar a imagem de um segmento pela enviada no chat', () => {
       .toContain('diga o público');
   });
 
-  it('público sem arquivo no disco vira erro nomeado, não silêncio', async () => {
+  it('público sem arquivo no disco vira erro nomeado, nêo silêncio', async () => {
     await manda('/brinquedo Assunto | alvos=um');
     const d = comDisco({});
     const saida = definirCapaFluxo('B#1', 'um', { n: 1, arquivo: '/x.png' },
       { fluxos, registrados, chatId: 9, ler: d.ler, gravar: d.gravar });
-    expect(saida).toContain('não achei');
+    expect(saida).toContain('nêo achei');
     expect(saida).toContain('nada mudou');
   });
 
-  it('fluxo inexistente é dito, não ignorado', async () => {
+  it('fluxo inexistente é dito, nêo ignorado', async () => {
     expect(definirCapaFluxo('B#99', 'um', { n: 1, arquivo: '/x.png' }, { fluxos, registrados, chatId: 9 }))
-      .toContain('não existe neste bot');
+      .toContain('nêo existe neste bot');
   });
 });
 
 /**
  * O parser do verbo `capa:` — o elo que faltava para a foto mandada no chat
  * chegar ao `.md`. O anexo já era baixado e o núcleo já escrevia; sem isto,
- * mandar a imagem no Telegram não fazia nada (pendência "not-wired" de
+ * mandar a imagem no Telegram nêo fazia nada (pendência "not-wired" de
  * 2026-08-04, fechada em 2026-08-05).
  */
 describe('parseCapa', () => {
@@ -1407,7 +1407,7 @@ describe('parseCapa', () => {
 
   it('`cover` é explícito; sem ele o modo fica indefinido (contain)', () => {
     expect(parseCapa('capa: A#25 jovens cover | arquivo=/a.png').modo).toBe('cover');
-    // Imagem enviada pelo dono não é cortada sem ele pedir: ela já vem composta.
+    // Imagem enviada pelo dono nêo é cortada sem ele pedir: ela já vem composta.
     expect(parseCapa('capa: A#25 jovens | arquivo=/a.png').modo).toBeUndefined();
   });
 
@@ -1474,7 +1474,7 @@ describe('falhas: agrupadas no detalhe, contadas no painel', () => {
     expect(r).not.toContain('heygen.estudio:');
   });
 
-  it('detalhe: separa por fase, porque a causa e o conserto são por fase', () => {
+  it('detalhe: separa por fase, porque a causa e o conserto sêo por fase', () => {
     const r = tabelaFluxo(c61(), true);
     expect(r).toMatch(/estudio.*\(8\)/s);
     expect(r).toMatch(/baixar.*\(4\)/s);
@@ -1487,7 +1487,7 @@ describe('falhas: agrupadas no detalhe, contadas no painel', () => {
     expect(r).toMatch(/estudio.*08 ❌/);
   });
 
-  it('painel de UM alvo que falhou também não vira lista', () => {
+  it('painel de UM alvo que falhou também nêo vira lista', () => {
     const r = tabelaFluxo(visaoCom([fase('reel', 'jovens-aut', 'falhou', 'estourou')]), false);
     expect(r).not.toContain('Falhas');
   });
@@ -1499,7 +1499,7 @@ describe('falhas: agrupadas no detalhe, contadas no painel', () => {
 
 // `| prompt=<variante>`: a MESMA fase escrita com outra estratégia. Quais
 // existem é o DOMÍNIO que declara (`variantes` na fase), como já acontece com
-// `opcional` — o bot não adivinha nome de arquivo por convenção.
+// `opcional` — o bot nêo adivinha nome de arquivo por convençêo.
 describe('| prompt=<variante>', () => {
   /** O repo de brinquedo com duas variantes declaradas na fase de texto. */
   function comVariantes(): void {
@@ -1525,9 +1525,9 @@ describe('| prompt=<variante>', () => {
   beforeEach(() => { comVariantes(); });
 
   // O defeito que a flag existiria para ter em silêncio: trocar o caminho DEPOIS
-  // do congelamento deixaria o `prompt_texto` sendo o do prompt padrão, e o
+  // do congelamento deixaria o `prompt_texto` sendo o do prompt padrêo, e o
   // fluxo rodaria o texto errado sem ninguém perceber.
-  it('congela o TEXTO da variante, não o do prompt padrão', async () => {
+  it('congela o TEXTO da variante, nêo o do prompt padrêo', async () => {
     await manda('/brinquedo Assunto | prompt=viral');
     const texto = defDe(1).fases.find((f) => f.id === 'texto');
     expect(texto?.prompt).toBe('prompts/viral.md');
@@ -1551,7 +1551,7 @@ describe('| prompt=<variante>', () => {
       .not.toBe(fluxos.status(2)!.fluxo.definicao_hash);
   });
 
-  it('a resposta da criação diz qual variante nasceu', async () => {
+  it('a resposta da criaçêo diz qual variante nasceu', async () => {
     expect(await manda('/brinquedo Assunto | prompt=viral')).toContain('viral');
   });
 
@@ -1564,7 +1564,7 @@ describe('| prompt=<variante>', () => {
     const r = await manda('/brinquedo Assunto | prompt=nao-existe');
     expect(r).toContain('promocao');
     expect(r).toContain('viral');
-    expect(r).not.toContain('não consegui ler a definição');
+    expect(r).not.toContain('nêo consegui ler a definiçêo');
     expect(fila.listar()).toHaveLength(0);
     expect(fluxos.status(1)).toBeUndefined();
   });
@@ -1576,7 +1576,7 @@ describe('| prompt=<variante>', () => {
       fases: [{ id: 'texto', escopo: 'fluxo', fila: 'texto', kind: 'agent', tarefa: 'fluxo-agente', prompt: 'prompts/a.md' }],
     }));
     const r = await manda('/brinquedo Assunto | prompt=viral');
-    expect(r).toMatch(/não declara variantes/);
+    expect(r).toMatch(/nêo declara variantes/);
     expect(fluxos.status(1)).toBeUndefined();
   });
 
@@ -1587,12 +1587,12 @@ describe('| prompt=<variante>', () => {
   });
 
   // O "|" é o separador de CAMPOS: `prompt=promocao|viral` no help viraria um
-  // campo "viral" inexistente na mão de quem copia a linha inteira.
-  it('o help NÃO separa as variantes com "|"', async () => {
+  // campo "viral" inexistente na mêo de quem copia a linha inteira.
+  it('o help NêO separa as variantes com "|"', async () => {
     expect(await manda('/brinquedo help')).not.toContain('promocao|viral');
   });
 
-  it('o help NÃO inventa a linha num domínio sem variantes', async () => {
+  it('o help NêO inventa a linha num domínio sem variantes', async () => {
     writeFileSync(join(repo, 'flow.json'), JSON.stringify({
       nome: 'brinquedo', prefixo: 'B', versao_def: 3,
       alvos: { um: { canal: 'lives1' } },
@@ -1602,9 +1602,9 @@ describe('| prompt=<variante>', () => {
   });
 });
 
-// O validador recusa `variantes` malformado na CRIAÇÃO, com o usuário na frente
-// — e não no primeiro job, quando o fluxo já nasceu.
-describe('validação de `variantes` no flow.json', () => {
+// O validador recusa `variantes` malformado na CRIAÇêO, com o usuário na frente
+// — e nêo no primeiro job, quando o fluxo já nasceu.
+describe('validaçêo de `variantes` no flow.json', () => {
   const comFases = (fases: unknown[]) => writeFileSync(join(repo, 'flow.json'), JSON.stringify({
     nome: 'brinquedo', prefixo: 'B', versao_def: 3,
     alvos: { um: { canal: 'lives1' } }, fases,
@@ -1620,7 +1620,7 @@ describe('validação de `variantes` no flow.json', () => {
     expect(fluxos.status(1)).toBeUndefined();
   });
 
-  // Aceitar em silêncio um campo que não tem o que trocar é pior que recusar:
+  // Aceitar em silêncio um campo que nêo tem o que trocar é pior que recusar:
   // o dono acharia que declarou uma variante e ela nunca entraria.
   it('`variantes` numa fase sem prompt próprio é recusado', async () => {
     comFases([
@@ -1633,13 +1633,13 @@ describe('validação de `variantes` no flow.json', () => {
   it('nome de variante com acento ou espaço é recusado', async () => {
     comFases([{
       id: 'texto', escopo: 'fluxo', fila: 'texto', kind: 'agent', tarefa: 'fluxo-agente',
-      prompt: 'prompts/a.md', variantes: { 'promoção': 'prompts/a.md' },
+      prompt: 'prompts/a.md', variantes: { 'promoçêo': 'prompts/a.md' },
     }]);
     expect(await manda('/brinquedo Assunto')).toMatch(/nome inválido/);
   });
 });
 
-// O clipe de encerramento por variante. O clipe padrão é um CTA ("saiba mais
+// O clipe de encerramento por variante. O clipe padrêo é um CTA ("saiba mais
 // em inema.club") e a variante viral se organiza em torno de UM pedido de
 // engajamento — um segundo pedido 3s depois compete com ele.
 describe('cta por variante', () => {
@@ -1662,17 +1662,17 @@ describe('cta por variante', () => {
 
   beforeEach(() => { comCta(); });
 
-  it('a definição congelada grava QUAL variante nasceu', async () => {
+  it('a definiçêo congelada grava QUAL variante nasceu', async () => {
     await manda('/brinquedo Assunto | prompt=viral');
     expect(defDe(1).variante).toBe('viral');
   });
 
-  it('sem variante, nada de `variante` na definição', async () => {
+  it('sem variante, nada de `variante` na definiçêo', async () => {
     await manda('/brinquedo Assunto');
     expect(defDe(1).variante).toBeUndefined();
   });
 
-  it('viral escolhe o clipe da marca; sem flag, o padrão', async () => {
+  it('viral escolhe o clipe da marca; sem flag, o padrêo', async () => {
     await manda('/brinquedo Assunto | prompt=viral');
     await manda('/brinquedo Assunto');
     expect(ctaDaDefinicao(defDe(1))).toBe('cta/marca-9x16.mp4');
@@ -1680,8 +1680,8 @@ describe('cta por variante', () => {
   });
 
   // Chave errada em `cta` seria "usou o clipe errado" descoberto no vídeo
-  // pronto — cara e silenciosa. Recusar na criação é o barato.
-  it('chave de cta que não é variante declarada é recusada', async () => {
+  // pronto — cara e silenciosa. Recusar na criaçêo é o barato.
+  it('chave de cta que nêo é variante declarada é recusada', async () => {
     writeFileSync(join(repo, 'flow.json'), JSON.stringify({
       nome: 'brinquedo', prefixo: 'B', versao_def: 3,
       alvos: { um: { canal: 'lives1' } },
@@ -1694,7 +1694,7 @@ describe('cta por variante', () => {
     expect(await manda('/brinquedo Assunto')).toMatch(/virall/);
   });
 
-  it('arquivo de cta ausente é recusado na criação', async () => {
+  it('arquivo de cta ausente é recusado na criaçêo', async () => {
     writeFileSync(join(repo, 'flow.json'), JSON.stringify({
       nome: 'brinquedo', prefixo: 'B', versao_def: 3,
       alvos: { um: { canal: 'lives1' } },
@@ -1704,7 +1704,7 @@ describe('cta por variante', () => {
     expect(await manda('/brinquedo Assunto')).toMatch(/cta.padrao/);
   });
 
-  // Domínio que não declara `cta` continua exatamente como antes: nada é
+  // Domínio que nêo declara `cta` continua exatamente como antes: nada é
   // passado ao motor e vale o default do `montar-reel.py`.
   it('sem `cta` no flow.json, nenhum clipe é escolhido pelo bot', async () => {
     writeFileSync(join(repo, 'flow.json'), JSON.stringify({
@@ -1717,12 +1717,12 @@ describe('cta por variante', () => {
   });
 });
 
-// A ajuda do domínio em DUAS CAMADAS: cartão por padrão, seção sob demanda.
+// A ajuda do domínio em DUAS CAMADAS: cartêo por padrêo, seçêo sob demanda.
 // O HELP.md do promoavatar3 tem ~180 linhas — numa mensagem só, o que a pessoa
 // veio buscar (como se chama o comando) fica no meio de uma parede.
 describe('ajuda de fluxo em duas camadas', () => {
   const comSecoes = () => writeFileSync(join(repo, 'HELP.md'), [
-    'meufluxo — o cartão',
+    'meufluxo — o cartêo',
     '',
     '  /meufluxo <assunto>',
     '',
@@ -1735,15 +1735,15 @@ describe('ajuda de fluxo em duas camadas', () => {
     'corpo da legenda',
   ].join('\n'));
 
-  it('sem seção, responde o cartão e o menu — não o arquivo inteiro', async () => {
+  it('sem seçêo, responde o cartêo e o menu — nêo o arquivo inteiro', async () => {
     comSecoes();
     const r = await manda('/brinquedo help');
-    expect(r).toContain('o cartão');
+    expect(r).toContain('o cartêo');
     expect(r).not.toContain('corpo das variantes');
     expect(r).toContain('variantes · legenda');
   });
 
-  it('com seção, responde só ela e o caminho de volta', async () => {
+  it('com seçêo, responde só ela e o caminho de volta', async () => {
     comSecoes();
     const r = await manda('/brinquedo help variantes');
     expect(r).toContain('corpo das variantes');
@@ -1751,8 +1751,8 @@ describe('ajuda de fluxo em duas camadas', () => {
     expect(r).toContain('/brinquedo help');
   });
 
-  // O `##` é marcação de arquivo; o bot manda texto puro.
-  it('o título da seção sai sem os cerquilhas', async () => {
+  // O `##` é marcaçêo de arquivo; o bot manda texto puro.
+  it('o título da seçêo sai sem os cerquilhas', async () => {
     comSecoes();
     const r = await manda('/brinquedo help legenda');
     expect(r).toContain('LEGENDA — ligada por default');
@@ -1760,38 +1760,38 @@ describe('ajuda de fluxo em duas camadas', () => {
   });
 
   it('casa sem acento e por prefixo', async () => {
-    writeFileSync(join(repo, 'HELP.md'), 'cartão\n\n## PORTÃO — conferir antes\n\ncorpo do portão');
-    expect(await manda('/brinquedo help portao')).toContain('corpo do portão');
+    writeFileSync(join(repo, 'HELP.md'), 'cartêo\n\n## PORTêO — conferir antes\n\ncorpo do portêo');
+    expect(await manda('/brinquedo help portao')).toContain('corpo do portêo');
   });
 
-  it('seção inexistente diz quais existem, em vez de calar', async () => {
+  it('seçêo inexistente diz quais existem, em vez de calar', async () => {
     comSecoes();
     const r = await manda('/brinquedo help inventada');
-    expect(r).toContain('não achei');
+    expect(r).toContain('nêo achei');
     expect(r).toContain('variantes');
   });
 
-  // O promoavatar não tem seções, e não faz sentido obrigá-lo a se reorganizar
+  // O promoavatar nêo tem seções, e nêo faz sentido obrigá-lo a se reorganizar
   // para continuar respondendo.
-  it('HELP.md sem seção nenhuma volta inteiro, como antes', async () => {
+  it('HELP.md sem seçêo nenhuma volta inteiro, como antes', async () => {
     writeFileSync(join(repo, 'HELP.md'), 'ajuda antiga, sem cabeçalho nenhum');
     const r = await manda('/brinquedo help');
     expect(r).toBe('ajuda antiga, sem cabeçalho nenhum');
   });
 
-  it('/ajuda <fluxo> <seção> responde igual à outra forma', async () => {
+  it('/ajuda <fluxo> <seçêo> responde igual à outra forma', async () => {
     comSecoes();
     expect(await manda('/ajuda brinquedo variantes')).toContain('corpo das variantes');
   });
 });
 
 // O roteador tem DOIS `capa:` para separar: o do promoavatar (roteiro por
-// público, `capa: A#25 jovens 2`) e a resposta a um portão que declare a
-// palavra. Quem separa não é a sintaxe — é o `flow.json` do domínio.
+// público, `capa: A#25 jovens 2`) e a resposta a um portêo que declare a
+// palavra. Quem separa nêo é a sintaxe — é o `flow.json` do domínio.
 // Job de skill que FALHA só existia no instante da mensagem: o painel listava
-// `running` e `queued`, então dez minutos depois a análise que morreu não estava
+// `running` e `queued`, entêo dez minutos depois a análise que morreu nêo estava
 // em lugar nenhum — nem em `/status`, nem em `/completos` (que é de fluxo).
-// Pergunta do dono em 2026-08-25: "e os que falharam, por que não aparecem?".
+// Pergunta do dono em 2026-08-25: "e os que falharam, por que nêo aparecem?".
 describe('painel: skills que falharam', () => {
   const deps = (soltos: { id: number; tarefa: string; status: string }[]) => ({
     fluxos: { listarFluxos: () => [], status: () => undefined } as never,
@@ -1806,7 +1806,7 @@ describe('painel: skills que falharam', () => {
     expect(r).toContain('/refazer');
   });
 
-  it('a falha não engole o que está vivo', () => {
+  it('a falha nêo engole o que está vivo', () => {
     const r = painelFluxos(deps([
       { id: 1, tarefa: 'analisevideo', status: 'running' },
       { id: 2, tarefa: 'reel', status: 'failed' },
@@ -1815,7 +1815,7 @@ describe('painel: skills que falharam', () => {
     expect(r).toContain('reel #2');
   });
 
-  it('sem falha, o painel não ganha linha nenhuma', () => {
+  it('sem falha, o painel nêo ganha linha nenhuma', () => {
     const r = painelFluxos(deps([{ id: 1, tarefa: 'analisevideo', status: 'running' }]));
     expect(r).not.toContain('falharam');
   });
@@ -1832,15 +1832,15 @@ describe('parseResposta', () => {
       .toBe('mais lenta, sem bateria');
   });
 
-  it('sem palavra (o `capa: A#25 jovens` do promoavatar) não vira resposta', () => {
+  it('sem palavra (o `capa: A#25 jovens` do promoavatar) nêo vira resposta', () => {
     // `jovens` casa como palavra, mas o desempate real é `aceitaResposta`:
-    // aquele fluxo não declara `jovens` em `portao.respostas`.
+    // aquele fluxo nêo declara `jovens` em `portao.respostas`.
     const p = parseResposta('capa: A#25 jovens');
     expect(p.fase).toBe('capa');
     expect(p.ref).toBe('A#25');
   });
 
-  it('texto que não é comando não vira nada', () => {
+  it('texto que nêo é comando nêo vira nada', () => {
     expect(parseResposta('oi').fase).toBe('');
   });
 });

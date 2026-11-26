@@ -25,7 +25,7 @@ function ctx(over: Partial<ContextoEntrada> = {}): ContextoEntrada {
 
 // `cli.rodar` — a linha de comando é montada AQUI, onde o bot conhece repo,
 // ref, alvo e a entrada do usuário. O agente que fazia isso inventou um binário
-// que não existe (MVD#87, 2026-08-21).
+// que nêo existe (MVD#87, 2026-08-21).
 describe('montarInput: cli.rodar', () => {
   function ctxCli(comando: string, assunto = 'balada pop sobre recomeço') {
     return ctx({
@@ -42,8 +42,8 @@ describe('montarInput: cli.rodar', () => {
   });
 
   // O assunto vem do Telegram. Sem aspar, um apóstrofo já quebra a linha — e
-  // pior que quebrar é NÃO quebrar e virar comando.
-  it('texto com aspas e ponto-e-vírgula não vira comando', () => {
+  // pior que quebrar é NêO quebrar e virar comando.
+  it('texto com aspas e ponto-e-vírgula nêo vira comando', () => {
     const e = JSON.parse(montarInput(
       ctxCli('bash {{repo}}/x.sh {{input}}', "o'brien; rm -rf /tmp/nao"),
     ));
@@ -52,7 +52,7 @@ describe('montarInput: cli.rodar', () => {
 
   // Determinístico por fluxo × fase × alvo: uma retentativa nasce com outro id
   // de job e tem que reescrever o MESMO recibo.
-  it('o recibo é nomeado pelo bot, não pelo domínio', () => {
+  it('o recibo é nomeado pelo bot, nêo pelo domínio', () => {
     const e = JSON.parse(montarInput(ctxCli('bash {{repo}}/x.sh {{input}}')));
     expect(e.saida).toBe('/art/fluxos/MVD89/plano-unico.txt');
   });
@@ -63,7 +63,7 @@ describe('montarInput: cli.rodar', () => {
   });
 
   // Recibo é saída de programa: valor com quebra de linha ou caractere de
-  // controle não é caminho, é acidente chegando a uma linha de comando. As
+  // controle nêo é caminho, é acidente chegando a uma linha de comando. As
   // aspas impedem virar comando; o saneamento impede quebrar a linha.
   it('valor de recibo com quebra de linha é saneado', () => {
     const { montarInput: mi } = { montarInput };
@@ -86,21 +86,21 @@ describe('montarInput: cli.rodar', () => {
 
   // Marcador sem valor vira string vazia ASPADA, nunca o marcador cru — que o
   // shell interpretaria.
-  it('marcador desconhecido não sobra na linha', () => {
+  it('marcador desconhecido nêo sobra na linha', () => {
     const e = JSON.parse(montarInput(ctxCli('x {{inexistente}}')));
     expect(e.comando).toBe("x ''");
   });
 });
 
-describe('montarInput: fase de reel como função', () => {
+describe('montarInput: fase de reel como funçêo', () => {
   it('deriva TODOS os campos do fluxo e do alvo — nada de parsear nome de arquivo', () => {
     const e = JSON.parse(montarInput(ctx()));
     expect(e.alvo).toBe('jovens');
     expect(e.textos).toBe('/repo/textos/A32/jovens.md');
     expect(e.script).toBe('/repo/scripts/montar-reel.py');
-    // Determinística por fluxo × alvo × versão: uma retentativa nasce com outro
-    // id de job e precisa reencontrar o MESMO arquivo, senão "procure antes de
-    // criar" não vale nada.
+    // Determinística por fluxo × alvo × versêo: uma retentativa nasce com outro
+    // id de job e precisa reencontrar o MESMO arquivo, senêo "procure antes de
+    // criar" nêo vale nada.
     expect(e.saida).toBe('/art/reel/A32-jovens-v1.mp4');
     expect(e.ws).toBe('/home/u/projetos/output/reels/A32-jovens-v1');
     expect(e.espera).toEqual({ intervalo: 60, timeout: 7200 });
@@ -119,16 +119,16 @@ describe('montarInput: fase de reel como função', () => {
     });
   });
 
-  // O elo do meio do `| legenda=nao`: a decisão está na definição CONGELADA
+  // O elo do meio do `| legenda=nao`: a decisêo está na definiçêo CONGELADA
   // (`legenda: false`, gravada por `resolverOpcoes`) e é daqui que ela alcança o
-  // `montar-reel.py`. Fase de função não lê prompt — sem este repasse a opção
+  // `montar-reel.py`. Fase de funçêo nêo lê prompt — sem este repasse a opçêo
   // morre entre o chat e o render, que foi o estado até 2026-08-21.
   it('leva `semLegenda` quando o fluxo foi congelado sem legenda', () => {
     const semLegenda = { ...def, legenda: false } as unknown as FlowDef;
     expect(JSON.parse(montarInput(ctx({ def: semLegenda }))).semLegenda).toBe(true);
   });
 
-  it('não leva nada quando ninguém desligou — o default é do montar-reel.py', () => {
+  it('nêo leva nada quando ninguém desligou — o default é do montar-reel.py', () => {
     expect(JSON.parse(montarInput(ctx())).semLegenda).toBeUndefined();
     const comLegenda = { ...def, legenda: true } as unknown as FlowDef;
     expect(JSON.parse(montarInput(ctx({ def: comLegenda }))).semLegenda).toBeUndefined();

@@ -5,7 +5,7 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Arquitetura — inemaccbot, promoavatar e promoavatar3</title>
-<meta content="Diagramas de fluxo do inemaccbot e dos dois domínios (promoavatar, promoavatar3): as cinco camadas, os arquivos de configuração e onde alterar cada coisa." name="description"/>
+<meta content="Diagramas de fluxo do inemaccbot e dos dois domínios (promoavatar, promoavatar3): as cinco camadas, os arquivos de configuraçêo e onde alterar cada coisa." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
@@ -97,8 +97,8 @@
 <a class="pro" href="https://inema.pro" rel="noopener" target="_blank">PRO</a>
 </span>
 <div class="links">
-<a class="sec" href="#visao">Visão geral</a>
-<a class="sec" href="#config">Configuração</a>
+<a class="sec" href="#visao">Visêo geral</a>
+<a class="sec" href="#config">Configuraçêo</a>
 <a class="sec" href="#anatomia">Anatomia do fluxo</a>
 <a class="sec" href="#promoavatar">promoavatar</a>
 <a class="sec" href="#promoavatar3">promoavatar3</a>
@@ -113,18 +113,18 @@
 <div class="wrap">
 <span class="chip">Mapa do sistema · três repos</span>
 <h1>Como o sistema funciona — e <span class="amb">onde se mexe</span> em cada coisa.</h1>
-<p class="lead">Um bot (<code>inemaccbot</code>) que não sabe nada sobre vídeo, e dois domínios (<code>promoavatar</code>, <code>promoavatar3</code>) que não sabem nada sobre filas. Esta página tem o diagrama de cada um, o mapa dos arquivos de configuração e a tabela de "quero mudar X, mexo onde".</p>
+<p class="lead">Um bot (<code>inemaccbot</code>) que nêo sabe nada sobre vídeo, e dois domínios (<code>promoavatar</code>, <code>promoavatar3</code>) que nêo sabem nada sobre filas. Esta página tem o diagrama de cada um, o mapa dos arquivos de configuraçêo e a tabela de "quero mudar X, mexo onde".</p>
 <div class="cta">
 <a class="btn" href="#visao">Ver os diagramas</a>
 <a class="btn ghost" href="index.html">Guia de uso</a>
 </div>
 </div>
 </header>
-<!-- ============================ VISÃO GERAL ============================ -->
+<!-- ============================ VISêO GERAL ============================ -->
 <section id="visao"><div class="wrap">
-<span class="chip">1 · Visão geral</span>
+<span class="chip">1 · Visêo geral</span>
 <h2>Cinco camadas, uma regra</h2>
-<p class="sub">A regra que sustenta o desenho está escrita no topo do <code>src/fluxos/runtime.ts</code>: <strong>quem orquestra não trabalha, quem trabalha não decide.</strong> O worker executa um job e o marca <code>done</code>/<code>failed</code>; quem lê isso e escolhe a próxima fase é o runtime — e faz isso dentro da mesma transação do ack, para que "fase feita" e "próxima fase enfileirada" nunca existam separadas.</p>
+<p class="sub">A regra que sustenta o desenho está escrita no topo do <code>src/fluxos/runtime.ts</code>: <strong>quem orquestra nêo trabalha, quem trabalha nêo decide.</strong> O worker executa um job e o marca <code>done</code>/<code>failed</code>; quem lê isso e escolhe a próxima fase é o runtime — e faz isso dentro da mesma transaçêo do ack, para que "fase feita" e "próxima fase enfileirada" nunca existam separadas.</p>
 <figure class="dg">
 <svg aria-label="Diagrama das cinco camadas do inemaccbot" role="img" viewbox="0 0 1080 592">
 <defs>
@@ -151,7 +151,7 @@
 <text class="lb" x="12" y="56">CHAT</text>
 <text class="lb" x="12" y="156">GATEWAY</text>
 <text class="lb" x="12" y="280">FILA</text>
-<text class="lb" x="12" y="412">EXECUÇÃO</text>
+<text class="lb" x="12" y="412">EXECUÇêO</text>
 <text class="lb" x="12" y="527">ENTREGA</text>
 <!-- chat -->
 <rect class="bxa" height="40" rx="8" width="210" x="110" y="32"></rect>
@@ -192,7 +192,7 @@
 <rect class="bx" height="32" rx="8" width="140" x="726" y="288"></rect>
 <text class="t" x="738" y="308">cpu · 1</text>
 <text class="s" x="880" y="308">fila/filas.ts · CONCORRENCIAS</text>
-<!-- execução -->
+<!-- execuçêo -->
 <rect class="bx" height="44" rx="8" width="150" x="110" y="356"></rect>
 <text class="t" x="122" y="374">worker.ts</text>
 <text class="s" x="122" y="390">um por fila</text>
@@ -211,7 +211,7 @@
 <text class="s" x="912" y="412">lê o ack do job e</text>
 <text class="s" x="912" y="426">enfileira a próxima</text>
 <text class="s" x="912" y="440">fase na MESMA</text>
-<text class="s" x="912" y="454">transação</text>
+<text class="s" x="912" y="454">transaçêo</text>
 <!-- entrega -->
 <rect class="bx" height="44" rx="8" width="200" x="110" y="494"></rect>
 <text class="t" x="122" y="512">state/artefatos/</text>
@@ -236,30 +236,30 @@
 <path class="ar" d="M522,516 L536,516"></path>
 <path class="ar" d="M822,516 L836,516"></path>
 </svg>
-<figcaption>O caminho completo de uma mensagem. As duas caixas em âmbar são as fronteiras que mais importam: o gateway nunca trabalha, e o runtime é o único que decide qual é a próxima fase.</figcaption>
+<figcaption>O caminho completo de uma mensagem. As duas caixas em âmbar sêo as fronteiras que mais importam: o gateway nunca trabalha, e o runtime é o único que decide qual é a próxima fase.</figcaption>
 </figure>
 <div class="grid g3">
 <div class="card">
 <h3>🚪 Gateway</h3>
-<p>Mede-se em segundos. Classifica a mensagem, valida contra o registry e enfileira. Se o agente do <code>interpret</code> alucinar um comando que não existe, a resposta é recusar — catálogo fechado.</p>
+<p>Mede-se em segundos. Classifica a mensagem, valida contra o registry e enfileira. Se o agente do <code>interpret</code> alucinar um comando que nêo existe, a resposta é recusar — catálogo fechado.</p>
 </div>
 <div class="card">
 <h3>🗄️ Fila</h3>
-<p>SQLite em WAL. Cinco classes de recurso com concorrência própria, para que um render não roube a vez de um download. Lease com heartbeat: se o processo cair, o job volta para a fila em vez de sumir.</p>
+<p>SQLite em WAL. Cinco classes de recurso com concorrência própria, para que um render nêo roube a vez de um download. Lease com heartbeat: se o processo cair, o job volta para a fila em vez de sumir.</p>
 </div>
 <div class="card">
-<h3>⚙️ Execução</h3>
-<p>Duas naturezas de job. <code>kind: agent</code> chama um modelo com um prompt; <code>kind: function</code> é código TypeScript determinístico. Hoje só a fase de texto usa modelo — avatar e reel são função.</p>
+<h3>⚙️ Execuçêo</h3>
+<p>Duas naturezas de job. <code>kind: agent</code> chama um modelo com um prompt; <code>kind: function</code> é código TypeScript determinístico. Hoje só a fase de texto usa modelo — avatar e reel sêo funçêo.</p>
 </div>
 </div>
 </div></section>
-<!-- ============================ CONFIGURAÇÃO ============================ -->
+<!-- ============================ CONFIGURAÇêO ============================ -->
 <section id="config"><div class="wrap">
-<span class="chip">2 · Configuração</span>
-<h2>O bot não sabe nada sobre vídeo</h2>
+<span class="chip">2 · Configuraçêo</span>
+<h2>O bot nêo sabe nada sobre vídeo</h2>
 <p class="sub">Essa é a fronteira que faz o sistema crescer sem inchar. O bot conhece filas, portões, retentativa e entrega. O domínio conhece públicos, prompts, templates e o motor de render. Os dois se encontram em exatamente dois arquivos.</p>
 <figure class="dg">
-<svg aria-label="Mapa dos arquivos de configuração entre o bot e o domínio" role="img" viewbox="0 0 1080 470">
+<svg aria-label="Mapa dos arquivos de configuraçêo entre o bot e o domínio" role="img" viewbox="0 0 1080 470">
 <defs>
 <marker id="a2" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
 <path d="M0,0 L10,5 L0,10 z" fill="var(--amb)"></path>
@@ -279,9 +279,9 @@
 <rect class="p" height="430" rx="12" width="500" x="20" y="20"></rect>
 <rect class="p" height="430" rx="12" width="500" x="560" y="20"></rect>
 <text class="h" x="40" y="48">REPO DO BOT · ~/projetos/inemaccbot</text>
-<text class="d" x="40" y="66">público · TypeScript · não conhece nenhum domínio</text>
+<text class="d" x="40" y="66">público · TypeScript · nêo conhece nenhum domínio</text>
 <text class="ha" x="580" y="48">REPO DE DOMÍNIO · ~/projetos/promoavatar3</text>
-<text class="d" x="580" y="66">irmão, não submódulo · JSON + prompts + Python</text>
+<text class="d" x="580" y="66">irmêo, nêo submódulo · JSON + prompts + Python</text>
 <!-- bot files -->
 <rect class="fa" height="52" rx="8" width="460" x="40" y="84"></rect>
 <text class="n" x="54" y="104">config/fluxos.json</text>
@@ -291,7 +291,7 @@
 <text class="d" x="54" y="184">skills de uma etapa (transcrever, explicativo, reel…) · lido no BOOT</text>
 <rect class="f" height="52" rx="8" width="460" x="40" y="208"></rect>
 <text class="n" x="54" y="228">src/dominio/flow.ts</text>
-<text class="d" x="54" y="246">valida o flow.json · congela a definição · resolve variante e CTA</text>
+<text class="d" x="54" y="246">valida o flow.json · congela a definiçêo · resolve variante e CTA</text>
 <rect class="f" height="52" rx="8" width="460" x="40" y="270"></rect>
 <text class="n" x="54" y="290">src/fila/tarefas/index.ts</text>
 <text class="d" x="54" y="308">catálogo de tarefas: o que `kind: function` pode chamar</text>
@@ -300,7 +300,7 @@
 <text class="d" x="54" y="370">TELEGRAM_TOKEN · ALLOWED_CHAT_IDS · HEYGEN_API_KEY · PROJETOS_DIR</text>
 <rect class="f" height="42" rx="8" width="460" x="40" y="394"></rect>
 <text class="n" x="54" y="414">state/ · inemaccbot.db</text>
-<text class="d" x="54" y="430">fila, estado dos fluxos e artefatos — não se edita à mão</text>
+<text class="d" x="54" y="430">fila, estado dos fluxos e artefatos — nêo se edita à mêo</text>
 <!-- domain files -->
 <rect class="fa" height="52" rx="8" width="460" x="580" y="84"></rect>
 <text class="n" x="594" y="104">flow.json</text>
@@ -336,9 +336,9 @@
 <tr><th>Arquivo</th><th>Lido quando</th><th>Precisa reiniciar?</th></tr>
 <tr><td><code>config/fluxos.json</code></td><td>no boot do processo</td><td><strong>Sim</strong> — e confira a fila vazia antes: restart mata render em voo</td></tr>
 <tr><td><code>config/skills.json</code></td><td>no boot do processo</td><td><strong>Sim</strong></td></tr>
-<tr><td><code>flow.json</code> do domínio</td><td>na criação de cada fluxo</td><td>Não</td></tr>
-<tr><td><code>prompts/*.md</code> do domínio</td><td>na criação — o texto é <em>congelado</em> dentro do fluxo</td><td>Não (mas fluxo já criado mantém o texto antigo)</td></tr>
-<tr><td><code>templates/*.json</code></td><td>na hora do render, pelo <code>preparar.py</code></td><td>Não</td></tr>
+<tr><td><code>flow.json</code> do domínio</td><td>na criaçêo de cada fluxo</td><td>Nêo</td></tr>
+<tr><td><code>prompts/*.md</code> do domínio</td><td>na criaçêo — o texto é <em>congelado</em> dentro do fluxo</td><td>Nêo (mas fluxo já criado mantém o texto antigo)</td></tr>
+<tr><td><code>templates/*.json</code></td><td>na hora do render, pelo <code>preparar.py</code></td><td>Nêo</td></tr>
 <tr><td><code>.env</code></td><td>no boot</td><td><strong>Sim</strong></td></tr>
 </table></div>
 </div></section>
@@ -346,9 +346,9 @@
 <section id="anatomia"><div class="wrap">
 <span class="chip">3 · Anatomia</span>
 <h2>O que acontece entre o comando e o primeiro job</h2>
-<p class="sub">Um fluxo não é um script que roda de cima a baixo. Ele é uma definição que é <em>congelada</em> na criação e depois avança fase a fase, com o estado no banco. Isso é o que permite reiniciar o processo no meio e continuar de onde parou.</p>
+<p class="sub">Um fluxo nêo é um script que roda de cima a baixo. Ele é uma definiçêo que é <em>congelada</em> na criaçêo e depois avança fase a fase, com o estado no banco. Isso é o que permite reiniciar o processo no meio e continuar de onde parou.</p>
 <figure class="dg">
-<svg aria-label="Anatomia de um fluxo: criação, congelamento, escopo e portão" role="img" viewbox="0 0 1080 430">
+<svg aria-label="Anatomia de um fluxo: criaçêo, congelamento, escopo e portêo" role="img" viewbox="0 0 1080 430">
 <defs>
 <marker id="a3" markerheight="7" markerwidth="7" orient="auto" refx="9" refy="5" viewbox="0 0 10 10">
 <path d="M0,0 L10,5 L0,10 z" fill="var(--amb)"></path>
@@ -375,11 +375,11 @@
 <text class="ss" x="550" y="66">troca o prompt da fase</text>
 <rect class="ba" height="52" rx="8" width="254" x="786" y="26"></rect>
 <text class="tta" x="800" y="48">congelar()</text>
-<text class="ss" x="800" y="66">embute o TEXTO dos prompts na definição</text>
+<text class="ss" x="800" y="66">embute o TEXTO dos prompts na definiçêo</text>
 <path class="ar3" d="M250,52 L282,52"></path>
 <path class="ar3" d="M500,52 L532,52"></path>
 <path class="ar3" d="M750,52 L782,52"></path>
-<text class="ss" x="20" y="102">A partir do congelamento o fluxo não depende mais do disco do domínio: editar o prompt hoje não muda um fluxo criado ontem, e o <tspan class="mn">/refazer</tspan> reusa a mesma definição.</text>
+<text class="ss" x="20" y="102">A partir do congelamento o fluxo nêo depende mais do disco do domínio: editar o prompt hoje nêo muda um fluxo criado ontem, e o <tspan class="mn">/refazer</tspan> reusa a mesma definiçêo.</text>
 <rect class="b" height="44" rx="8" width="1020" x="20" y="120"></rect>
 <text class="tt" x="34" y="140">definicaoEfetiva — filtra as fases opcionais</text>
 <text class="mn" x="34" y="157">fases.filter(f =&gt; !f.opcional || opcoes[f.opcional])</text>
@@ -401,11 +401,11 @@
 <text class="tt" x="592" y="290">N jobs paralelos</text>
 <text class="ss" x="772" y="290">limitados pela concorrência da fila</text>
 <rect class="ba" height="74" rx="10" width="1020" x="20" y="336"></rect>
-<text class="tta" x="38" y="360">pausa_apos: true — o portão humano</text>
+<text class="tta" x="38" y="360">pausa_apos: true — o portêo humano</text>
 <text class="ss" x="38" y="380">Quando TODOS os jobs da fase terminam, o fluxo para e manda o resultado para o chat: os roteiros inteiros quando a fase é de escopo "fluxo", só a lista quando é de escopo "alvo".</text>
-<text class="mn" x="38" y="400">Só destrava com  /aprovar C#23   ·   idempotente: aprovar duas vezes não duplica job</text>
+<text class="mn" x="38" y="400">Só destrava com  /aprovar C#23   ·   idempotente: aprovar duas vezes nêo duplica job</text>
 </svg>
-<figcaption>Os quatro conceitos que explicam qualquer fluxo: <strong>congelamento</strong> (imutabilidade), <strong>opcional</strong> (fases sob demanda), <strong>escopo</strong> (1 job ou N) e <strong>portão</strong> (revisão antes de gastar).</figcaption>
+<figcaption>Os quatro conceitos que explicam qualquer fluxo: <strong>congelamento</strong> (imutabilidade), <strong>opcional</strong> (fases sob demanda), <strong>escopo</strong> (1 job ou N) e <strong>portêo</strong> (revisêo antes de gastar).</figcaption>
 </figure>
 <h3 class="sub3">Os campos de uma fase no <code>flow.json</code></h3>
 <div class="tw"><table>
@@ -418,7 +418,7 @@
 <tr><td><code>prompt</code></td><td>arquivo do domínio (só em <code>kind: agent</code>)</td><td><code>prompts/fase1-3versoes.md</code></td></tr>
 <tr><td><code>variantes</code></td><td>prompts alternativos, trocados por <code>| prompt=&lt;nome&gt;</code></td><td><code>{"viral": "prompts/fase1-viral.md"}</code></td></tr>
 <tr><td><code>opcional</code></td><td>a fase só entra se a flag foi pedida</td><td><code>api</code> <code>estudio</code> <code>creditos</code> <code>navega</code></td></tr>
-<tr><td><code>pausa_apos</code></td><td>portão humano depois da fase</td><td><code>true</code></td></tr>
+<tr><td><code>pausa_apos</code></td><td>portêo humano depois da fase</td><td><code>true</code></td></tr>
 <tr><td><code>espera</code></td><td>poll de trabalho externo</td><td><code>{intervalo, timeout}</code> em segundos</td></tr>
 <tr><td><code>max_tentativas</code></td><td>retentativa antes de marcar falha</td><td><code>2</code>, <code>3</code></td></tr>
 </table></div>
@@ -427,7 +427,7 @@
 <section id="promoavatar"><div class="wrap">
 <span class="chip">4 · Domínio A</span>
 <h2>promoavatar — um vídeo por público</h2>
-<p class="sub">O domínio original. <strong>12 alvos</strong> (um por público), prefixo <code>A</code>, sete fases das quais quatro são rotas opcionais alternativas para produzir o mesmo avatar.</p>
+<p class="sub">O domínio original. <strong>12 alvos</strong> (um por público), prefixo <code>A</code>, sete fases das quais quatro sêo rotas opcionais alternativas para produzir o mesmo avatar.</p>
 <figure class="dg">
 <svg aria-label="Fluxo de fases do promoavatar" role="img" viewbox="0 0 1080 310">
 <defs>
@@ -451,8 +451,8 @@
 <text class="n1a" x="34" y="134">texto</text>
 <text class="m1" x="34" y="150">agent · fila texto</text>
 <text class="m1" x="34" y="164">escopo fluxo · opus</text>
-<text class="k1" x="34" y="196">PORTÃO</text>
-<text class="m1" x="34" y="212">12 roteiros vão</text>
+<text class="k1" x="34" y="196">PORTêO</text>
+<text class="m1" x="34" y="212">12 roteiros vêo</text>
 <text class="m1" x="34" y="226">inteiros pro chat</text>
 <text class="m1" x="216" y="34">quatro rotas para o MESMO avatar — escolha uma pela flag</text>
 <rect class="opt" height="38" rx="8" width="230" x="216" y="42"></rect>
@@ -467,12 +467,12 @@
 <rect class="opt" height="38" rx="8" width="230" x="216" y="180"></rect>
 <text class="n1" x="230" y="198">navega-avatar</text>
 <text class="m1" x="230" y="212">agent · navegador · | navega</text>
-<text class="k1" x="216" y="234">só existe aqui — o promoavatar3 não tem</text>
+<text class="k1" x="216" y="234">só existe aqui — o promoavatar3 nêo tem</text>
 <rect class="ca" height="66" rx="8" width="150" x="492" y="110"></rect>
 <text class="n1a" x="506" y="134">baixar</text>
 <text class="m1" x="506" y="150">function · io</text>
 <text class="m1" x="506" y="164">escopo alvo</text>
-<text class="k1" x="506" y="196">PORTÃO</text>
+<text class="k1" x="506" y="196">PORTêO</text>
 <text class="m1" x="506" y="212">poll até 40h</text>
 <rect class="c" height="66" rx="8" width="150" x="688" y="110"></rect>
 <text class="n1" x="702" y="134">reel</text>
@@ -493,7 +493,7 @@
 <path class="ar4" d="M644,143 L684,143"></path>
 <path class="ar4" d="M840,143 L880,143"></path>
 </svg>
-<figcaption>Sete fases, mas nunca sete jobs por alvo: as quatro rotas do meio são mutuamente exclusivas e só entram pela flag. Um fluxo típico roda <code>texto → estudio → baixar → reel</code>.</figcaption>
+<figcaption>Sete fases, mas nunca sete jobs por alvo: as quatro rotas do meio sêo mutuamente exclusivas e só entram pela flag. Um fluxo típico roda <code>texto → estudio → baixar → reel</code>.</figcaption>
 </figure>
 </div></section>
 <!-- ============================ PROMOAVATAR3 ============================ -->
@@ -528,7 +528,7 @@
 <text class="m2" x="34" y="180">agent · fila texto</text>
 <text class="m2" x="34" y="194">escopo fluxo</text>
 <text class="m2" x="34" y="208">1 chamada → 36 arquivos</text>
-<text class="k2" x="34" y="236">PORTÃO</text>
+<text class="k2" x="34" y="236">PORTêO</text>
 <rect class="z2" height="72" rx="8" width="160" x="20" y="250"></rect>
 <text class="k2" x="34" y="270">variantes</text>
 <text class="m2" x="34" y="286">| prompt=manifesto</text>
@@ -548,7 +548,7 @@
 <text class="n2a" x="524" y="164">baixar</text>
 <text class="m2" x="524" y="180">function · io</text>
 <text class="m2" x="524" y="194">busca por título</text>
-<text class="k2" x="524" y="236">PORTÃO</text>
+<text class="k2" x="524" y="236">PORTêO</text>
 <rect class="c2" height="76" rx="8" width="164" x="706" y="140"></rect>
 <text class="n2" x="720" y="164">reel</text>
 <text class="m2" x="720" y="180">function · render</text>
@@ -575,7 +575,7 @@
 <path class="arq2" d="M100,250 L100,220"></path>
 <path class="arq2" d="M790,250 L790,220"></path>
 </svg>
-<figcaption>A diferença estrutural para o promoavatar não é o número de fases — é o que o <em>alvo</em> significa. Aqui ele carrega tipo, canal, gatilho e fecho, e é isso que faz um assunto virar 36 roteiros diferentes numa chamada só.</figcaption>
+<figcaption>A diferença estrutural para o promoavatar nêo é o número de fases — é o que o <em>alvo</em> significa. Aqui ele carrega tipo, canal, gatilho e fecho, e é isso que faz um assunto virar 36 roteiros diferentes numa chamada só.</figcaption>
 </figure>
 <h3 class="sub3">promoavatar vs promoavatar3</h3>
 <div class="tw"><table>
@@ -583,10 +583,10 @@
 <tr><td>prefixo</td><td><code>A</code></td><td><code>C</code></td></tr>
 <tr><td>alvo</td><td><code>&lt;publico&gt;</code> — 12</td><td><code>&lt;publico&gt;-&lt;tipo&gt;</code> — 36</td></tr>
 <tr><td>fases</td><td>7 (4 rotas opcionais)</td><td>6 (3 rotas opcionais)</td></tr>
-<tr><td>rota <code>| navega</code></td><td>tem (agente pilota o navegador)</td><td>não tem</td></tr>
-<tr><td>variantes de prompt</td><td>não</td><td><code>manifesto</code>, <code>viral</code></td></tr>
+<tr><td>rota <code>| navega</code></td><td>tem (agente pilota o navegador)</td><td>nêo tem</td></tr>
+<tr><td>variantes de prompt</td><td>nêo</td><td><code>manifesto</code>, <code>viral</code></td></tr>
 <tr><td>CTA</td><td>default do motor</td><td><code>cta: {padrao, viral}</code> por variante</td></tr>
-<tr><td>modelo da fase texto</td><td><code>opus</code> fixado no <code>flow.json</code></td><td>perfil padrão do bot</td></tr>
+<tr><td>modelo da fase texto</td><td><code>opus</code> fixado no <code>flow.json</code></td><td>perfil padrêo do bot</td></tr>
 <tr><td>timeout do reel</td><td>10800s (3h)</td><td>21600s (6h)</td></tr>
 </table></div>
 <div class="note">
@@ -597,7 +597,7 @@
 <section id="reel"><div class="wrap">
 <span class="chip">6 · Motor</span>
 <h2>O motor do reel — um motor, N domínios</h2>
-<p class="sub">A fase <code>reel</code> não renderiza nada: ela monta uma linha de comando e dispara um processo destacado. Todo o render mora em Python, no repo de domínio — e um domínio pode apontar para o motor de outro com <code>motor_repo</code>, em vez de copiar os scripts.</p>
+<p class="sub">A fase <code>reel</code> nêo renderiza nada: ela monta uma linha de comando e dispara um processo destacado. Todo o render mora em Python, no repo de domínio — e um domínio pode apontar para o motor de outro com <code>motor_repo</code>, em vez de copiar os scripts.</p>
 <figure class="dg">
 <svg aria-label="Motor de render do reel" role="img" viewbox="0 0 1080 400">
 <defs>
@@ -629,17 +629,17 @@
 <text class="m3" x="330" y="91">|| touch .err  → falha em segundos</text>
 <rect class="ca3" height="76" rx="8" width="468" x="592" y="24"></rect>
 <text class="n3a" x="606" y="46">scripts/montar-reel.py — no repo de DOMÍNIO</text>
-<text class="m3" x="606" y="63">o bot não sabe o que é um reel; só sabe disparar um script e vigiar o arquivo de saída</text>
+<text class="m3" x="606" y="63">o bot nêo sabe o que é um reel; só sabe disparar um script e vigiar o arquivo de saída</text>
 <text class="m3" x="606" y="80">motor_repo no flow.json permite um domínio usar o motor de outro, sem copiar</text>
 <path class="ar6" d="M272,62 L312,62"></path>
 <path class="ar6" d="M548,62 L588,62"></path>
 <text class="k3" x="20" y="134">OS SEIS PASSOS DO montar-reel.py</text>
 <rect class="st" height="52" rx="8" width="166" x="20" y="144"></rect>
 <text class="n3" x="32" y="164">1/6 preparar</text>
-<text class="m3" x="32" y="180">mídia, transcrição,</text>
+<text class="m3" x="32" y="180">mídia, transcriçêo,</text>
 <text class="m3" x="32" y="192">imagens, template, HTML</text>
 <rect class="st" height="52" rx="8" width="166" x="198" y="144"></rect>
-<text class="n3" x="210" y="164">2/6 portão 1</text>
+<text class="n3" x="210" y="164">2/6 portêo 1</text>
 <text class="m3" x="210" y="180">lint + ritmo visual</text>
 <text class="m3" x="210" y="192">antes de gastar render</text>
 <rect class="st" height="52" rx="8" width="166" x="376" y="144"></rect>
@@ -658,10 +658,10 @@
 <text class="m3" x="922" y="180">portões 2 e 3</text>
 <text class="k3" x="20" y="232">DENTRO DO PASSO 1 — scripts/preparar.py, uma chamada só</text>
 <rect class="z3" height="88" rx="9" width="640" x="20" y="242"></rect>
-<text class="m3" x="34" y="262">1. cria o workspace   2. lê duração/fps (ffprobe)   3. extrai o áudio e transcreve</text>
-<text class="m3" x="34" y="278">4. detecta repetições   5. GERA AS IMAGENS da seção ## IMAGENS do roteiro</text>
+<text class="m3" x="34" y="262">1. cria o workspace   2. lê duraçêo/fps (ffprobe)   3. extrai o áudio e transcreve</text>
+<text class="m3" x="34" y="278">4. detecta repetições   5. GERA AS IMAGENS da seçêo ## IMAGENS do roteiro</text>
 <text class="m3" x="34" y="294">6. escreve manifesto.json   7. chama montar.py e entrega motion/index.html</text>
-<text class="m3" x="34" y="316">Existe porque o reel gastava 38 comandos de shell por vídeo — nenhum precisava de decisão.</text>
+<text class="m3" x="34" y="316">Existe porque o reel gastava 38 comandos de shell por vídeo — nenhum precisava de decisêo.</text>
 <text class="k3" x="700" y="232">COMO O LAYOUT É ESCOLHIDO</text>
 <rect class="z3" height="88" rx="9" width="360" x="700" y="242"></rect>
 <text class="m3" x="714" y="262">A fase de texto grava `Formato escolhido:` por alvo.</text>
@@ -681,27 +681,27 @@
 <p class="sub">A tabela que responde 90% das perguntas de quem chega no sistema. A coluna da direita diz se é preciso reiniciar o processo.</p>
 <div class="tw"><table>
 <tr><th>Quero…</th><th>Mexo em</th><th>Restart?</th></tr>
-<tr><td>Mudar o texto que a IA escreve</td><td><code>&lt;dominio&gt;/prompts/fase1-*.md</code></td><td>não</td></tr>
-<tr><td>Acrescentar um público / alvo</td><td><code>&lt;dominio&gt;/flow.json</code> → <code>alvos</code></td><td>não</td></tr>
-<tr><td>Trocar o canal de um público</td><td><code>&lt;dominio&gt;/flow.json</code> → <code>alvos.&lt;alvo&gt;.canal</code></td><td>não</td></tr>
-<tr><td>Criar um canal novo (<code>lives7</code>)</td><td>criar a pasta <code>~/projetos/yt-pub-lives7/imports/videos</code></td><td>não</td></tr>
-<tr><td>Trocar o avatar ou a voz</td><td><code>&lt;dominio&gt;/flow.json</code> → <code>avatar_id</code>, <code>voice_id</code>, <code>engine</code></td><td>não</td></tr>
-<tr><td>Mudar o visual do reel</td><td><code>&lt;dominio&gt;/templates/*.json</code></td><td>não</td></tr>
-<tr><td>Mudar qual layout cada formato usa</td><td><code>&lt;dominio&gt;/templates/mapa.json</code></td><td>não</td></tr>
-<tr><td>Cravar um layout para um público</td><td><code>flow.json</code> → <code>alvos.&lt;alvo&gt;.template</code></td><td>não</td></tr>
-<tr><td>Trocar o clipe de encerramento</td><td><code>&lt;dominio&gt;/cta/*.mp4</code> + <code>flow.json</code> → <code>cta</code></td><td>não</td></tr>
-<tr><td>Criar uma variante de prompt</td><td><code>flow.json</code> → <code>fases[texto].variantes</code> + o novo <code>.md</code></td><td>não</td></tr>
-<tr><td>Acrescentar uma fase ao pipeline</td><td><code>flow.json</code> → <code>fases</code> <em>(a tarefa já tem que existir no bot)</em></td><td>não</td></tr>
+<tr><td>Mudar o texto que a IA escreve</td><td><code>&lt;dominio&gt;/prompts/fase1-*.md</code></td><td>nêo</td></tr>
+<tr><td>Acrescentar um público / alvo</td><td><code>&lt;dominio&gt;/flow.json</code> → <code>alvos</code></td><td>nêo</td></tr>
+<tr><td>Trocar o canal de um público</td><td><code>&lt;dominio&gt;/flow.json</code> → <code>alvos.&lt;alvo&gt;.canal</code></td><td>nêo</td></tr>
+<tr><td>Criar um canal novo (<code>lives7</code>)</td><td>criar a pasta <code>~/projetos/yt-pub-lives7/imports/videos</code></td><td>nêo</td></tr>
+<tr><td>Trocar o avatar ou a voz</td><td><code>&lt;dominio&gt;/flow.json</code> → <code>avatar_id</code>, <code>voice_id</code>, <code>engine</code></td><td>nêo</td></tr>
+<tr><td>Mudar o visual do reel</td><td><code>&lt;dominio&gt;/templates/*.json</code></td><td>nêo</td></tr>
+<tr><td>Mudar qual layout cada formato usa</td><td><code>&lt;dominio&gt;/templates/mapa.json</code></td><td>nêo</td></tr>
+<tr><td>Cravar um layout para um público</td><td><code>flow.json</code> → <code>alvos.&lt;alvo&gt;.template</code></td><td>nêo</td></tr>
+<tr><td>Trocar o clipe de encerramento</td><td><code>&lt;dominio&gt;/cta/*.mp4</code> + <code>flow.json</code> → <code>cta</code></td><td>nêo</td></tr>
+<tr><td>Criar uma variante de prompt</td><td><code>flow.json</code> → <code>fases[texto].variantes</code> + o novo <code>.md</code></td><td>nêo</td></tr>
+<tr><td>Acrescentar uma fase ao pipeline</td><td><code>flow.json</code> → <code>fases</code> <em>(a tarefa já tem que existir no bot)</em></td><td>nêo</td></tr>
 <tr><td>Acrescentar uma <em>tarefa</em> nova</td><td><code>src/fila/tarefas/</code> + registrar em <code>tarefas/index.ts</code></td><td><strong>sim</strong></td></tr>
 <tr><td>Registrar um domínio novo</td><td><code>config/fluxos.json</code></td><td><strong>sim</strong></td></tr>
 <tr><td>Registrar uma skill de uma etapa</td><td><code>config/skills.json</code> + <code>prompts/&lt;nome&gt;.md</code></td><td><strong>sim</strong></td></tr>
 <tr><td>Mudar a concorrência de uma fila</td><td><code>src/fila/filas.ts</code> → <code>CONCORRENCIAS</code></td><td><strong>sim</strong></td></tr>
 <tr><td>Trocar chave da HeyGen / token</td><td><code>.env</code></td><td><strong>sim</strong></td></tr>
-<tr><td>Mudar a ajuda que aparece no chat</td><td><code>&lt;dominio&gt;/HELP.md</code></td><td>não</td></tr>
+<tr><td>Mudar a ajuda que aparece no chat</td><td><code>&lt;dominio&gt;/HELP.md</code></td><td>nêo</td></tr>
 </table></div>
 <h3 class="sub3">Um domínio novo, do zero, sem tocar no bot</h3>
-<p class="sub">Este é o teste de que a fronteira está no lugar certo. Se o seu domínio novo exigir editar TypeScript, ou ele precisa de uma tarefa que não existe, ou a fronteira vazou.</p>
-<pre><span class="c"># 1. o repo do domínio, irmão do bot</span>
+<p class="sub">Este é o teste de que a fronteira está no lugar certo. Se o seu domínio novo exigir editar TypeScript, ou ele precisa de uma tarefa que nêo existe, ou a fronteira vazou.</p>
+<pre><span class="c"># 1. o repo do domínio, irmêo do bot</span>
 <span class="k">mkdir</span> ~/projetos/meudominio &amp;&amp; <span class="k">cd</span> ~/projetos/meudominio
 
 <span class="c"># 2. flow.json — alvos, fases e o motor de outro repo</span>
@@ -734,35 +734,35 @@ JSON
 <section id="fronteiras"><div class="wrap">
 <span class="chip">8 · Para quem for copiar o desenho</span>
 <h2>As decisões que fazem esse sistema funcionar</h2>
-<p class="sub">Não são detalhes de implementação — são as escolhas que evitaram classes inteiras de bug, e que valem para qualquer sistema de fila com agentes.</p>
+<p class="sub">Nêo sêo detalhes de implementaçêo — sêo as escolhas que evitaram classes inteiras de bug, e que valem para qualquer sistema de fila com agentes.</p>
 <div class="grid g2">
 <div class="card">
-<h3>1 · Quem orquestra não trabalha</h3>
-<p>O worker executa e marca <code>done</code>/<code>failed</code>. Quem decide a próxima fase é o runtime, dentro da <em>mesma transação</em> do ack. Foi separar isso que acabou com o dispatch duplicado da versão anterior.</p>
+<h3>1 · Quem orquestra nêo trabalha</h3>
+<p>O worker executa e marca <code>done</code>/<code>failed</code>. Quem decide a próxima fase é o runtime, dentro da <em>mesma transaçêo</em> do ack. Foi separar isso que acabou com o dispatch duplicado da versêo anterior.</p>
 </div>
 <div class="card">
-<h3>2 · Congelar a definição</h3>
-<p>O texto dos prompts é embutido no fluxo na criação. Editar o prompt hoje não altera um fluxo de ontem — e <code>/refazer</code> reproduz exatamente o que rodou.</p>
+<h3>2 · Congelar a definiçêo</h3>
+<p>O texto dos prompts é embutido no fluxo na criaçêo. Editar o prompt hoje nêo altera um fluxo de ontem — e <code>/refazer</code> reproduz exatamente o que rodou.</p>
 </div>
 <div class="card">
 <h3>3 · Catálogo fechado</h3>
-<p>O agente que interpreta texto livre pode alucinar um comando. A saída dele é validada contra o registry <em>antes</em> de virar job: comando que não existe é recusa, não tentativa.</p>
+<p>O agente que interpreta texto livre pode alucinar um comando. A saída dele é validada contra o registry <em>antes</em> de virar job: comando que nêo existe é recusa, nêo tentativa.</p>
 </div>
 <div class="card">
-<h3>4 · Instrução não é portão</h3>
-<p>Pedir no prompt não garante nada. Quando o agente do reel ignorou a seção <code>IMAGENS</code> e inventou os próprios prompts, a correção não foi escrever a regra em negrito — foi mover a geração das imagens para dentro do <code>preparar.py</code>. Só script, exit code ou caminho removido mudam comportamento.</p>
+<h3>4 · Instruçêo nêo é portêo</h3>
+<p>Pedir no prompt nêo garante nada. Quando o agente do reel ignorou a seçêo <code>IMAGENS</code> e inventou os próprios prompts, a correçêo nêo foi escrever a regra em negrito — foi mover a geraçêo das imagens para dentro do <code>preparar.py</code>. Só script, exit code ou caminho removido mudam comportamento.</p>
 </div>
 <div class="card">
-<h3>5 · Portão antes de gastar</h3>
-<p><code>pausa_apos</code> existe onde o próximo passo custa dinheiro ou horas. Revisar 36 roteiros no chat é barato; refazer 36 avatares não é.</p>
+<h3>5 · Portêo antes de gastar</h3>
+<p><code>pausa_apos</code> existe onde o próximo passo custa dinheiro ou horas. Revisar 36 roteiros no chat é barato; refazer 36 avatares nêo é.</p>
 </div>
 <div class="card">
-<h3>6 · Nome, não caminho</h3>
-<p>O domínio diz <code>lives2</code>; só o bot sabe que isso é <code>~/projetos/yt-pub-lives2/imports/videos</code>. Uma lista de canais em N cópias diverge; em um lugar só, não.</p>
+<h3>6 · Nome, nêo caminho</h3>
+<p>O domínio diz <code>lives2</code>; só o bot sabe que isso é <code>~/projetos/yt-pub-lives2/imports/videos</code>. Uma lista de canais em N cópias diverge; em um lugar só, nêo.</p>
 </div>
 </div>
-<h3 class="sub3">O que não existe — de propósito</h3>
-<p class="sub">Barreira entre fases, preempção de job, teto global de agentes e multiusuário. Cada ausência tem um gatilho documentado para ser reconsiderada. Um sistema que já nasce com tudo é um sistema que ninguém termina.</p>
+<h3 class="sub3">O que nêo existe — de propósito</h3>
+<p class="sub">Barreira entre fases, preempçêo de job, teto global de agentes e multiusuário. Cada ausência tem um gatilho documentado para ser reconsiderada. Um sistema que já nasce com tudo é um sistema que ninguém termina.</p>
 </div></section>
 <footer>
 <div class="wrap">

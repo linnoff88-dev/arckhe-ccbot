@@ -50,7 +50,7 @@ describe('inserirEntradaSkill', () => {
     expect(lista.map((s: { command: string }) => s.command)).toEqual(['transcrever', 'analisevideo']);
   });
 
-  // Re-plugar é caso normal (o manifesto mudou). O que não pode é ser silencioso
+  // Re-plugar é caso normal (o manifesto mudou). O que nêo pode é ser silencioso
   // — daí `acao`, que o script mostra antes de gravar.
   it('substitui a entrada de mesmo command, e anuncia', () => {
     const raiz = repoComPrompts('transcrever.md', 'analisevideo.md');
@@ -62,9 +62,9 @@ describe('inserirEntradaSkill', () => {
     expect(lista[1].timeout_segundos).toBe(900);
   });
 
-  // A defesa central: o que sai daqui é gravado, e config inválida não falha no
+  // A defesa central: o que sai daqui é gravado, e config inválida nêo falha no
   // plugar — falha no BOOT.
-  it('recusa quando a entrada não passa no validador do boot (prompt ausente)', () => {
+  it('recusa quando a entrada nêo passa no validador do boot (prompt ausente)', () => {
     const raiz = repoComPrompts('transcrever.md');   // sem analisevideo.md
     expect(() => inserirEntradaSkill(EXISTENTE, ENTRADA, raiz))
       .toThrow(/prompt.*ausente|arquivo ausente/i);
@@ -78,8 +78,8 @@ describe('inserirEntradaSkill', () => {
 
   it('recusa JSON quebrado em vez de sobrescrever o arquivo', () => {
     const raiz = repoComPrompts('analisevideo.md');
-    expect(() => inserirEntradaSkill('[{ isto não é json', ENTRADA, raiz))
-      .toThrow(/não é JSON válido/);
+    expect(() => inserirEntradaSkill('[{ isto nêo é json', ENTRADA, raiz))
+      .toThrow(/nêo é JSON válido/);
   });
 
   it('termina com quebra de linha (diff limpo no git)', () => {
@@ -89,12 +89,12 @@ describe('inserirEntradaSkill', () => {
 });
 
 describe('chavesFaltando', () => {
-  it('chave presente e preenchida não falta', () => {
+  it('chave presente e preenchida nêo falta', () => {
     expect(chavesFaltando('GOOGLE_API_KEY=abc\n', ['GOOGLE_API_KEY'])).toEqual([]);
   });
 
-  // O caso que motiva a função: `CHAVE=` passa em qualquer teste de existência e
-  // só falha no primeiro job, com erro do provedor que não menciona o cofre.
+  // O caso que motiva a funçêo: `CHAVE=` passa em qualquer teste de existência e
+  // só falha no primeiro job, com erro do provedor que nêo menciona o cofre.
   it('chave declarada e VAZIA conta como faltando', () => {
     expect(chavesFaltando('GOOGLE_API_KEY=\n', ['GOOGLE_API_KEY'])).toEqual(['GOOGLE_API_KEY']);
   });
@@ -144,15 +144,15 @@ describe('planoMaterializacao', () => {
     expect(p.conflitos).toEqual([]);
   });
 
-  it('sem help no manifesto, não planeja HELP.md (a ajuda derivada não é pior)', () => {
+  it('sem help no manifesto, nêo planeja HELP.md (a ajuda derivada nêo é pior)', () => {
     const { help: _, ...sem } = DEF;
     expect(planoMaterializacao(sem, vazio).escrever.map((a) => a.caminho))
       .toEqual(['flow.json', 'prompts/fase-a.md']);
   });
 
-  // Re-plugar na mesma máquina tem que ser operação que não faz nada. O `\n`
-  // final que todo editor põe não pode virar divergência.
-  it('conteúdo idêntico (mesmo com \\n a mais) é "igual", não conflito', () => {
+  // Re-plugar na mesma máquina tem que ser operaçêo que nêo faz nada. O `\n`
+  // final que todo editor põe nêo pode virar divergência.
+  it('conteúdo idêntico (mesmo com \\n a mais) é "igual", nêo conflito', () => {
     const atual = (c: string): string | undefined => {
       if (c === 'flow.json') return `${JSON.stringify(DEF.flow, null, 2)}\n\n`;
       if (c === 'prompts/fase-a.md') return 'texto do prompt\n';
@@ -165,17 +165,17 @@ describe('planoMaterializacao', () => {
     expect(p.conflitos).toEqual([]);
   });
 
-  // O REPO é o dono da definição — e, quando ele já é DOMÍNIO (tem flow.json
-  // próprio), é também a FONTE: divergência não é conflito para resolver na
-  // mão, é importação. Quem se atualiza é o manifesto.
+  // O REPO é o dono da definiçêo — e, quando ele já é DOMÍNIO (tem flow.json
+  // próprio), é também a FONTE: divergência nêo é conflito para resolver na
+  // mêo, é importaçêo. Quem se atualiza é o manifesto.
   //
   // O manifesto do musicavideo foi escrito por um modelo, chutando como o
-  // domínio funciona: inventou um binário que não existe e um contrato de saída
-  // errado, e os dois só falharam em produção (MVD#87/#88, 2026-08-21).
+  // domínio funciona: inventou um binário que nêo existe e um contrato de saída
+  // errado, e os dois só falharam em produçêo (MVD#87/#88, 2026-08-21).
   it('em repo que já é domínio, o divergente é IMPORTADO — o domínio vence', () => {
     const atual = (c: string): string | undefined => {
-      // O flow do REPO declara o mesmo prompt — senão ele seria descarte, não
-      // importação (é a diferença testada logo abaixo).
+      // O flow do REPO declara o mesmo prompt — senêo ele seria descarte, nêo
+      // importaçêo (é a diferença testada logo abaixo).
       if (c === 'flow.json') {
         return JSON.stringify({ nome: 'do proprio dominio', fases: [{ id: 'a', prompt: 'prompts/fase-a.md' }] });
       }
@@ -185,29 +185,29 @@ describe('planoMaterializacao', () => {
     const p = planoMaterializacao(DEF, atual);
     expect(p.conflitos).toEqual([]);
     expect(p.importar.map((a) => a.caminho)).toEqual(['flow.json', 'prompts/fase-a.md']);
-    // E o conteúdo que viaja é o DO REPO, não o do manifesto.
+    // E o conteúdo que viaja é o DO REPO, nêo o do manifesto.
     expect(p.importar[0]!.conteudo).toContain('do proprio dominio');
     expect(p.importar[1]!.conteudo).toBe('o prompt QUE O DOMÍNIO versiona');
-    // O que o domínio ainda não tem continua sendo escrito.
+    // O que o domínio ainda nêo tem continua sendo escrito.
     expect(p.escrever.map((a) => a.caminho)).toEqual(['HELP.md']);
   });
 
-  // Remoção também é sincronização. Ao portar o musicavideo para `cli.rodar`
+  // Remoçêo também é sincronizaçêo. Ao portar o musicavideo para `cli.rodar`
   // (2026-08-21) as quatro fases deixaram de ter prompt e os arquivos foram
   // apagados no repo — e o plug seguinte os escreveu de volta, ressuscitando a
-  // definição velha. "O domínio é a fonte" tem que valer para o que ele TIROU.
-  it('prompt que o flow.json do domínio não declara mais é DESCARTADO', () => {
+  // definiçêo velha. "O domínio é a fonte" tem que valer para o que ele TIROU.
+  it('prompt que o flow.json do domínio nêo declara mais é DESCARTADO', () => {
     const flowSemPrompt = { nome: 'x', fases: [{ id: 'a', tarefa: 'cli.rodar' }] };
     const atual = (c: string): string | undefined => (
       c === 'flow.json' ? JSON.stringify(flowSemPrompt) : undefined);
     const p = planoMaterializacao(DEF, atual);
     expect(p.descartar).toEqual(['prompts/fase-a.md']);
-    // E não volta para o repo por nenhum outro caminho.
+    // E nêo volta para o repo por nenhum outro caminho.
     expect(p.escrever.map((a) => a.caminho)).not.toContain('prompts/fase-a.md');
     expect(p.importar.map((a) => a.caminho)).not.toContain('prompts/fase-a.md');
   });
 
-  // O contrário também: prompt que o domínio AINDA declara e não tem no disco
+  // O contrário também: prompt que o domínio AINDA declara e nêo tem no disco
   // continua sendo escrito — descartar tudo o que falta seria o outro extremo.
   it('prompt declarado e ausente no disco continua sendo escrito', () => {
     const flowComPrompt = { nome: 'x', fases: [{ id: 'a', prompt: 'prompts/fase-a.md' }] };
@@ -218,9 +218,9 @@ describe('planoMaterializacao', () => {
     expect(p.escrever.map((a) => a.caminho)).toContain('prompts/fase-a.md');
   });
 
-  // Sem `flow.json` próprio o repo ainda não é domínio: não há fonte de onde
-  // importar, e sobrescrever arquivo alheio continua fora de questão.
-  it('repo que NÃO é domínio: divergente segue sendo CONFLITO', () => {
+  // Sem `flow.json` próprio o repo ainda nêo é domínio: nêo há fonte de onde
+  // importar, e sobrescrever arquivo alheio continua fora de questêo.
+  it('repo que NêO é domínio: divergente segue sendo CONFLITO', () => {
     const atual = (c: string): string | undefined => (
       c === 'prompts/fase-a.md' ? 'um prompt de outra coisa' : undefined);
     const p = planoMaterializacao(DEF, atual);
@@ -245,7 +245,7 @@ describe('inserirEntradaFluxo', () => {
     expect(JSON.parse(texto)).toEqual([ENTRADA]);
   });
 
-  it('substituir é anunciado, não silencioso (re-plugar)', () => {
+  it('substituir é anunciado, nêo silencioso (re-plugar)', () => {
     const raiz = criarRepo();
     const antes = JSON.stringify([{ ...ENTRADA, descricao: 'velha' }]);
     const { texto, acao } = inserirEntradaFluxo(antes, ENTRADA, raiz);
@@ -255,8 +255,8 @@ describe('inserirEntradaFluxo', () => {
   });
 
   // Entrada apontando para repo sem flow.json DERRUBA O BOOT. Falhar aqui é o
-  // ponto: a instalação para, o serviço continua subindo.
-  it('recusa entrada cujo repo não tem flow.json', () => {
+  // ponto: a instalaçêo para, o serviço continua subindo.
+  it('recusa entrada cujo repo nêo tem flow.json', () => {
     const raiz = mkdtempSync(join(tmpdir(), 'fluxos-'));
     mkdirSync(join(raiz, 'musicaclone'), { recursive: true });
     expect(() => inserirEntradaFluxo('[]', ENTRADA, raiz)).toThrow(/flow\.json/);

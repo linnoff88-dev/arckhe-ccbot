@@ -55,8 +55,8 @@
     "campos": {
       "vertical": {
         "tipo": "bandeira",
-        "padrao": "não",
-        "descricao": "9:16 em vez do formato padrão da skill"
+        "padrao": "nêo",
+        "descricao": "9:16 em vez do formato padrêo da skill"
       }
     },
     "descricao": "vídeo explicativo PT-BR sobre um assunto (skill video-explicativo)",
@@ -81,8 +81,8 @@
     "campos": {
       "vertical": {
         "tipo": "bandeira",
-        "padrao": "não",
-        "descricao": "9:16 em vez do formato padrão da skill"
+        "padrao": "nêo",
+        "descricao": "9:16 em vez do formato padrêo da skill"
       },
       "curso": {
         "tipo": "texto",
@@ -117,8 +117,8 @@
     "campos": {
       "vertical": {
         "tipo": "bandeira",
-        "padrao": "não",
-        "descricao": "9:16 em vez do formato padrão da skill"
+        "padrao": "nêo",
+        "descricao": "9:16 em vez do formato padrêo da skill"
       }
     },
     "descricao": "vídeo demonstrativo de um app/site (skill video-demonstrativo)",
@@ -143,12 +143,12 @@
     "campos": {
       "visuais": {
         "tipo": "bandeira",
-        "padrao": "não",
+        "padrao": "nêo",
         "descricao": "modo visuais em vez do explicador narrado"
       },
       "mover": {
         "tipo": "bandeira",
-        "padrao": "não",
+        "padrao": "nêo",
         "descricao": "mover para o destino em vez de copiar",
         "usa": "entrega"
       }
@@ -176,7 +176,7 @@
     "campos": {
       "mover": {
         "tipo": "bandeira",
-        "padrao": "não",
+        "padrao": "nêo",
         "descricao": "mover para o destino em vez de copiar",
         "usa": "entrega"
       }
@@ -204,7 +204,7 @@
     "campos": {
       "mover": {
         "tipo": "bandeira",
-        "padrao": "não",
+        "padrao": "nêo",
         "descricao": "mover para o destino em vez de copiar",
         "usa": "entrega"
       }
@@ -257,12 +257,12 @@
       "ratio": {
         "tipo": "texto",
         "padrao": "",
-        "descricao": "proporção, ex.: 16:9 ou 1:1"
+        "descricao": "proporçêo, ex.: 16:9 ou 1:1"
       },
       "size": {
         "tipo": "texto",
         "padrao": "",
-        "descricao": "resolução: 1K, 2K ou 4K"
+        "descricao": "resoluçêo: 1K, 2K ou 4K"
       }
     },
     "descricao": "gera uma imagem pela API Agnes (US$ 0 · skill imagens-agnes)",
@@ -303,13 +303,13 @@
         "tipo": "texto",
         "padrao": "A",
         "usa": "prompt",
-        "descricao": "A = fala original (padrão); B = sem apresentador, narração TTS; C = só demo/gráfico; N = vídeo inteiro com narração"
+        "descricao": "A = fala original (padrêo); B = sem apresentador, narraçêo TTS; C = só demo/gráfico; N = vídeo inteiro com narraçêo"
       },
       "alvo": {
         "tipo": "texto",
         "padrao": "120",
         "usa": "prompt",
-        "descricao": "duração alvo do corte, em segundos"
+        "descricao": "duraçêo alvo do corte, em segundos"
       }
     },
     "descricao": "Vídeo longo (aula, podcast, 20–30 min) vira um corte de ~2 min com o melhor conteúdo, cortado por palavra (otv). Anexo só até 20 MB: mande link ou caminho.",
@@ -331,9 +331,9 @@
     "campos": {
       "horizontal": {
         "tipo": "bandeira",
-        "padrao": "não",
+        "padrao": "nêo",
         "usa": "prompt",
-        "descricao": "16:9 (YouTube) em vez do 9:16 padrão"
+        "descricao": "16:9 (YouTube) em vez do 9:16 padrêo"
       }
     },
     "descricao": "Uma URL (artigo, página) vira um vídeo narrado de ~60 s em HyperFrames, com CTA INEMA.CLUB no fim; o Codex lê a fonte e escreve o roteiro (OAuth da assinatura, sem API key).",

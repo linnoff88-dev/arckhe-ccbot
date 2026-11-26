@@ -10,14 +10,14 @@
 #                      pedir commit a ninguém.
 #   preparar-repo    → grava no REPO  (integracao.json + prompts/<nome>.md)
 #                      o repo passa a declarar como ser plugado, e QUALQUER
-#                      instalação do bot o pluga só com o nome.
+#                      instalaçêo do bot o pluga só com o nome.
 #
 # Use este quando o repo é seu e você quer ir preparando um por um: depois,
 # plugar em qualquer máquina é `./scripts/plugar-repo.sh <nome> --sim`, sem nada
 # do lado do bot.
 #
-# Ele NÃO comita nem faz push no seu repo — deixa os dois arquivos lá e te diz o
-# comando. Mexer no git de outro projeto é decisão sua, não de script.
+# Ele NêO comita nem faz push no seu repo — deixa os dois arquivos lá e te diz o
+# comando. Mexer no git de outro projeto é decisêo sua, nêo de script.
 set -euo pipefail
 
 AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

@@ -15,7 +15,7 @@ describe('http.get', () => {
     await expect(tarefa(ctx(JSON.stringify({ url: 'https://exemplo.test/a' })))).resolves.toBe('conteúdo');
   });
 
-  it('falha com o status quando não é 2xx', async () => {
+  it('falha com o status quando nêo é 2xx', async () => {
     const tarefa = criarHttpGet(async () => new Response('nao', { status: 503 }));
     await expect(tarefa(ctx(JSON.stringify({ url: 'https://exemplo.test/a' })))).rejects.toThrow(/503/);
   });
@@ -25,13 +25,13 @@ describe('http.get', () => {
     await expect(tarefa(ctx('{}'))).rejects.toThrow(/url/i);
   });
 
-  it('rejeita esquema que não seja http(s) — sem file:// nem data:', async () => {
+  it('rejeita esquema que nêo seja http(s) — sem file:// nem data:', async () => {
     const tarefa = criarHttpGet(async () => new Response('x'));
     await expect(tarefa(ctx(JSON.stringify({ url: 'file:///etc/passwd' })))).rejects.toThrow(/esquema/i);
   });
 
   it('repassa o sinal de aborto do worker para o fetch', async () => {
-    // Sem isto uma requisição em voo sobreviveria ao desligamento.
+    // Sem isto uma requisiçêo em voo sobreviveria ao desligamento.
     let visto: AbortSignal | undefined;
     const tarefa = criarHttpGet(async (_u, init) => {
       visto = (init as RequestInit | undefined)?.signal ?? undefined;

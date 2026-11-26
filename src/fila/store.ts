@@ -1,17 +1,17 @@
 // Store da fila sobre better-sqlite3. Nenhum conhecimento de Telegram, fluxo ou
-// skill: recebe NovoJob, devolve Job. O relógio vem por injeção (`agora`).
+// skill: recebe NovoJob, devolve Job. O relógio vem por injeçêo (`agora`).
 import type Database from 'better-sqlite3';
 
 import type { Agora, Fila, Job, NovoJob, StatusJob } from './types.js';
 
 /**
- * Gancho executado DENTRO da transação do ack. Existe por causa da fronteira do
- * §4: `fila/` não pode importar `fluxos/`, mas o avanço de fluxo precisa ser
+ * Gancho executado DENTRO da transaçêo do ack. Existe por causa da fronteira do
+ * §4: `fila/` nêo pode importar `fluxos/`, mas o avanço de fluxo precisa ser
  * atômico com o fechamento do job. Quem injeta é o `index.ts`, que conhece os
  * dois lados; o store continua sem saber o que é um fluxo.
  *
  * Lançar aqui DESFAZ o ack inteiro. É deliberado: melhor o job voltar a
- * `running` e ser retentado do que a fila dizer "pronto" e o fluxo não ter
+ * `running` e ser retentado do que a fila dizer "pronto" e o fluxo nêo ter
  * avançado.
  */
 export type GanchoTransacional = (job: Job) => void;
@@ -48,7 +48,7 @@ export class FilaSqlite {
         agora,
       );
     const job = this.obter(Number(info.lastInsertRowid));
-    if (!job) throw new Error('enfileirar: job não encontrado após INSERT');
+    if (!job) throw new Error('enfileirar: job nêo encontrado após INSERT');
     return job;
   }
 
@@ -111,9 +111,9 @@ export class FilaSqlite {
   /**
    * Heartbeat: empurra o lease enquanto o trabalho está vivo. Obrigatório em job
    * longo (render de ~15 min) e durante o drain — soltar lease com o processo
-   * vivo é exatamente o que permitiria dupla execução (spec §1.3).
+   * vivo é exatamente o que permitiria dupla execuçêo (spec §1.3).
    *
-   * Devolve `false` quando o job não é mais nosso — o chamador DEVE largar o
+   * Devolve `false` quando o job nêo é mais nosso — o chamador DEVE largar o
    * trabalho em voo em vez de continuar batendo (ver `Worker.bater`).
    */
   renovar(id: number, leaseSegundos: number, dono: string): boolean {
@@ -128,32 +128,32 @@ export class FilaSqlite {
 
   /**
    * Recupera todo job `running` com lease vencido (worker morto, kill -9, queda
-   * de energia). `tentativas` NÃO é zerado: o job já consumiu uma.
+   * de energia). `tentativas` NêO é zerado: o job já consumiu uma.
    *
    * O teto de tentativas tem que ser aplicado AQUI também: `falhar()` é
-   * justamente o caminho que um crash pula, então requeue cego eternizaria um
+   * justamente o caminho que um crash pula, entêo requeue cego eternizaria um
    * job que mata o processo (max_tentativas=1 + OOM = loop infinito). Quem já
    * gastou todas as tentativas vira `failed` direto.
    *
-   * Devolve `falhados` como LINHAS COMPLETAS, não uma contagem: quem chama
+   * Devolve `falhados` como LINHAS COMPLETAS, nêo uma contagem: quem chama
    * (`src/index.ts`) precisa de `chat_id` e `erro` para notificar cada job que
-   * esta transição terminou (spec §8 — falha sempre notifica). Devolver só um
-   * número obrigaria uma segunda consulta que já não saberia QUAIS linhas foram
-   * afetadas. O requeue continua contagem: retentativa não é término.
+   * esta transiçêo terminou (spec §8 — falha sempre notifica). Devolver só um
+   * número obrigaria uma segunda consulta que já nêo saberia QUAIS linhas foram
+   * afetadas. O requeue continua contagem: retentativa nêo é término.
    */
   recuperarLeasesVencidos(): { requeued: number; falhados: Job[] } {
     const agora = this.agora();
     const vencido = `status = 'running' AND lease_ate IS NOT NULL AND lease_ate <= ?`;
     return this.db.transaction(() => {
       // Ordem importa: o requeue roda primeiro e tira essas linhas de `running`,
-      // então o UPDATE seguinte não pode pegá-las por engano.
+      // entêo o UPDATE seguinte nêo pode pegá-las por engano.
       const req = this.db
         .prepare(
           `UPDATE jobs SET status = 'queued', lease_ate = NULL, lease_owner = NULL
             WHERE ${vencido} AND tentativas < max_tentativas`,
         )
         .run(agora);
-      // Ids ANTES do UPDATE: depois dele o predicado `vencido` já não casa.
+      // Ids ANTES do UPDATE: depois dele o predicado `vencido` já nêo casa.
       const ids = this.db
         .prepare(`SELECT id FROM jobs WHERE ${vencido} AND tentativas >= max_tentativas`)
         .all(agora) as { id: number }[];
@@ -172,10 +172,10 @@ export class FilaSqlite {
   }
 
   /**
-   * Fecha o job como done. O `AND status = 'running'` é a proteção contra a
+   * Fecha o job como done. O `AND status = 'running'` é a proteçêo contra a
    * corrida "cancelei, mas o worker terminou depois": job cancelado NUNCA vira
-   * done (spec §3.7). O `AND lease_owner = ?` é a segunda proteção: um worker
-   * que perdeu o lease (estol + recuperação + reclaim por outra instância) não
+   * done (spec §3.7). O `AND lease_owner = ?` é a segunda proteçêo: um worker
+   * que perdeu o lease (estol + recuperaçêo + reclaim por outra instância) nêo
    * pode sobrescrever o resultado de quem está rodando o job agora.
    */
   concluir(id: number, resultado: string, dono: string, aoConcluir?: GanchoTransacional): boolean {
@@ -189,7 +189,7 @@ export class FilaSqlite {
         )
         .run(resultado, agora, id, dono);
       if (r.changes !== 1) return false;
-      // O gancho roda DENTRO desta transação: é o que torna "fechar o job" e
+      // O gancho roda DENTRO desta transaçêo: é o que torna "fechar o job" e
       // "marcar a fase feita + enfileirar a próxima" um ato só. No v1 eram duas
       // escritas separadas (o watcher via `done` e depois enfileirava), e é daí
       // que vinha o dispatch duplicado. Se o gancho lançar, o ack inteiro é
@@ -205,7 +205,7 @@ export class FilaSqlite {
 
   /**
    * Falha o job. Se ainda há tentativa, volta pra fila com backoff exponencial
-   * (base * 2^(tentativas-1)); senão vira `failed`. Nunca reabre job cancelado
+   * (base * 2^(tentativas-1)); senêo vira `failed`. Nunca reabre job cancelado
    * nem job que já pertence a outro dono.
    */
   falhar(
@@ -239,7 +239,7 @@ export class FilaSqlite {
         )
         .run(erro, agora, id);
       // Só a falha DEFINITIVA avança o fluxo (para `falhou`): uma retentativa
-      // não é término, e marcar a fase como falhada nela faria o `/refazer`
+      // nêo é término, e marcar a fase como falhada nela faria o `/refazer`
       // agir sobre um alvo que ainda ia tentar sozinho.
       if (aoFalhar) {
         const atualizado = this.obter(id);
@@ -250,8 +250,8 @@ export class FilaSqlite {
   }
 
   /**
-   * Cancela job pendente ou em execução. Job terminal não é cancelável.
-   * Sem `dono` de propósito: cancelar é ação do OPERADOR, não do dono do lease.
+   * Cancela job pendente ou em execuçêo. Job terminal nêo é cancelável.
+   * Sem `dono` de propósito: cancelar é açêo do OPERADOR, nêo do dono do lease.
    */
   cancelar(id: number): boolean {
     const r = this.db
@@ -267,11 +267,11 @@ export class FilaSqlite {
   /**
    * Sobe a prioridade de um job pendente pra ele sair primeiro de `pegar`
    * (`ORDER BY prioridade DESC, id ASC`). Só se aplica a `queued`: um job
-   * `running` já saiu da fila, sua posição nela deixou de existir — mudar
-   * `prioridade` nele não teria efeito nenhum sobre nada, então não fazemos
+   * `running` já saiu da fila, sua posiçêo nela deixou de existir — mudar
+   * `prioridade` nele nêo teria efeito nenhum sobre nada, entêo nêo fazemos
    * (e ninguém deve "corrigir" isto pra cobrir `running` depois: seria mudar
-   * um número morto). Sem `dono` de propósito, como `cancelar`: furar é ação
-   * do OPERADOR, não do dono do lease.
+   * um número morto). Sem `dono` de propósito, como `cancelar`: furar é açêo
+   * do OPERADOR, nêo do dono do lease.
    */
   priorizar(id: number, prioridade: number): boolean {
     const r = this.db
@@ -296,8 +296,8 @@ export class FilaSqlite {
   }
 
   /**
-   * Jobs que TERMINARAM e cujo dono ainda não foi avisado. É a rede de segurança
-   * do §8: uma notificação que falhou (Telegram fora do ar, processo morto
+   * Jobs que TERMINARAM e cujo dono ainda nêo foi avisado. É a rede de segurança
+   * do §8: uma notificaçêo que falhou (Telegram fora do ar, processo morto
    * entre o ack e o envio) some para sempre se ninguém reprocurar.
    *
    * `canceled` fica de fora de propósito: o cancelamento já foi confirmado no
@@ -316,7 +316,7 @@ export class FilaSqlite {
   }
 
   /**
-   * Marca a notificação como entregue. Só DEPOIS do envio ter sucesso — marcar
+   * Marca a notificaçêo como entregue. Só DEPOIS do envio ter sucesso — marcar
    * antes trocaria "avisa duas vezes" (chato) por "nunca avisa" (o modo de
    * falha que a §8 proíbe).
    */
@@ -337,8 +337,8 @@ export class FilaSqlite {
   }
 
   /**
-   * Enfileira só se não houver job com a mesma `idem_key` já concluído ou em voo.
-   * `failed`/`canceled` NÃO bloqueiam: retentar é legítimo (é o que /refazer faz).
+   * Enfileira só se nêo houver job com a mesma `idem_key` já concluído ou em voo.
+   * `failed`/`canceled` NêO bloqueiam: retentar é legítimo (é o que /refazer faz).
    */
   enfileirarSeNovo(n: NovoJob): { job: Job; novo: boolean } {
     if (!n.idem_key) return { job: this.enfileirar(n), novo: true };

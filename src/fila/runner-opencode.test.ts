@@ -9,7 +9,7 @@ const ctx = (modelo: string, esforco: string) => ({
 });
 
 describe('mapaModelos', () => {
-  it('sem OPENCODE_MODELOS, não mapeia nada (vale o opencode.json da máquina)', () => {
+  it('sem OPENCODE_MODELOS, nêo mapeia nada (vale o opencode.json da máquina)', () => {
     expect(mapaModelos({})).toEqual({});
   });
 
@@ -20,11 +20,11 @@ describe('mapaModelos', () => {
 });
 
 describe('argumentosOpencode', () => {
-  it('roda no subcomando não-interativo', () => {
+  it('roda no subcomando nêo-interativo', () => {
     expect(argumentosOpencode(ctx('sonnet', 'low'))[0]).toBe('run');
   });
 
-  it('sem mapa, não passa --model', () => {
+  it('sem mapa, nêo passa --model', () => {
     expect(argumentosOpencode(ctx('opus', 'high'), {})).not.toContain('--model');
   });
 
@@ -33,9 +33,9 @@ describe('argumentosOpencode', () => {
     expect(args.join(' ')).toContain('--model deepseek/deepseek-chat');
   });
 
-  // O esforço NÃO viaja de propósito: a CLI não expõe nível de raciocínio.
+  // O esforço NêO viaja de propósito: a CLI nêo expõe nível de raciocínio.
   // Se um dia passar a expor, este teste é o lugar de mudar de ideia.
-  it('não inventa flag de esforço', () => {
+  it('nêo inventa flag de esforço', () => {
     const baixo = argumentosOpencode(ctx('sonnet', 'low'));
     const alto = argumentosOpencode(ctx('sonnet', 'max'));
     expect(baixo).toEqual(alto);
@@ -55,7 +55,7 @@ describe('registro de motores', () => {
   });
 });
 
-describe('execução real de subprocesso (usa /bin/echo como binário)', () => {
+describe('execuçêo real de subprocesso (usa /bin/echo como binário)', () => {
   it('herda a maquinaria do ClaudeRunner e devolve o stdout', async () => {
     const r = new OpencodeRunner('/bin/echo');
     const saida = await r.iniciar(ctx('sonnet', 'low')).aguardar();

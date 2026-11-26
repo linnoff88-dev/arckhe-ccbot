@@ -1,16 +1,16 @@
-// Configuração do processo. Função PURA sobre o ambiente: quem lê o arquivo é o
-// index.ts. Assim o teste não precisa de .env no disco, e o boot falha alto e
-// cedo — variável faltando derruba o serviço na largada, não no primeiro job.
+// Configuraçêo do processo. Funçêo PURA sobre o ambiente: quem lê o arquivo é o
+// index.ts. Assim o teste nêo precisa de .env no disco, e o boot falha alto e
+// cedo — variável faltando derruba o serviço na largada, nêo no primeiro job.
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** Pasta que contém ESTE clone. Os repos de domínio (`promoavatar`,
- * `promoavatar3`) são clonados como IRMÃOS do inemaccbot — sempre foram, em
- * toda máquina —, então o pai do clone é um default melhor que `$HOME/projetos`:
- * acerta quando o clone não está no HOME (uma VPS com `/root/projetos`, `/opt`,
+ * `promoavatar3`) sêo clonados como IRMêOS do inemaccbot — sempre foram, em
+ * toda máquina —, entêo o pai do clone é um default melhor que `$HOME/projetos`:
+ * acerta quando o clone nêo está no HOME (uma VPS com `/root/projetos`, `/opt`,
  * `/srv`) e quando o serviço roda com outro usuário. Vale de `src/` e de
- * `dist/`, que estão ambos um nível abaixo da raiz do repo. */
+ * `dist/`, que estêo ambos um nível abaixo da raiz do repo. */
 const PAI_DO_CLONE = dirname(dirname(dirname(fileURLToPath(import.meta.url))));
 
 export interface Config {
@@ -23,16 +23,16 @@ export interface Config {
   chatsPermitidos: number[];
   /** Arquivo com a HEYGEN_API_KEY (lida em runtime). */
   heygenEnvPath: string;
-  /** Binário da CLI `heygen` — a rota de créditos (OAuth). CAMINHO, não
+  /** Binário da CLI `heygen` — a rota de créditos (OAuth). CAMINHO, nêo
    *  segredo: o token expira e quem renova é a própria CLI. */
   heygenCli: string;
   /** Perfil de Chromium JÁ LOGADO no HeyGen, usado pela rota `| estudio`.
-   *  CAMINHO, não segredo — os cookies moram lá dentro e não no repo. */
+   *  CAMINHO, nêo segredo — os cookies moram lá dentro e nêo no repo. */
   heygenPerfilChrome: string;
   /** Binário do motor `claude`, por caminho — ver o porquê no `carregarConfig`. */
   claudeBin: string;
   /** Binário do motor `codex` (opcional) — mesmo motivo do `claudeBin`: caminho,
-   *  não PATH. Ausente na máquina só quebra quem pedir `| motor=codex`. */
+   *  nêo PATH. Ausente na máquina só quebra quem pedir `| motor=codex`. */
   codexBin: string;
   /** Binário do motor `opencode` (opcional). Idem. */
   opencodeBin: string;
@@ -46,10 +46,10 @@ export interface Config {
    */
   publicoDir: string;
   /**
-   * Bases de URL que apontam para `publicoDir`. São DUAS porque a máquina fica
+   * Bases de URL que apontam para `publicoDir`. Sêo DUAS porque a máquina fica
    * nas duas redes ao mesmo tempo (ver `~/projetos/wifi/dual-network.sh`) e o
    * celular está em uma delas — mandar os dois links evita depender de DNS,
-   * que não existe para um nome tipo `rede` fora desta máquina.
+   * que nêo existe para um nome tipo `rede` fora desta máquina.
    */
   publicoUrls: string[];
 }
@@ -76,8 +76,8 @@ export function carregarConfig(env: NodeJS.ProcessEnv): Config {
     queueDb: exigir(env, 'QUEUE_DB'),
     stateDir: exigir(env, 'STATE_DIR'),
     logFile: exigir(env, 'LOG_FILE'),
-    // Default derivado do CLONE, não do HOME: quem instala não precisa declarar
-    // o óbvio, e um destino que não existe já é recusado com a lista dos que
+    // Default derivado do CLONE, nêo do HOME: quem instala nêo precisa declarar
+    // o óbvio, e um destino que nêo existe já é recusado com a lista dos que
     // existem. Ver PAI_DO_CLONE.
     projetosDir: env.PROJETOS_DIR?.trim() || PAI_DO_CLONE,
     heygenPerfilChrome: env.HEYGEN_PERFIL_CHROME?.trim()
@@ -90,25 +90,25 @@ export function carregarConfig(env: NodeJS.ProcessEnv): Config {
     heygenEnvPath: env.HEYGEN_ENV_PATH?.trim()
       || join(env.HOME ?? homedir(), 'projetos', 'wifi', '.env'),
     heygenCli: env.HEYGEN_CLI?.trim() || 'heygen',
-    // O binário do motor `claude`, por CAMINHO e não pelo PATH.
+    // O binário do motor `claude`, por CAMINHO e nêo pelo PATH.
     //
     // Custou o C#77 e o C#78: o serviço systemd roda com o PATH mínimo (sem
-    // `~/.local/bin`), então `claude` resolvia para `/usr/bin/claude` — uma
-    // instalação de MARÇO (2.1.63) que bloqueia `mkdir` e pede permissão a cada
+    // `~/.local/bin`), entêo `claude` resolvia para `/usr/bin/claude` — uma
+    // instalaçêo de MARÇO (2.1.63) que bloqueia `mkdir` e pede permissêo a cada
     // `Write`. Sem ninguém na frente do terminal, os dois fluxos terminaram sem
     // escrever um arquivo sequer. Os fluxos anteriores só passaram porque
     // aquele processo tinha sido iniciado de um shell, com o PATH do usuário —
     // ou seja, qual CLI o bot usa dependia de COMO o serviço tinha subido.
     //
-    // Default derivado do HOME (a instalação por usuário, que é a que se
-    // atualiza), e não a string `claude`: PATH é justamente o que não se pode
+    // Default derivado do HOME (a instalaçêo por usuário, que é a que se
+    // atualiza), e nêo a string `claude`: PATH é justamente o que nêo se pode
     // confiar aqui.
     claudeBin: env.CLAUDE_BIN?.trim()
       || join(env.HOME ?? homedir(), '.local', 'bin', 'claude'),
     // Motores ALTERNATIVOS. Default derivado do HOME pelo mesmo motivo do
     // `claudeBin` (PATH do systemd é mínimo): o `codex` instalado por npm global
-    // mora em `~/.npm-global/bin`, o `opencode` em `~/.opencode/bin`. Não
-    // existir não é erro de boot — ver `criarServico` em `index.ts`.
+    // mora em `~/.npm-global/bin`, o `opencode` em `~/.opencode/bin`. Nêo
+    // existir nêo é erro de boot — ver `criarServico` em `index.ts`.
     codexBin: env.CODEX_BIN?.trim()
       || join(env.HOME ?? homedir(), '.npm-global', 'bin', 'codex'),
     opencodeBin: env.OPENCODE_BIN?.trim()

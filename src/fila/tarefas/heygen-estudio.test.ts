@@ -22,7 +22,7 @@ function cliente(over: Partial<ClienteHeygen> = {}): ClienteHeygen {
     porTitulo: async () => new Map(),
     urlDe: async () => null,
     baixar: async () => {},
-    gerar: async () => { throw new Error('a rota do estúdio não usa a API de geração'); },
+    gerar: async () => { throw new Error('a rota do estúdio nêo usa a API de geraçêo'); },
     saldo: async () => null,
     ...over,
   };
@@ -52,17 +52,17 @@ describe('heygen.estudio: o estúdio por script', () => {
     expect(readFileSync(arq, 'utf8')).toBe('Olá. É a fala com acento.');
   });
 
-  it('NÃO gera de novo quando o título já está no estúdio — trava de cobrança dupla', async () => {
+  it('NêO gera de novo quando o título já está no estúdio — trava de cobrança dupla', async () => {
     const tarefa = criarHeygenEstudio(
       cliente({
         porTitulo: async () => new Map([['A32-jovens-v1', { videoId: 'v1', status: 'pending' } as never]]),
       }),
-      opts(async () => { throw new Error('não deve rodar o script'); }),
+      opts(async () => { throw new Error('nêo deve rodar o script'); }),
     );
     await expect(tarefa(ctx(entrada))).resolves.toBe('A32-jovens-v1');
   });
 
-  it('um RASCUNHO não conta como enviado: o script continua dele', async () => {
+  it('um RASCUNHO nêo conta como enviado: o script continua dele', async () => {
     let rodou = false;
     const tarefa = criarHeygenEstudio(
       cliente({
@@ -74,7 +74,7 @@ describe('heygen.estudio: o estúdio por script', () => {
     expect(rodou).toBe(true);
   });
 
-  it('leva o motivo do script para o erro do job, não "exit 3"', async () => {
+  it('leva o motivo do script para o erro do job, nêo "exit 3"', async () => {
     const tarefa = criarHeygenEstudio(cliente(), opts(async () => ({
       codigo: 3,
       saida: '02:10:01 buscando\nERRO: 3 cards com o nome exato "TEMPLATE-AVATAR" (esperado 1)\n',
@@ -82,7 +82,7 @@ describe('heygen.estudio: o estúdio por script', () => {
     await expect(tarefa(ctx(entrada))).rejects.toThrow(/3 cards com o nome exato/);
   });
 
-  it('recusa input sem texto — vídeo mudo não é falha silenciosa', async () => {
+  it('recusa input sem texto — vídeo mudo nêo é falha silenciosa', async () => {
     const tarefa = criarHeygenEstudio(cliente(), opts(async () => ({ codigo: 0, saida: '' })));
     const semTexto = JSON.stringify({ titulo: 'A32-jovens-v1', texto: '  ' });
     await expect(tarefa(ctx(semTexto))).rejects.toThrow(/sem texto/);
@@ -93,10 +93,10 @@ describe('heygen.estudio: o estúdio por script', () => {
     const comPrazo = JSON.stringify({
       titulo: 'A32-jovens-v1', texto: 'oi', espera: { intervalo: 60, timeout: 100 },
     });
-    await expect(tarefa(ctx(comPrazo, { agora: () => 5_000 }))).rejects.toThrow(/não foi enviado/);
+    await expect(tarefa(ctx(comPrazo, { agora: () => 5_000 }))).rejects.toThrow(/nêo foi enviado/);
   });
 
-  it('conta o prazo da primeira tentativa, não do tempo parado na fila', async () => {
+  it('conta o prazo da primeira tentativa, nêo do tempo parado na fila', async () => {
     // Um lote de 36 alvos nasce no mesmo segundo numa fila serial: quem sai do
     // fim da fila chega com `criado_em` velho e ainda assim tem direito ao
     // prazo inteiro. Sem isto, ele falhava em segundos sem abrir o navegador.
@@ -113,17 +113,17 @@ describe('heygen.estudio: o estúdio por script', () => {
     expect(rodou).toBe(true);
   });
 
-  it('não começa quando o worker já largou o job', async () => {
+  it('nêo começa quando o worker já largou o job', async () => {
     const c = new AbortController();
     c.abort(new Error('desligando'));
     const tarefa = criarHeygenEstudio(cliente(), opts(async () => {
-      throw new Error('não deve rodar o script');
+      throw new Error('nêo deve rodar o script');
     }));
     await expect(tarefa(ctx(entrada, { sinal: c.signal }))).rejects.toThrow(/desligando/);
   });
 });
 
-// `locator.fill: Timeout` não diz QUAL campo. Quando o Playwright estoura
+// `locator.fill: Timeout` nêo diz QUAL campo. Quando o Playwright estoura
 // sozinho — sem passar pelo `morrer` do script — o que resta é o último passo
 // anunciado. Sem ele, o C#110 deixou 36 fases com a mesma linha muda
 // (2026-08-26) e o diagnóstico começou do zero.
@@ -134,7 +134,7 @@ describe('erro sem linha ERRO:', () => {
       saida: '04:01:02 abrindo Projetos\n04:01:09 buscando "TEMPLATE-AVATAR"\n'
         + 'locator.fill: Timeout 45000ms exceeded.\n',
     })));
-    // O ÚLTIMO passo, não o primeiro: é onde o script estava quando travou.
+    // O ÚLTIMO passo, nêo o primeiro: é onde o script estava quando travou.
     await expect(tarefa(ctx(entrada))).rejects
       .toThrow(/último passo: 04:01:09 buscando "TEMPLATE-AVATAR"/);
   });

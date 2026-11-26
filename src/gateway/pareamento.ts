@@ -1,19 +1,19 @@
 // Primeiro contato: com a allowlist em `0`, o primeiro /ping cadastra o chat.
-// Decisão do dono (spec 2026-08-08), tomada com o risco na mesa: quem chegar
-// primeiro leva o bot. O que dava pra estreitar sem contrariar a decisão está
+// Decisêo do dono (spec 2026-08-08), tomada com o risco na mesa: quem chegar
+// primeiro leva o bot. O que dava pra estreitar sem contrariar a decisêo está
 // estreitado aqui — só texto, só /ping, só no estado sentinela.
 
-/** `0` não é id de chat nenhum no Telegram, por isso serve de sentinela sem
- *  ambiguidade: `ALLOWED_CHAT_IDS=0` significa "ainda não tem dono". */
+/** `0` nêo é id de chat nenhum no Telegram, por isso serve de sentinela sem
+ *  ambiguidade: `ALLOWED_CHAT_IDS=0` significa "ainda nêo tem dono". */
 export const SENTINELA_PAREAMENTO = 0;
 
-/** Exatamente `[0]`. `[0,123]` é allowlist real com lixo dentro, não convite. */
+/** Exatamente `[0]`. `[0,123]` é allowlist real com lixo dentro, nêo convite. */
 export function emPareamento(chatsPermitidos: number[]): boolean {
   return chatsPermitidos.length === 1 && chatsPermitidos[0] === SENTINELA_PAREAMENTO;
 }
 
-/** Só `/ping` pareia. Em grupo o Telegram manda `/ping@nome_do_bot`, então o
- *  sufixo é aceito; qualquer argumento depois do comando, não. */
+/** Só `/ping` pareia. Em grupo o Telegram manda `/ping@nome_do_bot`, entêo o
+ *  sufixo é aceito; qualquer argumento depois do comando, nêo. */
 export function ehPingDePareamento(texto: string): boolean {
   return /^\/ping(@[A-Za-z0-9_]+)?$/.test(texto.trim());
 }

@@ -1,10 +1,10 @@
-# Instalação sem tutor — plano de implementação
+# Instalaçêo sem tutor — plano de implementaçêo
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** quem clona o repo numa máquina limpa consegue instalar, ligar e autorizar o próprio chat sem precisar de conhecimento prévio nenhum.
 
-**Architecture:** três peças independentes. (1) O pareamento é uma função pura nova em `src/gateway/pareamento.ts`, plugada como dependência **opcional** de `rotear` — a política de allowlist continua num lugar só, e nada muda para quem já tem allowlist real. (2) A reescrita do `.env` é texto puro (`src/env-arquivo.ts`) + uma escrita atômica injetada, para que os testes não toquem disco. (3) `start.sh`, `scripts/instalar.sh` e o README são shell e markdown, verificados à mão.
+**Architecture:** três peças independentes. (1) O pareamento é uma funçêo pura nova em `src/gateway/pareamento.ts`, plugada como dependência **opcional** de `rotear` — a política de allowlist continua num lugar só, e nada muda para quem já tem allowlist real. (2) A reescrita do `.env` é texto puro (`src/env-arquivo.ts`) + uma escrita atômica injetada, para que os testes nêo toquem disco. (3) `start.sh`, `scripts/instalar.sh` e o README sêo shell e markdown, verificados à mêo.
 
 **Tech Stack:** TypeScript ESM (Node 22+), vitest, grammy, bash.
 
@@ -12,11 +12,11 @@
 
 - **A suíte está em 797/797 verdes e termina assim.** `npx vitest run` no fim de cada tarefa.
 - **Nada de dependência nova.** Nem no `package.json`, nem `dotenv`, nem lib de escrita atômica.
-- **O pin `playwright: "1.57.0"` não muda neste plano.** É fora de escopo, declarado na spec.
-- **`ALLOWED_CHAT_IDS` vazio continua erro de boot.** `exigir` (`src/config.ts:43`) não é tocado. O único sentinela de pareamento é o valor `0`.
+- **O pin `playwright: "1.57.0"` nêo muda neste plano.** É fora de escopo, declarado na spec.
+- **`ALLOWED_CHAT_IDS` vazio continua erro de boot.** `exigir` (`src/config.ts:43`) nêo é tocado. O único sentinela de pareamento é o valor `0`.
 - **Estado de pareamento = `chatsPermitidos` é exatamente `[0]`.** Nem `[0,123]`, nem lista vazia.
 - **Fora de pareamento, chat desconhecido recebe silêncio (`[]`).** O bot nunca ecoa chat id para estranho depois de pareado.
-- **Toda função nova recebe I/O por parâmetro**, como `carregarConfig(env)` já faz. Teste não escreve no disco.
+- **Toda funçêo nova recebe I/O por parâmetro**, como `carregarConfig(env)` já faz. Teste nêo escreve no disco.
 - **Comentário de código em português**, explicando *por que*, no estilo dos arquivos vizinhos.
 - **Autor dos commits:** `inematds <inematds@gmail.com>` (já é o `git config` local).
 
@@ -63,12 +63,12 @@ describe('trocarValorEnv', () => {
     ].join('\n'));
   });
 
-  it('acrescenta a chave no fim quando ela não existe, sem duplicar quebra de linha', () => {
+  it('acrescenta a chave no fim quando ela nêo existe, sem duplicar quebra de linha', () => {
     expect(trocarValorEnv('BOT_TOKEN=1\n', 'ALLOWED_CHAT_IDS', '7'))
       .toBe('BOT_TOKEN=1\nALLOWED_CHAT_IDS=7\n');
   });
 
-  it('não confunde chave que é prefixo de outra', () => {
+  it('nêo confunde chave que é prefixo de outra', () => {
     const antes = 'ALLOWED_CHAT_IDS_ANTIGO=9\nALLOWED_CHAT_IDS=0\n';
     expect(trocarValorEnv(antes, 'ALLOWED_CHAT_IDS', '5'))
       .toBe('ALLOWED_CHAT_IDS_ANTIGO=9\nALLOWED_CHAT_IDS=5\n');
@@ -112,10 +112,10 @@ Expected: FAIL — `Failed to resolve import "./env-arquivo.js"`.
 ```ts
 // src/env-arquivo.ts
 // Reescrita cirúrgica de UMA linha do .env. Texto puro aqui, I/O injetado no
-// `gravarEnv` — o teste não escreve no disco, e o .env do dono não vira efeito
+// `gravarEnv` — o teste nêo escreve no disco, e o .env do dono nêo vira efeito
 // colateral de rodar a suíte.
 
-/** Escrita do .env como três operações mínimas. Interface (e não `fs` direto)
+/** Escrita do .env como três operações mínimas. Interface (e nêo `fs` direto)
  * porque o pareamento precisa ser testável sem tocar em arquivo de verdade. */
 export interface EscritaEnv {
   escrever(caminho: string, texto: string): void;
@@ -133,11 +133,11 @@ export function trocarValorEnv(texto: string, chave: string, valor: string): str
   let achou = false;
 
   const saida = linhas.map((linha) => {
-    // Comentário não é definição: `# ALLOWED_CHAT_IDS=exemplo` continua exemplo.
+    // Comentário nêo é definiçêo: `# ALLOWED_CHAT_IDS=exemplo` continua exemplo.
     if (linha.trimStart().startsWith('#')) return linha;
     const i = linha.indexOf('=');
     if (i <= 0) return linha;
-    // Comparação da chave INTEIRA, senão `ALLOWED_CHAT_IDS_ANTIGO` seria pego.
+    // Comparaçêo da chave INTEIRA, senêo `ALLOWED_CHAT_IDS_ANTIGO` seria pego.
     if (linha.slice(0, i).trim() !== chave) return linha;
     achou = true;
     return `${chave}=${valor}`;
@@ -153,7 +153,7 @@ export function trocarValorEnv(texto: string, chave: string, valor: string): str
 /**
  * Grava atômico: escreve num temporário ao lado e renomeia por cima. Sem isso,
  * uma queda no meio da escrita deixaria o .env truncado — e um .env truncado
- * não faz o bot rejeitar mensagem, faz o bot não subir mais.
+ * nêo faz o bot rejeitar mensagem, faz o bot nêo subir mais.
  */
 export function gravarEnv(caminho: string, texto: string, io: EscritaEnv): void {
   const temporario = `${caminho}.tmp`;
@@ -208,16 +208,16 @@ describe('emPareamento', () => {
     expect(emPareamento([0])).toBe(true);
   });
 
-  it('allowlist real não está em pareamento', () => {
+  it('allowlist real nêo está em pareamento', () => {
     expect(emPareamento([4242])).toBe(false);
   });
 
-  it('0 misturado com id real NÃO abre pareamento', () => {
-    // Senão um .env com "0,4242" viraria porta aberta sem ninguém pedir.
+  it('0 misturado com id real NêO abre pareamento', () => {
+    // Senêo um .env com "0,4242" viraria porta aberta sem ninguém pedir.
     expect(emPareamento([0, 4242])).toBe(false);
   });
 
-  it('lista vazia não está em pareamento (vazio é erro de boot, não estado)', () => {
+  it('lista vazia nêo está em pareamento (vazio é erro de boot, nêo estado)', () => {
     expect(emPareamento([])).toBe(false);
   });
 });
@@ -262,21 +262,21 @@ Expected: FAIL — `Failed to resolve import "./pareamento.js"`.
 ```ts
 // src/gateway/pareamento.ts
 // Primeiro contato: com a allowlist em `0`, o primeiro /ping cadastra o chat.
-// Decisão do dono (spec 2026-08-08), tomada com o risco na mesa: quem chegar
-// primeiro leva o bot. O que dá pra estreitar sem contrariar a decisão está
+// Decisêo do dono (spec 2026-08-08), tomada com o risco na mesa: quem chegar
+// primeiro leva o bot. O que dá pra estreitar sem contrariar a decisêo está
 // estreitado aqui — só texto, só /ping, só no estado sentinela.
 
-/** `0` não é id de chat nenhum no Telegram, por isso serve de sentinela sem
- *  ambiguidade: `ALLOWED_CHAT_IDS=0` significa "ainda não tem dono". */
+/** `0` nêo é id de chat nenhum no Telegram, por isso serve de sentinela sem
+ *  ambiguidade: `ALLOWED_CHAT_IDS=0` significa "ainda nêo tem dono". */
 export const SENTINELA_PAREAMENTO = 0;
 
-/** Exatamente `[0]`. `[0,123]` é allowlist real com lixo dentro, não convite. */
+/** Exatamente `[0]`. `[0,123]` é allowlist real com lixo dentro, nêo convite. */
 export function emPareamento(chatsPermitidos: number[]): boolean {
   return chatsPermitidos.length === 1 && chatsPermitidos[0] === SENTINELA_PAREAMENTO;
 }
 
-/** Só `/ping` pareia. Em grupo o Telegram manda `/ping@nome_do_bot`, então o
- *  sufixo é aceito; qualquer argumento depois do comando, não. */
+/** Só `/ping` pareia. Em grupo o Telegram manda `/ping@nome_do_bot`, entêo o
+ *  sufixo é aceito; qualquer argumento depois do comando, nêo. */
 export function ehPingDePareamento(texto: string): boolean {
   return /^\/ping(@[A-Za-z0-9_]+)?$/.test(texto.trim());
 }
@@ -303,7 +303,7 @@ git add src/gateway/pareamento.ts src/gateway/pareamento.test.ts
 git commit -m "as regras do pareamento, puras e estreitas
 
 Sentinela é a allowlist ser exatamente [0]; só /ping em texto pareia. A porta
-mais larga possível seria qualquer mensagem, e estreitar não custa nada a quem
+mais larga possível seria qualquer mensagem, e estreitar nêo custa nada a quem
 instala — /ping já é o primeiro comando do README.
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
@@ -314,14 +314,14 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 ### Task 3: `rotear` pareia antes de rejeitar
 
 **Files:**
-- Modify: `src/gateway/telegram.ts` (a função `rotear`, hoje em `:79-97`)
+- Modify: `src/gateway/telegram.ts` (a funçêo `rotear`, hoje em `:79-97`)
 - Test: `src/gateway/telegram.test.ts` (acrescentar ao `describe('rotear')`, hoje em `:48`)
 
 **Interfaces:**
 - Consumes: `emPareamento`, `ehPingDePareamento`, `mensagemDePareamento` (Task 2).
 - Produces: `rotear` ganha a dependência **opcional** `parear?: (chatId: number) => string`, que devolve a mensagem a responder. Ausente = comportamento de hoje, byte a byte.
 
-**Por que dependência opcional e não leitura de `cfg`:** `rotear` é pura e não conhece `Config`. Quem decide se há pareamento é `criarBot` (Task 4), que tem o `cfg` na mão.
+**Por que dependência opcional e nêo leitura de `cfg`:** `rotear` é pura e nêo conhece `Config`. Quem decide se há pareamento é `criarBot` (Task 4), que tem o `cfg` na mêo.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -339,11 +339,11 @@ it('em pareamento, /ping de chat desconhecido pareia e responde', async () => {
 
   expect(r).toEqual(['Pareado. id 4242']);
   expect(parear).toHaveBeenCalledWith(4242);
-  // O comando NÃO roda nesta mensagem: parear é o efeito, e só.
+  // O comando NêO roda nesta mensagem: parear é o efeito, e só.
   expect(aoComando).not.toHaveBeenCalled();
 });
 
-it('em pareamento, mensagem que não é /ping continua rejeitada em silêncio', async () => {
+it('em pareamento, mensagem que nêo é /ping continua rejeitada em silêncio', async () => {
   const log = vi.fn();
   const parear = vi.fn(() => 'nunca');
 
@@ -377,7 +377,7 @@ Expected: FAIL — o primeiro teste recebe `[]` em vez da mensagem (a dep `parea
 
 - [ ] **Step 3: Write minimal implementation**
 
-Em `src/gateway/telegram.ts`, importar do módulo novo e trocar o bloco de rejeição de `rotear`:
+Em `src/gateway/telegram.ts`, importar do módulo novo e trocar o bloco de rejeiçêo de `rotear`:
 
 ```ts
 import { ehPingDePareamento } from './pareamento.js';
@@ -391,7 +391,7 @@ export async function rotear(
     aoComando: (chatId: number, texto: string) => Promise<string>;
     log: (m: string) => void;
     /** Presente SÓ enquanto o bot está sem dono (allowlist `[0]`). Ausente é o
-     *  caso normal, e aí a rejeição é exatamente a de sempre: silêncio. */
+     *  caso normal, e aí a rejeiçêo é exatamente a de sempre: silêncio. */
     parear?: (chatId: number) => string;
   },
 ): Promise<string[]> {
@@ -410,15 +410,15 @@ export async function rotear(
 - [ ] **Step 4: Run tests to verify they pass**
 
 Run: `npx vitest run src/gateway/telegram.test.ts`
-Expected: PASS, incluindo o teste antigo de rejeição (`:49`), que não passa `parear` e portanto não muda.
+Expected: PASS, incluindo o teste antigo de rejeiçêo (`:49`), que nêo passa `parear` e portanto nêo muda.
 
 - [ ] **Step 5: Commit**
 
 ```bash
 git add src/gateway/telegram.ts src/gateway/telegram.test.ts
-git commit -m "rotear pareia antes de rejeitar, e só quando lhe dão a permissão
+git commit -m "rotear pareia antes de rejeitar, e só quando lhe dêo a permissêo
 
-A dep \`parear\` é opcional: sem ela o caminho de rejeição é o de sempre, byte
+A dep \`parear\` é opcional: sem ela o caminho de rejeiçêo é o de sempre, byte
 a byte. É o que garante que o bot pareado nunca ecoe chat id para estranho.
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
@@ -434,9 +434,9 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 
 **Interfaces:**
 - Consumes: `emPareamento`, `mensagemDePareamento` (Task 2); `rotear` com `parear` (Task 3).
-- Produces: `criarBot` ganha a dep opcional `persistirAllowlist?: (ids: number[]) => void`. Task 5 injeta a implementação real a partir do `index.ts`.
+- Produces: `criarBot` ganha a dep opcional `persistirAllowlist?: (ids: number[]) => void`. Task 5 injeta a implementaçêo real a partir do `index.ts`.
 
-**O bug que esta tarefa existe para evitar:** `carregarConfig` roda uma vez no boot e `permitido` fecha sobre `cfg.chatsPermitidos`. Persistir só no arquivo faria o bot responder "pareado" e rejeitar a mensagem seguinte até reiniciar. Por isso a mutação **in-place** do array (`splice`), e não `cfg.chatsPermitidos = [...]`.
+**O bug que esta tarefa existe para evitar:** `carregarConfig` roda uma vez no boot e `permitido` fecha sobre `cfg.chatsPermitidos`. Persistir só no arquivo faria o bot responder "pareado" e rejeitar a mensagem seguinte até reiniciar. Por isso a mutaçêo **in-place** do array (`splice`), e nêo `cfg.chatsPermitidos = [...]`.
 
 - [ ] **Step 1: Write the failing test**
 
@@ -449,8 +449,8 @@ it('pareia: muta a allowlist em memória ANTES de persistir, e o chat já passa 
   const aoComando = vi.fn(async () => 'pong');
 
   const { bot } = criarBot(cfg, { aoComando, log: vi.fn(), persistirAllowlist });
-  // (usar o mesmo mecanismo de simulação de update que os testes vizinhos de
-  //  criarBot já usam neste arquivo — não inventar um novo)
+  // (usar o mesmo mecanismo de simulaçêo de update que os testes vizinhos de
+  //  criarBot já usam neste arquivo — nêo inventar um novo)
   await simularTexto(bot, { chatId: 4242, texto: '/ping' });
 
   expect(cfg.chatsPermitidos).toEqual([4242]);
@@ -461,7 +461,7 @@ it('pareia: muta a allowlist em memória ANTES de persistir, e o chat já passa 
   expect(aoComando).not.toHaveBeenCalled();
 });
 
-it('depois de pareado, um segundo chat NÃO entra', async () => {
+it('depois de pareado, um segundo chat NêO entra', async () => {
   const cfg = { botToken: 'x', chatsPermitidos: [0] } as unknown as Config;
   const { bot } = criarBot(cfg, { aoComando: vi.fn(async () => 'pong'), log: vi.fn(), persistirAllowlist: vi.fn() });
 
@@ -471,7 +471,7 @@ it('depois de pareado, um segundo chat NÃO entra', async () => {
   expect(cfg.chatsPermitidos).toEqual([4242]);
 });
 
-it('falha ao persistir NÃO derruba o pareamento em memória, e loga o valor a pôr na mão', async () => {
+it('falha ao persistir NêO derruba o pareamento em memória, e loga o valor a pôr na mêo', async () => {
   const log = vi.fn();
   const cfg = { botToken: 'x', chatsPermitidos: [0] } as unknown as Config;
   const persistirAllowlist = vi.fn(() => { throw new Error('EROFS'); });
@@ -506,10 +506,10 @@ Em `criarBot`, depois de `const permitido = ...`:
         try {
           deps.persistirAllowlist?.(cfg.chatsPermitidos);
         } catch (erro) {
-          // Disco read-only não pode custar a sessão: o chat continua valendo
-          // até o próximo restart, e o log diz o que pôr no .env na mão.
+          // Disco read-only nêo pode custar a sessêo: o chat continua valendo
+          // até o próximo restart, e o log diz o que pôr no .env na mêo.
           const detalhe = erro instanceof Error ? erro.message : String(erro);
-          log(`gateway: pareado em memória, mas falhei ao gravar o .env (${detalhe}) — ponha ALLOWED_CHAT_IDS=${chatId} à mão`);
+          log(`gateway: pareado em memória, mas falhei ao gravar o .env (${detalhe}) — ponha ALLOWED_CHAT_IDS=${chatId} à mêo`);
         }
         return mensagemDePareamento(chatId);
       }
@@ -530,7 +530,7 @@ git add src/gateway/telegram.ts src/gateway/telegram.test.ts
 git commit -m "o pareamento vale na hora: memória primeiro, disco depois
 
 carregarConfig roda uma vez no boot e permitido() fecha sobre o array — por
-isso a mutação é in-place. Persistir só no arquivo faria o bot dizer 'pareado'
+isso a mutaçêo é in-place. Persistir só no arquivo faria o bot dizer 'pareado'
 e rejeitar a mensagem seguinte até reiniciar.
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
@@ -597,7 +597,7 @@ Em `src/index.ts`:
 import { trocarValorEnv, gravarEnv, type EscritaEnv } from './env-arquivo.js';
 
 /** Persistência do pareamento. I/O injetado pelo mesmo motivo do resto do
- *  arquivo: teste não escreve no .env de ninguém. */
+ *  arquivo: teste nêo escreve no .env de ninguém. */
 export function persistirAllowlistNoEnv(
   caminho: string,
   ids: number[],
@@ -609,7 +609,7 @@ export function persistirAllowlistNoEnv(
 }
 ```
 
-Fiação em `criarTransporteReal` — ele passa a receber `caminhoEnv` de `main` e a repassar:
+Fiaçêo em `criarTransporteReal` — ele passa a receber `caminhoEnv` de `main` e a repassar:
 
 ```ts
     persistirAllowlist: (ids: number[]): void => {
@@ -640,7 +640,7 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 
 ---
 
-### Task 6: Teste de integração do pareamento ponta a ponta
+### Task 6: Teste de integraçêo do pareamento ponta a ponta
 
 **Files:**
 - Create: `src/integracao/pareamento.test.ts`
@@ -723,7 +723,7 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 ```bash
 #!/usr/bin/env bash
 # Liga o bot em primeiro plano, com o log na tela. É o "rodar sem systemd" —
-# primeira vez, depuração, e o dia em que o serviço não sobe e você quer ver
+# primeira vez, depuraçêo, e o dia em que o serviço nêo sobe e você quer ver
 # por quê. Parar: Ctrl-C.
 #
 # Uso:
@@ -758,7 +758,7 @@ FIM
   exit 1
 fi
 
-# Build só quando falta ou está velho: ligar não pode virar ritual de compilar.
+# Build só quando falta ou está velho: ligar nêo pode virar ritual de compilar.
 if [ ! -f dist/index.js ] || [ -n "$(find src -name '*.ts' -newer dist/index.js -print -quit 2>/dev/null)" ]; then
   echo "compilando (dist desatualizado)..."
   npm run build
@@ -770,7 +770,7 @@ exec node dist/index.js
 - [ ] **Step 2: Verify it fails cleanly without `.env`**
 
 Run: `mv .env .env.bak 2>/dev/null; ./start.sh; echo "saida=$?"; mv .env.bak .env 2>/dev/null`
-Expected: mensagem apontando o `instalar.sh`, `saida=1`. (Se não houver `.env` na máquina, o teste é só a mensagem.)
+Expected: mensagem apontando o `instalar.sh`, `saida=1`. (Se nêo houver `.env` na máquina, o teste é só a mensagem.)
 
 - [ ] **Step 3: Verify the stale-build detection**
 
@@ -835,14 +835,14 @@ if [ "$CHROMIUM" = 0 ]; then aviso "pulado por --sem-chromium"
 elif npx playwright install --dry-run chromium >/dev/null 2>&1 \
      && [ -d "${PLAYWRIGHT_BROWSERS_PATH:-$HOME/.cache/ms-playwright}" ]; then ok "já instalado"
 else
-  # SEM --with-deps de propósito: ele carrega uma lista de pacotes por versão de
-  # SO e não conhece o Ubuntu 26.04 — era o que travava a instalação lá. Aqui
+  # SEM --with-deps de propósito: ele carrega uma lista de pacotes por versêo de
+  # SO e nêo conhece o Ubuntu 26.04 — era o que travava a instalaçêo lá. Aqui
   # baixamos só o browser; se faltar biblioteca do sistema, o erro aparece no
   # launch e `npx playwright install-deps` é quem sabe a lista (quando sabe).
   faca npx playwright install chromium
   if [ "$CHECAR" = 0 ] && ! node -e "require('playwright').chromium.launch().then(b=>b.close())" >/dev/null 2>&1; then
-    aviso "Chromium baixado mas não sobe — provavelmente falta biblioteca do sistema."
-    aviso "Tente: npx playwright install-deps    (em SO muito novo ele pode não ter receita)"
+    aviso "Chromium baixado mas nêo sobe — provavelmente falta biblioteca do sistema."
+    aviso "Tente: npx playwright install-deps    (em SO muito novo ele pode nêo ter receita)"
     aviso "Isso afeta SÓ a rota | estudio; o resto do bot funciona."
   fi
 fi
@@ -872,7 +872,7 @@ No heredoc final, trocar `node dist/index.js          # confira o boot, Ctrl-C` 
 
 e acrescentar, na última linha: `No chat: /ping (é ele que pareia, se a allowlist ainda for 0), /ajuda, /fila.`
 
-- [ ] **Step 6: Rodar a verificação**
+- [ ] **Step 6: Rodar a verificaçêo**
 
 Run: `./scripts/instalar.sh --checar`
 Expected: roda até o fim sem alterar nada; o passo 3 confere o CTA em vez de mandar copiar; o passo 5 relata o estado do `ALLOWED_CHAT_IDS`.
@@ -883,9 +883,9 @@ Expected: roda até o fim sem alterar nada; o passo 3 confere o CTA em vez de ma
 git add scripts/instalar.sh
 git commit -m "instalar.sh para de ensinar o mundo antigo
 
-Três coisas que já não eram verdade: o CTA precisava ser copiado à mão, o chat
-id se descobria lendo o log, e o Chromium vinha com --with-deps (que não
-conhece o Ubuntu 26.04 e travou a instalação lá). Mais a detecção de
+Três coisas que já nêo eram verdade: o CTA precisava ser copiado à mêo, o chat
+id se descobria lendo o log, e o Chromium vinha com --with-deps (que nêo
+conhece o Ubuntu 26.04 e travou a instalaçêo lá). Mais a detecçêo de
 devDependencies puladas, que é o que produz o 'tsc: not found'.
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
@@ -896,19 +896,19 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 ### Task 9: README
 
 **Files:**
-- Modify: `README.md` (§Instalação — passo 5 do `.env` e o passo de ligar; a tabela "o quê / onde / se faltar" em `:168-178`)
+- Modify: `README.md` (§Instalaçêo — passo 5 do `.env` e o passo de ligar; a tabela "o quê / onde / se faltar" em `:168-178`)
 
 **Interfaces:** nenhuma.
 
-- [ ] **Step 1: Seção do chat id**
+- [ ] **Step 1: Seçêo do chat id**
 
-Acrescentar na §Instalação, onde hoje se fala do `.env`:
+Acrescentar na §Instalaçêo, onde hoje se fala do `.env`:
 
 ```markdown
-#### Como descobrir o chat id do Telegram (você não precisa saber de antemão)
+#### Como descobrir o chat id do Telegram (você nêo precisa saber de antemêo)
 
 Deixe `ALLOWED_CHAT_IDS=0` no `.env`. Isso é o **modo pareamento**: o bot ainda
-não tem dono. Suba (`./start.sh`), abra o seu bot no Telegram e mande `/ping`.
+nêo tem dono. Suba (`./start.sh`), abra o seu bot no Telegram e mande `/ping`.
 
 O primeiro `/ping` que chegar cadastra aquele chat como dono: o bot responde
 confirmando, grava o id em `ALLOWED_CHAT_IDS` no `.env` e fecha a porta — o
@@ -917,17 +917,17 @@ segundo chat que tentar já é rejeitado em silêncio.
 **O que isso significa:** enquanto a allowlist for `0`, quem mandar `/ping`
 primeiro leva o bot. Se o seu token vazou ou alguém sabe o @nome do bot, pareie
 antes de deixar rodando. Só `/ping` em texto pareia — anexo e qualquer outra
-mensagem, não.
+mensagem, nêo.
 
 **Trocar de dono:** ponha `ALLOWED_CHAT_IDS=0` de volta, reinicie
 (`systemctl --user restart inemaccbot`) e mande `/ping` do chat novo. Para mais
-de um chat, edite a lista à mão: `ALLOWED_CHAT_IDS=111,222`.
+de um chat, edite a lista à mêo: `ALLOWED_CHAT_IDS=111,222`.
 
-Deixar `ALLOWED_CHAT_IDS` **vazio** não é pareamento — é erro de boot, de
+Deixar `ALLOWED_CHAT_IDS` **vazio** nêo é pareamento — é erro de boot, de
 propósito: a allowlist é a única barreira entre o bot e o Telegram inteiro.
 ```
 
-- [ ] **Step 2: Seção de ligar**
+- [ ] **Step 2: Seçêo de ligar**
 
 Onde o README manda `node dist/index.js`, passar a:
 
@@ -946,8 +946,8 @@ Na tabela de dependências externas, na linha do Chromium, acrescentar:
 
 ```markdown
 Em SO recém-lançado (ex.: Ubuntu 26.04) o `--with-deps` falha: a lista de
-pacotes dele é por versão de SO. Por isso o instalador baixa só o browser. Se o
-Chromium não subir por falta de biblioteca, tente `npx playwright install-deps`
+pacotes dele é por versêo de SO. Por isso o instalador baixa só o browser. Se o
+Chromium nêo subir por falta de biblioteca, tente `npx playwright install-deps`
 — e saiba que o pin `playwright@1.57.0` pode ser velho demais para o seu SO.
 Isso afeta só a rota `| estudio`.
 ```
@@ -978,7 +978,7 @@ Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>"
 Run: `npx vitest run && npm run typecheck && npm run build`
 Expected: tudo verde, 797 + os novos testes.
 
-- [ ] **Step 2: Verificação de instalação**
+- [ ] **Step 2: Verificaçêo de instalaçêo**
 
 Run: `./scripts/instalar.sh --checar`
 Expected: sem erro; relata o estado real da máquina.
@@ -991,12 +991,12 @@ git push origin master
 
 - [ ] **Step 4: Relatar**
 
-Dizer ao dono, sem enfeite: o número real de testes, o que foi verificado à mão (os scripts), e as duas lacunas que continuam abertas — o bump do Playwright (depende do `npx playwright --version` na VPS) e o fato de que `npm ci` na VPS vai rebaixar o Playwright que ele já tinha atualizado.
+Dizer ao dono, sem enfeite: o número real de testes, o que foi verificado à mêo (os scripts), e as duas lacunas que continuam abertas — o bump do Playwright (depende do `npx playwright --version` na VPS) e o fato de que `npm ci` na VPS vai rebaixar o Playwright que ele já tinha atualizado.
 
 ## Self-review
 
 **Cobertura da spec:** Parte 1 → Tasks 1–6. Parte 2 → Task 7. Parte 3 → Task 8. Parte 4 → Task 8 (passo 3) + Task 9 (passo 3). Parte 5 → Task 9. Tabela de testes da spec → Tasks 1–6 (cada linha tem teste nomeado). Lacunas conhecidas → Task 9 passo 3 e Task 10 passo 4.
 
-**Consistência de nomes:** `emPareamento`, `ehPingDePareamento`, `mensagemDePareamento`, `SENTINELA_PAREAMENTO` (Task 2) são os mesmos usados nas Tasks 3–4. `trocarValorEnv`/`gravarEnv`/`EscritaEnv` (Task 1) idem nas Tasks 5–6. `parear` (dep de `rotear`) e `persistirAllowlist` (dep de `criarBot`) são distintos de propósito: um é política, o outro é I/O.
+**Consistência de nomes:** `emPareamento`, `ehPingDePareamento`, `mensagemDePareamento`, `SENTINELA_PAREAMENTO` (Task 2) sêo os mesmos usados nas Tasks 3–4. `trocarValorEnv`/`gravarEnv`/`EscritaEnv` (Task 1) idem nas Tasks 5–6. `parear` (dep de `rotear`) e `persistirAllowlist` (dep de `criarBot`) sêo distintos de propósito: um é política, o outro é I/O.
 
-**Ponto que exige atenção do implementador:** na Task 4, o teste usa `simularTexto` — não existe uma helper com esse nome hoje. Use o mecanismo que os testes de `criarBot` já usam neste arquivo (`src/gateway/telegram.test.ts:157+`) para injetar um update; se eles usarem outro nome ou construção, siga o deles em vez de criar helper nova.
+**Ponto que exige atençêo do implementador:** na Task 4, o teste usa `simularTexto` — nêo existe uma helper com esse nome hoje. Use o mecanismo que os testes de `criarBot` já usam neste arquivo (`src/gateway/telegram.test.ts:157+`) para injetar um update; se eles usarem outro nome ou construçêo, siga o deles em vez de criar helper nova.

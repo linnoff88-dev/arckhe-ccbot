@@ -1,17 +1,17 @@
 // `cli.rodar` — a fase que roda o CLI do domínio SEM agente.
 //
 // A terceira fase a perder o modelo do meio, e pelo mesmo motivo das outras
-// duas (`reel.montar`, `heygen.estudio`): não havia decisão ali. No musicavideo,
+// duas (`reel.montar`, `heygen.estudio`): nêo havia decisêo ali. No musicavideo,
 // a fase `plano` gastava um agente para ler 40 linhas de prompt, extrair um
 // slug, montar UMA linha de comando e copiar um caminho para um `.txt`. O
 // trabalho de pensar acontecia DENTRO do comando — o CLI do domínio chama o
 // Fable por conta própria. Era um LLM orquestrando um script que orquestra
 // outro LLM.
 //
-// O que isso custou em produção, em 2026-08-20/21, na primeira execução real do
+// O que isso custou em produçêo, em 2026-08-20/21, na primeira execuçêo real do
 // domínio (MVD#87 a #89):
 //
-//  - o prompt mandava rodar `musicavideo <sub>`, binário que não existe no
+//  - o prompt mandava rodar `musicavideo <sub>`, binário que nêo existe no
 //    PATH — quem escreveu o prompt foi um modelo adivinhando como o domínio
 //    funciona;
 //  - o mesmo prompt redefinia `{{saida}}` como "o caminho do PLANO.md",
@@ -40,7 +40,7 @@ export interface EntradaCli {
   cwd: string;
   /** O recibo: `.txt` que o bot nomeia, onde a saída do comando é gravada. */
   saida: string;
-  /** Teto de execução INLINE. Ausente = `PADRAO_TIMEOUT_S`. */
+  /** Teto de execuçêo INLINE. Ausente = `PADRAO_TIMEOUT_S`. */
   timeout_segundos?: number;
   /**
    * Declarada no `flow.json`, muda o MODO: o comando vai para segundo plano
@@ -49,17 +49,17 @@ export interface EntradaCli {
    * É o que faz um render longo caber. Inline, o comando morre no teto de 1h e
    * ainda prende uma vaga da fila o tempo todo; destacado, ele sobrevive a um
    * restart do serviço e a tentativa seguinte o ADOTA em vez de disparar um
-   * segundo render (a lição do A#25/A#30, ver `fila/render.ts`).
+   * segundo render (a liçêo do A#25/A#30, ver `fila/render.ts`).
    */
   espera?: { intervalo: number; timeout: number };
 }
 
 /** Uma hora — o mesmo teto das fases de agente (`fila/skills.ts`). Render longo
- *  não deve viver aqui: para isso existe `espera`, o poll que as fases
+ *  nêo deve viver aqui: para isso existe `espera`, o poll que as fases
  *  `heygen.*` já usam. */
 const PADRAO_TIMEOUT_S = 60 * 60;
 
-/** A razão do abort, com a palavra: quem lê o `/status` precisa distinguir
+/** A razêo do abort, com a palavra: quem lê o `/status` precisa distinguir
  *  "o serviço encerrou" de "o comando do domínio falhou". */
 function erroDeAbort(sinal: AbortSignal): Error {
   const razao = sinal.reason instanceof Error ? sinal.reason.message : String(sinal.reason ?? '');
@@ -67,27 +67,27 @@ function erroDeAbort(sinal: AbortSignal): Error {
 }
 
 /**
- * Linhas de PROGRESSO, que não explicam falha nenhuma.
+ * Linhas de PROGRESSO, que nêo explicam falha nenhuma.
  *
  * O `yt-dlp` e o `ffmpeg` despejam centenas de linhas de barra; a cauda pegava
  * as últimas e o erro real ficava soterrado. No job 4775 o chat disse "o comando
  * falhou: [analisevideo] arquivo grande, comprimindo pra analise..." quando a
  * causa era um `HTTP 503` do Gemini — a mensagem apontava para o lugar errado, e
- * quem lê conclui que o problema é a compressão.
+ * quem lê conclui que o problema é a compressêo.
  */
 const RUIDO = /^\s*(\[download\]|\[info\]|frame=|size=|progresso:)|ETA\s|\d+% of |\bit\/s\b/i;
 
 /** Uma linha que anuncia erro — é ela que a mensagem de chat quer. */
 const PARECE_ERRO = /\b(erro|error|failed|falhou|traceback|exception|recusou|http \d{3}|\d{3}:)\b/i;
 
-/** Traceback Python: a causa está no FIM, não no começo. */
+/** Traceback Python: a causa está no FIM, nêo no começo. */
 const TRACEBACK = /^Traceback \(most recent call last\):/m;
 
 /**
  * Últimas linhas ÚTEIS — o que serve numa mensagem de erro de chat.
  *
  * Ordem: tira o ruído; se sobrar alguma que anuncia erro, ela e o que veio
- * depois (o traceback costuma ter a causa na última linha); senão, a cauda do
+ * depois (o traceback costuma ter a causa na última linha); senêo, a cauda do
  * que restou. Nunca devolve vazio se havia texto: uma mensagem ruim é melhor
  * que nenhuma.
  */
@@ -116,13 +116,13 @@ export async function rodarEntradaCli(
   e: EntradaCli, ctx: ContextoTarefa,
   opts: { disparar: Disparo['disparar']; vigia?: Disparo['vigia'] },
 ): Promise<string> {
-  if (!e.comando?.trim()) throw new Error('sem comando — `comando` não declarado?');
+  if (!e.comando?.trim()) throw new Error('sem comando — `comando` nêo declarado?');
   // `spawn` com cwd inexistente devolve `ENOENT` e nada mais: a mensagem no
-  // chat não diria QUAL caminho faltou, nem que o problema era o cwd. Dizer o
-  // caminho é a diferença entre "o repo não está clonado nesta máquina" e meia
-  // hora de investigação.
+  // chat nêo diria QUAL caminho faltou, nem que o problema era o cwd. Dizer o
+  // caminho é a diferença entre "o repo nêo está clonado nesta máquina" e meia
+  // hora de investigaçêo.
   if (e.cwd && !existsSync(e.cwd)) {
-    throw new Error(`o repo do domínio não existe nesta máquina: ${e.cwd}`);
+    throw new Error(`o repo do domínio nêo existe nesta máquina: ${e.cwd}`);
   }
   mkdirSync(dirname(e.saida), { recursive: true });
   ctx.log(`[job ${ctx.job.id}] cli.rodar: ${e.comando}`);
@@ -137,8 +137,8 @@ export function criarCliRodar(
 ): Tarefa {
   const disparar = opts.disparar ?? disparoReal();
   return async (ctx: ContextoTarefa): Promise<string> => {
-    // O sinal ANTES de qualquer coisa: worker encerrando não deve gastar um
-    // spawn, e a falha tem que dizer que foi abort — senão ela se confunde com
+    // O sinal ANTES de qualquer coisa: worker encerrando nêo deve gastar um
+    // spawn, e a falha tem que dizer que foi abort — senêo ela se confunde com
     // erro do domínio no `/status`.
     if (ctx.sinal.aborted) throw erroDeAbort(ctx.sinal);
 
@@ -146,7 +146,7 @@ export function criarCliRodar(
     try {
       e = JSON.parse(ctx.job.input) as EntradaCli;
     } catch {
-      throw new Error('input da fase não é JSON');
+      throw new Error('input da fase nêo é JSON');
     }
     // O recibo é do BOT: ele nomeia o arquivo e grava a saída do comando.
     // Nenhum modelo decide o que vai aqui, que era a origem do `RESULT:`
@@ -157,7 +157,7 @@ export function criarCliRodar(
 
 function executar(e: EntradaCli, ctx: ContextoTarefa): Promise<string> {
   return new Promise<string>((resolve, reject) => {
-    // `bash -c` e não `shell: true`: a linha já vem aspada de `entrada-fase.ts`,
+    // `bash -c` e nêo `shell: true`: a linha já vem aspada de `entrada-fase.ts`,
     // e um shell nomeado é o mesmo em qualquer máquina.
     const proc = spawn('bash', ['-c', e.comando], {
       cwd: e.cwd || process.cwd(),
@@ -200,7 +200,7 @@ function executar(e: EntradaCli, ctx: ContextoTarefa): Promise<string> {
         resolve(out.trim() ? out : err);
         return;
       }
-      // MORTO POR SINAL não é "código null". Node dá `code: null` quando o
+      // MORTO POR SINAL nêo é "código null". Node dá `code: null` quando o
       // processo foi morto, e o sinal vem no segundo argumento — sem ele a
       // mensagem no chat era `o comando saiu com código null:` e nem dizia que
       // alguém o matou. Aconteceu no MVD#90: um `systemctl restart` derrubou a
@@ -215,7 +215,7 @@ function executar(e: EntradaCli, ctx: ContextoTarefa): Promise<string> {
         ));
         return;
       }
-      // A mensagem de erro carrega a CAUDA da saída, não o comando inteiro: é o
+      // A mensagem de erro carrega a CAUDA da saída, nêo o comando inteiro: é o
       // que o domínio imprimiu ao morrer, e é o que se lê no chat. Sem isto a
       // falha vira "exit 1" e alguém tem que ir ao log do serviço.
       reject(new Error(`o comando saiu com código ${codigo}: ${cauda(err || out)}`));
@@ -234,7 +234,7 @@ function executar(e: EntradaCli, ctx: ContextoTarefa): Promise<string> {
  * A vaga da fila fica SEGURA de propósito. Devolver `aindaNao` aqui liberaria o
  * worker, o job seguinte entraria e dispararia o SEU render: foi assim que o
  * A#30/A#31 produziu 24 renders simultâneos e derrubou a máquina. Segurar o job
- * não prende o trabalho a este processo — ele é destacado e sobrevive ao
+ * nêo prende o trabalho a este processo — ele é destacado e sobrevive ao
  * restart, e a tentativa seguinte o adota.
  */
 async function destacado(
@@ -246,13 +246,13 @@ async function destacado(
   // Tentativa anterior ENCERRADA com erro: o `.log` tem o motivo, e falhar COM
   // ele vale mais que um erro genérico.
   //
-  // ...MENOS quando o motivo foi um SINAL. O `código 143` já tem seção própria
-  // no README ("não é erro do agente — é restart"), e aqui ele chegava
+  // ...MENOS quando o motivo foi um SINAL. O `código 143` já tem seçêo própria
+  // no README ("nêo é erro do agente — é restart"), e aqui ele chegava
   // disfarçado: o `|| touch .err` do embrulho dispara igual quando o SIGTERM do
   // `systemctl restart` mata o comando, e a tentativa seguinte lia esse marcador
   // e falhava com a última linha do log — que era uma mensagem de PROGRESSO
-  // ("comprimindo pra análise..."), não um erro. Foi assim que a análise do
-  // job 4774 morreu em 2026-08-21: o trabalho foi interrompido, não recusado.
+  // ("comprimindo pra análise..."), nêo um erro. Foi assim que a análise do
+  // job 4774 morreu em 2026-08-21: o trabalho foi interrompido, nêo recusado.
   //
   // Interrompido se REFAZ; recusado FALHA. É o `.rc` que separa os dois.
   if (existsSync(`${e.saida}.err`)) {
@@ -260,7 +260,7 @@ async function destacado(
     const interrompido = rc === 143 || rc === 137 || rc === 129;
     const motivo = cauda(lerSeDer(`${e.saida}.log`));
     limparMarcadores(e.saida);
-    try { unlinkSync(`${e.saida}.rc`); } catch { /* não existia */ }
+    try { unlinkSync(`${e.saida}.rc`); } catch { /* nêo existia */ }
     if (!interrompido) throw new Error(`o comando falhou: ${motivo}`);
     ctx.log(`[job ${ctx.job.id}] cli.rodar: tentativa anterior foi INTERROMPIDA (sinal ${rc}) — refazendo`);
   }
@@ -270,28 +270,28 @@ async function destacado(
     // trabalho está feito e pago; falhar aqui seria jogá-lo fora.
     if (existsSync(e.saida) && statSync(e.saida).size > 0) return e.saida;
 
-    // O ORÇAMENTO do job, não o prazo de UMA tentativa.
+    // O ORÇAMENTO do job, nêo o prazo de UMA tentativa.
     //
     // Este guard media `agora - criado_em` contra `espera.timeout` — o mesmo
     // número que a vigília da tentativa 1 já tinha gasto INTEIRO. Resultado: a
     // tentativa 2 nascia vencida e falhava em segundos sem disparar nada, e o
-    // `max_tentativas: 2` era ficção em toda fase destacada. Foi assim que os
+    // `max_tentativas: 2` era ficçêo em toda fase destacada. Foi assim que os
     // jobs 5121 e 5122 morreram em 2026-08-22, o 5121 com a análise a caminho.
     //
-    // O relógio é o PRIMEIRO início (`iniciado_em` não é reescrito por
-    // tentativa, e é isso que se quer aqui): tempo parado na fila não é tempo
-    // de trabalho e não pode consumir o prazo.
+    // O relógio é o PRIMEIRO início (`iniciado_em` nêo é reescrito por
+    // tentativa, e é isso que se quer aqui): tempo parado na fila nêo é tempo
+    // de trabalho e nêo pode consumir o prazo.
     const tentativas = Math.max(1, ctx.job.max_tentativas || 1);
     const teto = e.espera!.timeout * tentativas;
     const inicio = ctx.job.iniciado_em ?? ctx.job.criado_em;
     if (ctx.agora() - inicio > teto) {
-      throw new Error(`não ficou pronto em ${Math.round(teto / 60)} min`
+      throw new Error(`nêo ficou pronto em ${Math.round(teto / 60)} min`
         + ` (${tentativas}× ${Math.round(e.espera!.timeout / 60)} min)`);
     }
     limparMarcadores(e.saida);
-    // `&&` e não `;`: só o sucesso vira recibo. Sem isso um comando que morre
+    // `&&` e nêo `;`: só o sucesso vira recibo. Sem isso um comando que morre
     // no meio deixaria um recibo parcial, e a fase seguinte leria dele o slug
-    // de um trabalho que não terminou.
+    // de um trabalho que nêo terminou.
     // O `.rc` guarda o código de saída REAL — é o que distingue "falhou" de
     // "foi morto". Sem ele, um restart vira falha permanente na retentativa.
     disparar({
@@ -299,7 +299,7 @@ async function destacado(
       // tem. Sem ele `processoVivo` devolve `null` e `trabalhoEmCurso` cai no
       // log parado (20 min), que declarou MORTA a análise do job 5121 enquanto
       // ela esperava 954s calada pelo Gemini — e ela terminou bem 50 min
-      // depois. O `reel.montar` grava o `.pid` desde sempre; esta rota não
+      // depois. O `reel.montar` grava o `.pid` desde sempre; esta rota nêo
       // gravava. Sem esta linha, o teto maior acima re-dispararia comando caro
       // por cima de um vivo.
       comando: `echo $$ > ${aspas(`${e.saida}.pid`)}; `

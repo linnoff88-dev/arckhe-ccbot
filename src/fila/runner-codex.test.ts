@@ -9,7 +9,7 @@ const ctx = (modelo: string, esforco: string) => ({
 });
 
 describe('mapaModelos', () => {
-  it('sem CODEX_MODELOS, não mapeia nada (vale o config.toml da máquina)', () => {
+  it('sem CODEX_MODELOS, nêo mapeia nada (vale o config.toml da máquina)', () => {
     expect(mapaModelos({})).toEqual({});
     expect(mapaModelos({ CODEX_MODELOS: '  ' })).toEqual({});
   });
@@ -30,7 +30,7 @@ describe('esforcoCodex', () => {
     for (const e of ['minimal', 'low', 'medium', 'high']) expect(esforcoCodex(e)).toBe(e);
   });
 
-  // O bot tem cinco degraus e o codex quatro. Colapsar no teto é decisão
+  // O bot tem cinco degraus e o codex quatro. Colapsar no teto é decisêo
   // consciente: recusar o job seria pior que entregá-lo no máximo do motor.
   it('colapsa xhigh e max no teto do motor', () => {
     expect(esforcoCodex('xhigh')).toBe('high');
@@ -39,7 +39,7 @@ describe('esforcoCodex', () => {
 });
 
 describe('argumentosCodex', () => {
-  it('roda em modo não-interativo, fora de repo git e sem sandbox', () => {
+  it('roda em modo nêo-interativo, fora de repo git e sem sandbox', () => {
     const args = argumentosCodex(ctx('sonnet', 'low'));
     expect(args[0]).toBe('exec');
     expect(args).toContain('--skip-git-repo-check');
@@ -49,7 +49,7 @@ describe('argumentosCodex', () => {
   // O `-s` explícito é o ponto: sem ele, o comportamento do serviço passaria a
   // depender do `~/.codex/config.toml` da máquina — a mesma armadilha do PATH
   // que o CLAUDE_BIN já custou caro.
-  it('não passa --model quando não há mapa: vale o config da máquina', () => {
+  it('nêo passa --model quando nêo há mapa: vale o config da máquina', () => {
     expect(argumentosCodex(ctx('opus', 'high'), {})).not.toContain('--model');
   });
 
@@ -62,7 +62,7 @@ describe('argumentosCodex', () => {
     expect(argumentosCodex(ctx('sonnet', 'max'))).toContain('model_reasoning_effort="high"');
   });
 
-  it('nunca usa shell: o prompt é o ÚLTIMO argumento, sem interpolação', () => {
+  it('nunca usa shell: o prompt é o ÚLTIMO argumento, sem interpolaçêo', () => {
     const args = argumentosCodex({ ...ctx('sonnet', 'low'), prompt: 'rm -rf / ; echo oi' });
     expect(args[args.length - 1]).toBe('rm -rf / ; echo oi');
   });
@@ -76,7 +76,7 @@ describe('registro de motores', () => {
   });
 });
 
-describe('execução real de subprocesso (usa /bin/echo como binário)', () => {
+describe('execuçêo real de subprocesso (usa /bin/echo como binário)', () => {
   it('herda a maquinaria do ClaudeRunner e devolve o stdout', async () => {
     const r = new CodexRunner('/bin/echo');
     const saida = await r.iniciar(ctx('sonnet', 'low')).aguardar();

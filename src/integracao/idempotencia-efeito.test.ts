@@ -5,10 +5,10 @@
 // externo — um autor de etapa 1 podia esquecer a checagem e a suíte inteira
 // continuava verde. Este teste é a forma que se espera de TODA tarefa da etapa 1
 // com efeito externo (HeyGen, upload, post): adote o resultado anterior se ele
-// existir, e só crie se realmente não existir nada.
+// existir, e só crie se realmente nêo existir nada.
 //
 // A sutileza que este teste existe pra cobrir: no caminho de CRASH, a primeira
-// tentativa nunca escreveu linha `done`, então `jaConcluido` sozinho NÃO acha
+// tentativa nunca escreveu linha `done`, entêo `jaConcluido` sozinho NêO acha
 // nada. Por isso a tarefa também procura no SERVIÇO EXTERNO pelo nome
 // determinístico derivado da `idem_key` (o `tituloCurto` do sistema real). É
 // essa segunda busca que impede o efeito duplicado.
@@ -22,7 +22,7 @@ import { MIGRATIONS, aplicarMigrations } from '../db/migrations.js';
 import { FilaSqlite } from '../fila/store.js';
 import { Worker, type Tarefa } from '../fila/worker.js';
 
-/** Serviço externo caro e NÃO idempotente — criar duas vezes custa duas vezes. */
+/** Serviço externo caro e NêO idempotente — criar duas vezes custa duas vezes. */
 class ServicoExterno {
   criados = 0;
   private readonly porTitulo = new Map<string, string>();
@@ -85,14 +85,14 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
-it('crash DEPOIS do efeito e ANTES do ack não duplica o efeito externo', async () => {
+it('crash DEPOIS do efeito e ANTES do ack nêo duplica o efeito externo', async () => {
   const job = fila.enfileirar({
     fila: 'io', kind: 'function', tarefa: 'efeito', input: '',
     idem_key: 'P16/mulheres/render', max_tentativas: 3,
   });
 
   // Tentativa 1: cria o efeito e o processo "morre" logo em seguida — a tarefa
-  // nunca resolve, então `concluir` nunca roda e o job fica `running`.
+  // nunca resolve, entêo `concluir` nunca roda e o job fica `running`.
   const morreu = new Promise<string>(() => {});
   const wA = novoWorker('A', tarefaComEfeito(async () => morreu));
   void wA.passo();
@@ -106,7 +106,7 @@ it('crash DEPOIS do efeito e ANTES do ack não duplica o efeito externo', async 
   t = 1_061;
   expect(fila.recuperarLeasesVencidos()).toEqual({ requeued: 1, falhados: [] });
 
-  // Tentativa 2, noutra instância: tem que ADOTAR o efeito, não criar outro.
+  // Tentativa 2, noutra instância: tem que ADOTAR o efeito, nêo criar outro.
   const wB = novoWorker('B', tarefaComEfeito(async (id) => id));
   expect(await wB.passo()).toBe(true);
 
@@ -116,7 +116,7 @@ it('crash DEPOIS do efeito e ANTES do ack não duplica o efeito externo', async 
   expect(d.resultado).toBe('ext-1');
 });
 
-it('reexecução DEPOIS de um done adota o resultado pela fila, sem tocar no serviço', async () => {
+it('reexecuçêo DEPOIS de um done adota o resultado pela fila, sem tocar no serviço', async () => {
   fila.enfileirar({
     fila: 'io', kind: 'function', tarefa: 'efeito', input: '',
     idem_key: 'P17/pais/render', max_tentativas: 3,

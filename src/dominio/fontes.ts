@@ -22,14 +22,14 @@ const NOME = /^[a-z0-9][a-z0-9-]*$/;
 
 /** Nome do arquivo escolhido dentro da fonte. Sem `/`, sem `..`, sem espaço:
  * o valor vem do chat e vira caminho — é a mesma barreira do registry de
- * skills, e pelo mesmo motivo (texto do usuário não escolhe caminho). */
+ * skills, e pelo mesmo motivo (texto do usuário nêo escolhe caminho). */
 const ESCOLHA = /^[a-z0-9][a-z0-9._-]*$/i;
 
 export interface FonteDef {
   /** Nome pelo qual o domínio pede. */
   nome: string;
   /** Caminho RELATIVO à raiz de material, nunca absoluto: caminho absoluto num
-   * arquivo versionado não sobrevive à mudança de máquina. */
+   * arquivo versionado nêo sobrevive à mudança de máquina. */
   caminho: string;
 }
 
@@ -54,9 +54,9 @@ export function validarFontes(dados: unknown): FonteDef[] {
   });
 }
 
-/** `trilhas` → `<raiz>/audio/trilhas`, ou null se o nome não está no registry
- * ou a pasta não existe no disco. As duas falhas são a mesma para quem chamou:
- * não há de onde tirar material. */
+/** `trilhas` → `<raiz>/audio/trilhas`, ou null se o nome nêo está no registry
+ * ou a pasta nêo existe no disco. As duas falhas sêo a mesma para quem chamou:
+ * nêo há de onde tirar material. */
 export function resolverFonte(nome: string, fontes: FonteDef[], raiz: string): string | null {
   const def = fontes.find((f) => f.nome === nome.trim().toLowerCase());
   if (!def) return null;
@@ -66,9 +66,9 @@ export function resolverFonte(nome: string, fontes: FonteDef[], raiz: string): s
 }
 
 /** O ARQUIVO dentro da fonte, escolhido por nome. `escolha` é o que veio do
- * chat (`| trilha=lofi`), com ou sem extensão: sem extensão, casa com o único
+ * chat (`| trilha=lofi`), com ou sem extensêo: sem extensêo, casa com o único
  * arquivo daquele nome-base; com mais de um candidato, recusa em vez de
- * escolher — ambiguidade resolvida em silêncio é o defeito que não se vê. */
+ * escolher — ambiguidade resolvida em silêncio é o defeito que nêo se vê. */
 export function resolverArquivoDaFonte(
   nome: string,
   escolha: string,
@@ -87,7 +87,7 @@ export function resolverArquivoDaFonte(
     return null;
   }
   // Nome exato ganha de nome-base: `lofi.mp3` é escolha inequívoca, e quem a
-  // digitou não quer que a gente procure outro `lofi.*`.
+  // digitou nêo quer que a gente procure outro `lofi.*`.
   if (entradas.includes(alvo)) return join(pasta, alvo);
 
   const semExt = entradas.filter((e) => e.slice(0, e.lastIndexOf('.') > 0 ? e.lastIndexOf('.') : e.length) === alvo);
@@ -96,7 +96,7 @@ export function resolverArquivoDaFonte(
 }
 
 /** Nomes registrados, em ordem — alimenta as mensagens de erro e a ajuda.
- * "fonte não existe" sem dizer quais existem é atrito puro (§ mesma regra dos
+ * "fonte nêo existe" sem dizer quais existem é atrito puro (§ mesma regra dos
  * destinos). */
 export function listarFontes(fontes: FonteDef[]): string[] {
   return fontes.map((f) => f.nome).sort();

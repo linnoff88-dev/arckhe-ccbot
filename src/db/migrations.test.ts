@@ -27,7 +27,7 @@ describe('migrations', () => {
     db.close();
   });
 
-  it('aplica uma migration e registra versão + checksum', () => {
+  it('aplica uma migration e registra versêo + checksum', () => {
     const db = abrirDb(caminho);
     expect(aplicarMigrations(db, agora, [M1])).toBe(1);
     const linha = db.prepare('SELECT version, checksum FROM schema_migrations').get() as {
@@ -38,7 +38,7 @@ describe('migrations', () => {
     db.close();
   });
 
-  it('é idempotente — segunda chamada não aplica nada', () => {
+  it('é idempotente — segunda chamada nêo aplica nada', () => {
     const db = abrirDb(caminho);
     aplicarMigrations(db, agora, [M1]);
     expect(aplicarMigrations(db, agora, [M1])).toBe(0);
@@ -109,7 +109,7 @@ describe('migration 3 (notificado_em)', () => {
   // condenada à API do Telegram a cada 20 segundos, para sempre.
   it('marca como notificado tudo que já estava terminal', () => {
     const db = abrirDb(join(dir, 'f.db'));
-    // Sobe só até a versão 2 e semeia como um banco de produção estaria.
+    // Sobe só até a versêo 2 e semeia como um banco de produçêo estaria.
     aplicarMigrations(db, () => 100, MIGRATIONS.filter((m) => m.version <= 2));
     db.prepare(
       `INSERT INTO jobs (fila, kind, tarefa, input, status, chat_id, criado_em)

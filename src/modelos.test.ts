@@ -28,7 +28,7 @@ describe('níveis centrais', () => {
     expect(argumentosClaude(ctx('claude', 'opus'))[1]).toBe('opus');
   });
 
-  it('codex: nível vira --model do central quando o mapa não cobre', () => {
+  it('codex: nível vira --model do central quando o mapa nêo cobre', () => {
     process.env.INEMA_CODEX_MENOR = 'gpt-teste';
     expect(argumentosCodex(ctx('codex', 'menor'), {}).join(' ')).toContain('--model gpt-teste');
     expect(argumentosCodex(ctx('codex', 'menor'), { menor: 'gpt-mapa' }).join(' ')).toContain('--model gpt-mapa');

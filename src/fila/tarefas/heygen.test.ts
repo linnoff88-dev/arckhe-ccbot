@@ -28,8 +28,8 @@ function cliente(over: Partial<ClienteHeygen> = {}): ClienteHeygen {
     urlDe: async () => 'https://cdn/video.mp4',
     baixar: async (_u, destino) => writeFileSync(destino, 'bytes-do-video'),
     // O fluxo manual nunca gera: se esta fase chamar a API, é bug — e o teste
-    // tem que explodir, não passar em silêncio.
-    gerar: async () => { throw new Error('o caminho manual não deve gerar vídeo'); },
+    // tem que explodir, nêo passar em silêncio.
+    gerar: async () => { throw new Error('o caminho manual nêo deve gerar vídeo'); },
     saldo: async () => null,
     ...over,
   };
@@ -37,7 +37,7 @@ function cliente(over: Partial<ClienteHeygen> = {}): ClienteHeygen {
 
 const entrada = (destino: string) => JSON.stringify({ titulo: 'P16-mulheres-v1', destino });
 
-// Quem decide se o vídeo tem legenda é o ESTÚDIO, não o bot: se o render foi
+// Quem decide se o vídeo tem legenda é o ESTÚDIO, nêo o bot: se o render foi
 // feito com legenda, é esse vídeo que a gente quer. `video_url_caption` só vem
 // preenchido quando existe render com legenda queimada — nos 25 vídeos medidos
 // em 2026-08-01 (todos gravados sem legenda) ele veio nulo em todos.
@@ -56,9 +56,9 @@ describe('escolherUrl: o estúdio decide se tem legenda', () => {
     expect(escolherUrl({ video_url: 'https://cdn/limpo.mp4' })).toBe('https://cdn/limpo.mp4');
   });
 
-  // String vazia é o mesmo que não ter — baixar `""` viraria download HTTP
+  // String vazia é o mesmo que nêo ter — baixar `""` viraria download HTTP
   // inválido em vez de "ainda sem url", que é o estado honesto.
-  it('string vazia não conta como vídeo legendado', () => {
+  it('string vazia nêo conta como vídeo legendado', () => {
     expect(escolherUrl({ video_url: 'https://cdn/limpo.mp4', video_url_caption: '' }))
       .toBe('https://cdn/limpo.mp4');
   });
@@ -81,19 +81,19 @@ describe('heygen.baixar', () => {
 
   // O caso NORMAL enquanto a pessoa ainda está gerando no estúdio. Tratar isso
   // como falha queimaria as tentativas da fase em minutos.
-  it('vídeo ausente vira "ainda não", não falha', async () => {
+  it('vídeo ausente vira "ainda nêo", nêo falha', async () => {
     const t = criarHeygenBaixar(cliente());
     await expect(t(ctx(entrada(join(dir, 'x.mp4'))))).rejects.toThrow(AindaNao);
   });
 
-  it('vídeo ainda processando também é "ainda não"', async () => {
+  it('vídeo ainda processando também é "ainda nêo"', async () => {
     const t = criarHeygenBaixar(cliente({
       porTitulo: async () => new Map([['P16-mulheres-v1', { videoId: 'v1', status: 'processing' }]]),
     }));
     await expect(t(ctx(entrada(join(dir, 'x.mp4'))))).rejects.toThrow(/processing/);
   });
 
-  it('completed sem video_url é "ainda não" — não é erro do usuário', async () => {
+  it('completed sem video_url é "ainda nêo" — nêo é erro do usuário', async () => {
     const t = criarHeygenBaixar(cliente({
       porTitulo: async () => new Map([['P16-mulheres-v1', { videoId: 'v1', status: 'completed' }]]),
       urlDe: async () => null,
@@ -114,14 +114,14 @@ describe('heygen.baixar', () => {
     expect(chamou).toBe(false);
   });
 
-  it('arquivo vazio no destino NÃO conta como baixado', async () => {
+  it('arquivo vazio no destino NêO conta como baixado', async () => {
     const destino = join(dir, 'vazio.mp4');
     writeFileSync(destino, '');
     const t = criarHeygenBaixar(cliente());
     await expect(t(ctx(entrada(destino)))).rejects.toThrow(AindaNao);
   });
 
-  it('download que produz arquivo vazio é FALHA, não "ainda não"', async () => {
+  it('download que produz arquivo vazio é FALHA, nêo "ainda nêo"', async () => {
     const destino = join(dir, 'z.mp4');
     const t = criarHeygenBaixar(cliente({
       porTitulo: async () => new Map([['P16-mulheres-v1', { videoId: 'v1', status: 'completed' }]]),
@@ -140,17 +140,17 @@ describe('lerChaveHeygen', () => {
     expect(lerChaveHeygen('/x/.env', () => 'OUTRA=1\nHEYGEN_API_KEY="abc123"\n')).toBe('abc123');
   });
 
-  it('erro claro quando a chave não está lá', () => {
+  it('erro claro quando a chave nêo está lá', () => {
     expect(() => lerChaveHeygen('/x/.env', () => 'NADA=1')).toThrow(/HEYGEN_API_KEY/);
   });
 });
 
 /**
- * `heygen.gerar` — a alternativa por API à gravação manual no estúdio.
+ * `heygen.gerar` — a alternativa por API à gravaçêo manual no estúdio.
  *
- * A trava que mais importa aqui é a de NÃO cobrar duas vezes: `max_tentativas`
+ * A trava que mais importa aqui é a de NêO cobrar duas vezes: `max_tentativas`
  * é 2 e um `systemctl restart` no meio (o `código 143`, que já matou o
- * `C#13/jovens-aut`) faria uma versão ingênua regerar — e recobrar — os 36
+ * `C#13/jovens-aut`) faria uma versêo ingênua regerar — e recobrar — os 36
  * vídeos do fluxo.
  */
 describe('heygen.gerar', () => {
@@ -176,7 +176,7 @@ describe('heygen.gerar', () => {
     } as ClienteHeygen & { gerados: unknown[] };
   }
 
-  it('gera quando o título ainda não existe no estúdio', async () => {
+  it('gera quando o título ainda nêo existe no estúdio', async () => {
     const c = clienteGerador();
     await expect(criarHeygenGerar(c)(ctx(entradaGerar()))).rejects.toThrow(AindaNao);
     expect(c.gerados).toHaveLength(1);
@@ -187,7 +187,7 @@ describe('heygen.gerar', () => {
 
   // §2.5, e aqui vale DINHEIRO: o título já estar no estúdio significa que a
   // tentativa anterior já gerou (e já cobrou).
-  it('NÃO gera de novo quando o título já existe — em qualquer status', async () => {
+  it('NêO gera de novo quando o título já existe — em qualquer status', async () => {
     for (const status of ['processing', 'pending', 'completed', 'failed']) {
       const c = clienteGerador({
         porTitulo: async () => new Map([['C15-jovens-alc-v1', { videoId: 'v1', status }]]),
@@ -200,7 +200,7 @@ describe('heygen.gerar', () => {
   // O `/v3/videos` cai no Avatar IV quando `engine` é omitido, e Avatar IV custa
   // US$ 0,05–0,0667/s contra US$ 0,0167/s do Avatar III: 3 a 4× pelo mesmo
   // minuto. Default implícito aqui é escolher o caro sem perceber.
-  it('manda o motor explícito, e o padrão é o barato (avatar_iii)', async () => {
+  it('manda o motor explícito, e o padrêo é o barato (avatar_iii)', async () => {
     const c = clienteGerador();
     await criarHeygenGerar(c)(ctx(entradaGerar())).catch(() => {});
     expect(c.gerados[0]).toMatchObject({ engine: 'avatar_iii' });
@@ -212,7 +212,7 @@ describe('heygen.gerar', () => {
     expect(c.gerados[0]).toMatchObject({ engine: 'avatar_iv' });
   });
 
-  it('a chave de idempotência vem do TÍTULO, não é sorteada', async () => {
+  it('a chave de idempotência vem do TÍTULO, nêo é sorteada', async () => {
     const c = clienteGerador();
     await criarHeygenGerar(c)(ctx(entradaGerar())).catch(() => {});
     const c2 = clienteGerador();
@@ -236,8 +236,8 @@ describe('heygen.gerar', () => {
   });
 
   // `failed` no estúdio é falha de verdade: insistir no poll gastaria a janela
-  // inteira esperando um vídeo que não vem.
-  it('vídeo que falhou no estúdio falha a fase, não fica em poll', async () => {
+  // inteira esperando um vídeo que nêo vem.
+  it('vídeo que falhou no estúdio falha a fase, nêo fica em poll', async () => {
     const c = clienteGerador({
       porTitulo: async () => new Map([['C15-jovens-alc-v1', { videoId: 'v1', status: 'failed' }]]),
     });
@@ -245,7 +245,7 @@ describe('heygen.gerar', () => {
   });
 
   // A carteira é PRÉ-PAGA. Sem esta trava, o fluxo de 36 alvos gera até o saldo
-  // acabar e falha no meio — com os já gerados cobrados e o resto não.
+  // acabar e falha no meio — com os já gerados cobrados e o resto nêo.
   it('carteira zerada: falha antes de gerar, dizendo o saldo', async () => {
     const c = clienteGerador({ saldo: async () => 0 });
     await expect(criarHeygenGerar(c)(ctx(entradaGerar()))).rejects.toThrow(/carteira|saldo/i);
@@ -254,8 +254,8 @@ describe('heygen.gerar', () => {
 
   // O caso REAL da conta em 2026-08-02: US$ 0,22 na carteira. `<= 0` deixaria
   // passar, o vídeo custaria ~US$ 1 e a fase morreria no meio do fluxo — com os
-  // primeiros alvos já cobrados. O piso é por VÍDEO, não "maior que zero".
-  it('saldo que não cobre um vídeo NÃO gera', async () => {
+  // primeiros alvos já cobrados. O piso é por VÍDEO, nêo "maior que zero".
+  it('saldo que nêo cobre um vídeo NêO gera', async () => {
     const c = clienteGerador({ saldo: async () => 0.22 });
     await expect(criarHeygenGerar(c)(ctx(entradaGerar()))).rejects.toThrow(/0\.22/);
     expect(c.gerados).toHaveLength(0);
@@ -267,9 +267,9 @@ describe('heygen.gerar', () => {
     expect(c.gerados).toHaveLength(1);
   });
 
-  // Saldo indisponível (endpoint fora do ar) não pode virar bloqueio: o
-  // pipeline pararia por causa do medidor, não da conta.
-  it('saldo indisponível não bloqueia', async () => {
+  // Saldo indisponível (endpoint fora do ar) nêo pode virar bloqueio: o
+  // pipeline pararia por causa do medidor, nêo da conta.
+  it('saldo indisponível nêo bloqueia', async () => {
     const c = clienteGerador({ saldo: async () => null });
     await criarHeygenGerar(c)(ctx(entradaGerar())).catch(() => {});
     expect(c.gerados).toHaveLength(1);
@@ -283,7 +283,7 @@ describe('heygen.gerar', () => {
   });
 });
 
-describe('porTitulo — paginação da video.list', () => {
+describe('porTitulo — paginaçêo da video.list', () => {
   // Medido em 2026-08-07: a conta tinha 1400 vídeos e 26 avatares PRONTOS
   // ficaram 21h em `heygen.baixar` sem serem achados. Estavam nas posições
   // 107-169 da lista — logo depois da primeira página de 100, a única que o
@@ -313,14 +313,14 @@ describe('porTitulo — paginação da video.list', () => {
     expect(r.get('A39-40mais-v1')).toEqual({ videoId: 'id-A39-40mais-v1', status: 'completed' });
   });
 
-  it('para de paginar assim que achou tudo — não varre a conta inteira', async () => {
+  it('para de paginar assim que achou tudo — nêo varre a conta inteira', async () => {
     const { buscar, vistos } = paginas([v('achado')], [v('longe')], [v('mais-longe')]);
     const c = criarClienteHeygen(() => 'k', buscar);
     await c.porTitulo(['achado']);
     expect(vistos).toEqual(['pagina-1']);
   });
 
-  it('devolve o que achou quando um dos títulos não existe', async () => {
+  it('devolve o que achou quando um dos títulos nêo existe', async () => {
     const { buscar } = paginas([v('existe')], [v('outro')]);
     const c = criarClienteHeygen(() => 'k', buscar);
     const r = await c.porTitulo(['existe', 'nao-existe']);

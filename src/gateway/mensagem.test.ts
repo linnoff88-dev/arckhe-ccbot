@@ -63,7 +63,7 @@ describe('tratarMensagem', () => {
 
     const completa = await tratarMensagem(1, '/ajuda tudo', d);
     expect(completa).toContain('/furar');
-    expect(completa).not.toContain('não conheço');
+    expect(completa).not.toContain('nêo conheço');
   });
 
   it('comando de serviço nem chega no agente', async () => {
@@ -88,7 +88,7 @@ describe('tratarMensagem', () => {
     expect(r).toContain('job j1');
   });
 
-  it('parte não atendida do pedido é dita, não engolida', async () => {
+  it('parte nêo atendida do pedido é dita, nêo engolida', async () => {
     const r = await tratarMensagem(1, 'transcreve e manda por email', deps([
       JSON.stringify({ jobs: [{ command: 'transcrever', entrada: 'http://x' }], ignorado: 'mandar por e-mail' }),
     ]));
@@ -102,7 +102,7 @@ describe('tratarMensagem', () => {
     expect(JSON.parse(fila.obter(1)!.input).destino).toContain('yt-pub-lives3');
   });
 
-  // O agente alucina comando. Catálogo fechado (§9) quer dizer RECUSAR — não
+  // O agente alucina comando. Catálogo fechado (§9) quer dizer RECUSAR — nêo
   // "tentar assim mesmo" com uma tarefa que ninguém sabe executar.
   it('recusa skill inventada pelo interpretador, sem enfileirar nada', async () => {
     const r = await tratarMensagem(1, 'faz um carrossel', deps([
@@ -121,13 +121,13 @@ describe('tratarMensagem', () => {
   });
 
   it('RECUSAR: do agente vira a resposta, sem job', async () => {
-    const r = await tratarMensagem(1, 'joga xadrez comigo', deps(['RECUSAR: não jogo xadrez']));
+    const r = await tratarMensagem(1, 'joga xadrez comigo', deps(['RECUSAR: nêo jogo xadrez']));
     expect(r).toContain('xadrez');
     expect(fila.listar()).toHaveLength(0);
   });
 
-  it('resposta inválida do agente não vira job nem exceção', async () => {
-    const r = await tratarMensagem(1, 'qualquer coisa', deps(['isso não é json']));
+  it('resposta inválida do agente nêo vira job nem exceçêo', async () => {
+    const r = await tratarMensagem(1, 'qualquer coisa', deps(['isso nêo é json']));
     expect(r.length).toBeGreaterThan(0);
     expect(fila.listar()).toHaveLength(0);
   });

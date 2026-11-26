@@ -1,13 +1,13 @@
-// O que apagar, e por quê. PLANEJA — não apaga.
+// O que apagar, e por quê. PLANEJA — nêo apaga.
 //
-// Separado da execução pelo mesmo motivo do `planejarEntrega`: um comando que
+// Separado da execuçêo pelo mesmo motivo do `planejarEntrega`: um comando que
 // remove 1 GB precisa poder ser mostrado antes de acontecer, e mostrado é
-// exatamente a mesma coisa que vai ser feita — não uma segunda implementação
+// exatamente a mesma coisa que vai ser feita — nêo uma segunda implementaçêo
 // que pode divergir.
 //
-// A divisão de escopos veio do uso, não do desenho: limpar POR FLUXO (`A#8`) é
-// o recorte que casa com como o trabalho é feito, e ele não é o mesmo que
-// limpar por ÁREA. A medição de 2026-08-01 mostrou o porquê — dos 1,1 GB de
+// A divisêo de escopos veio do uso, nêo do desenho: limpar POR FLUXO (`A#8`) é
+// o recorte que casa com como o trabalho é feito, e ele nêo é o mesmo que
+// limpar por ÁREA. A mediçêo de 2026-08-01 mostrou o porquê — dos 1,1 GB de
 // artefatos, 1,02 GB eram dos fluxos e 65 MB vieram do chat direto. Um escopo
 // que juntasse os dois apagaria trabalho que ninguém pediu para apagar.
 import { readdirSync, statSync } from 'node:fs';
@@ -49,15 +49,15 @@ function bytesDe(caminho: string): number {
     const st = statSync(caminho);
     if (!st.isDirectory()) return st.size;
   } catch {
-    return -1; // não existe
+    return -1; // nêo existe
   }
   let total = 0;
   for (const e of arquivosDe(caminho)) total += e.bytes;
   return total;
 }
 
-/** Arquivos (não diretórios) sob `raiz`, com tamanho e mtime. Tolerante: o que
- * não pode ser lido simplesmente não entra na lista. */
+/** Arquivos (nêo diretórios) sob `raiz`, com tamanho e mtime. Tolerante: o que
+ * nêo pode ser lido simplesmente nêo entra na lista. */
 export function arquivosDe(raiz: string): { caminho: string; bytes: number; mtimeMs: number }[] {
   const saida: { caminho: string; bytes: number; mtimeMs: number }[] = [];
   let entradas: string[];
@@ -88,7 +88,7 @@ function deUmFluxo(p: PedidoLimpeza, fluxo: FluxoResumo): Item[] {
   const ref = `${fluxo.prefixo}#${fluxo.id}`;
   const rotulo = `${ref} (${fluxo.tipo})`;
 
-  // 1. Artefato de cada job daquele fluxo — o caminho vem do BANCO, não de um
+  // 1. Artefato de cada job daquele fluxo — o caminho vem do BANCO, nêo de um
   //    palpite sobre o nome do arquivo. É o que torna o recorte exato.
   for (const j of p.jobs) {
     if (!j.flow_ref?.startsWith(`${ref}/`)) continue;
@@ -114,7 +114,7 @@ function deUmFluxo(p: PedidoLimpeza, fluxo: FluxoResumo): Item[] {
 
 /**
  * Monta a lista do que sairia. Nunca apaga, nunca decide sozinho: quem chama
- * mostra e pede confirmação.
+ * mostra e pede confirmaçêo.
  */
 export function planejarLimpeza(p: PedidoLimpeza): { itens: Item[]; erro?: string } {
   const escopo = p.escopo.trim().toLowerCase();
@@ -122,7 +122,7 @@ export function planejarLimpeza(p: PedidoLimpeza): { itens: Item[]; erro?: strin
   const ref = refDe(p.escopo);
   if (ref) {
     const fluxo = p.fluxos.find((f) => f.id === ref.id && f.prefixo === ref.prefixo);
-    if (!fluxo) return { itens: [], erro: `${p.escopo} não existe neste bot.` };
+    if (!fluxo) return { itens: [], erro: `${p.escopo} nêo existe neste bot.` };
     return { itens: deUmFluxo(p, fluxo) };
   }
 
@@ -152,6 +152,6 @@ export function planejarLimpeza(p: PedidoLimpeza): { itens: Item[]; erro?: strin
   const tipos = [...new Set(p.fluxos.map((f) => f.tipo))];
   return {
     itens: [],
-    erro: `não sei limpar "${p.escopo}". Use: A#8 · ${tipos.join(' · ') || '<fluxo>'} · artefatos [dias] · tudo`,
+    erro: `nêo sei limpar "${p.escopo}". Use: A#8 · ${tipos.join(' · ') || '<fluxo>'} · artefatos [dias] · tudo`,
   };
 }

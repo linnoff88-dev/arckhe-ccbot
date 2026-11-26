@@ -1,23 +1,23 @@
 // Trocar a imagem de um segmento pela imagem QUE A PESSOA MANDOU no chat.
 //
-// Por que existe: as imagens do reel são decididas na fase de texto (a seção
-// `## IMAGENS` de cada arquivo de público) e revisadas no portão. Quem revisa
-// está no Telegram, não num terminal — pedir "edite o .md e acrescente uma
-// linha" não é uma opção real. Então o bot escreve a linha.
+// Por que existe: as imagens do reel sêo decididas na fase de texto (a seçêo
+// `## IMAGENS` de cada arquivo de público) e revisadas no portêo. Quem revisa
+// está no Telegram, nêo num terminal — pedir "edite o .md e acrescente uma
+// linha" nêo é uma opçêo real. Entêo o bot escreve a linha.
 //
 // O formato é o que `preparar.py` (skill do reel) já lê:
 //
-//     IMAGEM 1 — "primeiras palavras do segmento" [ATENÇÃO/capa]
+//     IMAGEM 1 — "primeiras palavras do segmento" [ATENÇêO/capa]
 //     arquivo: /caminho/da/imagem.png
 //     modo: cover
 //     <prompt visual, que passa a ser ignorado>
 //
 // `modo` é opcional e só vale para imagem enviada: o default (`contain`) faz a
 // imagem caber INTEIRA, com o resto preenchido por uma cópia borrada dela — uma
-// capa já produzida não pode ser cortada. `cover` preenche cortando, para
+// capa já produzida nêo pode ser cortada. `cover` preenche cortando, para
 // quando a imagem é só ambiente.
 
-/** Uma linha `IMAGEM <n> — ...` dentro da seção `## IMAGENS`. */
+/** Uma linha `IMAGEM <n> — ...` dentro da seçêo `## IMAGENS`. */
 const CABECALHO = /^\s*IMAGEM\s+(\d+)\s*[—-]/;
 /** Linhas que ESTE código gerencia — reescrevê-las é idempotente. */
 const GERENCIADA = /^\s*(arquivo|modo)\s*:/i;
@@ -27,7 +27,7 @@ export type PedidoCapa = {
   n: number;
   /** Caminho absoluto do arquivo já baixado. */
   arquivo: string;
-  /** `contain` (default, não corta) ou `cover`. */
+  /** `contain` (default, nêo corta) ou `cover`. */
   modo?: 'contain' | 'cover';
 };
 
@@ -39,11 +39,11 @@ export type ResultadoCapa =
  * Devolve o conteúdo do `.md` com a imagem `n` apontando para `arquivo`.
  *
  * Puro de propósito: quem lê e grava disco é o chamador. Isso deixa o caso
- * difícil (achar a seção, respeitar o que já existe, ser idempotente) coberto
+ * difícil (achar a seçêo, respeitar o que já existe, ser idempotente) coberto
  * por teste sem tocar em arquivo nenhum.
  *
- * Recusa em vez de adivinhar quando a seção ou a imagem não existem: escrever
- * uma linha órfã faria o `preparar.py` gerar a imagem normalmente e a pessoa
+ * Recusa em vez de adivinhar quando a seçêo ou a imagem nêo existem: escrever
+ * uma linha órfê faria o `preparar.py` gerar a imagem normalmente e a pessoa
  * descobriria só no vídeo pronto que a capa dela foi ignorada.
  */
 export function comCapa(md: string, pedido: PedidoCapa): ResultadoCapa {
@@ -52,12 +52,12 @@ export function comCapa(md: string, pedido: PedidoCapa): ResultadoCapa {
   if (iSecao < 0) {
     return {
       ok: false,
-      erro: 'este texto não tem seção `## IMAGENS` — ele foi gerado por uma versão '
+      erro: 'este texto nêo tem seçêo `## IMAGENS` — ele foi gerado por uma versêo '
         + 'anterior do prompt. Refaça a fase de texto para poder trocar a imagem.',
     };
   }
 
-  // Onde a seção termina: o próximo `## ` ou o fim do arquivo.
+  // Onde a seçêo termina: o próximo `## ` ou o fim do arquivo.
   let fimSecao = linhas.length;
   for (let i = iSecao + 1; i < linhas.length; i += 1) {
     if (/^##\s/.test(linhas[i]!)) { fimSecao = i; break; }
@@ -76,8 +76,8 @@ export function comCapa(md: string, pedido: PedidoCapa): ResultadoCapa {
     return {
       ok: false,
       erro: existentes.length
-        ? `não existe IMAGEM ${pedido.n} neste público — há ${existentes.join(', ')}.`
-        : 'a seção `## IMAGENS` está vazia.',
+        ? `nêo existe IMAGEM ${pedido.n} neste público — há ${existentes.join(', ')}.`
+        : 'a seçêo `## IMAGENS` está vazia.',
     };
   }
 

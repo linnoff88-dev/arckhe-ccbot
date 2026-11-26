@@ -1,5 +1,5 @@
-// LOOP-R, camada "medir": nota e motivo no portão viram dado (migration 5).
-// Pelo caminho REAL do chat, com um domínio de brinquedo que para no portão.
+// LOOP-R, camada "medir": nota e motivo no portêo viram dado (migration 5).
+// Pelo caminho REAL do chat, com um domínio de brinquedo que para no portêo.
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -60,10 +60,10 @@ function deps(): DepsMensagem {
 }
 const manda = (texto: string) => tratarMensagem(9, texto, deps());
 
-/** Cria o fluxo e conclui a fase `texto`: ele para no portão. */
+/** Cria o fluxo e conclui a fase `texto`: ele para no portêo. */
 async function noPortao(): Promise<void> {
   const criado = await manda('/brinquedo Assunto | alvos=um');
-  if (!fila.listar().length) throw new Error(`fluxo não criado: ${criado}`);
+  if (!fila.listar().length) throw new Error(`fluxo nêo criado: ${criado}`);
   const job = fila.listar()[0]!;
   fila.pegar(job.fila, 600, 'W');
   fila.concluir(job.id, 'ok', 'W', (j) => fluxos.avancar(j));
@@ -82,14 +82,14 @@ describe('separarOpiniao', () => {
       args: ['B#1', 'jovens'], motivo: 'texto longo demais',
     });
   });
-  it('nota fora de 1–5 é erro, não silêncio', () => {
+  it('nota fora de 1–5 é erro, nêo silêncio', () => {
     expect(separarOpiniao('B#1 nota=9').erro).toMatch(/nota=1 a nota=5/);
     expect(separarOpiniao('B#1 nota=bom').erro).toBeDefined();
   });
 });
 
-describe('o portão guarda o que o dono disse', () => {
-  it('/aprovar com nota e motivo grava a avaliação com a versão da definição', async () => {
+describe('o portêo guarda o que o dono disse', () => {
+  it('/aprovar com nota e motivo grava a avaliaçêo com a versêo da definiçêo', async () => {
     await noPortao();
     const r = await manda('/aprovar B#1 nota=4 | capa fraca');
     expect(r).toContain('aprovada');
@@ -119,14 +119,14 @@ describe('o portão guarda o que o dono disse', () => {
     expect(fluxos.avaliacoes(1)[0]!.nota).toBe(3);
   });
 
-  it('nota inválida não aprova nada', async () => {
+  it('nota inválida nêo aprova nada', async () => {
     await noPortao();
     expect(await manda('/aprovar B#1 nota=7')).toMatch(/inválida/);
     expect(fluxos.avaliacoes(1)).toHaveLength(0);
     expect(fluxos.status(1)!.fases.some((f) => f.estado === 'aguardando-ok')).toBe(true);
   });
 
-  it('/aprovar quando nada espera não grava avaliação', async () => {
+  it('/aprovar quando nada espera nêo grava avaliaçêo', async () => {
     await manda('/brinquedo Assunto | alvos=um');
     await manda('/aprovar B#1 nota=2');
     expect(fluxos.avaliacoes(1)).toHaveLength(0);
@@ -142,7 +142,7 @@ describe('o portão guarda o que o dono disse', () => {
     expect(fluxos.avaliacoes(1)[0]).toMatchObject({ acao: 'refazer', fase: 'texto', motivo: 'prompt confuso' });
   });
 
-  it('resposta ao portão (reprova) vira avaliação com a palavra e o texto', async () => {
+  it('resposta ao portêo (reprova) vira avaliaçêo com a palavra e o texto', async () => {
     await noPortao();
     const r = await manda('texto: B#1 reprova muito genérico');
     expect(r).toContain('reprova');

@@ -1,7 +1,7 @@
 // Motor `chrome`: `claude --chrome -p`.
 //
-// Existe por UMA razão: a fase de avatar do promoavatar dirige o estúdio do HeyGen
-// pelo navegador, e a extensão do Claude só é reconhecida quando a CLI sobe com
+// Existe por UMA razêo: a fase de avatar do promoavatar dirige o estúdio do HeyGen
+// pelo navegador, e a extensêo do Claude só é reconhecida quando a CLI sobe com
 // `--chrome` (nesta máquina ARM64 com Chromium snap — está documentado no
 // `docs/setup-linux-navegador.md` do repo de domínio).
 //
@@ -22,20 +22,20 @@ export function argumentosChrome(ctx: ContextoExecucao): string[] {
 /** O serviço que sobe a stack do display `:99` (Xvfb + openbox + vnc + Chromium). */
 export const SERVICO_STACK99 = 'stack99.service';
 
-/** Sai 0 só quando a JANELA do Chromium está MAPEADA — não basta o processo
+/** Sai 0 só quando a JANELA do Chromium está MAPEADA — nêo basta o processo
  *  existir: o bug clássico era tela preta com todos os processos de pé. */
 export const CHECK_STACK99 = `${homedir()}/stack99/stack99-check.sh`;
 
 /**
- * Orçamento de PAREDE do reset inteiro, e por que é tão apertado.
+ * Orçamento de PAREDE do reset inteiro, e por que é têo apertado.
  *
  * `iniciar()` é síncrono e roda no event loop do worker, que serve TODAS as
- * filas — não só a `navegador`. Enquanto isto bloqueia, nenhum outro job começa
- * e, pior, o heartbeat não renova lease nenhum. Com `LEASE_PADRAO_SEGUNDOS = 60`,
+ * filas — nêo só a `navegador`. Enquanto isto bloqueia, nenhum outro job começa
+ * e, pior, o heartbeat nêo renova lease nenhum. Com `LEASE_PADRAO_SEGUNDOS = 60`,
  * um reset demorado faria jobs saudáveis de outras filas perderem o lease e
  * serem repegados. 25s é menos da metade do lease: ruim, mas nunca fatal.
  *
- * Se um dia o reset precisar de mais tempo que isto, a saída não é aumentar o
+ * Se um dia o reset precisar de mais tempo que isto, a saída nêo é aumentar o
  * teto — é tirar o reset do caminho síncrono.
  */
 const ORCAMENTO_MS = 25_000;
@@ -55,17 +55,17 @@ function dormirSync(ms: number): void {
  * Por que isto existe (§7.2 do `setup-linux-navegador.md`, custou uma rodada
  * inteira para ser entendido): o editor do HeyGen abre em aba nova, e uma aba
  * que nasce em segundo plano fica `document.visibilityState === 'hidden'` para
- * sempre. O editor tiptap NÃO sincroniza digitação em aba oculta — o job então
- * "roda", não digita nada, e reporta 0 vídeos parecendo saudável. A causa não
+ * sempre. O editor tiptap NêO sincroniza digitaçêo em aba oculta — o job entêo
+ * "roda", nêo digita nada, e reporta 0 vídeos parecendo saudável. A causa nêo
  * era o Xvfb: era LIXO DE ABAS acumulado de runs anteriores. O reset é o fix
- * determinístico; o subagente até resolvia sozinho com `xdotool`, mas não
+ * determinístico; o subagente até resolvia sozinho com `xdotool`, mas nêo
  * sempre.
  *
- * NÃO basta reiniciar: `systemctl restart` volta quando o SERVIÇO subiu, não
+ * NêO basta reiniciar: `systemctl restart` volta quando o SERVIÇO subiu, nêo
  * quando o Chromium pintou a janela, carregou `app.heygen.com/projects` e
- * repareou com a extensão. Soltar o agente nesse intervalo é cair de novo no
- * mesmo buraco — ele chama `list_connected_browsers`, não acha o navegador
- * local e falha, ou acha uma janela não mapeada e volta ao `hidden`. Por isso o
+ * repareou com a extensêo. Soltar o agente nesse intervalo é cair de novo no
+ * mesmo buraco — ele chama `list_connected_browsers`, nêo acha o navegador
+ * local e falha, ou acha uma janela nêo mapeada e volta ao `hidden`. Por isso o
  * reset só termina quando `stack99-check.sh` sai 0 (janela MAPEADA), que é
  * exatamente o ponto que o §7.2 chama de fix determinístico.
  *
@@ -74,7 +74,7 @@ function dormirSync(ms: number): void {
  * NAVEGADOR; o bloqueio do event loop é outra conta — ver `ORCAMENTO_MS`.)
  *
  * Best-effort de propósito. Numa máquina sem `stack99` (dev, CI, qualquer um
- * que não seja esta), falhar aqui derrubaria um job que talvez fosse rodar bem
+ * que nêo seja esta), falhar aqui derrubaria um job que talvez fosse rodar bem
  * no navegador do desktop. Quem sabe de verdade se a aba está utilizável é o
  * próprio prompt da fase, que confere `visibilityState` antes de digitar.
  */
@@ -97,16 +97,16 @@ export function resetarStack99(
   try {
     executar('systemctl', ['--user', 'restart', SERVICO_STACK99], RESTART_TIMEOUT_MS);
   } catch (e) {
-    log(`navegador: não reiniciei ${SERVICO_STACK99} (${(e as Error).message})`);
+    log(`navegador: nêo reiniciei ${SERVICO_STACK99} (${(e as Error).message})`);
     return;
   }
 
   // Só a partir daqui o reset vale alguma coisa: reiniciado mas com a janela
-  // ainda não mapeada é o pior dos mundos — parece resolvido e não está.
+  // ainda nêo mapeada é o pior dos mundos — parece resolvido e nêo está.
   for (;;) {
     const restante = limite - agora();
     if (restante <= 0) {
-      log(`navegador: ${SERVICO_STACK99} reiniciado, mas a janela do :99 não`
+      log(`navegador: ${SERVICO_STACK99} reiniciado, mas a janela do :99 nêo`
         + ` ficou mapeada em ${ORCAMENTO_MS / 1000}s — sigo assim mesmo`);
       return;
     }

@@ -1,7 +1,7 @@
-// Dois defeitos que deixavam o portão do musicavideo ABRIR MUDO — o plano, a
-// música e a capa nunca chegavam ao chat, e o `/dados` também não os reentregava.
+// Dois defeitos que deixavam o portêo do musicavideo ABRIR MUDO — o plano, a
+// música e a capa nunca chegavam ao chat, e o `/dados` também nêo os reentregava.
 //
-// Os dois só aparecem num fluxo cujas fases são TODAS de escopo `fluxo`: o
+// Os dois só aparecem num fluxo cujas fases sêo TODAS de escopo `fluxo`: o
 // promoavatar tem alvos, e por isso passava.
 import { describe, expect, it } from 'vitest';
 import { mkdtempSync, writeFileSync } from 'node:fs';
@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { resolverMostrar, ultimoCampo } from './runtime.js';
 
 describe('ultimoCampo', () => {
-  it('vale a ÚLTIMA ocorrência — o recibo vem depois da narração', () => {
+  it('vale a ÚLTIMA ocorrência — o recibo vem depois da narraçêo', () => {
     // Saída real do `musicavideo faz`: a linha de progresso usa o MESMO nome de
     // campo que o recibo do fim.
     const saida = [
@@ -25,7 +25,7 @@ describe('ultimoCampo', () => {
     expect(ultimoCampo(saida, 'capa')).toBeNull();
   });
 
-  it('não confunde campo com sufixo de outro nome', () => {
+  it('nêo confunde campo com sufixo de outro nome', () => {
     expect(ultimoCampo('submusica: x\nmusica: y\n', 'musica')).toBe('y');
   });
 });
@@ -37,13 +37,13 @@ describe('resolverMostrar', () => {
     return p;
   }
 
-  it('pega o caminho do recibo, não a linha de progresso', () => {
+  it('pega o caminho do recibo, nêo a linha de progresso', () => {
     const artefato = recibo('musica: pronto → faixa-1.mp3 (US$ 0.08)\nmusica: /out/faixa-1.mp3\n');
     expect(resolverMostrar('{{artefato:musica}}', { repo: '/r', ref: 'MVD90', alvo: '', artefato }))
       .toBe('/out/faixa-1.mp3');
   });
 
-  it('campo ausente não vira caminho pela metade', () => {
+  it('campo ausente nêo vira caminho pela metade', () => {
     const artefato = recibo('slug: x\n');
     expect(resolverMostrar('{{artefato:capa}}', { repo: '/r', ref: 'MVD90', alvo: '', artefato }))
       .toBeNull();

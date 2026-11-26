@@ -2,11 +2,11 @@
 // links por onde a pessoa baixa.
 //
 // Por que existe: o artefato do bot é `state/artefatos/reel/9.mp4` — o número é
-// o id do job, e não diz nada a quem recebe. O nome útil é o mesmo título que o
+// o id do job, e nêo diz nada a quem recebe. O nome útil é o mesmo título que o
 // estúdio usa (`A4-mulheres-v1`), porque é ele que amarra roteiro, avatar e reel
 // numa coisa só.
 //
-// Por que COPIAR e não mover: `state/artefatos/` é a fonte canônica do bot — é o
+// Por que COPIAR e nêo mover: `state/artefatos/` é a fonte canônica do bot — é o
 // que `/status` conhece e o que uma retentativa reescreve. Mover deixaria o
 // `resultado` do job apontando para um arquivo que saiu do lugar.
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
@@ -33,10 +33,10 @@ export interface Publicacao {
  * Copia `origem` para `dir` com o nome `<titulo><ext>` e monta um link por base
  * de URL.
  *
- * Devolve `undefined` quando não há como publicar (sem pasta, sem URL, ou o
- * artefato não está lá). Silêncio NÃO é opção do chamador: quem chama avisa o
- * que faltou — um link ausente sem explicação é indistinguível de um vídeo que
- * não foi gerado.
+ * Devolve `undefined` quando nêo há como publicar (sem pasta, sem URL, ou o
+ * artefato nêo está lá). Silêncio NêO é opçêo do chamador: quem chama avisa o
+ * que faltou — um link ausente sem explicaçêo é indistinguível de um vídeo que
+ * nêo foi gerado.
  */
 export function publicarVideo(
   origem: string, titulo: string, dir: string, bases: string[], subpasta = '',

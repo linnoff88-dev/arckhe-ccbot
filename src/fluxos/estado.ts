@@ -9,12 +9,12 @@ export type EstadoFase =
   | 'pendente'
   | 'rodando'
   | 'feito'
-  /** Terminou, e o fluxo está PARADO esperando `/aprovar` (portão humano). */
+  /** Terminou, e o fluxo está PARADO esperando `/aprovar` (portêo humano). */
   | 'aguardando-ok'
   | 'falhou'
   | 'pulado';
 /**
- * `pausado` é ABERTO e voluntário: o fluxo não terminou e não falhou — alguém
+ * `pausado` é ABERTO e voluntário: o fluxo nêo terminou e nêo falhou — alguém
  * pediu para ele esperar. Ele existe porque a única saída era `/cancelar`, que
  * mata e marca as fases como puladas, sem volta: quem só queria dar passagem a
  * outro fluxo na fila perdia o trabalho.
@@ -40,7 +40,7 @@ export interface Fluxo {
 export interface Fase {
   fluxo_id: number;
   fase: string;
-  /** `''` quando a fase é de escopo `fluxo` — sentinela, porque a PK não aceita NULL. */
+  /** `''` quando a fase é de escopo `fluxo` — sentinela, porque a PK nêo aceita NULL. */
   alvo: string;
   escopo: 'fluxo' | 'alvo';
   ordem: number;
@@ -76,7 +76,7 @@ export class EstadoFluxos {
         entrada.definicao.versao_def, agora,
       );
     const fluxo = this.obter(Number(info.lastInsertRowid));
-    if (!fluxo) throw new Error('fluxos: linha não encontrada após INSERT');
+    if (!fluxo) throw new Error('fluxos: linha nêo encontrada após INSERT');
     return fluxo;
   }
 
@@ -91,7 +91,7 @@ export class EstadoFluxos {
     return (status ? this.db.prepare(sql).all(status) : this.db.prepare(sql).all()) as Fluxo[];
   }
 
-  /** A definição CONGELADA. Toda decisão de fase lê daqui, nunca do disco (§3.4). */
+  /** A definiçêo CONGELADA. Toda decisêo de fase lê daqui, nunca do disco (§3.4). */
   definicaoDe(fluxo: Fluxo): FlowDef {
     return JSON.parse(fluxo.definicao_json) as FlowDef;
   }
@@ -140,24 +140,24 @@ export class EstadoFluxos {
   }
 
   /**
-   * Fecha o fluxo quando não sobra fase por fazer. `falhou` se algum alvo
-   * falhou — um fluxo com 11 alvos prontos e 1 falhado NÃO é um fluxo feito, e
+   * Fecha o fluxo quando nêo sobra fase por fazer. `falhou` se algum alvo
+   * falhou — um fluxo com 11 alvos prontos e 1 falhado NêO é um fluxo feito, e
    * dizer que é esconderia o alvo que precisa de `/refazer`.
    */
   recalcularStatus(fluxoId: number): StatusFluxo {
-    // PAUSADO não se recalcula. O estado das fases não sabe que alguém pediu
+    // PAUSADO nêo se recalcula. O estado das fases nêo sabe que alguém pediu
     // pausa — sem esta guarda, o primeiro ack devolveria o fluxo para `rodando`
     // e a pausa duraria até o próximo evento.
     const atual = this.obter(fluxoId);
     if (atual?.status === 'pausado') return 'pausado';
     const fases = this.fases(fluxoId);
-    // `aguardando-ok` conta como ABERTO: o fluxo não terminou, está esperando
+    // `aguardando-ok` conta como ABERTO: o fluxo nêo terminou, está esperando
     // uma pessoa. Tratá-lo como terminal faria o bot anunciar "feito" no meio.
     const aberto = fases.some(
       (f) => f.estado === 'pendente' || f.estado === 'rodando' || f.estado === 'aguardando-ok',
     );
-    // A ordem importa: um fluxo cujos alvos foram todos cancelados um a um não
-    // é um fluxo "feito" — ele não fez nada. Sem este caso, `/cancelar` alvo a
+    // A ordem importa: um fluxo cujos alvos foram todos cancelados um a um nêo
+    // é um fluxo "feito" — ele nêo fez nada. Sem este caso, `/cancelar` alvo a
     // alvo terminaria anunciando sucesso.
     const status: StatusFluxo = aberto
       ? 'rodando'
@@ -175,7 +175,7 @@ export class EstadoFluxos {
       .run(status, status === 'rodando' ? null : this.agora(), fluxoId);
   }
 
-  /** Grava o que o dono disse no portão (migration 5). */
+  /** Grava o que o dono disse no portêo (migration 5). */
   registrarAvaliacao(fluxo: Fluxo, a: NovaAvaliacao): void {
     this.db.prepare(`
       INSERT INTO avaliacoes
@@ -194,7 +194,7 @@ export class EstadoFluxos {
   }
 }
 
-/** Nota (1–5) e motivo opcionais que acompanham `/aprovar`, `/refazer` e as respostas ao portão. */
+/** Nota (1–5) e motivo opcionais que acompanham `/aprovar`, `/refazer` e as respostas ao portêo. */
 export interface Opiniao {
   nota?: number;
   motivo?: string;

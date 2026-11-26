@@ -1,16 +1,16 @@
-// Regressão herdada do `watcher.test.ts` do v1 (spec §6.5).
+// Regressêo herdada do `watcher.test.ts` do v1 (spec §6.5).
 //
 // O caso original: "notify falha em job done → o job continua pendente, o
-// status não é persistido, e uma passagem seguinte com notify funcionando
+// status nêo é persistido, e uma passagem seguinte com notify funcionando
 // entrega a mensagem EXATAMENTE UMA VEZ".
 //
 // No v1 isso caía de graça do desenho: o watcher só marcava o job como visto
 // depois do envio dar certo. No v2 o worker acka o job e depois notifica — se a
-// notificação falhasse, a mensagem sumia para sempre e o log era o único
+// notificaçêo falhasse, a mensagem sumia para sempre e o log era o único
 // rastro. Silêncio, que a §8 proíbe.
 //
 // A coluna `notificado_em` é o equivalente: enquanto for NULL num job terminal
-// com `chat_id`, o dono ainda não sabe.
+// com `chat_id`, o dono ainda nêo sabe.
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -73,7 +73,7 @@ async function varrer(notificar: (job: Job) => Promise<void>): Promise<void> {
 }
 
 describe('falha permanente de envio', () => {
-  // Retentar "chat not found" a cada 20 segundos é bater numa porta que não
+  // Retentar "chat not found" a cada 20 segundos é bater numa porta que nêo
   // abre — para sempre, contra uma API externa.
   it('é reconhecida pela mensagem do Telegram', () => {
     for (const m of [
@@ -83,21 +83,21 @@ describe('falha permanente de envio', () => {
     ]) expect(ehFalhaPermanenteDeEnvio(m)).toBe(true);
   });
 
-  it('falha transitória NÃO é confundida com permanente', () => {
+  it('falha transitória NêO é confundida com permanente', () => {
     for (const m of ['ETIMEDOUT', '429: Too Many Requests', 'socket hang up']) {
       expect(ehFalhaPermanenteDeEnvio(m)).toBe(false);
     }
   });
 });
 
-describe('notificação que falhou é reentregue — exatamente uma vez', () => {
+describe('notificaçêo que falhou é reentregue — exatamente uma vez', () => {
   it('mensagem perdida no ack volta na varredura seguinte', async () => {
     const { transporte, enviadas } = transporteInstavel(1);
     const notificar = criarNotificador(transporte);
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'ok', input: '{}', chat_id: 7 });
 
     await worker(notificar).passo();
-    // O job terminou de verdade, mas o dono não soube.
+    // O job terminou de verdade, mas o dono nêo soube.
     expect(fila.obter(1)!.status).toBe('done');
     expect(enviadas).toHaveLength(0);
     expect(fila.obter(1)!.notificado_em).toBeNull();
@@ -106,12 +106,12 @@ describe('notificação que falhou é reentregue — exatamente uma vez', () => 
     expect(enviadas).toHaveLength(1);
     expect(enviadas[0]).toContain('Job 1');
 
-    // E não repete: é o "exatamente uma vez" do caso original.
+    // E nêo repete: é o "exatamente uma vez" do caso original.
     await varrer(notificar);
     expect(enviadas).toHaveLength(1);
   });
 
-  it('notificação que deu certo de primeira não é reenviada', async () => {
+  it('notificaçêo que deu certo de primeira nêo é reenviada', async () => {
     const { transporte, enviadas } = transporteInstavel(0);
     const notificar = criarNotificador(transporte);
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'ok', input: '{}', chat_id: 7 });
@@ -133,17 +133,17 @@ describe('notificação que falhou é reentregue — exatamente uma vez', () => 
 
   // Cancelamento já foi confirmado no chat pelo próprio comando que o disparou:
   // reentregar isso seria ruído.
-  it('job cancelado não vira pendência de notificação', () => {
+  it('job cancelado nêo vira pendência de notificaçêo', () => {
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'ok', input: '{}', chat_id: 7 });
     fila.cancelar(1);
     expect(fila.pendentesDeNotificacao()).toHaveLength(0);
   });
 
-  // Sem trava, duas varreduras concorrentes veem as MESMAS linhas ainda não
+  // Sem trava, duas varreduras concorrentes veem as MESMAS linhas ainda nêo
   // marcadas e mandam a mensagem duas vezes — quebrando o "exatamente uma vez"
   // que a varredura existe para garantir. Acontece de verdade quando uma
   // passagem demora mais que o intervalo do heartbeat.
-  it('duas varreduras concorrentes não mandam a mesma mensagem duas vezes', async () => {
+  it('duas varreduras concorrentes nêo mandam a mesma mensagem duas vezes', async () => {
     const enviadas: string[] = [];
     const transporte: Transporte = {
       async responder(_c, texto) {
@@ -166,7 +166,7 @@ describe('notificação que falhou é reentregue — exatamente uma vez', () => 
     expect(enviadas).toHaveLength(1);
   });
 
-  it('marcarNotificado é idempotente — a segunda chamada não faz nada', () => {
+  it('marcarNotificado é idempotente — a segunda chamada nêo faz nada', () => {
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'ok', input: '{}', chat_id: 7 });
     fila.pegar('io', 60, 'A');
     fila.concluir(1, 'ok', 'A');

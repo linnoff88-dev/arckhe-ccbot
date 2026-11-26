@@ -6,16 +6,16 @@ describe('emPareamento', () => {
     expect(emPareamento([0])).toBe(true);
   });
 
-  it('allowlist real não está em pareamento', () => {
+  it('allowlist real nêo está em pareamento', () => {
     expect(emPareamento([4242])).toBe(false);
   });
 
-  it('0 misturado com id real NÃO abre pareamento', () => {
-    // Senão um .env com "0,4242" viraria porta aberta sem ninguém pedir.
+  it('0 misturado com id real NêO abre pareamento', () => {
+    // Senêo um .env com "0,4242" viraria porta aberta sem ninguém pedir.
     expect(emPareamento([0, 4242])).toBe(false);
   });
 
-  it('lista vazia não está em pareamento (vazio é erro de boot, não estado)', () => {
+  it('lista vazia nêo está em pareamento (vazio é erro de boot, nêo estado)', () => {
     expect(emPareamento([])).toBe(false);
   });
 });

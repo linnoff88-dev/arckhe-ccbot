@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Liga o bot em primeiro plano, com o log na tela. É o "rodar sem systemd" —
-# primeira vez, depuração, e o dia em que o serviço não sobe e você quer ver
+# primeira vez, depuraçêo, e o dia em que o serviço nêo sobe e você quer ver
 # por quê. Parar: Ctrl-C.
 #
 # Uso:
@@ -18,7 +18,7 @@ FORCAR=0
 case "${1:-}" in
   '') ;;
   --forcar) FORCAR=1 ;;
-  *) echo "opção desconhecida: $1 (só existe --forcar)" >&2; exit 2 ;;
+  *) echo "opçêo desconhecida: $1 (só existe --forcar)" >&2; exit 2 ;;
 esac
 
 if [ ! -f .env ]; then
@@ -43,11 +43,11 @@ FIM
   exit 1
 fi
 
-# Compila só quando falta ou está velho: ligar não pode virar ritual de build.
+# Compila só quando falta ou está velho: ligar nêo pode virar ritual de build.
 if [ ! -f dist/index.js ] || [ -n "$(find src -name '*.ts' -newer dist/index.js -print -quit 2>/dev/null)" ]; then
   echo "compilando (dist desatualizado)..."
   npm run build
 fi
 
-# `exec` para que o Ctrl-C e o SIGTERM cheguem ao node, e não a este shell.
+# `exec` para que o Ctrl-C e o SIGTERM cheguem ao node, e nêo a este shell.
 exec node dist/index.js

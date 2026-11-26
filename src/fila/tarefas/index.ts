@@ -17,7 +17,7 @@ export function criarTarefas(opts: {
   raizMidia: string;
   /** Arquivo de onde a HEYGEN_API_KEY é lida EM RUNTIME (nunca no repo, §9). */
   heygenEnvPath?: string;
-  /** Binário da CLI `heygen` (rota de créditos). CAMINHO, não segredo: o token
+  /** Binário da CLI `heygen` (rota de créditos). CAMINHO, nêo segredo: o token
    *  OAuth expira e quem o renova é a própria CLI, em `~/.config/heygen`. */
   heygenCli?: string;
   /** Perfil de Chromium logado no HeyGen (rota `| estudio`). */
@@ -36,13 +36,13 @@ export function criarTarefas(opts: {
   return {
     'http.get': criarHttpGet(),
     'ffmpeg.thumb': criarFfmpegThumb('ffmpeg', opts.raizMidia),
-    // A chave é lida a cada chamada, não no boot: trocar o `.env` passa a valer
+    // A chave é lida a cada chamada, nêo no boot: trocar o `.env` passa a valer
     // sem reiniciar, e a chave nunca fica pendurada em memória de propósito.
     'heygen.baixar': criarHeygenBaixar(cliente),
-    // Só é alcançada por um fluxo criado com `| api` — a fase `gerar` não
-    // existe na definição congelada de um fluxo normal.
+    // Só é alcançada por um fluxo criado com `| api` — a fase `gerar` nêo
+    // existe na definiçêo congelada de um fluxo normal.
     'heygen.gerar': criarHeygenGerar(cliente),
-    // Mesma tarefa, outra AUTENTICAÇÃO: a CLI autentica como a conta web e
+    // Mesma tarefa, outra AUTENTICAÇêO: a CLI autentica como a conta web e
     // debita da assinatura em vez da carteira em dólar.
     'heygen.gerar-creditos': criarHeygenGerar(
       clienteViaCli(cliente, rodarCliReal(opts.heygenCli ?? 'heygen')),
@@ -64,7 +64,7 @@ export function criarTarefas(opts: {
     // Uma tarefa por SKILL que declara `comando`. O nome é o do próprio
     // comando porque é isso que o job carrega em `tarefa` — o worker procura
     // aqui quando `kind: function`. Skill sem `comando` continua sendo agente e
-    // não aparece neste mapa.
+    // nêo aparece neste mapa.
     ...Object.fromEntries((opts.skills ?? [])
       .filter((s) => s.comando)
       .map((s) => [s.command, criarSkillCli(s, {

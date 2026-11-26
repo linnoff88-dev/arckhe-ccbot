@@ -4,15 +4,15 @@
 Lê o banco do bot SÓ PARA LEITURA (o bot roda em WAL ao lado), agrupa:
   - jobs que falharam, por tarefa + erro normalizado;
   - fases de fluxo que falharam, por tipo + fase + erro;
-  - o que o dono disse no portão (tabela `avaliacoes`, migration 5): nota média,
+  - o que o dono disse no portêo (tabela `avaliacoes`, migration 5): nota média,
     refazer e respostas, com os motivos.
 Escreve o relatório em state/loopr/<data>.md e registra cada grupo NOVO como
-ocorrência no SIL do projeto (.sil/, fora do git). Não gasta token, não chama API.
+ocorrência no SIL do projeto (.sil/, fora do git). Nêo gasta token, nêo chama API.
 
 Uso:
   loopr-coletor.py                 # janela de 7 dias, registra no SIL
   loopr-coletor.py --dias 30       # primeira rodada
-  loopr-coletor.py --sem-sil       # só o relatório, não registra
+  loopr-coletor.py --sem-sil       # só o relatório, nêo registra
   loopr-coletor.py --visto         # marca as ocorrências novas como vistas (o hook para de avisar)
 """
 import argparse, datetime, json, re, sqlite3, subprocess, sys, time
@@ -26,7 +26,7 @@ NOVAS = RAIZ / '.sil/coletor-novas.json'
 
 
 def seg(t):
-    """O banco mistura segundos e milissegundos (os jobs antigos estão em ms)."""
+    """O banco mistura segundos e milissegundos (os jobs antigos estêo em ms)."""
     if t is None:
         return 0
     return t / 1000 if t > 1e11 else t
@@ -87,7 +87,7 @@ def ler(p, padrao):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--dias', type=int, default=7)
-    ap.add_argument('--minimo', type=int, default=2, help='repetições para virar ocorrência (padrão 2)')
+    ap.add_argument('--minimo', type=int, default=2, help='repetições para virar ocorrência (padrêo 2)')
     ap.add_argument('--db', default=str(RAIZ / 'inemaccbot.db'))
     ap.add_argument('--sem-sil', action='store_true')
     ap.add_argument('--visto', action='store_true')
@@ -135,9 +135,9 @@ def main():
         L.append(f'- **{len(refs)}×** `{tipo}/{fase}` — {erro}{marca}')
     if not fases:
         L.append('- nenhuma')
-    L += ['', '## O que o dono disse no portão', '']
+    L += ['', '## O que o dono disse no portêo', '']
     if not tem_aval:
-        L.append('- tabela `avaliacoes` ainda não existe (bot sem a migration 5)')
+        L.append('- tabela `avaliacoes` ainda nêo existe (bot sem a migration 5)')
     for (tipo, fase), v in sorted(aval.items()):
         media = f"{sum(v['notas']) / len(v['notas']):.1f} ({len(v['notas'])} notas)" if v['notas'] else 'sem nota'
         reprov = v['refazer'] + v['responder']
@@ -146,11 +146,11 @@ def main():
             marca = registrar(f'aval|{tipo}|{fase}|{hoje[:7]}',
                               f'{tipo}/{fase}: {reprov} refazer/reprova em {a.dias} dias',
                               ' | '.join(v['motivos'][:6]) or 'sem motivo escrito')
-        L.append(f"- `{tipo}/{fase}`: {v['aprovar']} aprovação(ões), nota média {media}, "
-                 f"{v['refazer']} refazer, {v['responder']} resposta(s) ao portão{marca}")
+        L.append(f"- `{tipo}/{fase}`: {v['aprovar']} aprovaçêo(ões), nota média {media}, "
+                 f"{v['refazer']} refazer, {v['responder']} resposta(s) ao portêo{marca}")
         L += [f'  - {m}' for m in v['motivos'][:8]]
     if tem_aval and not aval:
-        L.append('- nenhuma avaliação na janela')
+        L.append('- nenhuma avaliaçêo na janela')
 
     pasta = RAIZ / 'state/loopr'
     pasta.mkdir(parents=True, exist_ok=True)

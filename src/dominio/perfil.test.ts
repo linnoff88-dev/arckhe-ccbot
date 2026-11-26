@@ -7,16 +7,16 @@ const padrao = { motor: 'claude', modelo: 'sonnet', esforco: 'low' };
 const base: FontesPerfil = { padrao };
 
 describe('precedência', () => {
-  it('sem nenhuma fonte, usa o padrão', () => {
+  it('sem nenhuma fonte, usa o padrêo', () => {
     expect(resolverPerfil(base).perfil).toEqual(padrao);
   });
 
-  it('sugestão da skill vence o padrão', () => {
+  it('sugestêo da skill vence o padrêo', () => {
     const { perfil } = resolverPerfil({ ...base, skill: { sugere: { modelo: 'opus' } } });
     expect(perfil.modelo).toBe('opus');
   });
 
-  it('registry vence a sugestão da skill', () => {
+  it('registry vence a sugestêo da skill', () => {
     const { perfil } = resolverPerfil({
       ...base, skill: { sugere: { modelo: 'opus' } }, registry: { modelo: 'haiku' },
     });
@@ -61,7 +61,7 @@ describe('piso declarado pela skill (exige)', () => {
     expect(perfil.esforco).toBe('high');
   });
 
-  it('não rebaixa quando o resolvido é mais forte que o piso', () => {
+  it('nêo rebaixa quando o resolvido é mais forte que o piso', () => {
     const { perfil } = resolverPerfil({
       ...base, skill: { exige: { modelo: 'sonnet' } }, registry: { modelo: 'opus' },
     });
@@ -76,7 +76,7 @@ describe('piso declarado pela skill (exige)', () => {
     expect(avisos.join(' ')).toMatch(/abaixo do exigido/i);
   });
 
-  it('motor exigido é obrigatório e não é rebaixável por registry', () => {
+  it('motor exigido é obrigatório e nêo é rebaixável por registry', () => {
     const { perfil } = resolverPerfil({
       ...base, skill: { exige: { motor: 'claude' } }, registry: { motor: 'codex' },
     });
@@ -84,7 +84,7 @@ describe('piso declarado pela skill (exige)', () => {
   });
 });
 
-describe('validação', () => {
+describe('validaçêo', () => {
   it('rejeita modelo desconhecido', () => {
     expect(() => resolverPerfil({ ...base, override: { modelo: 'gpt-inventado' } }))
       .toThrow(/modelo desconhecido/i);
@@ -106,10 +106,10 @@ describe('validação', () => {
   });
 
   // Caso que sustenta a cobertura: o resolvido (opus) já é mais forte que
-  // qualquer coisa, então uma validação feita só dentro do ramo de elevação
+  // qualquer coisa, entêo uma validaçêo feita só dentro do ramo de elevaçêo
   // nunca dispararia — o `exige` desconhecido precisa ser checado sempre,
-  // não apenas quando for elevar.
-  it('rejeita modelo exigido desconhecido mesmo quando nenhuma elevação seria necessária', () => {
+  // nêo apenas quando for elevar.
+  it('rejeita modelo exigido desconhecido mesmo quando nenhuma elevaçêo seria necessária', () => {
     expect(() => resolverPerfil({
       padrao: { motor: 'claude', modelo: 'opus', esforco: 'low' },
       skill: { exige: { modelo: 'inventado' } },

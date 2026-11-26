@@ -1,5 +1,5 @@
 // Boot, laço e desligamento — o miolo do processo. Toda a durabilidade da etapa
-// 0 (lease, recuperação, drain, guarda de posse) fica INERTE até este arquivo
+// 0 (lease, recuperaçêo, drain, guarda de posse) fica INERTE até este arquivo
 // existir: ninguém chamava `recuperarLeasesVencidos()`, `passo()` nem ligava
 // SIGTERM a `drenar()`.
 //
@@ -41,21 +41,21 @@ import { criarNotificador } from './gateway/notificar.js';
 import { type Transporte, criarBot } from './gateway/telegram.js';
 
 /**
- * A versão sai do `package.json`, não de uma constante ao lado: duas cópias do
+ * A versêo sai do `package.json`, nêo de uma constante ao lado: duas cópias do
  * número divergem no primeiro bump com pressa, e a que aparece no log de boot
  * seria a mentira mais barata de produzir. Resolve tanto de `dist/` quanto de
- * `src/` — os dois estão um nível abaixo da raiz do repo.
+ * `src/` — os dois estêo um nível abaixo da raiz do repo.
  */
 const VERSAO = (JSON.parse(
   readFileSync(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8'),
 ) as { version: string }).version;
 
 // A lista de filas e suas concorrências vivem em `fila/filas.ts` — o gateway
-// precisa da MESMA lista para o `/fila`, e ele não pode importar daqui.
+// precisa da MESMA lista para o `/fila`, e ele nêo pode importar daqui.
 // Reexportado porque os testes da etapa 1 e o deploy já apontavam para cá.
 export { CONCORRENCIAS, FILAS };
 
-/** O bot é um recurso de ciclo de vida (start/stop), não só um `Transporte` —
+/** O bot é um recurso de ciclo de vida (start/stop), nêo só um `Transporte` —
  * por isso o serviço recebe as três coisas juntas. */
 export interface TransporteServico {
   iniciar(): Promise<void>;
@@ -67,7 +67,7 @@ export interface DepsServico {
   agora: Agora;
   /**
    * Recebe `aoComando` porque o handler de mensagem precisa da FILA, que só
-   * existe dentro de `criarServico` — sem este segundo argumento não há como
+   * existe dentro de `criarServico` — sem este segundo argumento nêo há como
    * ligar `/fila`, `/status`, `/cancelar` ao store sem o adaptador Telegram
    * conhecer o store.
    */
@@ -75,11 +75,11 @@ export interface DepsServico {
     cfg: Config,
     deps: {
       aoComando: (chatId: number, texto: string) => Promise<string>;
-      /** Log do serviço — o transporte NUNCA escreve em `console`, senão o
+      /** Log do serviço — o transporte NUNCA escreve em `console`, senêo o
        * único rastro do gateway cai num sink diferente do resto (§8). */
       log: (m: string) => void;
       /** O transporte morreu DEPOIS do boot (laço de polling caiu). O serviço
-       * fica surdo: jobs rodam, nenhum comando entra, nenhuma notificação sai.
+       * fica surdo: jobs rodam, nenhum comando entra, nenhuma notificaçêo sai.
        * Chamar isto derruba o serviço para o systemd reiniciar. */
       aoFalhaFatal: (e: Error) => void;
       /**
@@ -87,9 +87,9 @@ export interface DepsServico {
        * empilhou (o material do `/dados`).
        *
        * Existe porque o dreno dos avisos de fluxo estava pendurado só na
-       * notificação de JOB: `/dados` com a fila vazia dizia "reentregando 2
+       * notificaçêo de JOB: `/dados` com a fila vazia dizia "reentregando 2
        * fase(s)" e nada chegava — as mensagens ficavam no buffer até o próximo
-       * job terminar, que podia ser nunca. Depois de responder, e não antes,
+       * job terminar, que podia ser nunca. Depois de responder, e nêo antes,
        * para o resumo chegar na frente do material.
        */
       aposResponder?: () => Promise<void>;
@@ -101,14 +101,14 @@ export interface DepsServico {
   log: (m: string) => void;
   /** Pausa do laço quando `passo()` devolve false (nada na fila). */
   intervaloOciosoMs: number;
-  /** Periodicidade do `bater()` — na produção, bem abaixo de `leaseSegundos`. */
+  /** Periodicidade do `bater()` — na produçêo, bem abaixo de `leaseSegundos`. */
   heartbeatMs: number;
   /** Teto do dreno antes de `abortar()` o que sobrou. */
   timeoutDrenoMs: number;
   leaseSegundos?: number;
-  /** Só os testes trocam: o catálogo de tarefas é FECHADO na produção. */
+  /** Só os testes trocam: o catálogo de tarefas é FECHADO na produçêo. */
   criarTarefas?: (opts: { raizMidia: string }) => Record<string, Tarefa>;
-  /** Idem para o registry de skills: em produção vem de `config/skills.json`. */
+  /** Idem para o registry de skills: em produçêo vem de `config/skills.json`. */
   carregarSkills?: (caminho: string, raiz: string) => SkillDef[];
   /** Idem para o registry de fluxos (repos de domínio). */
   carregarFluxos?: (caminho: string, raizPadrao: string) => FluxoRegistrado[];
@@ -120,15 +120,15 @@ export interface Servico {
   /** Exposto para os testes inspecionarem o estado da fila sem abrir o DB. */
   fila: FilaSqlite;
   /** Timers VIVOS pertencentes ao serviço. Existe para o teste provar que
-   * `parar()` não deixa nada segurando o event loop. */
+   * `parar()` nêo deixa nada segurando o event loop. */
   timers(): number;
 }
 
 const LEASE_PADRAO_SEGUNDOS = 60;
 
 /**
- * Erros do Telegram que NÃO melhoram com retentativa. Retentar chat inexistente
- * ou bot bloqueado é bater numa porta que não abre — a cada 20 segundos, para
+ * Erros do Telegram que NêO melhoram com retentativa. Retentar chat inexistente
+ * ou bot bloqueado é bater numa porta que nêo abre — a cada 20 segundos, para
  * sempre.
  */
 export function ehFalhaPermanenteDeEnvio(mensagem: string): boolean {
@@ -137,38 +137,38 @@ export function ehFalhaPermanenteDeEnvio(mensagem: string): boolean {
 }
 
 /** Raiz do repo: `config/` e `prompts/` vivem lá. Funciona igual rodando de
- * `src/` (teste) e de `dist/` (produção) — os dois estão um nível abaixo. */
+ * `src/` (teste) e de `dist/` (produçêo) — os dois estêo um nível abaixo. */
 const RAIZ_REPO = fileURLToPath(new URL('..', import.meta.url));
 
 export function criarServico(cfg: Config, deps: DepsServico): Servico {
-  // Numa instalação nova o diretório do QUEUE_DB pode não existir ainda, e o
+  // Numa instalaçêo nova o diretório do QUEUE_DB pode nêo existir ainda, e o
   // erro do SQLite nesse caso é opaco.
   mkdirSync(dirname(cfg.queueDb), { recursive: true });
   const db = abrirDb(cfg.queueDb);
   const fila = new FilaSqlite(db, deps.agora);
   const leaseSegundos = deps.leaseSegundos ?? LEASE_PADRAO_SEGUNDOS;
 
-  // O runner do Claude passa a usar o binário da CONFIG, não o que o PATH do
+  // O runner do Claude passa a usar o binário da CONFIG, nêo o que o PATH do
   // processo achar. Ver `claudeBin` em `config.ts`: com o PATH do systemd o
-  // `claude` caía numa instalação de março que pede permissão a cada `Write`,
+  // `claude` caía numa instalaçêo de março que pede permissêo a cada `Write`,
   // e as fases de texto terminavam sem escrever nada (C#77, C#78).
   //
-  // Se o binário declarado não existe, o boot cai AQUI, com o caminho na
-  // mensagem — e não mais fase por fase, com um erro que não fala do assunto.
+  // Se o binário declarado nêo existe, o boot cai AQUI, com o caminho na
+  // mensagem — e nêo mais fase por fase, com um erro que nêo fala do assunto.
   if (!existsSync(cfg.claudeBin)) {
-    throw new Error(`CLAUDE_BIN não existe: ${cfg.claudeBin}`);
+    throw new Error(`CLAUDE_BIN nêo existe: ${cfg.claudeBin}`);
   }
   RUNNERS.claude = new ClaudeRunner(cfg.claudeBin);
 
   // Motores ALTERNATIVOS (`| motor=codex`, `| motor=opencode`).
   //
-  // Registrados sempre, mas a ausência do binário NÃO derruba o boot como a do
-  // `claude`: eles são opcionais por desenho, e uma máquina que só usa o motor
-  // padrão não pode parar de subir porque não instalou um agente que ninguém
+  // Registrados sempre, mas a ausência do binário NêO derruba o boot como a do
+  // `claude`: eles sêo opcionais por desenho, e uma máquina que só usa o motor
+  // padrêo nêo pode parar de subir porque nêo instalou um agente que ninguém
   // pediu. Quem pedir por um motor sem binário recebe o erro do `spawn` no job,
   // com o caminho na mensagem.
   //
-  // A exceção é o motor PADRÃO: se `MOTOR_PADRAO` aponta para um binário que não
+  // A exceçêo é o motor PADRêO: se `MOTOR_PADRAO` aponta para um binário que nêo
   // existe, TODO job de agente falharia — isso é erro de boot, igual ao do
   // `CLAUDE_BIN`, e cai aqui com o caminho na mensagem.
   RUNNERS.codex = new CodexRunner(cfg.codexBin);
@@ -176,7 +176,7 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
   for (const [motor, bin] of [['codex', cfg.codexBin], ['opencode', cfg.opencodeBin]] as const) {
     if (existsSync(bin)) continue;
     if (cfg.motorPadrao === motor) {
-      throw new Error(`MOTOR_PADRAO=${motor}, mas o binário não existe: ${bin}`);
+      throw new Error(`MOTOR_PADRAO=${motor}, mas o binário nêo existe: ${bin}`);
     }
     process.stderr.write(
       `motor ${motor}: binário ausente (${bin}) — só falha se alguém pedir | motor=${motor}\n`,
@@ -198,12 +198,12 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
   let transp: TransporteServico | null = null;
   let workers: { w: Worker; n: number }[] = [];
   let varrendo = false;
-  /** Preenchido no `iniciar()`, junto do transporte — antes dele não há para
+  /** Preenchido no `iniciar()`, junto do transporte — antes dele nêo há para
    * onde notificar. */
   let notificar: ((job: Job) => Promise<void>) | null = null;
   let fluxos: Fluxos | null = null;
   let fluxosRegistrados: FluxoRegistrado[] = [];
-  /** Avisos de fluxo produzidos DENTRO da transação do ack, drenados logo
+  /** Avisos de fluxo produzidos DENTRO da transaçêo do ack, drenados logo
    * depois dela — ver `aoEvento` abaixo. */
   const eventosDeFluxo: { chatId: number; texto: string; anexo?: string }[] = [];
   let lacos: Promise<void>[] = [];
@@ -252,9 +252,9 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
       cwd: homedir(),
       logFile: cfg.logFile,
       redigir,
-      // Duas áreas, e a distinção não é cosmética: `state/artefatos` é do BOT
+      // Duas áreas, e a distinçêo nêo é cosmética: `state/artefatos` é do BOT
       // (ele sabe o que é terminal e pode limpar); `~/projetos/output` é de
-      // vários projetos, e medir não é a mesma coisa que poder apagar.
+      // vários projetos, e medir nêo é a mesma coisa que poder apagar.
       areas: [
         { rotulo: 'bot (artefatos)', caminho: join(cfg.stateDir, 'artefatos'), doBot: true },
         { rotulo: 'skills (output)', caminho: cfg.publicoDir, doBot: false },
@@ -267,7 +267,7 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
       fluxosRegistrados,
     });
 
-  /** O `Worker` é um stepper puro por decisão da etapa 0 — quem agenda é aqui. */
+  /** O `Worker` é um stepper puro por decisêo da etapa 0 — quem agenda é aqui. */
   async function laco(w: Worker): Promise<void> {
     while (rodando) {
       let pegou = false;
@@ -275,11 +275,11 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
         pegou = await w.passo();
       } catch (e) {
         // Depois de `parar()` o DB pode já estar fechado sob um `passo()`
-        // abandonado (job roubado): isso é encerramento, não falha.
+        // abandonado (job roubado): isso é encerramento, nêo falha.
         if (!rodando) return;
         deps.log(`laço: erro em passo(): ${(e as Error).message}`);
       }
-      // O `&& rodando` não é redundante: sem ele, um `passo()` que assenta
+      // O `&& rodando` nêo é redundante: sem ele, um `passo()` que assenta
       // DEPOIS de `limparTimers()` registraria um timeout novo num conjunto já
       // limpo — um timer sobrevivendo ao `parar()`.
       if (!pegou && rodando) await esperar(deps.intervaloOciosoMs);
@@ -287,22 +287,22 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
   }
 
   // SIGTERM e SIGINT podem chegar os dois: o segundo `parar()` tem que ser um
-  // no-op, não um segundo `db.close()`.
+  // no-op, nêo um segundo `db.close()`.
   const parar = (): Promise<void> => (parando ??= desligar());
 
   /**
    * Falha do gateway depois do boot. Ficar de pé sem transporte é o estado que
    * a spec §8 proíbe (silêncio nunca é estado válido): nada chega, nada sai, e
-   * nada reinicia. Então: loga NO LOG DO SERVIÇO (nunca `console`), desliga
+   * nada reinicia. Entêo: loga NO LOG DO SERVIÇO (nunca `console`), desliga
    * ordenadamente (`parar()` é memoizado — SIGTERM e esta rota compartilham o
-   * mesmo desligamento) e só então avisa `main` para sair diferente de zero.
+   * mesmo desligamento) e só entêo avisa `main` para sair diferente de zero.
    */
   function falhaFatal(e: Error): void {
     deps.log(`FATAL: transporte caiu depois do boot: ${e.message} — desligando`);
     void parar().then(
       () => deps.aoFalhaFatal?.(e),
       (erro: unknown) => {
-        // Desligamento quebrado não pode engolir a saída não-zero.
+        // Desligamento quebrado nêo pode engolir a saída nêo-zero.
         deps.log(`FATAL: desligamento falhou: ${(erro as Error).message}`);
         deps.aoFalhaFatal?.(e);
       },
@@ -311,14 +311,14 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
 
   /**
    * Reentrega notificações de término que nunca chegaram. Best-effort e nunca
-   * lança: é rede de segurança, não caminho principal — se falhar de novo, o
-   * job continua marcado como não-notificado e a próxima passagem tenta.
+   * lança: é rede de segurança, nêo caminho principal — se falhar de novo, o
+   * job continua marcado como nêo-notificado e a próxima passagem tenta.
    */
   async function reentregarNotificacoes(): Promise<void> {
     if (!notificar) return;
     // Uma varredura por vez. Ela roda a cada heartbeat e faz uma chamada de
     // rede por job; se uma passagem demorar mais que o intervalo, a seguinte
-    // veria as MESMAS linhas ainda não marcadas e mandaria a mensagem duas
+    // veria as MESMAS linhas ainda nêo marcadas e mandaria a mensagem duas
     // vezes — quebrando exatamente o "exatamente uma vez" que ela existe para
     // garantir.
     if (varrendo) return;
@@ -336,23 +336,23 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
     try {
       pendentes = fila.pendentesDeNotificacao();
     } catch (e) {
-      deps.log(`reentrega: não consegui listar pendentes: ${(e as Error).message}`);
+      deps.log(`reentrega: nêo consegui listar pendentes: ${(e as Error).message}`);
       return;
     }
     for (const job of pendentes) {
       try {
         await notificar(job);
         fila.marcarNotificado(job.id);
-        deps.log(`[job ${job.id}] notificação reentregue`);
+        deps.log(`[job ${job.id}] notificaçêo reentregue`);
       } catch (e) {
         const msg = (e as Error).message;
         // Falha PERMANENTE (chat apagado, bot bloqueado, mensagem inválida):
-        // retentar isso a cada 20s é bater numa porta que não abre. Marca como
+        // retentar isso a cada 20s é bater numa porta que nêo abre. Marca como
         // notificado e registra — perder a mensagem é o fato, e o log é o
         // rastro honesto disso.
         if (ehFalhaPermanenteDeEnvio(msg)) {
           fila.marcarNotificado(job.id);
-          deps.log(`[job ${job.id}] notificação impossível (${msg.slice(0, 120)}) — desistindo`);
+          deps.log(`[job ${job.id}] notificaçêo impossível (${msg.slice(0, 120)}) — desistindo`);
           continue;
         }
         deps.log(`[job ${job.id}] reentrega falhou (tentarei de novo): ${msg}`);
@@ -362,7 +362,7 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
 
   async function iniciar(): Promise<void> {
     // 1. schema. Checksum divergente derruba o boot: subir sobre um schema que
-    //    não reconhecemos é pior que não subir.
+    //    nêo reconhecemos é pior que nêo subir.
     try {
       aplicarMigrations(db, deps.agora);
     } catch (e) {
@@ -378,7 +378,7 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
 
     // 2.1 registry de skills. ANTES dos workers, e sem try/catch de propósito:
     //     registry inválido derruba o boot, igual a checksum de migration
-    //     divergente. Subir com um catálogo que não entendemos é pior que não
+    //     divergente. Subir com um catálogo que nêo entendemos é pior que nêo
     //     subir — e a alternativa (falhar no primeiro job) queima uma tentativa
     //     e responde ao usuário com um erro sem sentido.
     try {
@@ -387,7 +387,7 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
         RAIZ_REPO,
       );
     } catch (e) {
-      // Mesmo cuidado das migrations logo acima: o boot morre, mas não deixa o
+      // Mesmo cuidado das migrations logo acima: o boot morre, mas nêo deixa o
       // arquivo do SQLite aberto atrás de si.
       db.close();
       throw e;
@@ -398,20 +398,20 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
     fluxos = new Fluxos({
       fila, estado: estadoFluxos, agora: deps.agora, log: deps.log,
       raizArtefatos, projetosDir: cfg.projetosDir,
-      // O evento é SÓ empilhado aqui: `avancar` roda dentro da transação do
-      // ack, e uma chamada de rede lá dentro seguraria a transação. O envio
+      // O evento é SÓ empilhado aqui: `avancar` roda dentro da transaçêo do
+      // ack, e uma chamada de rede lá dentro seguraria a transaçêo. O envio
       // acontece logo depois do commit, no `aoTerminar`.
       aoEvento: (e) => eventosDeFluxo.push(e),
-      // Fechamento sobre a variável, não sobre o valor: o registry de fluxos só
+      // Fechamento sobre a variável, nêo sobre o valor: o registry de fluxos só
       // é carregado logo ABAIXO, e ler aqui daria `undefined` para sempre.
       repoDe: (tipo) => fluxosRegistrados?.find((f) => f.command === tipo)?.repo,
-      // O link do vídeo final. A cópia acontece aqui, e não em `fluxos/`,
+      // O link do vídeo final. A cópia acontece aqui, e nêo em `fluxos/`,
       // porque só o boot sabe qual pasta já é servida por HTTP e por quais
       // bases de URL ela responde.
       publicar: (origem, titulo, tipo) =>
         publicarVideo(origem, titulo, cfg.publicoDir, cfg.publicoUrls, tipo),
       // Base sobre a qual o `perfil` de uma fase é resolvido (o mesmo default
-      // que o worker usaria se a fase não declarasse nada).
+      // que o worker usaria se a fase nêo declarasse nada).
       perfilPadrao: { motor: cfg.motorPadrao, modelo: cfg.modeloPadrao, esforco: cfg.esforcoPadrao },
     });
     fluxosRegistrados = (deps.carregarFluxos ?? carregarFluxosPadrao)(
@@ -433,21 +433,21 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
       },
     });
 
-    // 3. + 4. recuperação ANTES de qualquer `passo()`, e logada — é a única
+    // 3. + 4. recuperaçêo ANTES de qualquer `passo()`, e logada — é a única
     //    evidência de que houve queda.
     const r = fila.recuperarLeasesVencidos();
-    deps.log(`boot: recuperação de leases — requeued=${r.requeued} failed=${r.falhados.length}`);
+    deps.log(`boot: recuperaçêo de leases — requeued=${r.requeued} failed=${r.falhados.length}`);
     // Rede de segurança do §3.6c: fase que já deveria estar rodando e ficou sem
     // job (banco restaurado de backup, import de fluxo) volta para a fila.
     fluxos?.reenfileirarOrfas();
 
-    // 5. só então: workers e bot.
+    // 5. só entêo: workers e bot.
     const tarefas = (deps.criarTarefas ?? criarTarefasPadrao)({
       raizMidia,
       heygenEnvPath: cfg.heygenEnvPath,
       heygenCli: cfg.heygenCli,
       heygenPerfilChrome: cfg.heygenPerfilChrome,
-      // O script mora no REPO DO BOT (é infraestrutura, não conteúdo de
+      // O script mora no REPO DO BOT (é infraestrutura, nêo conteúdo de
       // domínio): resolvido a partir do `dist/`, funciona rodando de qualquer
       // diretório.
       heygenEstudioScript: join(RAIZ_REPO, 'scripts', 'heygen-estudio.mjs'),
@@ -473,20 +473,20 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
         try {
           await transporte.responder(e.chatId, e.texto);
           // O ANEXO é tentado DEPOIS do texto e num try próprio: arquivo grande
-          // demais para o Telegram (50 MB) não pode fazer sumir a mensagem que
-          // diz o que aconteceu. O caminho já foi no texto do portão, então
-          // falhar aqui degrada para "está no disco", não para silêncio.
+          // demais para o Telegram (50 MB) nêo pode fazer sumir a mensagem que
+          // diz o que aconteceu. O caminho já foi no texto do portêo, entêo
+          // falhar aqui degrada para "está no disco", nêo para silêncio.
           if (e.anexo && transporte.enviarDocumento) {
             try {
               await transporte.enviarDocumento(e.chatId, e.anexo);
             } catch (erroAnexo) {
-              deps.log(`fluxo: anexo não entregue (${e.anexo}): ${(erroAnexo as Error).message}`);
-              await transporte.responder(e.chatId, `⚠️ não consegui enviar o arquivo — ele está em ${e.anexo}`);
+              deps.log(`fluxo: anexo nêo entregue (${e.anexo}): ${(erroAnexo as Error).message}`);
+              await transporte.responder(e.chatId, `⚠️ nêo consegui enviar o arquivo — ele está em ${e.anexo}`);
             }
           }
         } catch (erro) {
           // §8: perder o aviso é ruim, derrubar o worker é pior. O log fica.
-          deps.log(`fluxo: aviso não entregue: ${(erro as Error).message}`);
+          deps.log(`fluxo: aviso nêo entregue: ${(erro as Error).message}`);
         }
       }
     };
@@ -525,22 +525,22 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
       await soltarEventosDeFluxo();
     };
 
-    // 6. §8: a recuperação acabou de marcar jobs como `failed` — uma transição
+    // 6. §8: a recuperaçêo acabou de marcar jobs como `failed` — uma transiçêo
     //    TERMINAL que acontece fora do `Worker`. Sem isto o chat que pediu o job
-    //    nunca fica sabendo que ele morreu no `kill -9`, e silêncio não é estado
+    //    nunca fica sabendo que ele morreu no `kill -9`, e silêncio nêo é estado
     //    válido. Mesmo notificador do worker (um único formato de mensagem).
     //
-    //    Posição: DEPOIS de `criarTransporte` (não há para onde mandar antes) e
-    //    ANTES dos laços começarem — assim a notificação do boot chega antes de
+    //    Posiçêo: DEPOIS de `criarTransporte` (nêo há para onde mandar antes) e
+    //    ANTES dos laços começarem — assim a notificaçêo do boot chega antes de
     //    qualquer mensagem de job novo, que é a ordem que o operador espera.
-    //    Uma falha aqui não pode derrubar o boot: o job já está durável como
-    //    `failed`, perder a notificação é ruim, não subir é pior.
+    //    Uma falha aqui nêo pode derrubar o boot: o job já está durável como
+    //    `failed`, perder a notificaçêo é ruim, nêo subir é pior.
     for (const job of r.falhados) {
       try {
         await notificar(job);
         fila.marcarNotificado(job.id);
       } catch (e) {
-        deps.log(`boot: notificação da recuperação falhou (job ${job.id}): ${(e as Error).message}`);
+        deps.log(`boot: notificaçêo da recuperaçêo falhou (job ${job.id}): ${(e as Error).message}`);
       }
     }
 
@@ -571,7 +571,7 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
             writeFileSync(caminho, redigir(bruto), 'utf8');
             return caminho;
           },
-          // O avanço do fluxo acontece DENTRO da transação do ack.
+          // O avanço do fluxo acontece DENTRO da transaçêo do ack.
           aoAckar: (job) => fluxos?.avancar(job),
         },
         deps.agora,
@@ -580,7 +580,7 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
 
     rodando = true;
     // Um laço por unidade de concorrência: `passo()` processa UM job e o espera,
-    // então um laço só nunca usaria a concorrência 10 da fila `io`.
+    // entêo um laço só nunca usaria a concorrência 10 da fila `io`.
     lacos = workers.flatMap(({ w, n }) =>
       Array.from({ length: n }, () => laco(w)),
     );
@@ -589,33 +589,33 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
       void Promise.all(workers.map(({ w }) => w.bater())).catch((e: unknown) => {
         deps.log(`heartbeat: ${(e as Error).message}`);
       });
-      // Recuperação PERIÓDICA, não só no boot (spec §3.6b: `running` sem worker
+      // Recuperaçêo PERIÓDICA, nêo só no boot (spec §3.6b: `running` sem worker
       // vivo volta pra fila). Rodar só no boot bastava enquanto os jobs duravam
       // segundos; com um render de 2h, um `kill -9` seguido de restart DENTRO da
       // janela do lease deixava o job `running` com lease vivo e ninguém para
-      // reclamá-lo — preso para sempre. Com a adoção do render em pé, requeue
+      // reclamá-lo — preso para sempre. Com a adoçêo do render em pé, requeue
       // aqui é seguro: a tentativa seguinte adota o trabalho destacado em vez de
       // disparar outro.
       // Reentrega do que ficou sem aviso (§8). Vale para os dois casos que o
-      // log sozinho não resolve: Telegram fora do ar na hora do ack, e processo
+      // log sozinho nêo resolve: Telegram fora do ar na hora do ack, e processo
       // morto entre gravar o término e enviar a mensagem.
       void reentregarNotificacoes();
       try {
         const r = fila.recuperarLeasesVencidos();
         if (r.requeued || r.falhados.length) {
-          deps.log(`recuperação periódica: requeued=${r.requeued} failed=${r.falhados.length}`);
-          // Sem notificação inline aqui de propósito: estes jobs acabaram de
-          // virar `failed` com `notificado_em` nulo, então a própria varredura
+          deps.log(`recuperaçêo periódica: requeued=${r.requeued} failed=${r.falhados.length}`);
+          // Sem notificaçêo inline aqui de propósito: estes jobs acabaram de
+          // virar `failed` com `notificado_em` nulo, entêo a própria varredura
           // de reentrega (que roda no mesmo tick) os pega — e ela é quem marca
           // a entrega. Notificar aqui também mandaria a mensagem duas vezes.
         }
       } catch (e) {
-        deps.log(`recuperação periódica falhou: ${(e as Error).message}`);
+        deps.log(`recuperaçêo periódica falhou: ${(e as Error).message}`);
       }
     }, deps.heartbeatMs);
 
-    // Depois deste ponto os laços já estão girando e o heartbeat já está de pé.
-    // Se `transporte.iniciar()` rejeitar (o caso comum em produção: `bot.init()`
+    // Depois deste ponto os laços já estêo girando e o heartbeat já está de pé.
+    // Se `transporte.iniciar()` rejeitar (o caso comum em produçêo: `bot.init()`
     // com token inválido), quem chamou recebe o erro — mas ninguém chama
     // `parar()` num boot que falhou. Sem este desmonte, um `iniciar()` tentado
     // de novo poria um SEGUNDO conjunto de laços na mesma fila com o mesmo
@@ -650,13 +650,13 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
     //    pode nunca assentar. Por isso os `lacos` entram na MESMA corrida com
     //    timeout — nunca num `await` que assume que todos terminam.
     //
-    //    Os `lacos` estão aqui por uma SEGUNDA razão, independente da primeira:
-    //    `drenar()` não cobre a cauda de notificação (ver o docstring dele). O
-    //    job sai de `ativos` antes do `aoTerminar`, então `drenar()` pode
+    //    Os `lacos` estêo aqui por uma SEGUNDA razêo, independente da primeira:
+    //    `drenar()` nêo cobre a cauda de notificaçêo (ver o docstring dele). O
+    //    job sai de `ativos` antes do `aoTerminar`, entêo `drenar()` pode
     //    resolver com a última mensagem ainda em voo; só a promise de `passo()`
     //    — que é o que `laco()` mantém — assenta depois do `aoTerminar`. Sem os
     //    `lacos` nesta corrida, `parar()` cortaria o "✅ Job N concluído" do
-    //    último job. Não simplificar para `workers.map(w => w.drenar())`.
+    //    último job. Nêo simplificar para `workers.map(w => w.drenar())`.
     const dreno = Promise.all([
       ...workers.map(({ w }) => w.drenar()),
       ...lacos,
@@ -664,7 +664,7 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
     const drenou = await Promise.race([dreno, esperar(deps.timeoutDrenoMs).then(() => false)]);
 
     // 4. o que sobrou vira falha explícita — nunca fica `running` com lease
-    //    vivo, que é o estado que nenhuma recuperação futura consegue distinguir
+    //    vivo, que é o estado que nenhuma recuperaçêo futura consegue distinguir
     //    de trabalho em andamento antes do lease expirar.
     if (!drenou) {
       deps.log(`desligamento: dreno estourou ${deps.timeoutDrenoMs}ms — abortando o que sobrou`);
@@ -678,7 +678,7 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
     }
 
     // 5. timers e DB. Depois de `abortar()` o `drenar()` pendente sai no próximo
-    //    tick sem tocar no banco (a lista de ativos está vazia), então fechar
+    //    tick sem tocar no banco (a lista de ativos está vazia), entêo fechar
     //    aqui é seguro.
     limparTimers();
     db.close();
@@ -693,11 +693,11 @@ export function criarServico(cfg: Config, deps: DepsServico): Servico {
 }
 
 /** Parser mínimo de .env: `CHAVE=valor`, `#` comenta, aspas opcionais.
- * Não é dotenv — é o suficiente para o boot e não acrescenta dependência.
+ * Nêo é dotenv — é o suficiente para o boot e nêo acrescenta dependência.
  *
  * O `#` também comenta no FIM da linha, mas só quando vem depois de espaço e
  * fora de aspas: `PROJETOS_DIR=/root/projetos   # default: ...` dava um caminho
- * com o comentário dentro, e o boot morria dizendo que o diretório não existe.
+ * com o comentário dentro, e o boot morria dizendo que o diretório nêo existe.
  * A exigência do espaço preserva o `#` que é DADO — uma senha `s3nh#a` ou um
  * fragmento de URL colado no valor continuam inteiros; se o valor legítimo tem
  * espaço antes do `#`, aspas resolvem. */
@@ -723,14 +723,14 @@ export function lerEnv(texto: string): Record<string, string> {
 }
 
 /**
- * Publica as chaves do `.env` no ambiente do PROCESSO — não só no `Config`.
+ * Publica as chaves do `.env` no ambiente do PROCESSO — nêo só no `Config`.
  *
  * Sem isto o bot fica assimétrico e o sintoma é difícil de ler: sob systemd o
  * `EnvironmentFile=` já põe tudo em `process.env`, e os scripts filhos
  * (`montar-reel.py`, `gen-imagem.py`, `transcribe-groq.sh` — que herdam o
- * ambiente porque o `spawn` não passa `env:`) enxergam `INEMAIMG_HOST`,
+ * ambiente porque o `spawn` nêo passa `env:`) enxergam `INEMAIMG_HOST`,
  * `GROQ_ENV_PATH` e afins. Rodando pelo `./start.sh`, o `main()` lia o arquivo
- * para um objeto e os filhos NÃO viam nada — a mesma máquina, a mesma config,
+ * para um objeto e os filhos NêO viam nada — a mesma máquina, a mesma config,
  * comportamento diferente conforme quem subiu o processo.
  *
  * O que já está no ambiente VENCE o arquivo, igual a `carregarConfig`.
@@ -747,7 +747,7 @@ export function exportarParaAmbiente(
 /**
  * Persistência do pareamento: grava a allowlist nova no `.env`, que é de onde
  * ela vai ser lida no próximo boot (o systemd relê o `EnvironmentFile` no
- * start). I/O injetado pelo mesmo motivo do resto do arquivo — teste não
+ * start). I/O injetado pelo mesmo motivo do resto do arquivo — teste nêo
  * escreve no `.env` de ninguém.
  */
 export function persistirAllowlistNoEnv(
@@ -768,11 +768,11 @@ const ESCRITA_ENV_REAL = {
   permissao: (c: string, m: number): void => { chmodSync(c, m); },
 };
 
-/** Transporte real. `bot.start()` NÃO é aguardado: no grammy ele só assenta
+/** Transporte real. `bot.start()` NêO é aguardado: no grammy ele só assenta
  * quando o bot PARA — esperar por ele travaria o boot antes do primeiro
  * `passo()`. `bot.init()` é o que falha rápido (token inválido). */
 /** O mínimo do grammy de que o ciclo de vida depende — assim o teste do
- * polling não precisa de grammy nem de rede. */
+ * polling nêo precisa de grammy nem de rede. */
 export interface BotMinimo {
   init(): Promise<void>;
   start(): Promise<void>;
@@ -793,9 +793,9 @@ export function ligarPolling(
     async iniciar() {
       await bot.init();
       void bot.start().catch((e: unknown) => {
-        // Não é aviso: sem polling o serviço está surdo. Loga onde todo o
+        // Nêo é aviso: sem polling o serviço está surdo. Loga onde todo o
         // resto loga e derruba o processo — `Restart=on-failure` é a
-        // recuperação; continuar de pé é apodrecer em silêncio.
+        // recuperaçêo; continuar de pé é apodrecer em silêncio.
         const erro = e instanceof Error ? e : new Error(String(e));
         deps.log(`bot: laço de polling caiu: ${erro.message}`);
         deps.aoFalhaFatal(erro);
@@ -821,7 +821,7 @@ function criarTransporteReal(
   const { bot, transporte } = criarBot(cfg, {
     aoComando: deps.aoComando,
     log: deps.log,
-    // REPASSAR não é detalhe: o serviço passa o dreno aqui, e foi esquecê-lo
+    // REPASSAR nêo é detalhe: o serviço passa o dreno aqui, e foi esquecê-lo
     // neste ponto que manteve `/dados` mudo mesmo depois de o dreno existir.
     // `criarBot` EXIGE o campo justamente para o compilador cobrar isto.
     aposResponder: deps.aposResponder ?? (async (): Promise<void> => {}),
@@ -845,7 +845,7 @@ export async function main(): Promise<void> {
   const doArquivo = existsSync(arquivo) ? lerEnv(readFileSync(arquivo, 'utf8')) : {};
   // O ambiente do processo vence o arquivo (systemd/override manual).
   const cfg = carregarConfig({ ...doArquivo, ...process.env });
-  // E o arquivo tem que chegar aos scripts filhos, não só ao Config.
+  // E o arquivo tem que chegar aos scripts filhos, nêo só ao Config.
   exportarParaAmbiente(doArquivo, process.env);
 
   mkdirSync(dirname(cfg.logFile), { recursive: true });
@@ -861,7 +861,7 @@ export async function main(): Promise<void> {
 
   const svc = criarServico(cfg, {
     agora: () => Math.floor(Date.now() / 1000),
-    // O caminho do `.env` entra por aqui: `criarServico` não precisa conhecê-lo,
+    // O caminho do `.env` entra por aqui: `criarServico` nêo precisa conhecê-lo,
     // e o pareamento precisa saber onde gravar o id do dono.
     criarTransporte: (c, d) => criarTransporteReal(c, { ...d, caminhoEnv: arquivo }),
     log,
@@ -871,7 +871,7 @@ export async function main(): Promise<void> {
     timeoutDrenoMs: 110_000,
     leaseSegundos: LEASE_PADRAO_SEGUNDOS,
     // O desligamento já aconteceu quando isto é chamado; aqui só o código de
-    // saída. Não-zero é o que faz o `Restart=on-failure` do unit agir.
+    // saída. Nêo-zero é o que faz o `Restart=on-failure` do unit agir.
     aoFalhaFatal: () => process.exit(1),
   });
 
@@ -901,7 +901,7 @@ export async function main(): Promise<void> {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   void main().catch((e: unknown) => {
     // stderr cru de propósito: o que falhou aqui pode ser o próprio
-    // `carregarConfig`, e então não existe `cfg.logFile` para onde escrever.
+    // `carregarConfig`, e entêo nêo existe `cfg.logFile` para onde escrever.
     process.stderr.write(`boot falhou: ${(e as Error).message}\n`);
     process.exit(1);
   });

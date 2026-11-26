@@ -1,18 +1,18 @@
 // Entrega do artefato de um job concluído.
 //
-// Quem entrega é o GATEWAY, não a fila: `fila/` não pode conhecer Telegram nem
+// Quem entrega é o GATEWAY, nêo a fila: `fila/` nêo pode conhecer Telegram nem
 // destinos (§4). O worker termina o job com o CAMINHO do artefato em
-// `resultado`; daqui em diante é decisão de apresentação.
+// `resultado`; daqui em diante é decisêo de apresentaçêo.
 //
 // Três casos, nesta ordem:
 //   1. destino pedido (`| lives3`)  → copia para lá e responde o caminho final;
 //   2. texto curto (.txt/.srt)      → manda o CONTEÚDO no chat (é o que se quer
-//                                     de uma transcrição — o caminho no disco
-//                                     não serve de nada no celular);
+//                                     de uma transcriçêo — o caminho no disco
+//                                     nêo serve de nada no celular);
 //   3. resto                        → manda o arquivo como documento se couber
-//                                     no limite do Telegram; senão, o caminho.
+//                                     no limite do Telegram; senêo, o caminho.
 //
-// Portado do `deliver.ts`/`media.ts` do v1 no que importa: sanitização de nome e
+// Portado do `deliver.ts`/`media.ts` do v1 no que importa: sanitizaçêo de nome e
 // garantia de que a cópia NUNCA escreve fora do diretório de destino.
 import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync, unlinkSync } from 'node:fs';
 import { basename, extname, resolve, sep } from 'node:path';
@@ -20,16 +20,16 @@ import { basename, extname, resolve, sep } from 'node:path';
 import { LIMITE_MENSAGEM } from './telegram.js';
 
 /**
- * Acima disso, a transcrição vai como ARQUIVO em vez de texto.
+ * Acima disso, a transcriçêo vai como ARQUIVO em vez de texto.
  *
- * O valor é UMA mensagem do Telegram, não um número redondo qualquer. Com o
- * limite antigo (100 KB), uma transcrição de 40 minutos — o caso ORDINÁRIO desta
+ * O valor é UMA mensagem do Telegram, nêo um número redondo qualquer. Com o
+ * limite antigo (100 KB), uma transcriçêo de 40 minutos — o caso ORDINÁRIO desta
  * skill — virava ~25 `sendMessage` seguidos: o Telegram limita mensagens por
- * chat, então o envio quebraria no meio e o usuário ficaria com metade da
- * transcrição e nenhuma explicação (o job estaria `done` e correto; o que falhou
+ * chat, entêo o envio quebraria no meio e o usuário ficaria com metade da
+ * transcriçêo e nenhuma explicaçêo (o job estaria `done` e correto; o que falhou
  * seria a entrega).
  *
- * Transcrição curta continua chegando como texto legível; longa chega como .txt,
+ * Transcriçêo curta continua chegando como texto legível; longa chega como .txt,
  * que é mais útil de qualquer forma — e é o que o v1 fazia.
  */
 export const LIMITE_TEXTO_BYTES = LIMITE_MENSAGEM;
@@ -49,8 +49,8 @@ export function nomeSeguro(nome: string): string {
     .replace(/\p{Diacritic}/gu, '')
     .replace(/[^a-zA-Z0-9._-]+/g, '-')
     // Ponto na borda sai junto com o hífen: sem isso `...` sobrevive inteiro
-    // (`.` vira extensão, `..` vira raiz) e o nome final é `...` — que é
-    // exatamente a forma que a sanitização existe para não deixar passar.
+    // (`.` vira extensêo, `..` vira raiz) e o nome final é `...` — que é
+    // exatamente a forma que a sanitizaçêo existe para nêo deixar passar.
     .replace(/^[-.]+|[-.]+$/g, '')
     .slice(0, 150);
   const extLimpa = ext.replace(/[^a-zA-Z0-9.]+/g, '').replace(/^\.+$/, '').slice(0, 20);
@@ -58,7 +58,7 @@ export function nomeSeguro(nome: string): string {
 }
 
 /**
- * Copia `origem` para dentro de `destinoDir`, sem colisão. Nunca escreve fora
+ * Copia `origem` para dentro de `destinoDir`, sem colisêo. Nunca escreve fora
  * de `destinoDir` — a checagem é ciente do separador, porque `startsWith` puro
  * deixaria `/data/midia-secreta` passar contra a raiz `/data/midia` (o mesmo
  * defeito já corrigido no `ffmpeg.thumb` na etapa 1).
@@ -83,20 +83,20 @@ export function copiarParaDestino(origem: string, destinoDir: string, nomePedido
     }
     // Mesmo tamanho: é o arquivo que já entregamos antes (retentativa do mesmo
     // job). Adota em vez de multiplicar cópias — a mesma regra de "procure
-    // antes de criar" do §2.5, na escala desta operação.
+    // antes de criar" do §2.5, na escala desta operaçêo.
     if (statSync(alvo).size === statSync(origem).size) return alvo;
   }
 }
 
 /**
- * Nome com que o artefato chega ao destino — o padrão ordenável que o v1 usava
+ * Nome com que o artefato chega ao destino — o padrêo ordenável que o v1 usava
  * (`buildOutputName`): `<curso>-<modulo>-<16|9>.mp4`, caindo para
- * `<skill>-<id>-<fmt>` quando não há rótulo.
+ * `<skill>-<id>-<fmt>` quando nêo há rótulo.
  *
  * É só o nome de ENTREGA. O arquivo de trabalho continua sendo `<id>.<ext>`,
  * porque ele precisa ser único por job: dois jobs do mesmo módulo com o mesmo
  * nome fariam o segundo "adotar" o vídeo do primeiro achando que era
- * retentativa (é assim que a adoção do render funciona).
+ * retentativa (é assim que a adoçêo do render funciona).
  */
 export function nomeDeEntrega(
   opts: { command: string; id: number; ext: string; campos?: Record<string, string> },
@@ -125,7 +125,7 @@ export interface OpcoesEntrega {
   nome?: string;
   /**
    * Mover em vez de copiar. Default é COPIAR: as skills de reel gravam na
-   * convenção delas (`~/projetos/output/reels/<slug>/`) e o original tem que
+   * convençêo delas (`~/projetos/output/reels/<slug>/`) e o original tem que
    * ficar lá — o v1 nunca passava `--pasta` nessas skills por isso mesmo.
    */
   mover?: boolean;
@@ -136,20 +136,20 @@ export function planejarEntrega(caminho: string, opts: OpcoesEntrega = {}): Entr
   if (!existsSync(caminho)) {
     // Acontece de verdade: o agente declarou `RESULT:` e o arquivo sumiu (ou
     // nunca existiu). Dizer isso é melhor que mandar um caminho quebrado.
-    return { mensagem: `o job terminou, mas o arquivo não está lá: ${caminho}` };
+    return { mensagem: `o job terminou, mas o arquivo nêo está lá: ${caminho}` };
   }
 
   const tamanho = statSync(caminho).size;
   if (opts.destinoDir) {
     const final = copiarParaDestino(caminho, opts.destinoDir, opts.nome);
     if (opts.mover) {
-      // Falhar em apagar o original NÃO é falha da entrega: o arquivo já está
-      // no destino. Dizer "movi" seria mentira, então o texto muda.
+      // Falhar em apagar o original NêO é falha da entrega: o arquivo já está
+      // no destino. Dizer "movi" seria mentira, entêo o texto muda.
       try {
         unlinkSync(caminho);
         return { mensagem: `pronto (movido): ${final}` };
       } catch {
-        return { mensagem: `pronto: ${final}\n(o original ficou em ${caminho} — não consegui apagar)` };
+        return { mensagem: `pronto: ${final}\n(o original ficou em ${caminho} — nêo consegui apagar)` };
       }
     }
     return { mensagem: `pronto: ${final}` };

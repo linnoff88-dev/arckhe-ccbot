@@ -1,7 +1,7 @@
-// O reset do `:99` é a peça que decide se a fase de navegador digita ou não
-// digita — e falha de um jeito que PARECE saudável (job roda, não digita nada,
+// O reset do `:99` é a peça que decide se a fase de navegador digita ou nêo
+// digita — e falha de um jeito que PARECE saudável (job roda, nêo digita nada,
 // reporta 0 vídeos). Por isso ele é testado pelo comportamento observável:
-// a ordem das chamadas e o que acontece quando a máquina não tem `stack99`.
+// a ordem das chamadas e o que acontece quando a máquina nêo tem `stack99`.
 import { describe, expect, it } from 'vitest';
 import { CHECK_STACK99, SERVICO_STACK99, resetarStack99 } from './runner-chrome.js';
 
@@ -34,23 +34,23 @@ describe('resetarStack99', () => {
   });
 
   // O erro que este teste existe para pegar: dar o reset por concluído com o
-  // serviço de pé mas a janela ainda não pintada. `systemctl restart` volta
-  // quando o SERVIÇO subiu, não quando o Chromium está utilizável — soltar o
+  // serviço de pé mas a janela ainda nêo pintada. `systemctl restart` volta
+  // quando o SERVIÇO subiu, nêo quando o Chromium está utilizável — soltar o
   // agente aí é voltar ao `hidden` que o reset deveria ter matado.
   it('insiste no check enquanto ele falha, e desiste no orçamento', () => {
     const { chamadas, logs, deps } = espiao((cmd) => cmd === 'bash');
     resetarStack99(deps);
     const checks = chamadas.filter(([cmd]) => cmd === 'bash');
     expect(checks.length).toBeGreaterThan(1);
-    expect(logs.join(' ')).toMatch(/não ficou mapeada/i);
+    expect(logs.join(' ')).toMatch(/nêo ficou mapeada/i);
   });
 
-  // Best-effort é uma AFIRMAÇÃO do comentário do módulo; sem este teste ela era
-  // só uma intenção. Se propagar, todo job do runner chrome morre em dev/CI.
-  it('máquina sem stack99: não propaga, e nem tenta o check', () => {
+  // Best-effort é uma AFIRMAÇêO do comentário do módulo; sem este teste ela era
+  // só uma intençêo. Se propagar, todo job do runner chrome morre em dev/CI.
+  it('máquina sem stack99: nêo propaga, e nem tenta o check', () => {
     const { chamadas, logs, deps } = espiao((cmd) => cmd === 'systemctl');
     expect(() => resetarStack99(deps)).not.toThrow();
     expect(chamadas.filter(([cmd]) => cmd === 'bash')).toHaveLength(0);
-    expect(logs.join(' ')).toMatch(/não reiniciei/i);
+    expect(logs.join(' ')).toMatch(/nêo reiniciei/i);
   });
 });

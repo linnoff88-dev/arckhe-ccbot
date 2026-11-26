@@ -1,7 +1,7 @@
 // Como cada FASE vira o `input` de um job.
 //
-// §3.1: "uma fase não executa nada — descreve qual job enfileirar". Este arquivo
-// é essa tradução, e é o único lugar onde o runtime precisa saber que existe
+// §3.1: "uma fase nêo executa nada — descreve qual job enfileirar". Este arquivo
+// é essa traduçêo, e é o único lugar onde o runtime precisa saber que existe
 // mais de um tipo de tarefa de fase.
 //
 // A regra que o §3.2 impõe e que está implementada aqui: **o domínio diz para
@@ -29,7 +29,7 @@ export interface ContextoEntrada {
   raizArtefatos: string;
   projetosDir: string;
   /** Repo de domínio deste fluxo (`config/fluxos.json`). Sem ele a fase de
-   * texto não recebe `{{pasta}}` — ver `pastaTextos`. */
+   * texto nêo recebe `{{pasta}}` — ver `pastaTextos`. */
   repoDominio?: string;
   /** Públicos REAIS deste fluxo, já filtrados por `| alvos=`. Vira `{{publicos}}`. */
   alvosDoFluxo?: string[];
@@ -38,15 +38,15 @@ export interface ContextoEntrada {
 /**
  * Onde a fase de texto grava um arquivo por público.
  *
- * O bot DITA este caminho, e isso foi pago em produção: o prompt pedia um
+ * O bot DITA este caminho, e isso foi pago em produçêo: o prompt pedia um
  * caminho relativo (`textos/<slug-do-assunto>/`) e o job rodava com
- * `cwd: homedir()`, então o agente escolhia o repo e o slug sozinho — o A#1
- * gravou os 12 textos e o commit no repo do `promoavatar`, não no do
- * `promoavatar`. Caminho escolhido pelo agente é caminho que o portão não
+ * `cwd: homedir()`, entêo o agente escolhia o repo e o slug sozinho — o A#1
+ * gravou os 12 textos e o commit no repo do `promoavatar`, nêo no do
+ * `promoavatar`. Caminho escolhido pelo agente é caminho que o portêo nêo
  * consegue reencontrar.
  *
- * `A1` e não o slug do assunto porque o portão precisa achar a pasta sabendo só
- * o fluxo, e dois fluxos com o mesmo assunto não podem colidir.
+ * `A1` e nêo o slug do assunto porque o portêo precisa achar a pasta sabendo só
+ * o fluxo, e dois fluxos com o mesmo assunto nêo podem colidir.
  */
 export function pastaTextos(repoDominio: string, fluxo: Fluxo): string {
   return `${repoDominio}/textos/${fluxo.prefixo}${fluxo.id}`;
@@ -55,7 +55,7 @@ export function pastaTextos(repoDominio: string, fluxo: Fluxo): string {
 /**
  * Título do vídeo no estúdio: `P16-mulheres-v1`.
  *
- * CURTO de propósito, e isso foi pago em produção: o título longo truncava no
+ * CURTO de propósito, e isso foi pago em produçêo: o título longo truncava no
  * HeyGen, e o download — que casa PELO TÍTULO — nunca encontrava o vídeo. É
  * também a chave de idempotência da fase de download (§2.5).
  */
@@ -107,31 +107,31 @@ export function montarInput(ctx: ContextoEntrada): string {
       ...base,
       titulo: tituloEstudio(fluxo, alvo),
       destino: caminhoAvatar(ctx.raizArtefatos, fluxo, alvo),
-      // A janela de poll vem da DEFINIÇÃO CONGELADA, não de um default do
+      // A janela de poll vem da DEFINIÇêO CONGELADA, nêo de um default do
       // worker: sem o `timeout` viajando com o job, um vídeo que a pessoa nunca
-      // gera é pollado para sempre — `reagendar` não gasta tentativa, então a
+      // gera é pollado para sempre — `reagendar` nêo gasta tentativa, entêo a
       // fase nunca falharia e o `/status` diria "rodando" indefinidamente.
       ...(fase.espera ? { espera: fase.espera } : {}),
     });
   }
 
-  // A fase `gerar` (opção `| api`): o bot manda O QUE falar, com que rosto e
+  // A fase `gerar` (opçêo `| api`): o bot manda O QUE falar, com que rosto e
   // com que voz. O TÍTULO é o mesmo que a fase `baixar` vai procurar — é o que
   // dispensa carregar `video_id` de uma fase para a outra, e o que faz a fase
-  // seguinte não precisar saber se o vídeo veio da API ou da mão de alguém.
+  // seguinte nêo precisar saber se o vídeo veio da API ou da mêo de alguém.
   if (fase.tarefa === 'heygen.gerar' || fase.tarefa === 'heygen.gerar-creditos') {
     return JSON.stringify({
       ...base,
       titulo: tituloEstudio(fluxo, alvo),
-      // A FALA sai do MESMO arquivo que o portão manda no chat — se o texto que
-      // a pessoa revisaria e o que o avatar fala pudessem divergir, o portão
-      // deixaria de ser revisão de nada.
+      // A FALA sai do MESMO arquivo que o portêo manda no chat — se o texto que
+      // a pessoa revisaria e o que o avatar fala pudessem divergir, o portêo
+      // deixaria de ser revisêo de nada.
       texto: falaDoAlvo(ctx.repoDominio, fluxo, alvo),
-      // O alvo pode sobrescrever avatar e voz (um público com outra voz não
+      // O alvo pode sobrescrever avatar e voz (um público com outra voz nêo
       // deveria obrigar a criar outro fluxo).
       avatarId: dadosAlvo.avatar_id ?? def.avatar_id ?? '',
       voiceId: dadosAlvo.voice_id ?? def.voice_id ?? '',
-      // Motor: do alvo, do fluxo, ou o padrão barato da tarefa. Nunca o default
+      // Motor: do alvo, do fluxo, ou o padrêo barato da tarefa. Nunca o default
       // da API (Avatar IV), que custa 3 a 4× mais pelo mesmo minuto.
       ...(dadosAlvo.engine ?? def.engine ? { engine: dadosAlvo.engine ?? def.engine } : {}),
       ...(fase.espera ? { espera: fase.espera } : {}),
@@ -139,7 +139,7 @@ export function montarInput(ctx: ContextoEntrada): string {
   }
 
   // A rota do ESTÚDIO por script (`| estudio`). Precisa do TÍTULO — que é o
-  // contrato com a fase `baixar` — e da FALA. NÃO precisa de avatar, voz nem
+  // contrato com a fase `baixar` — e da FALA. NêO precisa de avatar, voz nem
   // motor: eles vêm do template clonado, e é exatamente por isso que esta rota
   // existe ao lado do `| creditos`, que monta o vídeo sem template.
   if (fase.tarefa === 'heygen.estudio') {
@@ -151,12 +151,12 @@ export function montarInput(ctx: ContextoEntrada): string {
     });
   }
 
-  // A fase de reel como FUNÇÃO (`reel.montar`). Aqui está a razão de ela poder
-  // deixar de ser agente: TODOS os campos abaixo são derivados do fluxo e do
+  // A fase de reel como FUNÇêO (`reel.montar`). Aqui está a razêo de ela poder
+  // deixar de ser agente: TODOS os campos abaixo sêo derivados do fluxo e do
   // alvo, e o bot já os conhece. O agente recebia só o caminho do avatar e
   // tinha que RE-DERIVAR `REF` e `público` parseando esse nome — um dado que
   // este mesmo arquivo tinha gerado em `caminhoAvatar`. Era esse round-trip que
-  // pagava US$ 0,18 por reel e produzia os erros de identificação de público.
+  // pagava US$ 0,18 por reel e produzia os erros de identificaçêo de público.
   if (fase.tarefa === 'reel.montar') {
     const titulo = tituloEstudio(fluxo, alvo);
     return JSON.stringify({
@@ -166,7 +166,7 @@ export function montarInput(ctx: ContextoEntrada): string {
       avatar: ctx.anterior || caminhoAvatar(ctx.raizArtefatos, fluxo, alvo),
       alvo,
       textos: ctx.repoDominio ? join(pastaTextos(ctx.repoDominio, fluxo), `${alvo}.md`) : '',
-      // Determinística por fluxo × alvo × versão, e NÃO pelo id do job: é isso
+      // Determinística por fluxo × alvo × versêo, e NêO pelo id do job: é isso
       // que faz o "procure antes de criar" continuar valendo numa retentativa,
       // que nasce com outro id.
       saida: `${ctx.raizArtefatos}/reel/${titulo}.mp4`,
@@ -177,25 +177,25 @@ export function montarInput(ctx: ContextoEntrada): string {
       // `template: None` do A#23.
       script: motorDoReel(ctx),
       // ...e por isso o `flow.json` do DOMÍNIO viaja junto: é dele que saem os
-      // templates e o layout padrão, não do repo onde o script mora.
+      // templates e o layout padrêo, nêo do repo onde o script mora.
       ...(ctx.repoDominio ? { flow: join(ctx.repoDominio, 'flow.json') } : {}),
-      // O clipe de encerramento sai da definição CONGELADA, não do disco: um
+      // O clipe de encerramento sai da definiçêo CONGELADA, nêo do disco: um
       // fluxo criado como viral tem que terminar com o clipe da variante mesmo
-      // que alguém edite o `flow.json` do domínio no meio da execução (§3.4).
-      // Sem declaração, nada é passado e vale o default do `montar-reel.py`.
+      // que alguém edite o `flow.json` do domínio no meio da execuçêo (§3.4).
+      // Sem declaraçêo, nada é passado e vale o default do `montar-reel.py`.
       ...(ctx.repoDominio && ctaDaDefinicao(def)
         ? { cta: join(ctx.repoDominio, ctaDaDefinicao(def) as string) }
         : {}),
       // O canal do público, resolvido para uma pasta pelo registry de destinos
       // (§3.2: o domínio diz para QUEM, o bot sabe ONDE). Sem isto o reel fica
-      // no artefato do bot e NÃO chega ao canal — foi o que aconteceu com o
-      // A#30/A#31/A#32 quando a fase virou função: o `destino` só era montado
+      // no artefato do bot e NêO chega ao canal — foi o que aconteceu com o
+      // A#30/A#31/A#32 quando a fase virou funçêo: o `destino` só era montado
       // no branch de skill, porque quem copiava era o agente.
       ...(dadosAlvo.canal
         ? { destino: resolverDestino(dadosAlvo.canal, ctx.projetosDir) ?? undefined }
         : {}),
-      // Legenda desligada na criação (`| legenda=nao`) vira `--sem-legenda`.
-      // Sai da definição CONGELADA, como o CTA: quem criou o fluxo sem legenda
+      // Legenda desligada na criaçêo (`| legenda=nao`) vira `--sem-legenda`.
+      // Sai da definiçêo CONGELADA, como o CTA: quem criou o fluxo sem legenda
       // continua sem legenda mesmo que o default do domínio mude no meio (§3.4).
       ...(def.legenda === false ? { semLegenda: true } : {}),
       ...(fase.espera ? { espera: fase.espera } : {}),
@@ -220,13 +220,13 @@ export function montarInput(ctx: ContextoEntrada): string {
   // `pasta` entra DENTRO de `fluxo` porque `contextoDeFase` (fila/skills.ts)
   // promove a variável todo campo string daí — é como `canal` e `gatilho`
   // chegam ao prompt, e evita um caminho especial só para esta.
-  // `publicos` existe porque o filtro de alvos NÃO chegava ao prompt: o A#4
+  // `publicos` existe porque o filtro de alvos NêO chegava ao prompt: o A#4
   // nasceu com 1 alvo e o agente escreveu 12 arquivos, já que o texto dizia
-  // "para TODOS os públicos do pipeline". O fluxo sabia; o prompt não.
+  // "para TODOS os públicos do pipeline". O fluxo sabia; o prompt nêo.
   const extra: Record<string, string> = {
     // `repo` vira o `cwd` do processo do agente (ver `contextoDeFase`). Sem
-    // isto o job roda em `homedir()` e NÃO enxerga as skills de projeto do
-    // domínio: o A#5 falhou duas vezes com "skill inemaclub-textos não
+    // isto o job roda em `homedir()` e NêO enxerga as skills de projeto do
+    // domínio: o A#5 falhou duas vezes com "skill inemaclub-textos nêo
     // encontrada" porque ela mora em `<repo>/.claude/skills/`. É também o
     // diretório onde o prompt manda commitar.
     ...(ctx.repoDominio ? { repo: ctx.repoDominio, pasta: pastaTextos(ctx.repoDominio, fluxo) } : {}),
@@ -243,8 +243,8 @@ export function montarInput(ctx: ContextoEntrada): string {
 
 /**
  * O que o domínio quer dizer à skill além do arquivo. Vem do `flow.json` (campo
- * `entrega` da fase, com `{gatilho}`/`{alvo}` resolvidos) — não daqui: a
- * headline de capa é decisão de quem entende do público, não do bot.
+ * `entrega` da fase, com `{gatilho}`/`{alvo}` resolvidos) — nêo daqui: a
+ * headline de capa é decisêo de quem entende do público, nêo do bot.
  */
 /**
  * Onde está o `montar-reel.py` deste domínio.
@@ -268,10 +268,10 @@ function instrucaoExtra(
   if (!fase.entrega) return '';
   // `{alvo}` é o NOME DO PÚBLICO, e faltava: só os campos declarados no
   // `flow.json` (canal, gatilho) chegavam aqui. Sem ele, quem escreve a entrega
-  // não tem como citar o público e acaba usando `{canal}` — foi o A#25/
-  // pessoa-comum: a instrução dizia "público lives2", o agente acreditou e
-  // procurou `textos/A25/lives2.md`, que não existe. O canal é destino de
-  // publicação, não identidade do público.
+  // nêo tem como citar o público e acaba usando `{canal}` — foi o A#25/
+  // pessoa-comum: a instruçêo dizia "público lives2", o agente acreditou e
+  // procurou `textos/A25/lives2.md`, que nêo existe. O canal é destino de
+  // publicaçêo, nêo identidade do público.
   const campos: Record<string, string | undefined> = { ...dadosAlvo, ...(alvo ? { alvo } : {}) };
   return fase.entrega.replace(/\{(\w+)\}/g, (bruto, chave: string) => campos[chave] ?? bruto);
 }
@@ -279,13 +279,13 @@ function instrucaoExtra(
 /**
  * A FALA do roteiro daquele alvo — o que o avatar vai dizer.
  *
- * Lê o MESMO arquivo que o portão manda no chat (`<pasta>/<alvo>.md`), e extrai
- * a mesma seção. Se o texto revisado no portão e o texto falado pudessem
- * divergir, o portão deixaria de ser revisão de coisa nenhuma.
+ * Lê o MESMO arquivo que o portêo manda no chat (`<pasta>/<alvo>.md`), e extrai
+ * a mesma seçêo. Se o texto revisado no portêo e o texto falado pudessem
+ * divergir, o portêo deixaria de ser revisêo de coisa nenhuma.
  *
- * Vazio quando o arquivo não existe ou não tem `### FALA`: quem reclama é a
+ * Vazio quando o arquivo nêo existe ou nêo tem `### FALA`: quem reclama é a
  * tarefa `heygen.gerar`, com o título no erro — melhor que um vídeo mudo, e
- * melhor que uma exceção sem contexto na montagem do input.
+ * melhor que uma exceçêo sem contexto na montagem do input.
  */
 function falaDoAlvo(repo: string | undefined, fluxo: Fluxo, alvo: string): string {
   if (!repo || !alvo) return '';
@@ -301,9 +301,9 @@ function falaDoAlvo(repo: string | undefined, fluxo: Fluxo, alvo: string): strin
  *
  * O `{{input}}` é texto que o usuário digitou no Telegram. Interpolar isso numa
  * linha de `bash -c` sem aspar é a diferença entre um assunto com aspas simples
- * e um comando arbitrário rodando no repo de domínio. Aspar aqui — e não pedir
+ * e um comando arbitrário rodando no repo de domínio. Aspar aqui — e nêo pedir
  * ao domínio que se lembre de aspar no `flow.json` — é o que faz a regra valer
- * para todo domínio, inclusive o que ainda não existe.
+ * para todo domínio, inclusive o que ainda nêo existe.
  *
  * Marcador sem valor vira string vazia ASPADA (`''`), nunca o marcador cru: um
  * `{{alvo}}` sobrando na linha de comando seria interpretado pelo shell.
@@ -311,10 +311,10 @@ function falaDoAlvo(repo: string | undefined, fluxo: Fluxo, alvo: string): strin
 /**
  * O RECIBO de uma fase `cli.rodar` — determinístico por fluxo/fase/alvo.
  *
- * Exportado porque quem REABRE um portão precisa apagar exatamente este
- * arquivo: `cli.rodar` começa por "recibo pronto é a resposta", então uma fase
+ * Exportado porque quem REABRE um portêo precisa apagar exatamente este
+ * arquivo: `cli.rodar` começa por "recibo pronto é a resposta", entêo uma fase
  * reaberta com o recibo velho no disco devolveria o material antigo em zero
- * segundo — o portão reabriria mostrando o que a pessoa acabou de reprovar.
+ * segundo — o portêo reabriria mostrando o que a pessoa acabou de reprovar.
  */
 export function caminhoRecibo(
   raizArtefatos: string, fluxo: { prefixo: string; id: number }, fase: string, alvo: string,
@@ -326,9 +326,9 @@ export function resolverComando(
   molde: string,
   campos: {
     repo: string; input: string; alvo: string; ref: string; saida: string; anterior?: string;
-    /** O resto da linha que a pessoa digitou ao responder um portão. Um
+    /** O resto da linha que a pessoa digitou ao responder um portêo. Um
      *  argumento só, aspado — quem interpreta é o domínio (o mesmo contrato do
-     *  `--bruto`: o bot não conhece as flags de ninguém). */
+     *  `--bruto`: o bot nêo conhece as flags de ninguém). */
     resposta?: string;
   },
   ler: (caminho: string) => string = (c) => readFileSync(c, 'utf8'),
@@ -359,7 +359,7 @@ export function resolverComando(
     const valor = (campos as Record<string, string>)[chave] ?? '';
     // O `{{repo}}` entra SEM aspas quando é um caminho simples, para o comando
     // ficar legível no log e no `/status`; qualquer coisa fora de [\w/.-] volta
-    // a ser aspada. Os outros campos são sempre aspados.
+    // a ser aspada. Os outros campos sêo sempre aspados.
     if (chave === 'repo' && /^[\w/.@+-]+$/.test(valor)) return valor;
     return aspar(valor);
   });

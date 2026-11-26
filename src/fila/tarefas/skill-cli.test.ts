@@ -44,7 +44,7 @@ function ctx(entrada: unknown): ContextoTarefa {
 }
 
 describe('resolverComandoSkill', () => {
-  it('aspa a entrada do usuário — texto do chat não vira comando', () => {
+  it('aspa a entrada do usuário — texto do chat nêo vira comando', () => {
     expect(resolverComandoSkill('x {{input}}', { input: "o'brien; rm -rf /tmp/nao" }))
       .toBe("x 'o'\\''brien; rm -rf /tmp/nao'");
   });
@@ -72,10 +72,10 @@ describe('criarSkillCli', () => {
     expect(alvo).toBeTruthy();
   });
 
-  // O que a pessoa quer no chat é a ANÁLISE, não um `.txt` dizendo onde ela
+  // O que a pessoa quer no chat é a ANÁLISE, nêo um `.txt` dizendo onde ela
   // está. O contrato já existe e é declarado: `artefato_exts` diz o que a skill
   // produz, e o CLI imprime o caminho na última linha.
-  it('devolve o ARTEFATO que o domínio imprimiu, não o recibo', async () => {
+  it('devolve o ARTEFATO que o domínio imprimiu, nêo o recibo', async () => {
     const analise = join(dir, 'analise.md');
     writeFileSync(analise, '# análise');
     writeFileSync(join(dir, 'falso.sh'),
@@ -87,8 +87,8 @@ describe('criarSkillCli', () => {
     expect(await t(ctx({ entrada: 'url' }))).toBe(analise);
   });
 
-  it('sem linha de caminho reconhecível, o recibo vale — trabalho feito não vira falha', async () => {
-    writeFileSync(join(dir, 'mudo.sh'), '#!/bin/bash\necho "terminei, mas não digo onde"\n');
+  it('sem linha de caminho reconhecível, o recibo vale — trabalho feito nêo vira falha', async () => {
+    writeFileSync(join(dir, 'mudo.sh'), '#!/bin/bash\necho "terminei, mas nêo digo onde"\n');
     const t = criarSkillCli(
       def({ comando: 'bash {{repo}}/../mudo.sh {{input}}' }),
       { raizArtefatos: join(dir, 'art'), projetosDir: dir },
@@ -98,7 +98,7 @@ describe('criarSkillCli', () => {
     expect(readFileSync(r, 'utf8')).toContain('terminei');
   });
 
-  it('caminho com extensão certa mas arquivo INEXISTENTE não engana', async () => {
+  it('caminho com extensêo certa mas arquivo INEXISTENTE nêo engana', async () => {
     writeFileSync(join(dir, 'mentiroso.sh'), '#!/bin/bash\necho "/nao/existe/analise.md"\n');
     const t = criarSkillCli(
       def({ comando: 'bash {{repo}}/../mentiroso.sh {{input}}' }),
@@ -107,9 +107,9 @@ describe('criarSkillCli', () => {
     expect(await t(ctx({ entrada: 'url' }))).toContain('42.txt');
   });
 
-  // Repo não clonado nesta máquina: `spawn` devolveria só `ENOENT`, sem dizer
+  // Repo nêo clonado nesta máquina: `spawn` devolveria só `ENOENT`, sem dizer
   // qual caminho faltou nem que o problema era o cwd.
-  it('repo ausente falha dizendo QUAL caminho não existe', async () => {
+  it('repo ausente falha dizendo QUAL caminho nêo existe', async () => {
     const t = criarSkillCli(
       def({ repo: 'nao-clonado' }),
       { raizArtefatos: join(dir, 'art'), projetosDir: dir },

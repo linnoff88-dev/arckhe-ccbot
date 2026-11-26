@@ -607,7 +607,7 @@ propio.
      "prompt": "prompts/minhaskill.md", "artefato_exts": ["txt"],
      "max_tentativas": 2, "timeout_segundos": 3600,
      "aceita_destino": false,
-     "campos": { "vertical": { "tipo": "bandeira", "padrao": "não" } },
+     "campos": { "vertical": { "tipo": "bandeira", "padrao": "nêo" } },
      "descricao": "o que ela faz", "exemplo": "minhaskill: assunto" }
    ```
 

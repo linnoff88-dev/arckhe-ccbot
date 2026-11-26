@@ -37,7 +37,7 @@ describe('enfileirar', () => {
     expect(job.lease_ate).toBeNull();
   });
 
-  it('grava campos opcionais, inclusive o perfil de execução', () => {
+  it('grava campos opcionais, inclusive o perfil de execuçêo', () => {
     const job = fila.enfileirar({
       fila: 'render', kind: 'agent', tarefa: 'explicativo', input: 'RAG',
       prioridade: 5, max_tentativas: 3, disponivel_em: 1_500,
@@ -70,7 +70,7 @@ describe('obter e listar', () => {
   });
 });
 
-describe('listar com teto e janela (o histórico não é purgado)', () => {
+describe('listar com teto e janela (o histórico nêo é purgado)', () => {
   it('sem limite, devolve tudo em ordem crescente', () => {
     for (let i = 0; i < 5; i += 1) fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 't', input: '{}' });
     expect(fila.listar().map((j) => j.id)).toEqual([1, 2, 3, 4, 5]);
@@ -83,7 +83,7 @@ describe('listar com teto e janela (o histórico não é purgado)', () => {
     expect(fila.listar({ limite: 2 }).map((j) => j.id)).toEqual([4, 5]);
   });
 
-  it('desde corta pelo tempo de criação', () => {
+  it('desde corta pelo tempo de criaçêo', () => {
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'velho', input: '{}' });
     t += 1_000;
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'novo', input: '{}' });

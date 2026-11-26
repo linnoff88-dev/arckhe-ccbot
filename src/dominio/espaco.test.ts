@@ -20,7 +20,7 @@ describe('tamanhoDe', () => {
     expect(tamanhoDe(dir)).toEqual({ bytes: 4000, arquivos: 2 });
   });
 
-  // Medir NÃO pode derrubar o comando: pasta que não existe (ou sumiu no meio
+  // Medir NêO pode derrubar o comando: pasta que nêo existe (ou sumiu no meio
   // da varredura) conta zero.
   it('pasta inexistente conta zero em vez de lançar', () => {
     expect(tamanhoDe(join(dir, 'nao-existe'))).toEqual({ bytes: 0, arquivos: 0 });

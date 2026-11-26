@@ -38,7 +38,7 @@ describe('pacoteNoRecibo', () => {
     expect(pacoteNoRecibo(recibo)).toBe(p);
   });
 
-  it('sem a linha, ou apontando para o que não existe, devolve null', () => {
+  it('sem a linha, ou apontando para o que nêo existe, devolve null', () => {
     const dir = raiz();
     const semLinha = join(dir, 'a.txt');
     writeFileSync(semLinha, 'slug: x\ncapa: /tmp/capa.png\n');
@@ -49,7 +49,7 @@ describe('pacoteNoRecibo', () => {
     expect(pacoteNoRecibo(join(dir, 'nao-existe.txt'))).toBeNull();
   });
 
-  it('recusa caminho relativo — recibo é do domínio, não é comando', () => {
+  it('recusa caminho relativo — recibo é do domínio, nêo é comando', () => {
     const dir = raiz();
     const r = join(dir, 'c.txt');
     writeFileSync(r, 'publicacao: publicacao\n');
@@ -58,7 +58,7 @@ describe('pacoteNoRecibo', () => {
 });
 
 describe('entregarPacote', () => {
-  it('vira um LOTE próprio em imports/<slug>, irmão de videos', () => {
+  it('vira um LOTE próprio em imports/<slug>, irmêo de videos', () => {
     const dir = raiz();
     mkdirSync(join(dir, 'yt-pub-lives10', 'imports', 'videos'), { recursive: true });
     const ok = entregarPacote(pacote(dir), 'lives10', dir);
@@ -77,7 +77,7 @@ describe('entregarPacote', () => {
     expect(readFileSync(join(p, 'manifest.json'), 'utf8')).toContain('clips');
   });
 
-  it('reentrega substitui o lote e não deixa a pasta temporária', () => {
+  it('reentrega substitui o lote e nêo deixa a pasta temporária', () => {
     const dir = raiz();
     mkdirSync(join(dir, 'yt-pub-lives10'), { recursive: true });
     const p = pacote(dir);

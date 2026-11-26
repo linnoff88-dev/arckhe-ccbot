@@ -92,13 +92,13 @@ describe('parseComando', () => {
     expect(parseComando('/ajuda tudo')).toEqual({ tipo: 'ajuda', tudo: true });
     expect(parseComando('/ajuda comandos')).toEqual({ tipo: 'ajuda', tudo: true });
     expect(parseComando('/help all')).toEqual({ tipo: 'ajuda', tudo: true });
-    // Nome de domínio NÃO é palavra reservada: continua sendo ajuda de um só.
+    // Nome de domínio NêO é palavra reservada: continua sendo ajuda de um só.
     expect(parseComando('/ajuda reel')).toEqual({ tipo: 'ajuda' });
   });
 
   // Defeito real, achado no primeiro uso pelo chat: `/status` sozinho é a
   // pergunta mais comum que existe ("o que está rolando?"), e caía em
-  // "comando não reconhecido".
+  // "comando nêo reconhecido".
   it('/status sem id lista os jobs; /jobs é alias', () => {
     expect(parseComando('/status')).toEqual({ tipo: 'lista' });
     expect(parseComando('/jobs')).toEqual({ tipo: 'lista' });
@@ -126,16 +126,16 @@ describe('executar', () => {
   // com descrições que se contradiziam (uma dizendo que lista jobs — o que hoje
   // é o `/jobs`). Agrupar é o que faz uma lista desse tamanho ser lida.
   // A ajuda COMPLETA passou de 30 linhas com o catálogo de skills junto — uma
-  // tela inteira no celular para quem só queria liberar um portão. Ela continua
+  // tela inteira no celular para quem só queria liberar um portêo. Ela continua
   // existindo inteira, mas atrás de `/ajuda tudo`.
-  describe('/ajuda curta (o padrão)', () => {
+  describe('/ajuda curta (o padrêo)', () => {
     const curta = () => executar(parseComando('/ajuda'), depsSkills());
 
     it('cabe em meia tela: no máximo 16 linhas', () => {
       expect(curta().split('\n').length).toBeLessThanOrEqual(16);
     });
 
-    it('não despeja o catálogo de skills nem a manutenção', () => {
+    it('nêo despeja o catálogo de skills nem a manutençêo', () => {
       const r = curta();
       expect(r).not.toContain('/furar');
       expect(r).not.toContain('/limpar');
@@ -157,7 +157,7 @@ describe('executar', () => {
   describe('/ajuda agrupada', () => {
     const ajuda = () => executar(parseComando('/ajuda tudo'), deps());
 
-    it('não descreve o mesmo comando duas vezes', () => {
+    it('nêo descreve o mesmo comando duas vezes', () => {
       const usos = ajuda().split('\n')
         .filter((l) => l.trim().startsWith('/'))
         .map((l) => l.split(' — ')[0]!.trim());
@@ -170,7 +170,7 @@ describe('executar', () => {
       for (const l of ajuda().split('\n')) expect(l.length).toBeLessThanOrEqual(42);
     });
 
-    it('a descrição da skill também é cortada na largura', () => {
+    it('a descriçêo da skill também é cortada na largura', () => {
       const r = executar(parseComando('/ajuda tudo'), depsSkills());
       for (const l of r.split('\n')) expect(l.length).toBeLessThanOrEqual(42);
     });
@@ -179,7 +179,7 @@ describe('executar', () => {
       const r = ajuda();
       expect(r).toMatch(/^Ver:/m);
       expect(r).toMatch(/^Agir:/m);
-      expect(r).toMatch(/^Manutenção:/m);
+      expect(r).toMatch(/^Manutençêo:/m);
     });
 
     it('descreve /status como o painel dos fluxos, e /jobs como a fila de jobs', () => {
@@ -206,9 +206,9 @@ describe('executar', () => {
   // nas métricas. Agora as duas leem `fila/filas.ts`, e este teste falha se
   // alguém reintroduzir uma lista local aqui.
   it('/fila cobre exatamente as filas declaradas em fila/filas.ts', () => {
-    // Fila ociosa é COLAPSADA, não sumida: ou tem linha própria (tem trabalho)
+    // Fila ociosa é COLAPSADA, nêo sumida: ou tem linha própria (tem trabalho)
     // ou aparece em "ociosas:". Sumir de vez faria o painel esconder que ela
-    // existe, e "não aparece" viraria "não sobe".
+    // existe, e "nêo aparece" viraria "nêo sobe".
     const r = executar(parseComando('/fila'), deps());
     for (const f of FILAS) expect(r).toContain(f);
     expect(FILAS).toEqual(Object.keys(CONCORRENCIAS));
@@ -233,7 +233,7 @@ describe('executar', () => {
 
     // §1.5: sem isto as colunas ficavam nulas e o log mostrava `modelo=-` —
     // justamente a pergunta que o perfil em config existe para responder
-    // ("com que modelo esse job rodou?"). Visto em produção no primeiro job real.
+    // ("com que modelo esse job rodou?"). Visto em produçêo no primeiro job real.
     it('grava o perfil EFETIVO no job e mostra no /status', () => {
       executar(parseComando('transcrever: http://x | modelo=opus', defsTeste), depsSkills());
       const job = fila.obter(1)!;
@@ -252,22 +252,22 @@ describe('executar', () => {
       expect(executar(parseComando('/skills'), depsSkills())).toContain('transcrever');
     });
 
-    it('/ajuda inclui as skills do registry, não uma lista escrita à mão', () => {
+    it('/ajuda inclui as skills do registry, nêo uma lista escrita à mêo', () => {
       expect(executar(parseComando('/ajuda'), depsSkills())).toContain('transcrever');
     });
 
-    // Sem catálogo, a segunda porta não existe: é o comportamento da etapa 1.
+    // Sem catálogo, a segunda porta nêo existe: é o comportamento da etapa 1.
     it('sem registry, texto com ":" continua caindo em desconhecido', () => {
       expect(parseComando('transcrever: http://x').tipo).toBe('desconhecido');
     });
 
-    it('erro de gramática responde a mensagem NOSSA (e não some)', () => {
+    it('erro de gramática responde a mensagem NOSSA (e nêo some)', () => {
       const r = executar(parseComando('transcrever: http://x | vertical', defsTeste), depsSkills());
       expect(r).toContain('vertical');
       expect(fila.listar()).toHaveLength(0);
     });
 
-    it('texto livre não enfileira nada', () => {
+    it('texto livre nêo enfileira nada', () => {
       const c = parseComando('será que terminou?', defsTeste);
       expect(c.tipo).toBe('livre');
       executar(c, depsSkills());
@@ -276,7 +276,7 @@ describe('executar', () => {
   });
 
   describe('métricas do /fila', () => {
-    /** Fecha `n` jobs de uma tarefa, cada um com a duração dada. */
+    /** Fecha `n` jobs de uma tarefa, cada um com a duraçêo dada. */
     function historico(tarefa: string, duracoes: number[]): void {
       for (const d of duracoes) {
         const j = fila.enfileirar({ fila: 'render', kind: 'agent', tarefa, input: '{}' });
@@ -286,10 +286,10 @@ describe('executar', () => {
       }
     }
 
-    it('mostra a duração média por tarefa — é o que diz se vale mudar o perfil', () => {
+    it('mostra a duraçêo média por tarefa — é o que diz se vale mudar o perfil', () => {
       historico('explicativo', [600, 900, 1_200]);
       const r = executar(parseComando('/fila'), depsSkills());
-      expect(r).toContain('Duração média');
+      expect(r).toContain('Duraçêo média');
       expect(r).toMatch(/explicativo: 15m \(3x\)/);
     });
 
@@ -302,7 +302,7 @@ describe('executar', () => {
       expect(executar(parseComando('/fila'), depsSkills())).toMatch(/io:[\s\S]*1 retentado/);
     });
 
-    // O alarme que importa com render de 2h: "rodando" sozinho não distingue
+    // O alarme que importa com render de 2h: "rodando" sozinho nêo distingue
     // trabalho legítimo de job preso.
     it('acusa job preso comparando com o histórico da MESMA tarefa', () => {
       historico('explicativo', [600, 600, 600]);
@@ -314,7 +314,7 @@ describe('executar', () => {
       expect(r).toContain(String(preso.id));
     });
 
-    it('não acusa job dentro do normal da tarefa', () => {
+    it('nêo acusa job dentro do normal da tarefa', () => {
       historico('explicativo', [600, 600, 600]);
       fila.enfileirar({ fila: 'render', kind: 'agent', tarefa: 'explicativo', input: '{}' });
       fila.pegar('render', 6_000, 'w1');
@@ -324,7 +324,7 @@ describe('executar', () => {
 
     // Sem histórico, inventar um limite geraria alarme falso — e alarme falso
     // ensina o operador a ignorar o painel.
-    it('sem histórico suficiente, não acusa nada', () => {
+    it('sem histórico suficiente, nêo acusa nada', () => {
       fila.enfileirar({ fila: 'render', kind: 'agent', tarefa: 'novidade', input: '{}' });
       fila.pegar('render', 6_000, 'w1');
       t += 100_000;
@@ -348,7 +348,7 @@ describe('executar', () => {
 
     // Mesma régua do /ajuda: linha de painel que passa de ~40 colunas volta pela
     // metade no celular, e aí o alinhamento que faz o painel ser varrido com o
-    // olho some. Caminho de arquivo e URL ficam de fora — esses não dá para
+    // olho some. Caminho de arquivo e URL ficam de fora — esses nêo dá para
     // encurtar sem mentir.
     it('cada linha cabe na largura do chat', () => {
       historico('reel', [600, 600, 600]);
@@ -362,7 +362,7 @@ describe('executar', () => {
       for (const l of linhas) expect(l.length).toBeLessThanOrEqual(42);
     });
 
-    it('idade em hora/minuto, não em segundos crus', () => {
+    it('idade em hora/minuto, nêo em segundos crus', () => {
       fila.enfileirar({ fila: 'render', kind: 'agent', tarefa: 'reel', input: '{}' });
       t += 3_668;
       const r = executar(parseComando('/fila'), depsSkills());
@@ -378,7 +378,7 @@ describe('executar', () => {
       expect(r).toMatch(/^render/m);
     });
 
-    it('taxa de erro vem com o denominador — 50% de 2 não é 50% de 200', () => {
+    it('taxa de erro vem com o denominador — 50% de 2 nêo é 50% de 200', () => {
       const a = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'x', input: '{}' });
       const b = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'x', input: '{}' });
       fila.pegar('io', 60, 'w1'); fila.concluir(a.id, 'ok', 'w1');
@@ -387,7 +387,7 @@ describe('executar', () => {
     });
 
     // A linha existe pelo histórico de erro; "0 rodando · 0 na fila" ali é ruído.
-    it('fila parada que só tem histórico diz "ocioso", não dois zeros', () => {
+    it('fila parada que só tem histórico diz "ocioso", nêo dois zeros', () => {
       const j = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'x', input: '{}' });
       fila.pegar('io', 60, 'w1'); fila.falhar(j.id, 'erro', 'w1', 0);
       const r = executar(parseComando('/fila'), depsSkills());
@@ -404,7 +404,7 @@ describe('executar', () => {
       expect(executar(parseComando('/fila'), depsSkills())).toMatch(/~1h/);
     });
 
-    it('sem média da tarefa, não inventa estimativa', () => {
+    it('sem média da tarefa, nêo inventa estimativa', () => {
       fila.enfileirar({ fila: 'render', kind: 'agent', tarefa: 'novidade', input: '{}' });
       expect(executar(parseComando('/fila'), depsSkills())).not.toMatch(/~\d/);
     });
@@ -414,7 +414,7 @@ describe('executar', () => {
     it('mostra o ID, a tarefa e um pedaço do pedido de cada job', () => {
       executar(parseComando('transcrever: https://exemplo.com/video-longo', defsTeste), depsSkills());
       const r = executar(parseComando('/status'), depsSkills());
-      // O id é o que faltava: sem ele não dá para usar /status, /cancelar,
+      // O id é o que faltava: sem ele nêo dá para usar /status, /cancelar,
       // /furar nem /refazer — era um beco sem saída no chat.
       expect(r).toMatch(/\bj1\b/);
       expect(r).toContain('transcrever');
@@ -432,17 +432,17 @@ describe('executar', () => {
       expect(r).toContain('Últimos');
     });
 
-    it('fila vazia responde algo honesto, não uma lista em branco', () => {
+    it('fila vazia responde algo honesto, nêo uma lista em branco', () => {
       expect(executar(parseComando('/status'), depsSkills())).toContain('Nada na fila');
     });
 
-    it('job com input fora do formato do gateway não quebra a lista', () => {
-      fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'http.get', input: 'não-json' });
+    it('job com input fora do formato do gateway nêo quebra a lista', () => {
+      fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'http.get', input: 'nêo-json' });
       expect(() => executar(parseComando('/status'), depsSkills())).not.toThrow();
     });
   });
 
-  describe('/refazer e duração', () => {
+  describe('/refazer e duraçêo', () => {
     it('reenfileira um job terminado preservando entrada, perfil e tentativas', () => {
       executar(parseComando('transcrever: http://x | modelo=opus', defsTeste), depsSkills());
       // max_tentativas=2: a primeira falha só requeueia. Esgotar as duas é o
@@ -475,16 +475,16 @@ describe('executar', () => {
       expect(fila.listar()).toHaveLength(1);
     });
 
-    it('/status mostra a duração de um job terminado', () => {
+    it('/status mostra a duraçêo de um job terminado', () => {
       executar(parseComando('transcrever: http://x', defsTeste), depsSkills());
       fila.pegar('texto', 60, 'w1');
       t += 90;
       fila.concluir(1, '/tmp/a.txt', 'w1');
-      expect(executar(parseComando('/status 1'), depsSkills())).toContain('duração: 1m');
+      expect(executar(parseComando('/status 1'), depsSkills())).toContain('duraçêo: 1m');
     });
   });
 
-  it('desconhecido aponta para /ajuda e não ecoa o texto cru', () => {
+  it('desconhecido aponta para /ajuda e nêo ecoa o texto cru', () => {
     const texto = 'segredo-super-especifico-xyz';
     const r = executar(parseComando(texto), deps());
     expect(r).toMatch(/\/ajuda|\/help/);
@@ -538,22 +538,22 @@ describe('executar', () => {
       expect(r).toContain('ok-resultado');
     });
 
-    it('recusa id que não existe neste bot, sem agir em job algum', () => {
+    it('recusa id que nêo existe neste bot, sem agir em job algum', () => {
       const r = executar(parseComando('/status 999'), deps());
-      expect(r).toMatch(/não é deste bot|não existe/i);
+      expect(r).toMatch(/nêo é deste bot|nêo existe/i);
     });
 
     it('recusa id prefixado no formato do bot antigo (V#5), sem agir em job algum', () => {
       const antes = fila.listar();
       const r = executar(parseComando('/status V#5'), deps());
-      expect(r).toMatch(/não reconhecido|não é deste bot|não existe/i);
+      expect(r).toMatch(/nêo reconhecido|nêo é deste bot|nêo existe/i);
       expect(fila.listar()).toEqual(antes);
     });
 
     it('recusa id prefixado no formato do bot antigo (T#7), sem agir em job algum', () => {
       const antes = fila.listar();
       const r = executar(parseComando('/status T#7'), deps());
-      expect(r).toMatch(/não reconhecido|não é deste bot|não existe/i);
+      expect(r).toMatch(/nêo reconhecido|nêo é deste bot|nêo existe/i);
       expect(fila.listar()).toEqual(antes);
     });
   });
@@ -566,19 +566,19 @@ describe('executar', () => {
       expect(fila.obter(job.id)!.status).toBe('canceled');
     });
 
-    it('num job done não mente: diz que nada foi cancelado', () => {
+    it('num job done nêo mente: diz que nada foi cancelado', () => {
       const job = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'http.get', input: '{}' });
       fila.pegar('io', 60, 'w1');
       fila.concluir(job.id, 'ok', 'w1');
       const r = executar(parseComando(`/cancelar ${job.id}`), deps());
-      expect(r).toMatch(/não|nada/i);
+      expect(r).toMatch(/nêo|nada/i);
       expect(r).not.toMatch(/^cancelad/i);
       expect(fila.obter(job.id)!.status).toBe('done');
     });
 
     it('recusa id inexistente', () => {
       const r = executar(parseComando('/cancelar 999'), deps());
-      expect(r).toMatch(/não é deste bot|não existe/i);
+      expect(r).toMatch(/nêo é deste bot|nêo existe/i);
     });
   });
 
@@ -591,23 +591,23 @@ describe('executar', () => {
       expect(fila.pegar('io', 60, 'w')!.id).toBe(a.id);
     });
 
-    it('em job já running não muda nada e avisa', () => {
+    it('em job já running nêo muda nada e avisa', () => {
       const a = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'http.get', input: '{}' });
       fila.pegar('io', 60, 'w1');
       const antes = fila.obter(a.id)!.prioridade;
       const r = executar(parseComando(`/furar ${a.id}`), deps());
-      expect(r).toMatch(/não|nada/i);
+      expect(r).toMatch(/nêo|nada/i);
       expect(fila.obter(a.id)!.prioridade).toBe(antes);
     });
 
     it('recusa id inexistente', () => {
       const r = executar(parseComando('/furar 999'), deps());
-      expect(r).toMatch(/não é deste bot|não existe/i);
+      expect(r).toMatch(/nêo é deste bot|nêo existe/i);
     });
   });
 
   describe('/fila', () => {
-    it('numa fila vazia não divide por zero nem quebra', () => {
+    it('numa fila vazia nêo divide por zero nem quebra', () => {
       expect(() => executar(parseComando('/fila'), deps())).not.toThrow();
       const r = executar(parseComando('/fila'), deps());
       expect(r.length).toBeGreaterThan(0);
@@ -626,13 +626,13 @@ describe('executar', () => {
 });
 
 describe('verbo insensível a maiúsculas (teclado de celular capitaliza)', () => {
-  it('/HELP, /Ping e /FILA são reconhecidos', () => {
+  it('/HELP, /Ping e /FILA sêo reconhecidos', () => {
     expect(parseComando('/HELP')).toEqual({ tipo: 'ajuda' });
     expect(parseComando('/Ping')).toEqual({ tipo: 'ping' });
     expect(parseComando('/FILA')).toEqual({ tipo: 'fila' });
   });
 
-  it('o ARGUMENTO não é normalizado — caminho e URL diferenciam caixa', () => {
+  it('o ARGUMENTO nêo é normalizado — caminho e URL diferenciam caixa', () => {
     expect(parseComando('HTTP https://Exemplo.test/Caminho')).toEqual({
       tipo: 'http', url: 'https://Exemplo.test/Caminho',
     });

@@ -23,7 +23,7 @@ beforeEach(() => {
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 describe('renovar', () => {
-  it('empurra o lease_ate de um job em execução', () => {
+  it('empurra o lease_ate de um job em execuçêo', () => {
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '' });
     const job = fila.pegar('io', 60, 'w1')!;
     t = 1_050;
@@ -31,7 +31,7 @@ describe('renovar', () => {
     expect(fila.obter(job.id)!.lease_ate).toBe(1_110);
   });
 
-  it('não renova job que não está running', () => {
+  it('nêo renova job que nêo está running', () => {
     const job = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '' });
     expect(fila.renovar(job.id, 60, 'w1')).toBe(false);
   });
@@ -40,8 +40,8 @@ describe('renovar', () => {
   // o false e dispara `ctrl.abort()`. Aqui o `lease_owner` é preservado de
   // propósito — assim o único predicado que pode recusar é `status='running'`,
   // e um mutante que o remova fica vermelho neste teste (o `cancelar()` real
-  // também zera o dono, o que mascararia a regressão no teste de ponta a ponta).
-  it('não renova job cancelado mesmo com o lease_owner ainda casando', () => {
+  // também zera o dono, o que mascararia a regressêo no teste de ponta a ponta).
+  it('nêo renova job cancelado mesmo com o lease_owner ainda casando', () => {
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '' });
     const job = fila.pegar('io', 60, 'w1')!;
     db.prepare(`UPDATE jobs SET status = 'canceled' WHERE id = ?`).run(job.id);
@@ -69,7 +69,7 @@ describe('recuperarLeasesVencidos', () => {
 
   // Sem o teto aqui, um job que MATA o processo (OOM) roda pra sempre: `falhar`
   // — o único lugar que checava max_tentativas — é exatamente o que o crash pula.
-  it('não devolve à fila job que já gastou todas as tentativas — falha', () => {
+  it('nêo devolve à fila job que já gastou todas as tentativas — falha', () => {
     const job = fila.enfileirar({
       fila: 'render', kind: 'agent', tarefa: 'mata-o-node', input: '', max_tentativas: 1,
     });
@@ -90,14 +90,14 @@ describe('recuperarLeasesVencidos', () => {
     expect(fila.pegar('render', 60, 'w2')).toBeUndefined();
   });
 
-  it('não mexe em job com lease vivo', () => {
+  it('nêo mexe em job com lease vivo', () => {
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '' });
     fila.pegar('io', 60, 'w1');
     t = 1_030;
     expect(fila.recuperarLeasesVencidos()).toEqual({ requeued: 0, falhados: [] });
   });
 
-  it('não mexe em job terminal', () => {
+  it('nêo mexe em job terminal', () => {
     const statuses: Array<'done' | 'failed' | 'canceled'> = ['done', 'failed', 'canceled'];
     for (const status of statuses) {
       const job = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '' });
@@ -111,7 +111,7 @@ describe('recuperarLeasesVencidos', () => {
     }
   });
 
-  it('recuperar duas vezes não recupera de novo (lease já nulo)', () => {
+  it('recuperar duas vezes nêo recupera de novo (lease já nulo)', () => {
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '', max_tentativas: 3 });
     fila.pegar('io', 60, 'w1');
     t = 1_061;

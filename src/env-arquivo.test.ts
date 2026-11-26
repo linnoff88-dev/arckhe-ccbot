@@ -22,12 +22,12 @@ describe('trocarValorEnv', () => {
     ].join('\n'));
   });
 
-  it('acrescenta a chave no fim quando ela não existe, sem duplicar quebra de linha', () => {
+  it('acrescenta a chave no fim quando ela nêo existe, sem duplicar quebra de linha', () => {
     expect(trocarValorEnv('BOT_TOKEN=1\n', 'ALLOWED_CHAT_IDS', '7'))
       .toBe('BOT_TOKEN=1\nALLOWED_CHAT_IDS=7\n');
   });
 
-  it('não confunde chave que é prefixo de outra', () => {
+  it('nêo confunde chave que é prefixo de outra', () => {
     const antes = 'ALLOWED_CHAT_IDS_ANTIGO=9\nALLOWED_CHAT_IDS=0\n';
     expect(trocarValorEnv(antes, 'ALLOWED_CHAT_IDS', '5'))
       .toBe('ALLOWED_CHAT_IDS_ANTIGO=9\nALLOWED_CHAT_IDS=5\n');

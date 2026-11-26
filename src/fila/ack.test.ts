@@ -72,8 +72,8 @@ describe('falhar', () => {
     expect(d.terminado_em).toBe(1_000);
   });
 
-  // Wart: quando job não é 'running', falhar retorna 'failed' como placeholder
-  // (não há terceira variante no tipo 'requeued' | 'failed'). Não significa
+  // Wart: quando job nêo é 'running', falhar retorna 'failed' como placeholder
+  // (nêo há terceira variante no tipo 'requeued' | 'failed'). Nêo significa
   // que as tentativas se esgotaram — só o estado do job é autoritário.
   it('falha sem efeito se job nunca foi claimed (queued)', () => {
     const job = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '' });
@@ -104,7 +104,7 @@ describe('cancelar e reagendar', () => {
     expect(fila.obter(job.id)!.status).toBe('canceled');
   });
 
-  it('não cancela job terminal', () => {
+  it('nêo cancela job terminal', () => {
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '' });
     const job = fila.pegar('io', 60, 'w1')!;
     fila.concluir(job.id, 'ok', 'w1');
@@ -131,7 +131,7 @@ describe('priorizar', () => {
     expect(fila.pegar('io', 60, 'w1')!.id).toBe(a.id);
   });
 
-  it('não muda nada num job já running', () => {
+  it('nêo muda nada num job já running', () => {
     const job = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '' });
     fila.pegar('io', 60, 'w1');
     const antes = fila.obter(job.id)!.prioridade;

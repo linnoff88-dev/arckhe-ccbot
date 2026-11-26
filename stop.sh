@@ -17,7 +17,7 @@ FORCAR=0
 case "${1:-}" in
   '') ;;
   --forcar) FORCAR=1 ;;
-  *) echo "opção desconhecida: $1 (só existe --forcar)" >&2; exit 2 ;;
+  *) echo "opçêo desconhecida: $1 (só existe --forcar)" >&2; exit 2 ;;
 esac
 
 if [ "$FORCAR" = 0 ] && [ -f inemaccbot.db ] && command -v sqlite3 >/dev/null 2>&1; then
@@ -41,7 +41,7 @@ else
   echo "serviço systemd inemaccbot já estava parado."
 fi
 
-# Um ./start.sh em primeiro plano não é visto pelo systemd; se ficar de pé,
+# Um ./start.sh em primeiro plano nêo é visto pelo systemd; se ficar de pé,
 # continua disputando o getUpdates com a próxima subida do serviço.
 SOLTOS="$(pgrep -f "node dist/index.js" || true)"
 if [ -n "$SOLTOS" ]; then
