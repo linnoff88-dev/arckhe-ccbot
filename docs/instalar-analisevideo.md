@@ -1,6 +1,6 @@
 # Instalar o `analisevideo` no bot — passo a passo manual
 
-Receita para plugar o repo [`inematds/analisevideo`](https://github.com/inematds/analisevideo)
+Receita para plugar o repo [`linnoff88-dev/analisevideo`](https://github.com/linnoff88-dev/arckhe-analisevideo)
 no inemaccbot **à mão**, numa máquina onde o bot já roda (VPS, tipicamente com o
 clone em `/root/projetos/inemaccbot`). Nada aqui é automático: o bot não instala
 skill nem repo — não existe `/instalar` no Telegram, de propósito. Instalar é
@@ -74,7 +74,7 @@ mesma sugestão quando encontra o binário faltando.)
 
 ```bash
 cd /root/projetos          # a pasta que contém o inemaccbot
-git clone https://github.com/inematds/analisevideo.git
+git clone https://github.com/linnoff88-dev/arckhe-analisevideo.git
 chmod +x analisevideo/analisevideo.sh
 ```
 

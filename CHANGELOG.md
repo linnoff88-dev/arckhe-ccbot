@@ -621,7 +621,7 @@ por silêncio do contrato.
 - O `opencode` **não** foi verificado contra a CLI real (não instalada na
   máquina). O doc traz o roteiro de verificação e a tabela sintoma → conserto.
 - As skills que começam com "Use a skill X" (`explicativo`, `curso`, `demo`,
-  `reel`, `reelinematds`, `reelpromo`) são conceito de Claude Code e **falham em
+  `reel`, `reellinnoff88-dev`, `reelpromo`) são conceito de Claude Code e **falham em
   silêncio** em qualquer outro motor: elas improvisam em vez de dizer que não
   acharam a skill. Mantenha `"perfil": { "motor": "claude" }` nelas antes de
   mexer no `MOTOR_PADRAO`.

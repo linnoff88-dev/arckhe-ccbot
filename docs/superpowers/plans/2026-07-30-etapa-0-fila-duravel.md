@@ -20,8 +20,8 @@ colocados ao lado do código (`src/**/*.test.ts`), padrão do `inemaccvbot`.
 
 ## Global Constraints
 
-- Repo: `~/projetos/inemaccbot`, remoto `git@github.com:inematds/inemaccbot.git`, branch `master`.
-- Autor de todo commit: `inematds <inematds@gmail.com>` (já configurado localmente). Push via SSH.
+- Repo: `~/projetos/inemaccbot`, remoto `git@github.com:linnoff88-dev/inemaccbot.git`, branch `master`.
+- Autor de todo commit: `linnoff88-dev <linnoff88-dev@gmail.com>` (já configurado localmente). Push via SSH.
 - TypeScript `strict: true`. ESM: **todo import relativo termina em `.js`** (`./types.js`).
 - `better-sqlite3` é a única dependência de runtime nesta etapa.
 - **Relógio injetável**: nada chama `Date.now()` fora de um `agora: Agora` recebido por parâmetro.
@@ -2393,7 +2393,7 @@ No sistema anterior o perfil era **hardcoded em dois lugares**:
 | `mkivideos/src/cli-lib.ts:171` | `--model sonnet --effort low` | valia para TODA skill de render |
 | `inemaccvbot/src/interpret.ts` | `--model claude-opus-5 --effort low` | só para interpretar texto livre |
 
-Um `explicativo` e um `reelinematds` (que tem revisor independente) rodavam igual, e mudar exigia
+Um `explicativo` e um `reellinnoff88-dev` (que tem revisor independente) rodavam igual, e mudar exigia
 editar TypeScript, recompilar e reiniciar o serviço. Aqui é configuração.
 
 ## Precedência (`src/dominio/perfil.ts`)
@@ -2546,7 +2546,7 @@ A etapa fecha quando **todos** valem:
 7. **Prova de drain** (Task 11): durante o drain o lease é renovado e nenhum job novo é pego
 8. **Prova de restore** (Task 12): fila operacional no arquivo restaurado do backup
 9. Nenhum `TODO`/`FIXME` novo sem issue
-10. Push no `origin`, autor `inematds <inematds@gmail.com>`
+10. Push no `origin`, autor `linnoff88-dev <linnoff88-dev@gmail.com>`
 
 Fora do escopo desta etapa (etapa 1+): qualquer coisa de Telegram, `interpret`, registries em
 `config/*.json`, runtime de fluxos, dashboard, systemd unit, tarefas `function` reais

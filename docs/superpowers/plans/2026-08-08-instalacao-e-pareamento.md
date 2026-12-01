@@ -18,7 +18,7 @@
 - **Fora de pareamento, chat desconhecido recebe silêncio (`[]`).** O bot nunca ecoa chat id para estranho depois de pareado.
 - **Toda função nova recebe I/O por parâmetro**, como `carregarConfig(env)` já faz. Teste não escreve no disco.
 - **Comentário de código em português**, explicando *por que*, no estilo dos arquivos vizinhos.
-- **Autor dos commits:** `inematds <inematds@gmail.com>` (já é o `git config` local).
+- **Autor dos commits:** `linnoff88-dev <linnoff88-dev@gmail.com>` (já é o `git config` local).
 
 ---
 

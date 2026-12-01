@@ -3,7 +3,7 @@
   "rota": "skill",
   "command": "analisevideo",
   "repo": {
-    "url": "https://github.com/inematds/analisevideo",
+    "url": "https://github.com/linnoff88-dev/arckhe-analisevideo",
     "commit": "2b16f14"
   },
   "invocacao": "bash {{repo}}/analisevideo.sh analisa \"{{input}}\"",

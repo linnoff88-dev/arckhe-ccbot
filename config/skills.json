@@ -96,7 +96,7 @@
       }
     },
     "descricao": "vídeo de curso INEMA a partir do link (skill videos-cursos-inema)",
-    "exemplo": "curso: https://inematds.github.io/skillsx/ | curso skillsx | modulo t1m1"
+    "exemplo": "curso: https://linnoff88-dev.github.io/arckhe-skillsx/ | curso skillsx | modulo t1m1"
   },
   {
     "fila": "render",
@@ -199,8 +199,8 @@
     },
     "aceita_destino": true,
     "aguarda_artefato": true,
-    "command": "reelinematds",
-    "prompt": "prompts/reelinematds.md",
+    "command": "reellinnoff88-dev",
+    "prompt": "prompts/reellinnoff88-dev.md",
     "campos": {
       "mover": {
         "tipo": "bandeira",
@@ -209,8 +209,8 @@
         "usa": "entrega"
       }
     },
-    "descricao": "reel pessoal no estilo INEMATDS a partir de um bruto vertical (skill reel-edita-inematds)",
-    "exemplo": "reelinematds: /home/user/bruto.mp4 | lives3",
+    "descricao": "reel pessoal no estilo INEMATDS a partir de um bruto vertical (skill reel-edita-linnoff88-dev)",
+    "exemplo": "reellinnoff88-dev: /home/user/bruto.mp4 | lives3",
     "timeout_setup_segundos": 5400
   },
   {
@@ -336,7 +336,7 @@
         "descricao": "16:9 (YouTube) em vez do 9:16 padrão"
       }
     },
-    "descricao": "Uma URL (artigo, página) vira um vídeo narrado de ~60 s em HyperFrames, com CTA INEMA.CLUB no fim; o Codex lê a fonte e escreve o roteiro (OAuth da assinatura, sem API key).",
+    "descricao": "Uma URL (artigo, página) vira um vídeo narrado de ~60 s em HyperFrames, com CTA ARCKHÉ no fim; o Codex lê a fonte e escreve o roteiro (OAuth da assinatura, sem API key).",
     "exemplo": "content2video: https://www.inema.club/ | horizontal"
   }
 ]

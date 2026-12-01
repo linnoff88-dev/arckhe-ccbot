@@ -8,7 +8,7 @@ Você roda **dois comandos, uma vez cada**:
 
 ```bash
 # 1) onde há um modelo (sua máquina): analisa o repo e propõe
-./scripts/gerar-manifesto.sh https://github.com/inematds/analisevideo
+./scripts/gerar-manifesto.sh https://github.com/linnoff88-dev/arckhe-analisevideo
       → tela de revisão → você aceita ou edita
       → grava config/integracoes/<nome>.json + prompts/<nome>.md
       → git commit && git push
@@ -52,7 +52,7 @@ validador: `src/dominio/manifesto.ts` (com testes em `manifesto.test.ts`).
   "manifesto": 1,
   "rota": "skill",
   "command": "analisevideo",
-  "repo": { "url": "https://github.com/inematds/analisevideo.git", "commit": "2b16f14" },
+  "repo": { "url": "https://github.com/linnoff88-dev/arckhe-analisevideo.git", "commit": "2b16f14" },
   "invocacao": "bash {{repo}}/analisevideo.sh analisa \"{{input}}\"",
   "fila": "io",
   "artefato_exts": ["md", "json"],

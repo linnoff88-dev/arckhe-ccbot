@@ -3,7 +3,7 @@
   "rota": "skill",
   "command": "content2video",
   "repo": {
-    "url": "https://github.com/inematds/content2video",
+    "url": "https://github.com/linnoff88-dev/arckhe-content2video",
     "commit": "12b885c",
     "pasta": "content2video"
   },
@@ -22,7 +22,7 @@
     "chaves": [],
     "fontes": []
   },
-  "descricao": "Uma URL (artigo, página) vira um vídeo narrado de ~60 s em HyperFrames, com CTA INEMA.CLUB no fim; o Codex lê a fonte e escreve o roteiro (OAuth da assinatura, sem API key).",
+  "descricao": "Uma URL (artigo, página) vira um vídeo narrado de ~60 s em HyperFrames, com CTA ARCKHÉ no fim; o Codex lê a fonte e escreve o roteiro (OAuth da assinatura, sem API key).",
   "exemplo": "content2video: https://www.inema.club/ | horizontal",
   "gerado": {
     "em": "2026-09-07",

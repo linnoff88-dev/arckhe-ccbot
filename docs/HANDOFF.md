@@ -154,7 +154,7 @@ Sem `render` (etapa 3), sem `fluxos/`, `/refazer`, `/status <fluxo>`, dashboard 
 
 ### Etapa 3 — render (2026-07-30)
 
-As cinco skills de vídeo voltaram: `explicativo`, `curso`, `demo`, `reel`, `reelinematds`,
+As cinco skills de vídeo voltaram: `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`,
 na fila `render` (concorrência 1). Plano em
 `docs/superpowers/plans/2026-07-30-etapa-3-render.md`.
 
@@ -245,7 +245,7 @@ O plano de cutover está em §7 do spec. Resumo:
 |---|---|---|
 | ~~2~~ | ~~fila `texto`~~ | ~~`mkitexto`~~ — desligado |
 | ~~3~~ | ~~fila `render`~~ | ~~`mkivideos`~~ — já estava desligado |
-| 3 | fila `render`: `explicativo`, `curso`, `demo`, `reel`, `reelinematds` | `mkivideos.service` |
+| 3 | fila `render`: `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev` | `mkivideos.service` |
 | 4 | paridade operacional (help gerado, dashboard, regressões do `watcher.test.ts` do v1) | — |
 | 5 | `fluxos/` + fila `navegador` + `flow.json` no `inemaclubpromover` | `/promoclub` do v1 |
 | 6 | — | `inemaccvbot.service`, revogar o token antigo |
@@ -414,7 +414,7 @@ falhar no contrato, o erro custa 12 vezes mais.
 
 ### Antigo próximo: etapa 3 (`render`)
 
-`explicativo`, `curso`, `demo`, `reel`, `reelinematds`.
+`explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`.
 
 **O que mudou com o v1 parado:** a regra de ouro do §7.1 (nunca duas filas da mesma classe
 vivas, porque dois renders disputam a mesma GPU sem saber um do outro) deixou de ser um

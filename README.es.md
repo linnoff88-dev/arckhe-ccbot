@@ -6,15 +6,15 @@ Gateway de Telegram + cola duradera. Sucesor de `inemaccvbot`.
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://inematds.github.io/inemaccbot/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-inemaccbot/guia/es/**
 
 Mapa de la arquitectura (diagramas del bot, de `promoavatar` y de `promoavatar3`, los archivos de
-configuración y dónde cambiar cada cosa): **https://inematds.github.io/inemaccbot/guia/es/arquitetura.html**
+configuración y dónde cambiar cada cosa): **https://linnoff88-dev.github.io/arckhe-inemaccbot/guia/es/arquitetura.html**
 
 **Estado: etapas 0 a 5 concluidas, además de los flujos de dominio.** La cola es duradera (SQLite en
 WAL, lease con heartbeat, drain, claim atómico), el gateway se comunica con Telegram, las skills
 se ejecutan como agente (`transcrever`, `dublar`, `explicativo`, `curso`, `demo`, `reel`,
-`reelinematds`), y el motor de flujos ejecuta pipelines con estado por fase y objetivo,
+`reellinnoff88-dev`), y el motor de flujos ejecuta pipelines con estado por fase y objetivo,
 definición congelada, puerta humana y reanudación. La v1 (`inemaccvbot`, `mkivideos`,
 `mkitexto`) está desactivada.
 
@@ -79,7 +79,7 @@ Nada de esto afecta al resto del bot: sin Chromium, solo queda fuera la ruta `| 
 ### 1. Clonar e instalar
 
 ```bash
-git clone git@github.com:inematds/inemaccbot.git ~/projetos/inemaccbot
+git clone git@github.com:linnoff88-dev/inemaccbot.git ~/projetos/inemaccbot
 cd ~/projetos/inemaccbot
 npm ci            # `ci`, no `install`: instalación reproducible a partir del lockfile
 ```
@@ -102,14 +102,14 @@ ni son submódulos: clona ambos como hermanos de este directorio:
 
 ```bash
 cd ..   # la carpeta que contiene inemaccbot
-git clone https://github.com/inematds/promoavatar.git
-git clone https://github.com/inematds/promoavatar3.git
+git clone https://github.com/linnoff88-dev/arckhe-promoavatar.git
+git clone https://github.com/linnoff88-dev/arckhe-promoavatar3.git
 # los otros flujos del catálogo (solo si vas a usar su comando)
-git clone https://github.com/inematds/musicavideo.git
-git clone https://github.com/inematds/r7ex.git
-git clone https://github.com/inematds/rtex.git
-git clone https://github.com/inematds/rtexjp.git
-git clone https://github.com/inematds/explicavideos.git
+git clone https://github.com/linnoff88-dev/arckhe-musicavideo.git
+git clone https://github.com/linnoff88-dev/arckhe-r7ex.git
+git clone https://github.com/linnoff88-dev/arckhe-rtex.git
+git clone https://github.com/linnoff88-dev/arckhe-rtexjp.git
+git clone https://github.com/linnoff88-dev/arckhe-explicavideos.git
 ```
 
 Sin ellos, el bot inicia, pero docenas de pruebas fallan y `/promoavatar` y `/promoavatar3`
@@ -254,7 +254,7 @@ esto ocurre, el código nuevo **ya está compilado**; solo queda pendiente el re
 común con `origin`, y ningún `git pull` trae el código nuevo (el síntoma es «hice pull y no
 llegó nada», y `start.sh` simplemente no existe). El script imprime las instrucciones de
 migración con las rutas ya completadas, y conserva `.env`, la base de datos y los archivos no
-rastreados. El historial anterior sigue en `inematds/inemaccbotx` (privado).
+rastreados. El historial anterior sigue en `linnoff88-dev/inemaccbotx` (privado).
 
 ### 10. En una VPS: dónde está cada archivo
 
@@ -565,7 +565,7 @@ bot lo conecta solo con el nombre, sin un adaptador local.
 
 > 📘 **Ejemplo completo, desde el clon hasta el primer job:**
 > [**`docs/instalar-analisevideo.md`**](docs/instalar-analisevideo.md): conectar un repo
-> externo ([`analisevideo`](https://github.com/inematds/analisevideo)) por AMBAS rutas,
+> externo ([`analisevideo`](https://github.com/linnoff88-dev/arckhe-analisevideo)) por AMBAS rutas,
 > con los campos que exige cada validador, la clave del cofre y la tabla de síntoma → causa
 > cuando el inicio se niega a continuar. Las dos secciones de abajo son el resumen; el documento
 > contiene las instrucciones paso a paso para seguir manualmente en una VPS.
@@ -764,14 +764,14 @@ es un problema de organización: abre un issue o trasládalo.
 
 **Dominios** (público, activador, canal, prompt, plantilla: nada de esto pertenece al bot):
 
-- [`promoavatar3`](https://github.com/inematds/promoavatar3): el dominio **activo**.
-- [`promoavatar`](https://github.com/inematds/promoavatar): **congelado** desde
+- [`promoavatar3`](https://github.com/linnoff88-dev/arckhe-promoavatar3): el dominio **activo**.
+- [`promoavatar`](https://github.com/linnoff88-dev/arckhe-promoavatar): **congelado** desde
   2026-08-06; sigue disponible, sin cambios de comportamiento.
-- [`musicavideo`](https://github.com/inematds/musicavideo) — `/musicavideo`: frase → música, portada y clip, con puerta de control en cada fase.
-- [`r7ex`](https://github.com/inematds/r7ex) — `/r7ex`: reel viral 9:16 de 7 etapas, sin aprobación humana.
-- [`rtex`](https://github.com/inematds/rtex) — `/rtex`: reel 9:16 de N piezas con pregunta de opinión y avatar real, sin aprobación humana.
-- [`rtexjp`](https://github.com/inematds/rtexjp) — `/rtexjp`: reel ilustrado 9:16 azul marino, todo local, sin aprobación humana.
-- [`explicavideos`](https://github.com/inematds/explicavideos) — `/explicavideo`: explicavideo con avatar en 16:9, 9:16 o ambos, publicado en el canal, sin puerta de control humana.
+- [`musicavideo`](https://github.com/linnoff88-dev/arckhe-musicavideo) — `/musicavideo`: frase → música, portada y clip, con puerta de control en cada fase.
+- [`r7ex`](https://github.com/linnoff88-dev/arckhe-r7ex) — `/r7ex`: reel viral 9:16 de 7 etapas, sin aprobación humana.
+- [`rtex`](https://github.com/linnoff88-dev/arckhe-rtex) — `/rtex`: reel 9:16 de N piezas con pregunta de opinión y avatar real, sin aprobación humana.
+- [`rtexjp`](https://github.com/linnoff88-dev/arckhe-rtexjp) — `/rtexjp`: reel ilustrado 9:16 azul marino, todo local, sin aprobación humana.
+- [`explicavideos`](https://github.com/linnoff88-dev/arckhe-explicavideos) — `/explicavideo`: explicavideo con avatar en 16:9, 9:16 o ambos, publicado en el canal, sin puerta de control humana.
 - Todos los flujos, con prefijo, fases y puerta de control: [`docs/fluxos.md`](docs/fluxos.md).
 
 **Historial y análisis:**

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Gera o MANIFESTO de integração de um repo, com um modelo lendo o repo.
 #
-#   ./scripts/gerar-manifesto.sh https://github.com/inematds/analisevideo
+#   ./scripts/gerar-manifesto.sh https://github.com/linnoff88-dev/arckhe-analisevideo
 #   ./scripts/gerar-manifesto.sh ~/projetos/analisevideo        # repo já no disco
 #
 # Com PARA_REPO=1 (é o que o `preparar-repo.sh` faz), grava DENTRO do repo alvo

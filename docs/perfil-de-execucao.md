@@ -29,7 +29,7 @@ contém esses repos):
 | `mkivideos/src/cli-lib.ts:171` | `--model sonnet --effort low` | valia para TODA skill de render |
 | `inemaccvbot/src/interpret.ts` | `--model claude-opus-5 --effort low` | só para interpretar texto livre |
 
-Um `explicativo` e um `reelinematds` (que tem revisor independente) rodavam igual, e mudar exigia
+Um `explicativo` e um `reellinnoff88-dev` (que tem revisor independente) rodavam igual, e mudar exigia
 editar TypeScript, recompilar e reiniciar o serviço. Aqui é configuração.
 
 ## Precedência (`src/dominio/perfil.ts`)

@@ -100,7 +100,7 @@ não o motor:
 | skill | roda? | por quê |
 |---|---|---|
 | `transcrever`, `dublar`, `analisevideo`, `imagem`, `historia` | **deve rodar** | o prompt manda rodar UM comando fixo e copiar o arquivo |
-| `explicativo`, `curso`, `demo`, `reel`, `reelinematds`, `reelpromo` | **NÃO** | começam com "Use a skill `X`", conceito de Claude Code. O opencode não tem isso e **falha em silêncio**, improvisando |
+| `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`, `reelpromo` | **NÃO** | começam com "Use a skill `X`", conceito de Claude Code. O opencode não tem isso e **falha em silêncio**, improvisando |
 | fase `texto` do promoavatar | testar num alvo só | geração longa com contrato de 12 arquivos + commit |
 | `navega-avatar` | **NÃO** | é `claude --chrome`. Use a rota `\| estudio` |
 

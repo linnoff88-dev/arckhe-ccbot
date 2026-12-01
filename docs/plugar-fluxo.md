@@ -146,7 +146,7 @@ nenhuma heurística por cima — sem declaração, vale o comportamento de sempr
 ```bash
 ./scripts/gerar-manifesto-fluxo.sh ~/projetos/musicaclone
 # ou pela URL, que ele clona num temporário:
-./scripts/gerar-manifesto-fluxo.sh https://github.com/inematds/musicaclone
+./scripts/gerar-manifesto-fluxo.sh https://github.com/linnoff88-dev/arckhe-musicaclone
 ```
 
 Saída: **um** arquivo versionável, `config/integracoes/<command>.json`.

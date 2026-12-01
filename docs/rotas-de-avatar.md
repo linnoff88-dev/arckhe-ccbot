@@ -6,7 +6,7 @@
 > escolher uma rota, não de quem está instalando.
 >
 > O que é de DOMÍNIO (público, gatilho, canal, template) mora no repo do domínio:
-> [`promoavatar3`](https://github.com/inematds/promoavatar3).
+> [`promoavatar3`](https://github.com/linnoff88-dev/arckhe-promoavatar3).
 
 
 Quem decide de onde sai o custo **não é um parâmetro no corpo do POST — é a

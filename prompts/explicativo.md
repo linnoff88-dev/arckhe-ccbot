@@ -12,7 +12,7 @@ Formato vertical 9:16 (Shorts/Reels)? {{vertical}} — se for "não", use o form
 padrão da skill (16:9).
 
 Rode de forma AUTÔNOMA: sem pedir confirmação de frames, sem qualquer interação.
-Assuma os defaults do usuário (PT-BR, dark premium âmbar, CTA INEMA.CLUB).
+Assuma os defaults do usuário (PT-BR, dark premium âmbar, CTA ARCKHÉ).
 
 ## Como entregar
 

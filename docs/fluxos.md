@@ -9,13 +9,13 @@ Estado em 05/11/2026 (inemaccbot 0.26.12).
 
 | comando | prefixo | repo | fases | portão humano |
 |---|---|---|---|---|
-| `/promoavatar3` | `C#` | [promoavatar3](https://github.com/inematds/promoavatar3) | texto → gerar / gerar-creditos / estudio → baixar → reel | sim (`/aprovar` depois do texto e do download) |
-| `/promoavatar` | `A#` | [promoavatar](https://github.com/inematds/promoavatar) | texto → gerar / … / navega-avatar → baixar → reel | sim; **congelado** desde 06/08/2026 |
-| `/musicavideo` | `MVD#` | [musicavideo](https://github.com/inematds/musicavideo) | plano → musica → capa → clipe → entrega | sim, em cada fase menos a última |
-| `/r7ex` | `RX#` | [r7ex](https://github.com/inematds/r7ex) | ficha → producao | não; `\| portao` liga |
-| `/rtex` | `RT#` | [rtex](https://github.com/inematds/rtex) | ficha → producao | não; `\| portao` liga |
-| `/rtexjp` | `RJ#` | [rtexjp](https://github.com/inematds/rtexjp) | ficha → producao | não; `\| portao` liga |
-| `/explicavideo` | `EV#` | [explicavideos](https://github.com/inematds/explicavideos) | ficha → avatar → visual → entrega | não; `\| portao` liga |
+| `/promoavatar3` | `C#` | [promoavatar3](https://github.com/linnoff88-dev/arckhe-promoavatar3) | texto → gerar / gerar-creditos / estudio → baixar → reel | sim (`/aprovar` depois do texto e do download) |
+| `/promoavatar` | `A#` | [promoavatar](https://github.com/linnoff88-dev/arckhe-promoavatar) | texto → gerar / … / navega-avatar → baixar → reel | sim; **congelado** desde 06/08/2026 |
+| `/musicavideo` | `MVD#` | [musicavideo](https://github.com/linnoff88-dev/arckhe-musicavideo) | plano → musica → capa → clipe → entrega | sim, em cada fase menos a última |
+| `/r7ex` | `RX#` | [r7ex](https://github.com/linnoff88-dev/arckhe-r7ex) | ficha → producao | não; `\| portao` liga |
+| `/rtex` | `RT#` | [rtex](https://github.com/linnoff88-dev/arckhe-rtex) | ficha → producao | não; `\| portao` liga |
+| `/rtexjp` | `RJ#` | [rtexjp](https://github.com/linnoff88-dev/arckhe-rtexjp) | ficha → producao | não; `\| portao` liga |
+| `/explicavideo` | `EV#` | [explicavideos](https://github.com/linnoff88-dev/arckhe-explicavideos) | ficha → avatar → visual → entrega | não; `\| portao` liga |
 
 Em todos: `| sombra` mostra o plano sem enfileirar nada, `/status <ref>` acompanha,
 `/cancelar <ref>` tira da lista.

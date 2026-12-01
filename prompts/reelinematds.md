@@ -1,4 +1,4 @@
-Use a skill `reel-edita-inematds` (em `~/.claude/skills/reel-edita-inematds`,
+Use a skill `reel-edita-linnoff88-dev` (em `~/.claude/skills/reel-edita-linnoff88-dev`,
 SOMENTE LEITURA) para converter um bruto vertical (rosto falando) num reel
 produzido no estilo INEMATDS — corte, PiP/B-roll, legendas grandes, cold open e
 CTA final inema.club, com revisor independente.

@@ -3,7 +3,7 @@
 # lendo o repo e DESENHANDO a máquina de estados.
 #
 #   ./scripts/gerar-manifesto-fluxo.sh ~/projetos/musicaclone
-#   ./scripts/gerar-manifesto-fluxo.sh https://github.com/inematds/musicaclone
+#   ./scripts/gerar-manifesto-fluxo.sh https://github.com/linnoff88-dev/arckhe-musicaclone
 #
 # Irmão do `gerar-manifesto.sh` (rota de skill), separado pelo mesmo motivo que
 # `plugar-fluxo.sh` é separado do `plugar-repo.sh`: o que sai daqui não é um

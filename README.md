@@ -1,4 +1,4 @@
-﻿# inemaccbot
+# inemaccbot
 
 **ðŸ‡§ðŸ‡· [PortuguÃªs](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [EspaÃ±ol](README.es.md)**
 
@@ -6,15 +6,15 @@ Gateway Telegram + fila durÃ¡vel. Sucessor do `inemaccvbot`.
 
 ## ðŸ“– Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/inemaccbot/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-inemaccbot/guia/**
 
 Mapa da arquitetura (diagramas do bot, do `promoavatar` e do `promoavatar3`, os arquivos de
-configuraÃ§Ã£o e onde alterar cada coisa): **https://inematds.github.io/inemaccbot/guia/arquitetura.html**
+configuraÃ§Ã£o e onde alterar cada coisa): **https://linnoff88-dev.github.io/arckhe-inemaccbot/guia/arquitetura.html**
 
 **Estado: etapas 0 a 5 concluÃ­das, mais os fluxos de domÃ­nio.** A fila Ã© durÃ¡vel (SQLite em
 WAL, lease com heartbeat, drain, claim atÃ´mico), o gateway fala com o Telegram, as skills
 rodam como agente (`transcrever`, `dublar`, `explicativo`, `curso`, `demo`, `reel`,
-`reelinematds`), e o motor de fluxos executa pipelines com estado por fase e alvo,
+`reellinnoff88-dev`), e o motor de fluxos executa pipelines com estado por fase e alvo,
 definiÃ§Ã£o congelada, portÃ£o humano e retomada. O v1 (`inemaccvbot`, `mkivideos`,
 `mkitexto`) estÃ¡ desligado.
 
@@ -79,7 +79,7 @@ Nada disso afeta o resto do bot: sem Chromium, sÃ³ a rota `| estudio` fica for
 ### 1. Clonar e instalar
 
 ```bash
-git clone git@github.com:inematds/inemaccbot.git ~/projetos/inemaccbot
+git clone git@github.com:linnoff88-dev/inemaccbot.git ~/projetos/inemaccbot
 cd ~/projetos/inemaccbot
 npm ci            # `ci`, nÃ£o `install`: instalaÃ§Ã£o reproduzÃ­vel pelo lockfile
 ```
@@ -102,14 +102,14 @@ e nÃ£o sÃ£o submÃ³dulos â€” clone os dois como irmÃ£os deste diret�
 
 ```bash
 cd ..   # a pasta que contÃ©m o inemaccbot
-git clone https://github.com/inematds/promoavatar.git
-git clone https://github.com/inematds/promoavatar3.git
+git clone https://github.com/linnoff88-dev/arckhe-promoavatar.git
+git clone https://github.com/linnoff88-dev/arckhe-promoavatar3.git
 # os outros fluxos do catÃ¡logo (sÃ³ se for usar o comando deles)
-git clone https://github.com/inematds/musicavideo.git
-git clone https://github.com/inematds/r7ex.git
-git clone https://github.com/inematds/rtex.git
-git clone https://github.com/inematds/rtexjp.git
-git clone https://github.com/inematds/explicavideos.git
+git clone https://github.com/linnoff88-dev/arckhe-musicavideo.git
+git clone https://github.com/linnoff88-dev/arckhe-r7ex.git
+git clone https://github.com/linnoff88-dev/arckhe-rtex.git
+git clone https://github.com/linnoff88-dev/arckhe-rtexjp.git
+git clone https://github.com/linnoff88-dev/arckhe-explicavideos.git
 ```
 
 Sem eles o boot sobe, mas dezenas de testes falham e `/promoavatar` e `/promoavatar3`
@@ -255,7 +255,7 @@ partido e o pÃºblico renasceu de um commit Ã³rfÃ£o â€” quem clonou an
 comum com o `origin`, e nenhum `git pull` traz o cÃ³digo novo (o sintoma Ã© "puxei e nÃ£o
 veio nada", com `start.sh` simplesmente ausente). O script imprime a receita de
 migraÃ§Ã£o com os caminhos jÃ¡ preenchidos, preservando `.env`, banco e arquivos nÃ£o
-rastreados. O histÃ³rico velho continua em `inematds/inemaccbotx` (privado).
+rastreados. O histÃ³rico velho continua em `linnoff88-dev/inemaccbotx` (privado).
 
 ### 10. Numa VPS: onde cada arquivo mora
 
@@ -570,7 +570,7 @@ bot o pluga sÃ³ com o nome, sem adaptador local.
 
 > ðŸ“˜ **Exemplo completo, do clone ao primeiro job:**
 > [**`docs/instalar-analisevideo.md`**](docs/instalar-analisevideo.md) â€” plugar um repo
-> externo ([`analisevideo`](https://github.com/inematds/analisevideo)) pelas DUAS rotas,
+> externo ([`analisevideo`](https://github.com/linnoff88-dev/arckhe-analisevideo)) pelas DUAS rotas,
 > com os campos que cada validador cobra, a chave no cofre, e a tabela de sintoma â†’ causa
 > quando o boot recusa subir. As duas seÃ§Ãµes abaixo sÃ£o o resumo; o documento Ã© o passo a
 > passo que alguÃ©m segue na mÃ£o numa VPS.
@@ -757,7 +757,7 @@ detalhe longo dentro deste arquivo, Ã© bug de organizaÃ§Ã£o â€” abra 
 - [`docs/arquitetura.md`](docs/arquitetura.md) â€” boot, desligamento, filas, tarefas
   `function`, convenÃ§Ãµes. Leitura de quem mexe no cÃ³digo.
 - [`docs/instalar-analisevideo.md`](docs/instalar-analisevideo.md) â€” plugar um repo
-  externo (o [`analisevideo`](https://github.com/inematds/analisevideo)) no bot, Ã  mÃ£o,
+  externo (o [`analisevideo`](https://github.com/linnoff88-dev/arckhe-analisevideo)) no bot, Ã  mÃ£o,
   pelas duas rotas: skill de catÃ¡logo e repo de domÃ­nio. Serve de molde para qualquer
   outra integraÃ§Ã£o.
 - [`docs/integrar-um-repo.md`](docs/integrar-um-repo.md) â€” **por que o manifesto e o
@@ -790,14 +790,14 @@ detalhe longo dentro deste arquivo, Ã© bug de organizaÃ§Ã£o â€” abra 
 
 **DomÃ­nios** (pÃºblico, gatilho, canal, prompt, template â€” nada disso Ã© do bot):
 
-- [`promoavatar3`](https://github.com/inematds/promoavatar3) â€” o domÃ­nio **ativo**.
-- [`promoavatar`](https://github.com/inematds/promoavatar) â€” **congelado** desde
+- [`promoavatar3`](https://github.com/linnoff88-dev/arckhe-promoavatar3) â€” o domÃ­nio **ativo**.
+- [`promoavatar`](https://github.com/linnoff88-dev/arckhe-promoavatar) â€” **congelado** desde
   2026-08-06; mantido de pÃ©, sem receber mudanÃ§a de comportamento.
-- [`musicavideo`](https://github.com/inematds/musicavideo) â€” `/musicavideo`: frase â†’ mÃºsica, capa e clipe, com portÃ£o em cada fase.
-- [`r7ex`](https://github.com/inematds/r7ex) â€” `/r7ex`: reel viral 9:16 de 7 etapas, sem portÃ£o humano.
-- [`rtex`](https://github.com/inematds/rtex) â€” `/rtex`: reel 9:16 de N peÃ§as com pergunta de opiniÃ£o e avatar real, sem portÃ£o humano.
-- [`rtexjp`](https://github.com/inematds/rtexjp) â€” `/rtexjp`: reel ilustrado 9:16 azul-marinho, tudo local, sem portÃ£o humano.
-- [`explicavideos`](https://github.com/inematds/explicavideos) â€” `/explicavideo`: explicavideo com avatar em 16:9, 9:16 ou os dois, publicado no canal, sem portÃ£o humano.
+- [`musicavideo`](https://github.com/linnoff88-dev/arckhe-musicavideo) â€” `/musicavideo`: frase â†’ mÃºsica, capa e clipe, com portÃ£o em cada fase.
+- [`r7ex`](https://github.com/linnoff88-dev/arckhe-r7ex) â€” `/r7ex`: reel viral 9:16 de 7 etapas, sem portÃ£o humano.
+- [`rtex`](https://github.com/linnoff88-dev/arckhe-rtex) â€” `/rtex`: reel 9:16 de N peÃ§as com pergunta de opiniÃ£o e avatar real, sem portÃ£o humano.
+- [`rtexjp`](https://github.com/linnoff88-dev/arckhe-rtexjp) â€” `/rtexjp`: reel ilustrado 9:16 azul-marinho, tudo local, sem portÃ£o humano.
+- [`explicavideos`](https://github.com/linnoff88-dev/arckhe-explicavideos) â€” `/explicavideo`: explicavideo com avatar em 16:9, 9:16 ou os dois, publicado no canal, sem portÃ£o humano.
 - Todos os fluxos, com prefixo, fases e portÃ£o: [`docs/fluxos.md`](docs/fluxos.md).
 
 **HistÃ³rico e anÃ¡lises:**
@@ -902,6 +902,6 @@ acima basta.
 
 ---
 
-Projeto adaptado da comunidade INEMA TDS · Marca **Arckhé**
+Projeto adaptado da ARCKHÉ · Marca **ARCKHÉ**
 
 Feito pelo **[ARCKHÉ.AI](https://linnoff88-dev.github.io/arckhe-ai)**.

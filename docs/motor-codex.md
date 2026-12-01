@@ -112,7 +112,7 @@ Testado de verdade (`codex exec` real, contrato extraído):
 | `analisevideo` | **sim** | idem (`bash analisevideo.sh`) |
 | `imagem` | **sim** | idem, mas o prompt pede tradução para inglês — confira a saída |
 | `historia` | **sim** | idem |
-| `explicativo`, `curso`, `demo`, `reel`, `reelinematds`, `reelpromo` | **NÃO** | começam com "Use a skill `X`", que é conceito de Claude Code (`~/.claude/skills/`). O codex não tem isso e **falha em silêncio**: ele improvisa alguma coisa em vez de dizer que não achou a skill |
+| `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`, `reelpromo` | **NÃO** | começam com "Use a skill `X`", que é conceito de Claude Code (`~/.claude/skills/`). O codex não tem isso e **falha em silêncio**: ele improvisa alguma coisa em vez de dizer que não achou a skill |
 | fase `texto` do promoavatar | não testado | é geração criativa longa, com contrato de 12 arquivos + commit. Teste num alvo só antes |
 | `navega-avatar` | **NÃO** | é `claude --chrome`, motor `chrome`. Sem equivalente — use a rota `\| estudio` |
 

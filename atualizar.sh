@@ -84,7 +84,7 @@ if ! git merge-base HEAD "origin/$RAMO" >/dev/null 2>&1; then
 O histórico daqui e o do origin não têm ancestral comum, então nenhum \`git pull\`
 vai trazer o código novo — não é falha sua nem do comando.
 
-Migração (o histórico velho NÃO se perde: está em inematds/inemaccbotx, privado):
+Migração (o histórico velho NÃO se perde: está em linnoff88-dev/inemaccbotx, privado):
 
   cd "$(dirname "$PWD")"
   mkdir -p ~/salvos-inemaccbot
@@ -93,7 +93,7 @@ Migração (o histórico velho NÃO se perde: está em inematds/inemaccbotx, pri
   git -C "$PWD" ls-files --others --exclude-standard   # veja o que só existe aqui
 
   mv "$PWD" "$PWD.historia-velha"
-  git clone https://github.com/inematds/inemaccbot.git "$PWD"
+  git clone https://github.com/linnoff88-dev/arckhe-inemaccbot.git "$PWD"
   cp ~/salvos-inemaccbot/.env "$PWD/.env" && chmod 600 "$PWD/.env"
   cp ~/salvos-inemaccbot/inemaccbot.db* "$PWD/" 2>/dev/null
   cd "$PWD" && ./atualizar.sh --sem-restart
