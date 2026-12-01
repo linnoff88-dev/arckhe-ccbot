@@ -1,4 +1,4 @@
-[![arckhe-inemaccbot — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-inemaccbot/)
+[![arckhe-inemaccbot — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-inemaccbot/guia/index.html)
 
 # arckheccbot
 
