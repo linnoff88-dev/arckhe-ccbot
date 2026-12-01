@@ -1,116 +1,116 @@
-ï»¿# ARCKHÉccbot
+[![arckhe-inemaccbot — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-inemaccbot/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+# arckheccbot
 
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-**ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
+## O que é
 
-Gateway Telegram + fila durêÂ¡vel. Sucessor do `ARCKHÉccvbot`.
+O ARCKHÉ AICCBOT é um bot de Telegram para quem quer usar agentes de IA pelo celular. Você pode pedir uma transcrição ou iniciar um fluxo de produção de vídeo, acompanhar o pedido e receber o arquivo no chat. A fila fica salva para o bot recuperar o trabalho após uma interrupção. Para começar, configure seu bot no Telegram e instale o serviço no computador ou servidor onde os agentes vão rodar.
 
-## ê°Å¸ââ Guia de uso
+O ARCKHÉ AICCBOT é o sucessor do `arckheccvbot`.
 
-Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
+## 📖 Guia de uso
+
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-arckheccbot/arckheccbot/guia/**
 
 Mapa da arquitetura (diagramas do bot, do `promoavatar` e do `promoavatar3`, os arquivos de
-configuraêÂ§êÂ£o e onde alterar cada coisa): **https://linnoff88-dev.github.io/arckhe-/guia/arquitetura.html**
+configuração e onde alterar cada coisa): **https://linnoff88-dev.github.io/arckhe-arckheccbot/arckheccbot/guia/arquitetura.html**
 
-**Estado: etapas 0 a 5 concluêÂ­das, mais os fluxos de domêÂ­nio.** A fila êÂ© durêÂ¡vel (SQLite em
-WAL, lease com heartbeat, drain, claim atêÂ´mico), o gateway fala com o Telegram, as skills
+**Estado: etapas 0 a 5 concluídas, mais os fluxos de domínio.** A fila é durável (SQLite em
+WAL, lease com heartbeat, drain, claim atômico), o gateway fala com o Telegram, as skills
 rodam como agente (`transcrever`, `dublar`, `explicativo`, `curso`, `demo`, `reel`,
 `reellinnoff88-dev`), e o motor de fluxos executa pipelines com estado por fase e alvo,
-definiêÂ§êÂ£o congelada, portêÂ£o humano e retomada. O v1 (`ARCKHÉccvbot`, `mkivideos`,
-`mkitexto`) estêÂ¡ desligado.
+definição congelada, portão humano e retomada. O v1 (`arckheccvbot`, `mkivideos`,
+`mkitexto`) está desligado.
 
-O que **nêÂ£o** existe de propêÂ³sito: barreira entre fases, preempêÂ§êÂ£o de job, teto global de
-agentes, multiusuêÂ¡rio. Ver êÂ§11 do spec ê¢â¬â cada item com o gatilho para reconsiderar.
+O que **não** existe de propósito: barreira entre fases, preempção de job, teto global de
+agentes, multiusuário. Ver §11 do spec — cada item com o gatilho para reconsiderar.
 
-**Vai plugar um domêÂ­nio/skill novo no bot?** Comece pelo **porquêÂª** ê¢â¬â
+**Vai plugar um domínio/skill novo no bot?** Comece pelo **porquê** —
 [`docs/integrar-um-repo.md`](docs/integrar-um-repo.md): por que o bot conhece a
-FICHA do repo e nêÂ£o o cêÂ³digo dele, por que os scripts sêÂ£o um par (um caro com
-modelo, um barato determinêÂ­stico), como entrada, saêÂ­da e portêÂµes funcionam, e a
-tabela de modos de falha que jêÂ¡ morderam. Depois, cada rota tem o seu par de
-scripts, e ambas têÂªm o passo a passo manual como leitura de fundo:
+FICHA do repo e não o código dele, por que os scripts são um par (um caro com
+modelo, um barato determinístico), como entrada, saída e portões funcionam, e a
+tabela de modos de falha que já morderam. Depois, cada rota tem o seu par de
+scripts, e ambas têm o passo a passo manual como leitura de fundo:
 
-- **Skill** (um comando, um artefato) ê¢â â [`docs/plugar-por-manifesto.md`](docs/plugar-por-manifesto.md)
-  ê¢â¬â `gerar-manifesto` uma vez, `plugar-repo` em cada mêÂ¡quina.
-- **Fluxo** (fases com estado e portêÂ£o) ê¢â â [`docs/plugar-fluxo.md`](docs/plugar-fluxo.md)
-  ê¢â¬â `gerar-manifesto-fluxo` uma vez, `plugar-fluxo` em cada mêÂ¡quina. O manifesto
-  carrega a definiêÂ§êÂ£o e a materializa no repo de domêÂ­nio, **sem sobrescrever** o
-  que jêÂ¡ estiver lêÂ¡. Traz o roteiro do teste na VPS, os limites conhecidos e o
-  estado da verificaêÂ§êÂ£o. **Novo em 0.6.x, ainda sem uso em produêÂ§êÂ£o.**
-- **êâ¬ mêÂ£o, com um exemplo real** ê¢â â [`docs/instalar-analisevideo.md`](docs/instalar-analisevideo.md)
-  ê¢â¬â as duas rotas, passo a passo. êâ° o que explica o que os scripts automatizam.
+- **Skill** (um comando, um artefato) → [`docs/plugar-por-manifesto.md`](docs/plugar-por-manifesto.md)
+  — `gerar-manifesto` uma vez, `plugar-repo` em cada máquina.
+- **Fluxo** (fases com estado e portão) → [`docs/plugar-fluxo.md`](docs/plugar-fluxo.md)
+  — `gerar-manifesto-fluxo` uma vez, `plugar-fluxo` em cada máquina. O manifesto
+  carrega a definição e a materializa no repo de domínio, **sem sobrescrever** o
+  que já estiver lá. Traz o roteiro do teste na VPS, os limites conhecidos e o
+  estado da verificação. **Novo em 0.6.x, ainda sem uso em produção.**
+- **À mão, com um exemplo real** → [`docs/instalar-analisevideo.md`](docs/instalar-analisevideo.md)
+  — as duas rotas, passo a passo. É o que explica o que os scripts automatizam.
 
-## InstalaêÂ§êÂ£o (passo a passo)
+## Instalação (passo a passo)
 
-Do zero atêÂ© `/ping` respondendo no Telegram. Testado no Ubuntu com Node v24.
+Do zero até `/ping` respondendo no Telegram. Testado no Ubuntu com Node v24.
 
-**Atalho:** `./scripts/instalar.sh` faz os passos 1 a 7 e para no que exige vocêÂª
-(token, login do Claude, CTA, login do HeyGen), listando cada pendêÂªncia com o que
-quebra sem ela. `--checar` nêÂ£o muda nada, sêÂ³ diz o que falta; `--sem-chromium` pula o
-download de ~400 MB. Rodar de novo êÂ© seguro. Os passos abaixo sêÂ£o o que ele faz ê¢â¬â leia
-se quiser entender ou fazer na mêÂ£o.
+**Atalho:** `./scripts/instalar.sh` faz os passos 1 a 7 e para no que exige você
+(token, login do Claude, CTA, login do HeyGen), listando cada pendência com o que
+quebra sem ela. `--checar` não muda nada, só diz o que falta; `--sem-chromium` pula o
+download de ~400 MB. Rodar de novo é seguro. Os passos abaixo são o que ele faz — leia
+se quiser entender ou fazer na mão.
 
-### 0. PrêÂ©-requisitos
+### 0. Pré-requisitos
 
-| o quêÂª | para quêÂª | sem isso |
+| o quê | para quê | sem isso |
 |---|---|---|
-| **Node 22+** (`node -v`) | o processo | nêÂ£o sobe. O Ubuntu 24.04 traz o 18 ê¢â¬â use o repositêÂ³rio NodeSource 22.x |
-| **`claude` no PATH, e LOGADO** | motor padrêÂ£o dos jobs de agente (`src/fila/runner-claude.ts`) | o bot sobe, mas todo job de agente falha. Instalado ê¢â°Â  autenticado: confira com `claude auth status` (espere `"loggedIn":true`) |
-| **`ffmpeg`** | tarefa `ffmpeg.thumb` e o êÂ¡udio/vêÂ­deo das skills | thumbnail e render falham |
+| **Node 22+** (`node -v`) | o processo | não sobe. O Ubuntu 24.04 traz o 18 — use o repositório NodeSource 22.x |
+| **`claude` no PATH, e LOGADO** | motor padrão dos jobs de agente (`src/fila/runner-claude.ts`) | o bot sobe, mas todo job de agente falha. Instalado ≠ autenticado: confira com `claude auth status` (espere `"loggedIn":true`) |
+| **`ffmpeg`** | tarefa `ffmpeg.thumb` e o áudio/vídeo das skills | thumbnail e render falham |
 | **`python3` + `bash`** | a fase de reel dispara o `montar-reel.py` destacado | a fase `reel.montar` falha |
-| **Chromium do Playwright** | `scripts/heygen-estudio.mjs` (`chromium.launchPersistentContext`) | a rota `\| estudio` falha. `npx playwright install chromium` ê¢â¬â a versêÂ£o do Playwright estêÂ¡ travada no `package.json` |
-| **`sqlite3` (CLI)** | opcional ê¢â¬â inspecionar a fila na mêÂ£o (`select ... from jobs`) | sêÂ³ perde o diagnêÂ³stico manual |
+| **Chromium do Playwright** | `scripts/heygen-estudio.mjs` (`chromium.launchPersistentContext`) | a rota `\| estudio` falha. `npx playwright install chromium` — a versão do Playwright está travada no `package.json` |
+| **`sqlite3` (CLI)** | opcional — inspecionar a fila na mão (`select ... from jobs`) | só perde o diagnóstico manual |
 
-O banco em si êÂ© o `better-sqlite3` (compila no `npm install`), nêÂ£o a CLI.
+O banco em si é o `better-sqlite3` (compila no `npm install`), não a CLI.
 
-O `claude` êÂ© o motor **padrêÂ£o**, nêÂ£o o êÂºnico: `codex` e `opencode` jêÂ¡ vêÂªm
+O `claude` é o motor **padrão**, não o único: `codex` e `opencode` já vêm
 registrados como alternativas e se ligam por job (`| motor=codex`), por skill ou
-pelo `.env` ê¢â¬â ver [`docs/motor-codex.md`](docs/motor-codex.md) e
-[`docs/motor-opencode.md`](docs/motor-opencode.md). BinêÂ¡rio de motor alternativo
-ausente **nêÂ£o** derruba o boot; sêÂ³ falha quem pedir por ele.
+pelo `.env` — ver [`docs/motor-codex.md`](docs/motor-codex.md) e
+[`docs/motor-opencode.md`](docs/motor-opencode.md). Binário de motor alternativo
+ausente **não** derruba o boot; só falha quem pedir por ele.
 
-**Playwright em SO recêÂ©m-lanêÂ§ado (ex.: Ubuntu 26.04):** nêÂ£o use `--with-deps`. A lista
-de pacotes dele êÂ© por versêÂ£o de SO, e num SO novo demais ele falha na largada ê¢â¬â foi o
-que travou a instalaêÂ§êÂ£o numa VPS 26.04. Baixe sêÂ³ o browser (`npx playwright install
-chromium`); se o Chromium nêÂ£o subir por falta de biblioteca, tente `npx playwright
-install-deps`, sabendo que ele tambêÂ©m pode nêÂ£o ter receita para o seu SO. Nesse caso o
-pin `playwright@1.57.0` êÂ© velho demais para a mêÂ¡quina e o caminho êÂ© subir a versêÂ£o ê¢â¬â
+**Playwright em SO recém-lançado (ex.: Ubuntu 26.04):** não use `--with-deps`. A lista
+de pacotes dele é por versão de SO, e num SO novo demais ele falha na largada — foi o
+que travou a instalação numa VPS 26.04. Baixe só o browser (`npx playwright install
+chromium`); se o Chromium não subir por falta de biblioteca, tente `npx playwright
+install-deps`, sabendo que ele também pode não ter receita para o seu SO. Nesse caso o
+pin `playwright@1.57.0` é velho demais para a máquina e o caminho é subir a versão —
 com teste da rota `| estudio`, porque ela automatiza uma UI e depende de timing.
-Nada disso afeta o resto do bot: sem Chromium, sêÂ³ a rota `| estudio` fica fora.
+Nada disso afeta o resto do bot: sem Chromium, só a rota `| estudio` fica fora.
 
 ### 1. Clonar e instalar
 
 ```bash
-git clone git@github.com:linnoff88-dev/ARCKHÉccbot.git ~/projetos/ARCKHÉccbot
-cd ~/projetos/ARCKHÉccbot
-npm ci            # `ci`, nêÂ£o `install`: instalaêÂ§êÂ£o reproduzêÂ­vel pelo lockfile
+git clone git@github.com:linnoff88-dev/arckheccbot.git ~/projetos/arckheccbot
+cd ~/projetos/arckheccbot
+npm ci            # `ci`, não `install`: instalação reproduzível pelo lockfile
 ```
 
-**Ainda nêÂ£o rode `npm test`.** A suêÂ­te sêÂ³ fecha depois do passo 2 ê¢â¬â sem os repos de
-domêÂ­nio, dezenas de testes falham por `flow.json` ausente.
+**Ainda não rode `npm test`.** A suíte só fecha depois do passo 2 — sem os repos de
+domínio, dezenas de testes falham por `flow.json` ausente.
 
-Se `npm run build` disser `tsc: not found`, o `npm ci` pulou as devDependencies (êÂ© o que
-`NODE_ENV=production` faz sozinho, comum em servidor). RefaêÂ§a com
-`NODE_ENV=development npm ci --include=dev`. O aviso do `npm audit` êÂ© ruêÂ­do de
-transitivas: **nêÂ£o** rode `audit fix --force`, ele desfaz o pin do Playwright.
+Se `npm run build` disser `tsc: not found`, o `npm ci` pulou as devDependencies (é o que
+`NODE_ENV=production` faz sozinho, comum em servidor). Refaça com
+`NODE_ENV=development npm ci --include=dev`. O aviso do `npm audit` é ruído de
+transitivas: **não** rode `audit fix --force`, ele desfaz o pin do Playwright.
 
-### 2. Repos de domêÂ­nio (irmêÂ£os, nêÂ£o submêÂ³dulos)
+### 2. Repos de domínio (irmãos, não submódulos)
 
 `config/fluxos.json` declara os repos que os fluxos carregam de `PROJETOS_DIR`
-(default: **a pasta que contêÂ©m este clone** ê¢â¬â os repos de domêÂ­nio sêÂ£o irmêÂ£os do
-ARCKHÉccbot, entêÂ£o quem clonou tudo lado a lado nêÂ£o precisa declarar a variêÂ¡vel,
-esteja isso em `~/projetos`, `/root/projetos` ou `/opt`). Eles NêÆO vêÂªm no clone
-e nêÂ£o sêÂ£o submêÂ³dulos ê¢â¬â clone os dois como irmêÂ£os deste diretêÂ³rio:
+(default: **a pasta que contém este clone** — os repos de domínio são irmãos do
+arckheccbot, então quem clonou tudo lado a lado não precisa declarar a variável,
+esteja isso em `~/projetos`, `/root/projetos` ou `/opt`). Eles NÃO vêm no clone
+e não são submódulos — clone os dois como irmãos deste diretório:
 
 ```bash
-cd ..   # a pasta que contêÂ©m o ARCKHÉccbot
+cd ..   # a pasta que contém o arckheccbot
 git clone https://github.com/linnoff88-dev/promoavatar.git
 git clone https://github.com/linnoff88-dev/promoavatar3.git
-# os outros fluxos do catêÂ¡logo (sêÂ³ se for usar o comando deles)
+# os outros fluxos do catálogo (só se for usar o comando deles)
 git clone https://github.com/linnoff88-dev/musicavideo.git
 git clone https://github.com/linnoff88-dev/r7ex.git
 git clone https://github.com/linnoff88-dev/rtex.git
@@ -121,36 +121,36 @@ git clone https://github.com/linnoff88-dev/explicavideos.git
 Sem eles o boot sobe, mas dezenas de testes falham e `/promoavatar` e `/promoavatar3`
 quebram na primeira fase.
 
-### 3. O CTA (jêÂ¡ vem no clone desde 2026-08-08)
+### 3. O CTA (já vem no clone desde 2026-08-08)
 
-`promoavatar` e `promoavatar3` exigem `cta/cta-9x16.mp4`. Ele era ativo externo ê¢â¬â os
-dois repos ignoram `*.mp4` e o arquivo nêÂ£o vinha no clone, o que fazia **2 testes
-falharem** numa mêÂ¡quina nova. Agora estêÂ¡ versionado nos dois, por uma exceêÂ§êÂ£o explêÂ­cita
-no `.gitignore` deles (`!cta/*.mp4`): sêÂ£o 60 KB e o arquivo nêÂ£o êÂ© regenerêÂ¡vel.
+`promoavatar` e `promoavatar3` exigem `cta/cta-9x16.mp4`. Ele era ativo externo — os
+dois repos ignoram `*.mp4` e o arquivo não vinha no clone, o que fazia **2 testes
+falharem** numa máquina nova. Agora está versionado nos dois, por uma exceção explícita
+no `.gitignore` deles (`!cta/*.mp4`): são 60 KB e o arquivo não é regenerável.
 
 ```text
 ~/projetos/promoavatar/cta/cta-9x16.mp4
 ~/projetos/promoavatar3/cta/cta-9x16.mp4
 ```
 
-**Nada a fazer neste passo** ê¢â¬â sêÂ³ confira que os dois caminhos existem depois do passo 2.
-Se estiverem faltando, seu clone êÂ© anterior êÂ  mudanêÂ§a: `git pull` em cada repo.
+**Nada a fazer neste passo** — só confira que os dois caminhos existem depois do passo 2.
+Se estiverem faltando, seu clone é anterior à mudança: `git pull` em cada repo.
 
-Formato esperado: 1080x1920, H.264/`yuv420p`/30 fps, AAC 48 kHz estêÂ©reo ê¢â¬â o pipeline
-concatena sem reencodar quando os parêÂ¢metros batem.
+Formato esperado: 1080x1920, H.264/`yuv420p`/30 fps, AAC 48 kHz estéreo — o pipeline
+concatena sem reencodar quando os parâmetros batem.
 
 ### 4. Testar e compilar
 
 ```bash
-cd ~/projetos/ARCKHÉccbot
+cd ~/projetos/arckheccbot
 npm test           # agora sim: 788/788
-npm run build      # gera dist/index.js ê¢â¬â o unit systemd roda daêÂ­, nêÂ£o do src/
+npm run build      # gera dist/index.js — o unit systemd roda daí, não do src/
 ```
 
 ### 5. Criar o bot no Telegram
 
-Fale com o [@BotFather](https://t.me/BotFather) ê¢â â `/newbot` ê¢â â ele devolve o token.
-Esse valor êÂ© o `BOT_TOKEN` do passo 6 ê¢â¬â **nunca commite o arquivo que o contêÂ©m** (ver êÂ§`.env`).
+Fale com o [@BotFather](https://t.me/BotFather) → `/newbot` → ele devolve o token.
+Esse valor é o `BOT_TOKEN` do passo 6 — **nunca commite o arquivo que o contém** (ver §`.env`).
 
 ### 6. Escrever o `.env`
 
@@ -159,324 +159,324 @@ cp .env.example .env
 chmod 600 .env
 ```
 
-Preencha as cinco obrigatêÂ³rias (tabela completa em [`.env`](#env)) e troque `/CAMINHO/PARA`
-pelos caminhos reais. As opcionais têÂªm default derivado do `$HOME` ê¢â¬â a linha pode sair fora.
+Preencha as cinco obrigatórias (tabela completa em [`.env`](#env)) e troque `/CAMINHO/PARA`
+pelos caminhos reais. As opcionais têm default derivado do `$HOME` — a linha pode sair fora.
 
-#### Como descobrir o chat id do Telegram (vocêÂª nêÂ£o precisa saber de antemêÂ£o)
+#### Como descobrir o chat id do Telegram (você não precisa saber de antemão)
 
-Deixe `ALLOWED_CHAT_IDS=0` no `.env`. Isso êÂ© o **modo pareamento**: o bot ainda nêÂ£o
+Deixe `ALLOWED_CHAT_IDS=0` no `.env`. Isso é o **modo pareamento**: o bot ainda não
 tem dono. Suba (passo 7), abra o seu bot no Telegram e mande `/ping`.
 
 O primeiro `/ping` que chegar cadastra aquele chat como dono: o bot responde
-confirmando com o id, grava esse id em `ALLOWED_CHAT_IDS` no `.env` (sêÂ³ essa linha
-muda ê¢â¬â comentêÂ¡rios e o resto do arquivo ficam intactos) e **fecha a porta**. O
-segundo chat que tentar jêÂ¡ êÂ© rejeitado em silêÂªncio.
+confirmando com o id, grava esse id em `ALLOWED_CHAT_IDS` no `.env` (só essa linha
+muda — comentários e o resto do arquivo ficam intactos) e **fecha a porta**. O
+segundo chat que tentar já é rejeitado em silêncio.
 
-O cadastro vale na hora, sem reiniciar: a prêÂ³xima mensagem desse chat jêÂ¡ roda
+O cadastro vale na hora, sem reiniciar: a próxima mensagem desse chat já roda
 comando normalmente.
 
 **O que isso significa, dito claramente:** enquanto a allowlist for `0`, quem mandar
-`/ping` primeiro leva o bot. Se o token vazou, ou se alguêÂ©m sabe o @nome do bot,
-pareie antes de deixar rodando. SêÂ³ `/ping` em texto pareia ê¢â¬â anexo, foto e qualquer
-outra mensagem, nêÂ£o.
+`/ping` primeiro leva o bot. Se o token vazou, ou se alguém sabe o @nome do bot,
+pareie antes de deixar rodando. Só `/ping` em texto pareia — anexo, foto e qualquer
+outra mensagem, não.
 
 **Trocar de dono:** ponha `ALLOWED_CHAT_IDS=0` de volta no `.env`, reinicie
-(`systemctl --user restart ARCKHÉccbot`) e mande `/ping` do chat novo. Para autorizar
-mais de um chat, edite a lista êÂ  mêÂ£o: `ALLOWED_CHAT_IDS=111,222`.
+(`systemctl --user restart arckheccbot`) e mande `/ping` do chat novo. Para autorizar
+mais de um chat, edite a lista à mão: `ALLOWED_CHAT_IDS=111,222`.
 
-Deixar `ALLOWED_CHAT_IDS` **vazio** nêÂ£o êÂ© pareamento ê¢â¬â êÂ© erro de boot, de propêÂ³sito:
-a allowlist êÂ© a êÂºnica barreira entre o bot e o Telegram inteiro, e configuraêÂ§êÂ£o
-invêÂ¡lida tem que derrubar o serviêÂ§o na largada, nêÂ£o virar porta aberta.
+Deixar `ALLOWED_CHAT_IDS` **vazio** não é pareamento — é erro de boot, de propósito:
+a allowlist é a única barreira entre o bot e o Telegram inteiro, e configuração
+inválida tem que derrubar o serviço na largada, não virar porta aberta.
 
-### 7. Subir ê¢â¬â primeiro na mêÂ£o, depois como serviêÂ§o
+### 7. Subir — primeiro na mão, depois como serviço
 
-Na mêÂ£o, pra ver o boot falhar alto se algo estiver errado:
+Na mão, pra ver o boot falhar alto se algo estiver errado:
 
 ```bash
-./start.sh       # log na tela; Ctrl-C encerra pelo caminho normal (SIGINT ê¢â â drenar)
+./start.sh       # log na tela; Ctrl-C encerra pelo caminho normal (SIGINT → drenar)
 ```
 
 O `start.sh` recompila se o `dist/` estiver mais velho que o `src/`, e **recusa subir
-se o serviêÂ§o systemd jêÂ¡ estiver rodando**: dois processos no mesmo `BOT_TOKEN`
-disputam o `getUpdates` e o bot passa a perder mensagens alternadamente ê¢â¬â sintoma
+se o serviço systemd já estiver rodando**: dois processos no mesmo `BOT_TOKEN`
+disputam o `getUpdates` e o bot passa a perder mensagens alternadamente — sintoma
 caro de diagnosticar. Para ignorar a recusa: `./start.sh --forcar`.
 
-Boot saudêÂ¡vel imprime a linha de recuperaêÂ§êÂ£o de leases
-(`boot: recuperaêÂ§êÂ£o de leases ê¢â¬â requeued=N failed=M`). Erro de config ou migration
-derruba o processo ali mesmo, de propêÂ³sito ê¢â¬â leia a mensagem antes de mexer em outra coisa.
+Boot saudável imprime a linha de recuperação de leases
+(`boot: recuperação de leases — requeued=N failed=M`). Erro de config ou migration
+derruba o processo ali mesmo, de propósito — leia a mensagem antes de mexer em outra coisa.
 
-Como serviêÂ§o de **usuêÂ¡rio** (nêÂ£o de sistema ê¢â¬â a unidade nêÂ£o tem `User=` e o alvo êÂ©
+Como serviço de **usuário** (não de sistema — a unidade não tem `User=` e o alvo é
 `default.target`):
 
 ```bash
 mkdir -p ~/.config/systemd/user
-cp deploy/ARCKHÉccbot.service ~/.config/systemd/user/
+cp deploy/arckheccbot.service ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user enable --now ARCKHÉccbot
-loginctl enable-linger "$USER"   # o serviêÂ§o sobrevive ao logout / sobe no boot
+systemctl --user enable --now arckheccbot
+loginctl enable-linger "$USER"   # o serviço sobrevive ao logout / sobe no boot
 ```
 
-Os caminhos do unit usam `%h/projetos/ARCKHÉccbot` ê¢â¬â se clonou em outro lugar, edite
-`WorkingDirectory`, `EnvironmentFile` e o `WantedBy` **nêÂ£o**.
+Os caminhos do unit usam `%h/projetos/arckheccbot` — se clonou em outro lugar, edite
+`WorkingDirectory`, `EnvironmentFile` e o `WantedBy` **não**.
 
 ### 8. Verificar
 
 ```bash
-systemctl --user status ARCKHÉccbot   # active (running)
+systemctl --user status arckheccbot   # active (running)
 tail -f "$(grep ^LOG_FILE .env | cut -d= -f2)"
 ```
 
 No chat: `/ping` responde, `/ajuda` lista os comandos, `/fila` mostra as filas vazias.
-Se `/ping` nêÂ£o responde mas o serviêÂ§o estêÂ¡ `active`, êÂ© allowlist ê¢â¬â volte ao passo 6.
+Se `/ping` não responde mas o serviço está `active`, é allowlist — volte ao passo 6.
 
 ### 9. Atualizar depois
 
 ```bash
-./atualizar.sh                 # bot + domêÂ­nios, compila e reinicia
-./atualizar.sh --sem-restart   # atualiza e compila, sem tocar no serviêÂ§o
-./atualizar.sh --agora         # reinicia mesmo com job rodando (vocêÂª assume)
-./atualizar.sh --sem-dominios  # sêÂ³ o bot
+./atualizar.sh                 # bot + domínios, compila e reinicia
+./atualizar.sh --sem-restart   # atualiza e compila, sem tocar no serviço
+./atualizar.sh --agora         # reinicia mesmo com job rodando (você assume)
+./atualizar.sh --sem-dominios  # só o bot
 ```
 
-**Ele atualiza os repos de domêÂ­nio tambêÂ©m** ê¢â¬â e isso nêÂ£o êÂ© conveniêÂªncia: o domêÂ­nio
-carrega `flow.json`, prompts, templates e o motor do reel. Bot novo com domêÂ­nio
-velho roda prompt antigo e produz vêÂ­deo errado, **sem erro nenhum no boot**. A lista
-sai de `config/fluxos.json`, a mesma fonte que o bot lêÂª. DomêÂ­nio com mudanêÂ§a local êÂ©
+**Ele atualiza os repos de domínio também** — e isso não é conveniência: o domínio
+carrega `flow.json`, prompts, templates e o motor do reel. Bot novo com domínio
+velho roda prompt antigo e produz vídeo errado, **sem erro nenhum no boot**. A lista
+sai de `config/fluxos.json`, a mesma fonte que o bot lê. Domínio com mudança local é
 **pulado**, nunca stashado: ali dentro moram os textos gerados pelos fluxos.
 
-Ele faz o que a atualizaêÂ§êÂ£o na mêÂ£o exigia lembrar, e nesta ordem: guarda ediêÂ§êÂµes
-locais **deste repo** com `stash` (inclusive ediêÂ§êÂµes no prêÂ³prio `atualizar.sh` ê¢â¬â se
-sumirem, estêÂ£o em `git stash list`), `git pull --ff-only`, `npm ci` **forêÂ§ando `NODE_ENV=development`**
-(senêÂ£o as devDeps somem e o build morre em `tsc: not found`), `npm run build`, e sêÂ³
-entêÂ£o reinicia ê¢â¬â **detectando** se a unidade êÂ© de usuêÂ¡rio ou de sistema, em vez de
+Ele faz o que a atualização na mão exigia lembrar, e nesta ordem: guarda edições
+locais **deste repo** com `stash` (inclusive edições no próprio `atualizar.sh` — se
+sumirem, estão em `git stash list`), `git pull --ff-only`, `npm ci` **forçando `NODE_ENV=development`**
+(senão as devDeps somem e o build morre em `tsc: not found`), `npm run build`, e só
+então reinicia — **detectando** se a unidade é de usuário ou de sistema, em vez de
 assumir.
 
-**A consulta de job em voo nêÂ£o êÂ© opcional, e por isso ela virou uma recusa.**
+**A consulta de job em voo não é opcional, e por isso ela virou uma recusa.**
 Reiniciar com render rodando mata o processo com SIGTERM e gasta uma tentativa do
-job ê¢â¬â êÂ© a seêÂ§êÂ£o [`cêÂ³digo 143`](#cêÂ³digo-143-nêÂ£o-êÂ©-erro-do-agente--êÂ©-restart). Quando
-isso acontece, o cêÂ³digo novo **jêÂ¡ estêÂ¡ compilado**: sêÂ³ o restart fica pendente.
+job — é a seção [`código 143`](#código-143-não-é-erro-do-agente--é-restart). Quando
+isso acontece, o código novo **já está compilado**: só o restart fica pendente.
 
 **Clone anterior a 2026-08-08:** o script detecta e explica. Naquela data o repo foi
-partido e o pêÂºblico renasceu de um commit êÂ³rfêÂ£o ê¢â¬â quem clonou antes nêÂ£o tem ancestral
-comum com o `origin`, e nenhum `git pull` traz o cêÂ³digo novo (o sintoma êÂ© "puxei e nêÂ£o
+partido e o público renasceu de um commit órfão — quem clonou antes não tem ancestral
+comum com o `origin`, e nenhum `git pull` traz o código novo (o sintoma é "puxei e não
 veio nada", com `start.sh` simplesmente ausente). O script imprime a receita de
-migraêÂ§êÂ£o com os caminhos jêÂ¡ preenchidos, preservando `.env`, banco e arquivos nêÂ£o
-rastreados. O histêÂ³rico velho continua em `linnoff88-dev/ARCKHÉccbotx` (privado).
+migração com os caminhos já preenchidos, preservando `.env`, banco e arquivos não
+rastreados. O histórico velho continua em `linnoff88-dev/arckheccbotx` (privado).
 
 ### 10. Numa VPS: onde cada arquivo mora
 
-O `.env` do bot vai na **raiz do clone**, e isso nêÂ£o êÂ© preferêÂªncia: `main()` lêÂª
+O `.env` do bot vai na **raiz do clone**, e isso não é preferência: `main()` lê
 `resolve(process.cwd(), '.env')` e a unidade systemd usa `WorkingDirectory` +
 `EnvironmentFile` apontando para a mesma pasta. Clonou em outro lugar? Edite **as
-duas** linhas do unit, para o mesmo diretêÂ³rio ê¢â¬â se divergirem, o systemd injeta um
-`.env` e o `main()` lêÂª outro, e o sintoma êÂ© confuso.
+duas** linhas do unit, para o mesmo diretório — se divergirem, o systemd injeta um
+`.env` e o `main()` lê outro, e o sintoma é confuso.
 
 Numa VPS rodando como `root`:
 
-| arquivo | quem lêÂª | caminho |
+| arquivo | quem lê | caminho |
 |---|---|---|
-| `.env` do bot (**config**) | `main()` + systemd | `/root/projetos/ARCKHÉccbot/.env` (`chmod 600`) |
-| **cofre** (segredos de terceiros) | `HEYGEN_ENV_PATH`, `GROQ_ENV_PATH`, `IMG_ENV_PATH` | `/root/projetos/wifi/.env` (`chmod 600`) ê¢â¬â êÂ© o **default**, criado pelo `scripts/instalar.sh` |
+| `.env` do bot (**config**) | `main()` + systemd | `/root/projetos/arckheccbot/.env` (`chmod 600`) |
+| **cofre** (segredos de terceiros) | `HEYGEN_ENV_PATH`, `GROQ_ENV_PATH`, `IMG_ENV_PATH` | `/root/projetos/wifi/.env` (`chmod 600`) — é o **default**, criado pelo `scripts/instalar.sh` |
 | login do Claude | CLI `claude` | `/root/.claude/.credentials.json` (`chmod 600`) |
-| perfil do HeyGen (rota `\| estudio`) | `HEYGEN_PERFIL_CHROME` | `/root/.cache/ARCKHÉccbot/perfil-heygen` |
+| perfil do HeyGen (rota `\| estudio`) | `HEYGEN_PERFIL_CHROME` | `/root/.cache/arckheccbot/perfil-heygen` |
 
-Os repos de domêÂ­nio (`promoavatar`, `promoavatar3`) **nêÂ£o têÂªm `.env` nenhum**: eles
+Os repos de domínio (`promoavatar`, `promoavatar3`) **não têm `.env` nenhum**: eles
 leem tudo do ambiente que o bot repassa aos scripts filhos.
 
-**Fontes de material (`config/fontes.json`) ê¢â¬â registrado, ainda nêÂ£o ligado.** O
+**Fontes de material (`config/fontes.json`) — registrado, ainda não ligado.** O
 espelho do registry de destinos: destino responde "para onde vai o artefato",
-fonte responde "de onde vem o material" (explicativo, trilha, b-roll). O domêÂ­nio
-pede por NOME (`trilhas`), e quem sabe o caminho êÂ© o bot ê¢â¬â hoje o CTA do reel êÂ©
-um caminho dentro do domêÂ­nio, que êÂ© o tipo de coisa que envelhece ao trocar de
-mêÂ¡quina. Duas regras: **fonte êÂ© PASTA** e **a escolha do arquivo êÂ© EXPLêÂCITA**
-(`lofi` ê¢â â `trilhas/lofi.mp3`); nome ambêÂ­guo êÂ© recusado, nunca sorteado ê¢â¬â sorteio
-quebraria "mesmo pedido, mesmo resultado". O arquivo êÂ© **opcional**: ausente, o
-registry fica vazio. `src/dominio/fontes.ts` estêÂ¡ pronto e testado, mas **nada o
-consome ainda** ê¢â¬â ligar ao chat e ao `flow.json` êÂ© passo seguinte, e esse sim
+fonte responde "de onde vem o material" (explicativo, trilha, b-roll). O domínio
+pede por NOME (`trilhas`), e quem sabe o caminho é o bot — hoje o CTA do reel é
+um caminho dentro do domínio, que é o tipo de coisa que envelhece ao trocar de
+máquina. Duas regras: **fonte é PASTA** e **a escolha do arquivo é EXPLÍCITA**
+(`lofi` → `trilhas/lofi.mp3`); nome ambíguo é recusado, nunca sorteado — sorteio
+quebraria "mesmo pedido, mesmo resultado". O arquivo é **opcional**: ausente, o
+registry fica vazio. `src/dominio/fontes.ts` está pronto e testado, mas **nada o
+consome ainda** — ligar ao chat e ao `flow.json` é passo seguinte, e esse sim
 muda comportamento.
 
-**Dois arquivos, dois papêÂ©is** ê¢â¬â confundi-los custa tempo: o `.env` do clone êÂ©
-CONFIG do bot (`BOT_TOKEN`, `ALLOWED_CHAT_IDS`, caminhos) e nêÂ£o pode sair de lêÂ¡;
-o `wifi/.env` êÂ© o COFRE de segredo de terceiro (`HEYGEN_API_KEY`,
-`GROQ_API_KEY`, `GOOGLE_API_KEY`, `AGNES_API_KEY`), um arquivo por mêÂ¡quina,
+**Dois arquivos, dois papéis** — confundi-los custa tempo: o `.env` do clone é
+CONFIG do bot (`BOT_TOKEN`, `ALLOWED_CHAT_IDS`, caminhos) e não pode sair de lá;
+o `wifi/.env` é o COFRE de segredo de terceiro (`HEYGEN_API_KEY`,
+`GROQ_API_KEY`, `GOOGLE_API_KEY`, `AGNES_API_KEY`), um arquivo por máquina,
 nunca versionado e nunca copiado por git. O `scripts/instalar.sh` cria o
-esqueleto do cofre com `chmod 600` e avisa quais chaves estêÂ£o vazias ê¢â¬â preencher
-êÂ© seu.
+esqueleto do cofre com `chmod 600` e avisa quais chaves estão vazias — preencher
+é seu.
 
-#### O `root` nêÂ£o êÂ© obrigatêÂ³rio ê¢â¬â e um usuêÂ¡rio de sistema êÂ© mais correto
+#### O `root` não é obrigatório — e um usuário de sistema é mais correto
 
-Rodar como `root` êÂ© o caminho curto de VPS, e êÂ© o que o
-`deploy/ARCKHÉccbot-sistema.service` traz hoje. NêÂ£o êÂ© o certo: o bot executa
-agentes que rodam comandos, e nada nele precisa de privilêÂ©gio administrativo.
-Num servidor que faêÂ§a mais coisa que este bot, crie um usuêÂ¡rio de sistema
+Rodar como `root` é o caminho curto de VPS, e é o que o
+`deploy/arckheccbot-sistema.service` traz hoje. Não é o certo: o bot executa
+agentes que rodam comandos, e nada nele precisa de privilégio administrativo.
+Num servidor que faça mais coisa que este bot, crie um usuário de sistema
 dedicado:
 
 ```bash
-sudo useradd --system --create-home --home-dir /srv/ARCKHÉccbot --shell /usr/sbin/nologin ARCKHÉbot
+sudo useradd --system --create-home --home-dir /srv/arckheccbot --shell /usr/sbin/nologin arckhebot
 ```
 
-**O que muda quando o usuêÂ¡rio muda** ê¢â¬â tudo que êÂ© derivado do `$HOME`, e êÂ© aqui
-que a migraêÂ§êÂ£o falha pela metade:
+**O que muda quando o usuário muda** — tudo que é derivado do `$HOME`, e é aqui
+que a migração falha pela metade:
 
-| item | valor com `root` | com um usuêÂ¡rio dedicado |
+| item | valor com `root` | com um usuário dedicado |
 |---|---|---|
 | cofre (`HEYGEN_ENV_PATH` default) | `/root/projetos/wifi/.env` | `<home>/projetos/wifi/.env` |
-| login do Claude | `/root/.claude/` | `<home>/.claude/` ê¢â¬â **êÂ© por usuêÂ¡rio**, tem que ser refeito ou copiado com `chown` |
-| binêÂ¡rio do Claude (`CLAUDE_BIN`) | `/root/.local/bin/claude` | o do novo `$HOME`, ou um caminho de sistema (`/usr/bin/claude`) |
-| perfil do Chrome (`\| estudio`) | `/root/.cache/ARCKHÉccbot/perfil-heygen` | `<home>/.cache/ê¢â¬Â¦` ê¢â¬â a sessêÂ£o do HeyGen tambêÂ©m êÂ© por usuêÂ¡rio |
-| clone, banco, `state/`, log | `/root/projetos/ARCKHÉccbot/` | onde vocêÂª clonar ê¢â¬â e o dono dos arquivos precisa ser o novo usuêÂ¡rio (`chown -R`) |
-| `PROJETOS_DIR` | ê¢â¬â | **nêÂ£o muda**: o default êÂ© a pasta que contêÂ©m o clone, nêÂ£o o `$HOME` |
+| login do Claude | `/root/.claude/` | `<home>/.claude/` — **é por usuário**, tem que ser refeito ou copiado com `chown` |
+| binário do Claude (`CLAUDE_BIN`) | `/root/.local/bin/claude` | o do novo `$HOME`, ou um caminho de sistema (`/usr/bin/claude`) |
+| perfil do Chrome (`\| estudio`) | `/root/.cache/arckheccbot/perfil-heygen` | `<home>/.cache/…` — a sessão do HeyGen também é por usuário |
+| clone, banco, `state/`, log | `/root/projetos/arckheccbot/` | onde você clonar — e o dono dos arquivos precisa ser o novo usuário (`chown -R`) |
+| `PROJETOS_DIR` | — | **não muda**: o default é a pasta que contém o clone, não o `$HOME` |
 
 E no unit: ajuste `User=`, `Group=`, `WorkingDirectory` e `EnvironmentFile`
-juntos. A pegadinha clêÂ¡ssica êÂ© o `%h`, que no escopo de sistema resolve para
-`/root` **mesmo quando o serviêÂ§o roda como outro usuêÂ¡rio** ê¢â¬â por isso a unidade
-de sistema usa caminho absoluto, nêÂ£o `%h`. Se o `$HOME` do serviêÂ§o nêÂ£o for o que
-vocêÂª imagina, o sintoma êÂ© sempre o mesmo: o cofre "nêÂ£o existe" e a chave "sumiu".
+juntos. A pegadinha clássica é o `%h`, que no escopo de sistema resolve para
+`/root` **mesmo quando o serviço roda como outro usuário** — por isso a unidade
+de sistema usa caminho absoluto, não `%h`. Se o `$HOME` do serviço não for o que
+você imagina, o sintoma é sempre o mesmo: o cofre "não existe" e a chave "sumiu".
 
-Fazer essa migraêÂ§êÂ£o no meio de fluxo em voo perde trabalho: o `state/` e o banco
-mudam de dono. Pare o serviêÂ§o, confira `/status`, migre, e sêÂ³ entêÂ£o religue.
+Fazer essa migração no meio de fluxo em voo perde trabalho: o `state/` e o banco
+mudam de dono. Pare o serviço, confira `/status`, migre, e só então religue.
 
-**ServiêÂ§o na VPS: use o unit de SISTEMA.** A unidade de usuêÂ¡rio
-(`deploy/ARCKHÉccbot.service`) pressupêÂµe sessêÂ£o e linger ê¢â¬â em servidor, o certo êÂ©
-`deploy/ARCKHÉccbot-sistema.service`, que tem `User=`, caminhos absolutos e alvo
+**Serviço na VPS: use o unit de SISTEMA.** A unidade de usuário
+(`deploy/arckheccbot.service`) pressupõe sessão e linger — em servidor, o certo é
+`deploy/arckheccbot-sistema.service`, que tem `User=`, caminhos absolutos e alvo
 `multi-user.target`:
 
 ```bash
-sudo cp deploy/ARCKHÉccbot-sistema.service /etc/systemd/system/ARCKHÉccbot.service
-sudo systemctl daemon-reload && sudo systemctl enable --now ARCKHÉccbot
-sudo systemctl stop|restart|status ARCKHÉccbot     # êÂ© isto que substitui um "stop.sh"
-sudo journalctl -u ARCKHÉccbot -f
+sudo cp deploy/arckheccbot-sistema.service /etc/systemd/system/arckheccbot.service
+sudo systemctl daemon-reload && sudo systemctl enable --now arckheccbot
+sudo systemctl stop|restart|status arckheccbot     # é isto que substitui um "stop.sh"
+sudo journalctl -u arckheccbot -f
 ```
 
-Ajuste `User=`, `WorkingDirectory` e `EnvironmentFile` antes ê¢â¬â no escopo de sistema,
-`%h` resolve para `/root` mesmo quando o serviêÂ§o roda como outro usuêÂ¡rio, e essa êÂ© a
-pegadinha clêÂ¡ssica de quem migra do unit de usuêÂ¡rio. Os dois units **nêÂ£o** podem
+Ajuste `User=`, `WorkingDirectory` e `EnvironmentFile` antes — no escopo de sistema,
+`%h` resolve para `/root` mesmo quando o serviço roda como outro usuário, e essa é a
+pegadinha clássica de quem migra do unit de usuário. Os dois units **não** podem
 rodar juntos com o mesmo `BOT_TOKEN`.
 
-HêÂ¡ um atalho, e ele êÂ© o que a convenêÂ§êÂ£o do cofre desaconselha: como o `.env` êÂ©
-publicado no ambiente do processo (`exportarParaAmbiente`), dêÂ¡ para pêÂ´r
+Há um atalho, e ele é o que a convenção do cofre desaconselha: como o `.env` é
+publicado no ambiente do processo (`exportarParaAmbiente`), dá para pôr
 `GROQ_API_KEY` direto nele e pular o cofre. Funciona, ao custo de misturar
-segredo com config num arquivo que o modo pareamento reescreve ê¢â¬â prefira o
-cofre, e deixe o `.env` para configuraêÂ§êÂ£o.
+segredo com config num arquivo que o modo pareamento reescreve — prefira o
+cofre, e deixe o `.env` para configuração.
 
-**O que muda de mêÂ¡quina** (o resto do `.env` êÂ© igual): `BOT_TOKEN` ê¢â¬â use um bot
-prêÂ³prio, senêÂ£o as duas instêÂ¢ncias disputam o `getUpdates` e cada uma pega metade das
+**O que muda de máquina** (o resto do `.env` é igual): `BOT_TOKEN` — use um bot
+próprio, senão as duas instâncias disputam o `getUpdates` e cada uma pega metade das
 mensagens; `ALLOWED_CHAT_IDS=0` para parear no primeiro `/ping`; `PUBLICO_URLS`, que
-aqui sêÂ£o nomes da rede local e lêÂ¡ precisam do IP/domêÂ­nio da VPS; e
-`HYPERFRAMES_BROWSER_PATH`, que aponta para um snap que a VPS provavelmente nêÂ£o tem
+aqui são nomes da rede local e lá precisam do IP/domínio da VPS; e
+`HYPERFRAMES_BROWSER_PATH`, que aponta para um snap que a VPS provavelmente não tem
 (apague a linha e o default volta a valer).
 
-O login do Claude e o do HeyGen **nêÂ£o** exigem navegador na VPS ê¢â¬â os dois sêÂ£o
-arquivo, e viajam por `scp`. O caso difêÂ­cil êÂ© sêÂ³ a rota `| estudio`, cuja sessêÂ£o
-esbarra no Cloudflare por causa do IP; estêÂ¡ levantado em `doc/` (fora do git).
+O login do Claude e o do HeyGen **não** exigem navegador na VPS — os dois são
+arquivo, e viajam por `scp`. O caso difícil é só a rota `| estudio`, cuja sessão
+esbarra no Cloudflare por causa do IP; está levantado em `doc/` (fora do git).
 
-## ConfiguraêÂ§êÂ£o: o que sêÂ³ VOCêÅ  pode providenciar
+## Configuração: o que só VOCÊ pode providenciar
 
-Nada disto o bot resolve sozinho ê¢â¬â sêÂ£o segredos, contas e ativos que moram fora do
-repo. A coluna da direita diz o que quebra se faltar, para vocêÂª nêÂ£o descobrir no meio
+Nada disto o bot resolve sozinho — são segredos, contas e ativos que moram fora do
+repo. A coluna da direita diz o que quebra se faltar, para você não descobrir no meio
 de um render.
 
-| o quêÂª | onde | se faltar |
+| o quê | onde | se faltar |
 |---|---|---|
 | **Token do Telegram** | `BOT_TOKEN` no `.env` (BotFather) | o boot falha na hora: `config: falta BOT_TOKEN` |
-| **Allowlist de chat** | `ALLOWED_CHAT_IDS` no `.env` ê¢â¬â ou `0` para parear no primeiro `/ping` (passo 6) | vazio derruba o boot. Com o id errado o bot fica mudo: toda mensagem vira `rejeitada ê¢â¬â fora da allowlist` no log |
-| **Login do Claude** | `claude auth status` ê¢â â `loggedIn: true` | o bot sobe e aceita comandos, mas **todo job de agente falha** ê¢â¬â êÂ© a falha mais confusa de diagnosticar, porque tudo *parece* certo |
-| **BinêÂ¡rio do Claude** | `CLAUDE_BIN` (default `~/.local/bin/claude`) ê¢â¬â **caminho, nunca o PATH**: o systemd roda com o PATH mêÂ­nimo e `claude` cairia no `/usr/bin/claude` do sistema, que pode ser bem mais velho | o boot recusa subir se o caminho nêÂ£o existe. Com uma CLI antiga o sintoma êÂ© pior e mudo: o agente pede permissêÂ£o a cada `Write`, ninguêÂ©m responde, e a fase termina sem escrever arquivo nenhum (C#77 e C#78) |
-| **CTA `cta-9x16.mp4`** | versionado nos dois repos de domêÂ­nio, em `cta/` (passo 3) | 2 testes falham, e nenhum reel fecha: a êÂºltima fase concatena o CTA no fim |
-| **Perfil Chromium logado no HeyGen** | `HEYGEN_PERFIL_CHROME` (default `~/.cache/ARCKHÉccbot/perfil-heygen`) ê¢â¬â vocêÂª loga **uma vez, na mêÂ£o**, naquele perfil | a rota `\| estudio` falha. êâ° caminho, nêÂ£o segredo: os cookies moram dentro da pasta, fora do repo |
-| **Tela para a rota `\| estudio`** | `DISPLAY` no serviêÂ§o (aqui `:99`, o Xvfb do `stack99.service`) | o HeyGen **barra navegador headless**: carrega a app logada e joga o modal de login por cima, e a fase acusa "a sessêÂ£o nêÂ£o estêÂ¡ logada neste perfil" com a credencial certa. Sem `DISPLAY` o script cai em headless ê¢â¬â que êÂ© o certo numa VPS sem Xvfb, e o errado aqui |
-| **API key do HeyGen** | no arquivo apontado por `HEYGEN_ENV_PATH` (default `~/projetos/wifi/.env`, o cofre êÂºnico do ecossistema) ê¢â¬â qualquer arquivo com uma linha `HEYGEN_API_KEY=` serve; ver `.env.example` | as rotas `\| api` e `\| creditos` falham |
-| **CLI do HeyGen** | binêÂ¡rio `heygen` no PATH, ou o caminho em `HEYGEN_CLI` | idem |
-| **Servidor do link final** | `PUBLICO_DIR` (a pasta servida) + `PUBLICO_URLS` (as bases de URL) | o vêÂ­deo êÂ© produzido, mas a mensagem chega sem link para baixar. SêÂ£o **duas** URLs porque a mêÂ¡quina fica em duas redes ao mesmo tempo |
-| **Repos de domêÂ­nio** | `promoavatar` e `promoavatar3` como irmêÂ£os (passo 2), mais `musicavideo`, `r7ex`, `rtex`, `rtexjp` e `explicavideos` para os comandos deles | os fluxos quebram na primeira fase |
+| **Allowlist de chat** | `ALLOWED_CHAT_IDS` no `.env` — ou `0` para parear no primeiro `/ping` (passo 6) | vazio derruba o boot. Com o id errado o bot fica mudo: toda mensagem vira `rejeitada — fora da allowlist` no log |
+| **Login do Claude** | `claude auth status` → `loggedIn: true` | o bot sobe e aceita comandos, mas **todo job de agente falha** — é a falha mais confusa de diagnosticar, porque tudo *parece* certo |
+| **Binário do Claude** | `CLAUDE_BIN` (default `~/.local/bin/claude`) — **caminho, nunca o PATH**: o systemd roda com o PATH mínimo e `claude` cairia no `/usr/bin/claude` do sistema, que pode ser bem mais velho | o boot recusa subir se o caminho não existe. Com uma CLI antiga o sintoma é pior e mudo: o agente pede permissão a cada `Write`, ninguém responde, e a fase termina sem escrever arquivo nenhum (C#77 e C#78) |
+| **CTA `cta-9x16.mp4`** | versionado nos dois repos de domínio, em `cta/` (passo 3) | 2 testes falham, e nenhum reel fecha: a última fase concatena o CTA no fim |
+| **Perfil Chromium logado no HeyGen** | `HEYGEN_PERFIL_CHROME` (default `~/.cache/arckheccbot/perfil-heygen`) — você loga **uma vez, na mão**, naquele perfil | a rota `\| estudio` falha. É caminho, não segredo: os cookies moram dentro da pasta, fora do repo |
+| **Tela para a rota `\| estudio`** | `DISPLAY` no serviço (aqui `:99`, o Xvfb do `stack99.service`) | o HeyGen **barra navegador headless**: carrega a app logada e joga o modal de login por cima, e a fase acusa "a sessão não está logada neste perfil" com a credencial certa. Sem `DISPLAY` o script cai em headless — que é o certo numa VPS sem Xvfb, e o errado aqui |
+| **API key do HeyGen** | no arquivo apontado por `HEYGEN_ENV_PATH` (default `~/projetos/wifi/.env`, o cofre único do ecossistema) — qualquer arquivo com uma linha `HEYGEN_API_KEY=` serve; ver `.env.example` | as rotas `\| api` e `\| creditos` falham |
+| **CLI do HeyGen** | binário `heygen` no PATH, ou o caminho em `HEYGEN_CLI` | idem |
+| **Servidor do link final** | `PUBLICO_DIR` (a pasta servida) + `PUBLICO_URLS` (as bases de URL) | o vídeo é produzido, mas a mensagem chega sem link para baixar. São **duas** URLs porque a máquina fica em duas redes ao mesmo tempo |
+| **Repos de domínio** | `promoavatar` e `promoavatar3` como irmãos (passo 2), mais `musicavideo`, `r7ex`, `rtex`, `rtexjp` e `explicavideos` para os comandos deles | os fluxos quebram na primeira fase |
 
 Regra geral: **`.env` guarda caminho e id; segredo de terceiro mora no arquivo do
-dono dele.** êâ° por isso que a key do HeyGen nêÂ£o foi copiada para cêÂ¡.
+dono dele.** É por isso que a key do HeyGen não foi copiada para cá.
 
-Numa mêÂ¡quina onde esse "arquivo do dono" nêÂ£o existe ê¢â¬â uma VPS, por exemplo ê¢â¬â o
-recomendado continua sendo um arquivo sêÂ³ dela
-(`~/.config/ARCKHÉccbot/heygen.env`, `chmod 600`) apontado pelo `HEYGEN_ENV_PATH`.
-Se preferir juntar tudo, o `HEYGEN_ENV_PATH` pode apontar para o **prêÂ³prio `.env`**
-do bot e a chave mora aqui: funciona sem mudar cêÂ³digo, ao custo de misturar segredo
+Numa máquina onde esse "arquivo do dono" não existe — uma VPS, por exemplo — o
+recomendado continua sendo um arquivo só dela
+(`~/.config/arckheccbot/heygen.env`, `chmod 600`) apontado pelo `HEYGEN_ENV_PATH`.
+Se preferir juntar tudo, o `HEYGEN_ENV_PATH` pode apontar para o **próprio `.env`**
+do bot e a chave mora aqui: funciona sem mudar código, ao custo de misturar segredo
 com config. O `.env.example` traz as duas receitas.
 
 ## Uso no chat
 
-### Comandos de serviêÂ§o
+### Comandos de serviço
 
 | comando | o que faz |
 |---|---|
-| `/ping` | verifica se o bot estêÂ¡ vivo |
-| `/ajuda` (`/help`) | **o resumo** ê¢â¬â o bêÂ¡sico e como chegar no resto |
-| `/ajuda tudo` | a lista COMPLETA de comandos (sinêÂ´nimos: `comandos`, `completa`, `all`) |
+| `/ping` | verifica se o bot está vivo |
+| `/ajuda` (`/help`) | **o resumo** — o básico e como chegar no resto |
+| `/ajuda tudo` | a lista COMPLETA de comandos (sinônimos: `comandos`, `completa`, `all`) |
 | `/ajuda <nome>` | a ajuda de UMA skill ou fluxo (`/ajuda promoavatar`) |
-| `/skills` êÂ· `/fluxos` | os dois catêÂ¡logos |
+| `/skills` · `/fluxos` | os dois catálogos |
 | `/fila` | por fila: rodando, pendentes, idade, erro em 24h, retentados |
-| `/espaco` | quanto disco cada êÂ¡rea ocupa (bot êâ skills), separadas |
-| `/status` | os fluxos ABERTOS: a lista de uma linha (nêÂºmero êÂ· situaêÂ§êÂ£o êÂ· assunto) e depois o detalhe fase êâ alvo de cada um |
+| `/espaco` | quanto disco cada área ocupa (bot × skills), separadas |
+| `/status` | os fluxos ABERTOS: a lista de uma linha (número · situação · assunto) e depois o detalhe fase × alvo de cada um |
 | `/completos` | os fluxos que terminaram, do mais novo para o mais velho |
-| `/jobs` | a fila de jobs: o que estêÂ¡ rodando e o que terminou |
-| `/status j13` êÂ· `/status A#9` | detalhe de um JOB ou de um FLUXO |
-| `/cancelar j13` êÂ· `/cancelar A#9 [pêÂºblico]` | idem |
-| `/refazer j13` êÂ· `/refazer A#9 [pêÂºblico]` | idem ê¢â¬â no fluxo, retoma da fase que falhou |
-| `/furar j13` | pêÂµe um job pendente na frente |
-| `/pronto [ref]` | "terminei minha parte" ê¢â¬â libera o portêÂ£o. SinêÂ´nimos: `/aprovar`, `/aprovado`, `/ok` |
+| `/jobs` | a fila de jobs: o que está rodando e o que terminou |
+| `/status j13` · `/status A#9` | detalhe de um JOB ou de um FLUXO |
+| `/cancelar j13` · `/cancelar A#9 [público]` | idem |
+| `/refazer j13` · `/refazer A#9 [público]` | idem — no fluxo, retoma da fase que falhou |
+| `/furar j13` | põe um job pendente na frente |
+| `/pronto [ref]` | "terminei minha parte" — libera o portão. Sinônimos: `/aprovar`, `/aprovado`, `/ok` |
 | `/limpar <escopo>` | ver abaixo |
 
-**A ajuda tem dois nêÂ­veis, e o curto êÂ© o padrêÂ£o.** A lista completa passa de 30
-linhas com o catêÂ¡logo de skills junto ê¢â¬â uma tela inteira no celular para quem sêÂ³
-queria liberar um portêÂ£o. `/ajuda` responde o bêÂ¡sico e ensina os dois caminhos para
+**A ajuda tem dois níveis, e o curto é o padrão.** A lista completa passa de 30
+linhas com o catálogo de skills junto — uma tela inteira no celular para quem só
+queria liberar um portão. `/ajuda` responde o básico e ensina os dois caminhos para
 o detalhe; `/ajuda tudo` continua entregando tudo.
 
-**ReferêÂªncia de fluxo:** `A#9`, `a#9`, `A9` e `a9` sêÂ£o a mesma coisa. SêÂ³ nêÂºmero
-(`13`) êÂ© sempre JOB. Na lista, job aparece como `j13 êÂ· A#9/jovens` ê¢â¬â o `j`
-separa de id de fluxo, e o sufixo diz de quem o job êÂ©.
+**Referência de fluxo:** `A#9`, `a#9`, `A9` e `a9` são a mesma coisa. Só número
+(`13`) é sempre JOB. Na lista, job aparece como `j13 · A#9/jovens` — o `j`
+separa de id de fluxo, e o sufixo diz de quem o job é.
 
-**`/pronto` sem referêÂªncia** libera o fluxo quando sêÂ³ um estêÂ¡ esperando. Com
-vêÂ¡rios, ele lista quais. Com nenhum, diz isso.
+**`/pronto` sem referência** libera o fluxo quando só um está esperando. Com
+vários, ele lista quais. Com nenhum, diz isso.
 
-**PontuaêÂ§êÂ£o no fim dos campos êÂ© aparada.** `| sombra.` e `| alvos=a,b;` valem ê¢â¬â
-ponto no fim êÂ© hêÂ¡bito de quem escreve frase, nêÂ£o erro de uso. O ASSUNTO nêÂ£o êÂ©
-aparado: a pontuaêÂ§êÂ£o dele êÂ© conteêÂºdo, e assunto que êÂ© pergunta ("isso êÂ© bom ou
+**Pontuação no fim dos campos é aparada.** `| sombra.` e `| alvos=a,b;` valem —
+ponto no fim é hábito de quem escreve frase, não erro de uso. O ASSUNTO não é
+aparado: a pontuação dele é conteúdo, e assunto que é pergunta ("isso é bom ou
 ruim?") depende dela.
 
 ### Tirar um fluxo do `/status`
 
-O painel mostra `rodando` e `falhou` ê¢â¬â os dois estados que ainda pedem algo de
-vocêÂª. Um fluxo falhado que vocêÂª nêÂ£o vai retomar sai assim:
+O painel mostra `rodando` e `falhou` — os dois estados que ainda pedem algo de
+você. Um fluxo falhado que você não vai retomar sai assim:
 
 | quero | comando | o que acontece |
 |---|---|---|
-| sêÂ³ sumir da lista | `/cancelar A#9` | vira `cancelado`, que nêÂ£o aparece nem no `/status` nem no `/completos`. O fluxo continua existindo: `/status A#9` mostra tudo |
-| apagar de vez | `/limpar A#9` | remove o fluxo e os artefatos do disco. Mostra o que vai apagar e sêÂ³ executa com `confirmar` |
+| só sumir da lista | `/cancelar A#9` | vira `cancelado`, que não aparece nem no `/status` nem no `/completos`. O fluxo continua existindo: `/status A#9` mostra tudo |
+| apagar de vez | `/limpar A#9` | remove o fluxo e os artefatos do disco. Mostra o que vai apagar e só executa com `confirmar` |
 
-`/cancelar` interrompe jobs pendentes e rodando ê¢â¬â num fluxo jêÂ¡ falhado nêÂ£o hêÂ¡
-nenhum, entêÂ£o "0 job(s) interrompido(s)" êÂ© o certo, nêÂ£o um erro. E o que jêÂ¡ foi
-criado FORA (render no estêÂºdio, arquivo entregue no canal) continua lêÂ¡: cancelar
-êÂ© sobre o pipeline, nêÂ£o sobre o mundo.
+`/cancelar` interrompe jobs pendentes e rodando — num fluxo já falhado não há
+nenhum, então "0 job(s) interrompido(s)" é o certo, não um erro. E o que já foi
+criado FORA (render no estúdio, arquivo entregue no canal) continua lá: cancelar
+é sobre o pipeline, não sobre o mundo.
 
-### `cêÂ³digo 143` nêÂ£o êÂ© erro do agente ê¢â¬â êÂ© restart
+### `código 143` não é erro do agente — é restart
 
-`claude saiu com cêÂ³digo 143` significa `128 + 15` = **SIGTERM**: o processo foi
-morto pelo desligamento do serviêÂ§o, no meio do trabalho. Quase sempre a causa êÂ©
-um `systemctl --user restart ARCKHÉccbot` com job rodando.
+`claude saiu com código 143` significa `128 + 15` = **SIGTERM**: o processo foi
+morto pelo desligamento do serviço, no meio do trabalho. Quase sempre a causa é
+um `systemctl --user restart arckheccbot` com job rodando.
 
 O que acontece com o job depende de quantas tentativas sobraram: com tentativa
-disponêÂ­vel ele êÂ© **requeued** e o boot seguinte o retoma sozinho; sem tentativa,
-vira `failed`. Um render de reel leva 10ê¢â¬â15 min, entêÂ£o dois restarts seguidos
-esgotam as duas tentativas do mesmo job ê¢â¬â foi assim que o `C#13/jovens-aut/reel`
+disponível ele é **requeued** e o boot seguinte o retoma sozinho; sem tentativa,
+vira `failed`. Um render de reel leva 10–15 min, então dois restarts seguidos
+esgotam as duas tentativas do mesmo job — foi assim que o `C#13/jovens-aut/reel`
 morreu, com os dois restarts do dia 2026-08-01.
 
 **Antes de reiniciar, confira a fila:**
 
 ```bash
-sqlite3 ARCKHÉccbot.db \
+sqlite3 arckheccbot.db \
   "select id,fila,tarefa,status,flow_ref from jobs where status in ('queued','running');"
 ```
 
-Vazio ê¢â â reinicie êÂ  vontade. Com um render em voo ê¢â â espere, ou aceite gastar uma
-tentativa dele. Depois êÂ© sêÂ³ `/refazer A#9 <alvo>`: SIGTERM nêÂ£o corrompe nada, o
-trabalho sêÂ³ nêÂ£o terminou.
+Vazio → reinicie à vontade. Com um render em voo → espere, ou aceite gastar uma
+tentativa dele. Depois é só `/refazer A#9 <alvo>`: SIGTERM não corrompe nada, o
+trabalho só não terminou.
 
 ### Skills (uma etapa, sem estado)
 
@@ -486,109 +486,109 @@ trabalho sêÂ³ nêÂ£o terminou.
 
 | exemplo | |
 |---|---|
-| `transcrever: https://ê¢â¬Â¦` | êÂ¡udio ê¢â â texto |
-| `dublar: https://ê¢â¬Â¦ \| lives3` | e entrega no canal |
-| `explicativo: <assunto> \| vertical` | vêÂ­deo explicativo 9:16 |
+| `transcrever: https://…` | áudio → texto |
+| `dublar: https://… \| lives3` | e entrega no canal |
+| `explicativo: <assunto> \| vertical` | vídeo explicativo 9:16 |
 | `reel: /caminho/avatar.mp4 \| lives3` | reel empilhado |
-| `historia: Era uma vezê¢â¬Â¦ \| nome=baloes` | conto ê¢â â filme narrado (Agnes, US$ 0) |
+| `historia: Era uma vez… \| nome=baloes` | conto → filme narrado (Agnes, US$ 0) |
 | `imagem: uma raposa ruiva na neve \| ratio=16:9` | imagem avulsa (Agnes, US$ 0) |
 
-Campos genêÂ©ricos: `livesN` (destino) êÂ· `modelo=haiku` êÂ· `esforco=high`. Os
-campos prêÂ³prios de cada skill saem em `/ajuda <skill>`.
+Campos genéricos: `livesN` (destino) · `modelo=haiku` · `esforco=high`. Os
+campos próprios de cada skill saem em `/ajuda <skill>`.
 
-### Fluxos (vêÂ¡rias fases, com estado)
+### Fluxos (várias fases, com estado)
 
-**`/r7ex <tema>`** (0.24.11): reel viral r7ex de 7 etapas sem portêÂ£o humano. Ficha +
-portêÂµes automêÂ¡ticos ê¢â â produêÂ§êÂ£o do r7ex (avatar, montagem, revisor) ê¢â â fila do canal.
+**`/r7ex <tema>`** (0.24.11): reel viral r7ex de 7 etapas sem portão humano. Ficha +
+portões automáticos → produção do r7ex (avatar, montagem, revisor) → fila do canal.
 Canal e "agora" saem do texto; o comando vale como OK do avatar. `/r7ex help` explica.
 
-**`/rtex <tema>`** (0.26.12; antes era apelido do `/r7ex`): reel rtex (N peêÂ§as + pergunta de
-opiniêÂ£o, avatar real do Nei) pelo repo `rtex`. Roteiro + checar + crêÂ­tico ê¢â â produêÂ§êÂ£o do rtex
-(avatar no HeyGen, montagem, QA, revisor) ê¢â â fila do canal. O comando vale como OK do avatar.
+**`/rtex <tema>`** (0.26.12; antes era apelido do `/r7ex`): reel rtex (N peças + pergunta de
+opinião, avatar real do Nei) pelo repo `rtex`. Roteiro + checar + crítico → produção do rtex
+(avatar no HeyGen, montagem, QA, revisor) → fila do canal. O comando vale como OK do avatar.
 
 **`/rtexjp <tema>`** (0.26.12): reel ilustrado azul-marinho pelo repo `rtexjp`, tudo local
-(voz do Nei no chatterbox, avatar desenhado, sem HeyGen). Roteiro + print da prova + checar ê¢â â
-produêÂ§êÂ£o do rtexjp (voz, render, QA de beleza, revisor) ê¢â â fila do canal.
+(voz do Nei no chatterbox, avatar desenhado, sem HeyGen). Roteiro + print da prova + checar →
+produção do rtexjp (voz, render, QA de beleza, revisor) → fila do canal.
 
 **`/explicavideo <assunto>`** (0.25.11): explicavideo com o avatar do Nei, 16:9, 9:16
-ou os dois, sem portêÂ£o humano. Ficha ê¢â â avatar no HeyGen ê¢â â visual v2 ê¢â â render e
-publicaêÂ§êÂ£o no canal (link no ARCKHÉytbot, arquivo no v3). Formato e canal saem do
-texto. `| portao` (vale tambêÂ©m no `/r7ex`) para para aprovar. `/explicavideo help` explica.
+ou os dois, sem portão humano. Ficha → avatar no HeyGen → visual v2 → render e
+publicação no canal (link no arckheytbot, arquivo no v3). Formato e canal saem do
+texto. `| portao` (vale também no `/r7ex`) para para aprovar. `/explicavideo help` explica.
 
-Todos os fluxos do catêÂ¡logo, com prefixo, fases e portêÂ£o: [`docs/fluxos.md`](docs/fluxos.md).
+Todos os fluxos do catálogo, com prefixo, fases e portão: [`docs/fluxos.md`](docs/fluxos.md).
 
 ```
 /promoavatar <assunto> [--alvo=jovens] [| legenda=nao] [| versao=N] [| de=<fase>] [| sombra]
 ```
 
-| opêÂ§êÂ£o | padrêÂ£o | |
+| opção | padrão | |
 |---|---|---|
-| `--alvo=x` (repetêÂ­vel) ou `\| alvos=a,b` | todos | sêÂ³ esses pêÂºblicos |
-| `\| legenda=nao` | **ligada** | desliga a legenda do reel (uma palavra por vez, caixa alta, acento na palavra-chave) ê¢â¬â ver `promoavatar/docs/legenda.md` |
-| `\| api` êÂ· `\| creditos` êÂ· `\| estudio` êÂ· `\| navega` | nenhuma | quem gera o avatar, e de que bolso sai. **SêÂ³ uma por fluxo.** Sem nenhuma, quem grava no estêÂºdio êÂ© vocêÂª. Ver [`docs/rotas-de-avatar.md`](docs/rotas-de-avatar.md) |
-| `\| versao=N` | 1 | muda o `-vN` do têÂ­tulo do estêÂºdio |
-| `\| de=<fase>` | ê¢â¬â | comeêÂ§a no meio (vocêÂª jêÂ¡ fez texto e/ou avatar) |
-| `\| sombra` | ê¢â¬â | mostra o plano, nêÂ£o enfileira nada |
-| `\| sem-portao` | ê¢â¬â | vai atêÂ© o fim sem parar para `/aprovar` ê¢â¬â **mas continua mandando no chat** o que cada fase declarou em `portao.mostrar` |
+| `--alvo=x` (repetível) ou `\| alvos=a,b` | todos | só esses públicos |
+| `\| legenda=nao` | **ligada** | desliga a legenda do reel (uma palavra por vez, caixa alta, acento na palavra-chave) — ver `promoavatar/docs/legenda.md` |
+| `\| api` · `\| creditos` · `\| estudio` · `\| navega` | nenhuma | quem gera o avatar, e de que bolso sai. **Só uma por fluxo.** Sem nenhuma, quem grava no estúdio é você. Ver [`docs/rotas-de-avatar.md`](docs/rotas-de-avatar.md) |
+| `\| versao=N` | 1 | muda o `-vN` do título do estúdio |
+| `\| de=<fase>` | — | começa no meio (você já fez texto e/ou avatar) |
+| `\| sombra` | — | mostra o plano, não enfileira nada |
+| `\| sem-portao` | — | vai até o fim sem parar para `/aprovar` — **mas continua mandando no chat** o que cada fase declarou em `portao.mostrar` |
 
-O `|` e o `--` convivem. **Campo escrito sem um dos dois êÂ© RECUSADO** ê¢â¬â nêÂ£o vira
-assunto em silêÂªncio, que êÂ© como um fluxo jêÂ¡ nasceu com 12 pêÂºblicos por engano.
+O `|` e o `--` convivem. **Campo escrito sem um dos dois é RECUSADO** — não vira
+assunto em silêncio, que é como um fluxo já nasceu com 12 públicos por engano.
 
-A ajuda completa de cada fluxo mora no repo de domêÂ­nio: `/promoavatar help`.
+A ajuda completa de cada fluxo mora no repo de domínio: `/promoavatar help`.
 
 ### Limpeza
 
 ```
 /limpar A#8            artefato + avatares + publicados daquele fluxo
 /limpar promoavatar    todos os fluxos daquele tipo
-/limpar artefatos 14   êÂ¡rea do bot, por idade
+/limpar artefatos 14   área do bot, por idade
 /limpar tudo           artefatos + publicados dos fluxos conhecidos
 ```
 
-**Dry-run por padrêÂ£o**: sem a palavra `confirmar` no fim, sêÂ³ mostra o que sairia
-e quanto libera. O recorte por fluxo vem do `flow_ref` no banco, entêÂ£o limpar um
-fluxo com outro rodando êÂ© seguro. E o bot sêÂ³ toca no que ELE publicou dentro de
-`~/projetos/output` ê¢â¬â o resto êÂ© de outros projetos.
+**Dry-run por padrão**: sem a palavra `confirmar` no fim, só mostra o que sairia
+e quanto libera. O recorte por fluxo vem do `flow_ref` no banco, então limpar um
+fluxo com outro rodando é seguro. E o bot só toca no que ELE publicou dentro de
+`~/projetos/output` — o resto é de outros projetos.
 
-## Como entra um domêÂ­nio novo
+## Como entra um domínio novo
 
-Este êÂ© o teste do desenho: **domêÂ­nio novo nêÂ£o deve exigir linha de cêÂ³digo no bot.**
+Este é o teste do desenho: **domínio novo não deve exigir linha de código no bot.**
 
 **Com script (rota A), em dois tempos.** `./scripts/gerar-manifesto.sh <url>` roda
-onde hêÂ¡ um modelo: ele lêÂª o repo (inclusive o cêÂ³digo do script, que êÂ© onde estêÂ£o as
-armadilhas), propêÂµe os parêÂ¢metros marcando o que foi **chute**, deixa vocêÂª editar, e
-grava `config/integracoes/<nome>.json` + `prompts/<nome>.md` ê¢â¬â versionados, para a
-instalaêÂ§êÂ£o ser igual em toda mêÂ¡quina. Roda **uma vez por repo**.
+onde há um modelo: ele lê o repo (inclusive o código do script, que é onde estão as
+armadilhas), propõe os parâmetros marcando o que foi **chute**, deixa você editar, e
+grava `config/integracoes/<nome>.json` + `prompts/<nome>.md` — versionados, para a
+instalação ser igual em toda máquina. Roda **uma vez por repo**.
 
-`./scripts/plugar-repo.sh <nome>` aplica um manifesto jêÂ¡
-revisado de `config/integracoes/` ê¢â¬â clona o repo irmêÂ£o, confere binêÂ¡rios e chaves do
+`./scripts/plugar-repo.sh <nome>` aplica um manifesto já
+revisado de `config/integracoes/` — clona o repo irmão, confere binários e chaves do
 cofre, valida a entrada com o validador do BOOT antes de escrever, mostra o diff e
-para; sêÂ³ grava com `--sim`, e `--desfazer` restaura. **Nenhum modelo no caminho**:
-quem lêÂª o repo e decide fila, timeout e prompt êÂ© o `gerar-manifesto`, uma vez por
+para; só grava com `--sim`, e `--desfazer` restaura. **Nenhum modelo no caminho**:
+quem lê o repo e decide fila, timeout e prompt é o `gerar-manifesto`, uma vez por
 repo. Sem manifesto, ele recusa em vez de adivinhar.
 
 E `./scripts/preparar-repo.sh ~/projetos/<repo>` faz o mesmo para um repo **seu**,
-gravando o manifesto **dentro dele** (`integracao.json`): aêÂ­ qualquer instalaêÂ§êÂ£o do
-bot o pluga sêÂ³ com o nome, sem adaptador local.
+gravando o manifesto **dentro dele** (`integracao.json`): aí qualquer instalação do
+bot o pluga só com o nome, sem adaptador local.
 
-ê¢â â **Como os trêÂªs funcionam, campo a campo:**
+→ **Como os três funcionam, campo a campo:**
 [`docs/plugar-por-manifesto.md`](docs/plugar-por-manifesto.md).
 
-> ê°Å¸âË **Exemplo completo, do clone ao primeiro job:**
-> [**`docs/instalar-analisevideo.md`**](docs/instalar-analisevideo.md) ê¢â¬â plugar um repo
+> 📘 **Exemplo completo, do clone ao primeiro job:**
+> [**`docs/instalar-analisevideo.md`**](docs/instalar-analisevideo.md) — plugar um repo
 > externo ([`analisevideo`](https://github.com/linnoff88-dev/analisevideo)) pelas DUAS rotas,
-> com os campos que cada validador cobra, a chave no cofre, e a tabela de sintoma ê¢â â causa
-> quando o boot recusa subir. As duas seêÂ§êÂµes abaixo sêÂ£o o resumo; o documento êÂ© o passo a
-> passo que alguêÂ©m segue na mêÂ£o numa VPS.
+> com os campos que cada validador cobra, a chave no cofre, e a tabela de sintoma → causa
+> quando o boot recusa subir. As duas seções abaixo são o resumo; o documento é o passo a
+> passo que alguém segue na mão numa VPS.
 
 ### Uma SKILL (uma etapa, sem estado)
 
-**Sem agente, quando a skill sêÂ³ roda um comando.** Declare `comando` (e
-`kind: "function"`) em vez de `prompt`, e quem executa êÂ© o bot ê¢â¬â mesma rêÂ©gua da
-rota de fluxo: agente onde ele pensa, funêÂ§êÂ£o onde ele sêÂ³ digita. Foi o
+**Sem agente, quando a skill só roda um comando.** Declare `comando` (e
+`kind: "function"`) em vez de `prompt`, e quem executa é o bot — mesma régua da
+rota de fluxo: agente onde ele pensa, função onde ele só digita. Foi o
 `analisevideo`: pagava um modelo para montar uma linha de bash, e em 2026-08-21
 o modelo mandou o script para segundo plano (o prompt proibia, em negrito),
-encerrou o turno e o job morreu sem contrato, matando a anêÂ¡lise junto.
+encerrou o turno e o job morreu sem contrato, matando a análise junto.
 
 ```json
 { "command": "analisevideo", "kind": "function", "repo": "analisevideo",
@@ -596,22 +596,22 @@ encerrou o turno e o job morreu sem contrato, matando a anêÂ¡lise junto.
   "artefato_exts": ["md", "json"], "aguarda_artefato": true }
 ```
 
-Marcadores: `{{repo}}` e `{{input}}` (os dois obrigatêÂ³rios), `{{saida}}` e os
-`campos` declarados ê¢â¬â todos aspados. Com `aguarda_artefato`, o bot dispara
-destacado e vigia, entêÂ£o o trabalho sobrevive a restart. O que volta para o chat
-êÂ© o ARTEFATO que o domêÂ­nio imprimiu na êÂºltima linha (conferido contra
-`artefato_exts` e contra o disco); sem linha reconhecêÂ­vel, volta o recibo com a
-saêÂ­da inteira ê¢â¬â trabalho feito nêÂ£o vira falha.
+Marcadores: `{{repo}}` e `{{input}}` (os dois obrigatórios), `{{saida}}` e os
+`campos` declarados — todos aspados. Com `aguarda_artefato`, o bot dispara
+destacado e vigia, então o trabalho sobrevive a restart. O que volta para o chat
+é o ARTEFATO que o domínio imprimiu na última linha (conferido contra
+`artefato_exts` e contra o disco); sem linha reconhecível, volta o recibo com a
+saída inteira — trabalho feito não vira falha.
 
-No manifesto, isso êÂ© uma linha: `"sem_agente": true`, e a `invocacao` que jêÂ¡
+No manifesto, isso é uma linha: `"sem_agente": true`, e a `invocacao` que já
 existia vira o comando.
 
 
-Vale quando "rodar de novo do zero" êÂ© aceitêÂ¡vel. NêÂ£o guarda progresso, nêÂ£o tem `/status`
-prêÂ³prio.
+Vale quando "rodar de novo do zero" é aceitável. Não guarda progresso, não tem `/status`
+próprio.
 
 1. Escreva o prompt em `prompts/<nome>.md`. Use `{{input}}` (o que a pessoa pediu) e
-   `{{saida}}` (onde gravar). A êÂºltima linha do agente tem que ser `RESULT: <caminho>`.
+   `{{saida}}` (onde gravar). A última linha do agente tem que ser `RESULT: <caminho>`.
 2. Acrescente a entrada em `config/skills.json`:
 
    ```jsonc
@@ -619,42 +619,42 @@ prêÂ³prio.
      "prompt": "prompts/minhaskill.md", "artefato_exts": ["txt"],
      "max_tentativas": 2, "timeout_segundos": 3600,
      "aceita_destino": false,
-     "campos": { "vertical": { "tipo": "bandeira", "padrao": "nêÂ£o" } },
+     "campos": { "vertical": { "tipo": "bandeira", "padrao": "não" } },
      "descricao": "o que ela faz", "exemplo": "minhaskill: assunto" }
    ```
 
 3. **Ajuda (opcional):** `prompts/minhaskill.help.md`. Sem ele, o bot deriva a ajuda do
-   registro ê¢â¬â ver "Regra da documentaêÂ§êÂ£o" abaixo.
-4. `npm test`. O registry êÂ© validado no boot: entrada invêÂ¡lida **derruba o serviêÂ§o**, e êÂ©
-   assim de propêÂ³sito ê¢â¬â subir com um catêÂ¡logo que nêÂ£o entendemos êÂ© pior que nêÂ£o subir.
+   registro — ver "Regra da documentação" abaixo.
+4. `npm test`. O registry é validado no boot: entrada inválida **derruba o serviço**, e é
+   assim de propósito — subir com um catálogo que não entendemos é pior que não subir.
 
-Campo declarado tem que ser usado no prompt, e variêÂ¡vel do prompt tem que ser declarada ê¢â¬â
-hêÂ¡ teste para os dois lados.
+Campo declarado tem que ser usado no prompt, e variável do prompt tem que ser declarada —
+há teste para os dois lados.
 
-### Um FLUXO (vêÂ¡rias fases, com estado)
+### Um FLUXO (várias fases, com estado)
 
-Vale quando hêÂ¡ trabalho parcial que seria absurdo jogar fora. Ganha `/status`, `/refazer`
-seletivo, retomada e definiêÂ§êÂ£o congelada.
+Vale quando há trabalho parcial que seria absurdo jogar fora. Ganha `/status`, `/refazer`
+seletivo, retomada e definição congelada.
 
-1. Crie o repo de domêÂ­nio (`~/projetos/<nome>`) com `flow.json` (e `prompts/`, se alguma fase for de agente).
-2. `flow.json`: `nome`, `prefixo` (o `P` de `P#16` ê¢â¬â êÂºnico por fluxo), `versao_def`,
-   `alvos` (cada um com o que o domêÂ­nio precisar: `canal`, `gatilho`ê¢â¬Â¦) e `fases`.
+1. Crie o repo de domínio (`~/projetos/<nome>`) com `flow.json` (e `prompts/`, se alguma fase for de agente).
+2. `flow.json`: `nome`, `prefixo` (o `P` de `P#16` — único por fluxo), `versao_def`,
+   `alvos` (cada um com o que o domínio precisar: `canal`, `gatilho`…) e `fases`.
    Cada fase: `id`, `escopo` (`fluxo` = um job para todos, `alvo` = um por alvo), `fila`,
    `kind`, `tarefa`, `max_tentativas`, e opcionalmente `prompt`, `comando`, `espera`
-   (poll: `{intervalo, timeout}`), `entrega`, `portao` e `pausa_apos` (portêÂ£o humano
-   ê¢â â `/aprovar`).
-3. `tarefa` sêÂ³ pode ser: `cli.rodar`, `fluxo-agente`, `fluxo-navegador`,
+   (poll: `{intervalo, timeout}`), `entrega`, `portao` e `pausa_apos` (portão humano
+   → `/aprovar`).
+3. `tarefa` só pode ser: `cli.rodar`, `fluxo-agente`, `fluxo-navegador`,
    `heygen.baixar`, `heygen.gerar`, `heygen.gerar-creditos`, `heygen.estudio`,
-   `reel.montar`, ou o `command` de uma skill do catêÂ¡logo. Nome fora disso êÂ©
+   `reel.montar`, ou o `command` de uma skill do catálogo. Nome fora disso é
    recusado na carga.
 
-   **A rêÂ©gua: agente onde ele PENSA, funêÂ§êÂ£o onde ele sêÂ³ digita.** Fase que existe
-   para montar uma linha de comando êÂ© `cli.rodar` (`kind: function`), com o
-   comando declarado em `comando` ê¢â¬â e aêÂ­ o plug confere na instalaêÂ§êÂ£o que o
+   **A régua: agente onde ele PENSA, função onde ele só digita.** Fase que existe
+   para montar uma linha de comando é `cli.rodar` (`kind: function`), com o
+   comando declarado em `comando` — e aí o plug confere na instalação que o
    script existe. Fase que escreve texto, decide ou navega continua sendo agente.
-   O musicavideo nasceu com quatro fases de agente para rodar o prêÂ³prio CLI, e as
-   quatro falharam na primeira execuêÂ§êÂ£o real: binêÂ¡rio inventado no prompt,
-   contrato de saêÂ­da redefinido, render destacado morto pelo job.
+   O musicavideo nasceu com quatro fases de agente para rodar o próprio CLI, e as
+   quatro falharam na primeira execução real: binário inventado no prompt,
+   contrato de saída redefinido, render destacado morto pelo job.
 
    ```json
    { "id": "plano", "kind": "function", "tarefa": "cli.rodar",
@@ -662,32 +662,32 @@ seletivo, retomada e definiêÂ§êÂ£o congelada.
      "pausa_apos": true, "portao": { "mostrar": ["{{artefato:plano}}"] } }
    ```
 
-   Marcadores do `comando`: `{{repo}}` (obrigatêÂ³rio), `{{input}}`, `{{alvo}}`,
-   `{{ref}}`, `{{saida}}` e `{{anterior:<campo>}}` ê¢â¬â este êÂºltimo lêÂª `campo: valor`
-   do recibo da fase anterior, que êÂ© como um dado que sêÂ³ o domêÂ­nio sabe montar (um
-   slug, por exemplo) viaja entre fases. Marcador fora dessa lista êÂ© recusado na
-   carga; texto do usuêÂ¡rio entra sempre ASPADO.
+   Marcadores do `comando`: `{{repo}}` (obrigatório), `{{input}}`, `{{alvo}}`,
+   `{{ref}}`, `{{saida}}` e `{{anterior:<campo>}}` — este último lê `campo: valor`
+   do recibo da fase anterior, que é como um dado que só o domínio sabe montar (um
+   slug, por exemplo) viaja entre fases. Marcador fora dessa lista é recusado na
+   carga; texto do usuário entra sempre ASPADO.
 
-4. **O portêÂ£o êÂ© do DOMêÂNIO** (opcional). `portao: { mostrar: [...] }` na fase com
+4. **O portão é do DOMÍNIO** (opcional). `portao: { mostrar: [...] }` na fase com
    `pausa_apos` diz o que vai para o chat quando ela termina: texto vai inline,
-   êÂ¡udio e imagem vêÂ£o como arquivo, vêÂ­deo vai como link publicado (mp4 de minutos
+   áudio e imagem vão como arquivo, vídeo vai como link publicado (mp4 de minutos
    passa dos 50 MB que o Telegram aceita). Sem declarar, vale o comportamento
-   antigo ê¢â¬â os roteiros em `textos/<REF>/<alvo>.md`, e o artefato da fase como
-   rede quando nêÂ£o hêÂ¡ roteiro nenhum.
+   antigo — os roteiros em `textos/<REF>/<alvo>.md`, e o artefato da fase como
+   rede quando não há roteiro nenhum.
 
-   Molde terminado em `?` êÂ© OPCIONAL: nêÂ£o resolveu, segue calado. êâ° para material
-   que êÂ s vezes existe ê¢â¬â o Suno entrega DUAS faixas, mas `--faixa-pronta` entrega
-   uma, e a segunda nêÂ£o pode virar aviso de erro no fluxo em que ela legitimamente
-   nêÂ£o existe.
+   Molde terminado em `?` é OPCIONAL: não resolveu, segue calado. É para material
+   que às vezes existe — o Suno entrega DUAS faixas, mas `--faixa-pronta` entrega
+   uma, e a segunda não pode virar aviso de erro no fluxo em que ela legitimamente
+   não existe.
 
    **Mostrar sem parar (0.24.11):** `portao.mostrar` numa fase SEM `pausa_apos`
-   manda o material no chat e o fluxo segue ê¢â¬â êÂ© o `/r7ex`, que mostra o que
-   entendeu do pedido e vai atêÂ© a fila sem `/aprovar`. `respostas` exige a pausa.
+   manda o material no chat e o fluxo segue — é o `/r7ex`, que mostra o que
+   entendeu do pedido e vai até a fila sem `/aprovar`. `respostas` exige a pausa.
    Quem quiser aprovar mesmo assim manda `| portao` (0.25.11): a pausa volta em
-   toda fase que declara `portao`, menos a êÂºltima.
+   toda fase que declara `portao`, menos a última.
 
-4b. **RESPONDER ao portêÂ£o** (opcional). `portao.respostas` declara o que se pode
-   dizer alêÂ©m de "sim": palavra ê¢â â comando do domêÂ­nio.
+4b. **RESPONDER ao portão** (opcional). `portao.respostas` declara o que se pode
+   dizer além de "sim": palavra → comando do domínio.
 
    ```json
    "portao": {
@@ -701,134 +701,134 @@ seletivo, retomada e definiêÂ§êÂ£o congelada.
    ```
 
    `clipe: MVD#97 reprova 4,17,23` roda o comando e a fase REABRE com o material
-   novo ê¢â¬â o "refaz e me apresenta atêÂ© eu aprovar". `{{resposta}}` êÂ© o resto da
-   linha, num argumento sêÂ³ e ASPADO: quem interpreta êÂ© o domêÂ­nio, como no
-   `--bruto`. O bot nêÂ£o sabe o que "reprovar um clipe" significa, e nêÂ£o deve.
+   novo — o "refaz e me apresenta até eu aprovar". `{{resposta}}` é o resto da
+   linha, num argumento só e ASPADO: quem interpreta é o domínio, como no
+   `--bruto`. O bot não sabe o que "reprovar um clipe" significa, e não deve.
 
-   `reabre: false` para o que NêÆO refaz nada ê¢â¬â escolher entre duas faixas jêÂ¡
-   geradas êÂ© reapontar um arquivo, e reabrir ali regeraria material pago; aêÂ­ o
-   portêÂ£o sêÂ³ reentrega o que mudou.
+   `reabre: false` para o que NÃO refaz nada — escolher entre duas faixas já
+   geradas é reapontar um arquivo, e reabrir ali regeraria material pago; aí o
+   portão só reentrega o que mudou.
 
-   Existe porque o portêÂ£o era de mêÂ£o êÂºnica: `/aprovar` liberava e nêÂ£o havia o
-   contrêÂ¡rio. Corrigir uma capa custava `/cancelar` ê¢â¬â o fluxo inteiro. E
-   `/refazer` nêÂ£o serve, porque sêÂ³ pega fase em `falhou`.
+   Existe porque o portão era de mão única: `/aprovar` liberava e não havia o
+   contrário. Corrigir uma capa custava `/cancelar` — o fluxo inteiro. E
+   `/refazer` não serve, porque só pega fase em `falhou`.
 5. Acrescente em `config/fluxos.json`: `{ "command", "repo", "descricao", "exemplo" }`.
-6. **Ajuda (opcional):** `HELP.md` na raiz do repo de domêÂ­nio.
+6. **Ajuda (opcional):** `HELP.md` na raiz do repo de domínio.
 7. Confira em SOMBRA antes de gastar qualquer coisa:
-   `/<fluxo> <assunto> | sombra` imprime fase êâ alvo êâ fila êâ tarefa e **nêÂ£o enfileira nada**.
+   `/<fluxo> <assunto> | sombra` imprime fase × alvo × fila × tarefa e **não enfileira nada**.
 
-O domêÂ­nio diz para QUEM (canal por nome, `lives21`); o bot sabe ONDE (o caminho no disco).
+O domínio diz para QUEM (canal por nome, `lives21`); o bot sabe ONDE (o caminho no disco).
 Nunca ponha caminho no `flow.json`.
 
-#### As seis rotas de avatar ê¢â â [`docs/rotas-de-avatar.md`](docs/rotas-de-avatar.md)
+#### As seis rotas de avatar → [`docs/rotas-de-avatar.md`](docs/rotas-de-avatar.md)
 
-Quem gera o vêÂ­deo do avatar, e de que bolso sai, êÂ© escolha por fluxo: `| api`,
-`| creditos`, `| estudio`, `| navega` ê¢â¬â ou nenhuma, e aêÂ­ quem grava no estêÂºdio êÂ©
-vocêÂª. **SêÂ³ uma por fluxo**; pedir duas êÂ© recusado na criaêÂ§êÂ£o.
+Quem gera o vídeo do avatar, e de que bolso sai, é escolha por fluxo: `| api`,
+`| creditos`, `| estudio`, `| navega` — ou nenhuma, e aí quem grava no estúdio é
+você. **Só uma por fluxo**; pedir duas é recusado na criação.
 
-A decisêÂ£o nêÂ£o êÂ© trivial: o custo muda por **autenticaêÂ§êÂ£o**, nêÂ£o por parêÂ¢metro ê¢â¬â
-chave de API debita da carteira em dêÂ³lar, OAuth debita crêÂ©ditos da assinatura. O
-detalhe de cada rota, com custo medido e estado real de cada uma, estêÂ¡ no documento.
+A decisão não é trivial: o custo muda por **autenticação**, não por parâmetro —
+chave de API debita da carteira em dólar, OAuth debita créditos da assinatura. O
+detalhe de cada rota, com custo medido e estado real de cada uma, está no documento.
 
-Resumo do estado (verificado em 2026-08-09): a rota **normal** estêÂ¡ em produêÂ§êÂ£o;
-`| api`, `| creditos` e `| estudio` estêÂ£o implementadas mas **nunca rodaram dentro
-de um fluxo**; `| navega` sêÂ³ existe no `promoavatar`, congelado.
+Resumo do estado (verificado em 2026-08-09): a rota **normal** está em produção;
+`| api`, `| creditos` e `| estudio` estão implementadas mas **nunca rodaram dentro
+de um fluxo**; `| navega` só existe no `promoavatar`, congelado.
 
-### Regra da documentaêÂ§êÂ£o (verificada por teste)
+### Regra da documentação (verificada por teste)
 
-**Todo domêÂ­nio que entra no catêÂ¡logo responde ajuda.** NêÂ£o por disciplina ê¢â¬â por construêÂ§êÂ£o:
+**Todo domínio que entra no catálogo responde ajuda.** Não por disciplina — por construção:
 
 1. quem entende do assunto escreve (`HELP.md` no fluxo, `<prompt>.help.md` na skill);
-2. se nêÂ£o escreveu, a ajuda êÂ© **derivada do registro** ê¢â¬â fases, alvos, campos, prazos,
-   prefixo. O derivado nêÂ£o pode divergir, porque sai da mesma fonte que o bot usa para
+2. se não escreveu, a ajuda é **derivada do registro** — fases, alvos, campos, prazos,
+   prefixo. O derivado não pode divergir, porque sai da mesma fonte que o bot usa para
    executar;
-3. `src/gateway/ajuda-dominio.test.ts` varre os dois catêÂ¡logos e **falha** se algum domêÂ­nio
-   nêÂ£o responder ajuda utilizêÂ¡vel.
+3. `src/gateway/ajuda-dominio.test.ts` varre os dois catálogos e **falha** se algum domínio
+   não responder ajuda utilizável.
 
 No chat: `/ajuda <nome>` para qualquer um, ou `/<fluxo> help`.
 
 ## Documentos
 
-Este README responde a uma pergunta sêÂ³: **o que êÂ© o bot, como instalar, configurar e
-usar.** Todo o resto mora em documento prêÂ³prio, linkado daqui. Se vocêÂª veio parar num
-detalhe longo dentro deste arquivo, êÂ© bug de organizaêÂ§êÂ£o ê¢â¬â abra um issue ou mova.
+Este README responde a uma pergunta só: **o que é o bot, como instalar, configurar e
+usar.** Todo o resto mora em documento próprio, linkado daqui. Se você veio parar num
+detalhe longo dentro deste arquivo, é bug de organização — abra um issue ou mova.
 
-**Os trêÂªs que continuam o README:**
+**Os três que continuam o README:**
 
-- [`docs/rotas-de-avatar.md`](docs/rotas-de-avatar.md) ê¢â¬â as seis rotas, custo medido e
+- [`docs/rotas-de-avatar.md`](docs/rotas-de-avatar.md) — as seis rotas, custo medido e
   o estado real de cada uma. Leia antes de escolher `| api`, `| creditos` ou `| estudio`.
-- [`docs/pipeline-e-custo.md`](docs/pipeline-e-custo.md) ê¢â¬â por que a fase de reel deixou
-  de ser agente, onde o custo de um fluxo realmente estêÂ¡, e por que a legenda êÂ© decidida
-  no estêÂºdio.
-- [`docs/arquitetura.md`](docs/arquitetura.md) ê¢â¬â boot, desligamento, filas, tarefas
-  `function`, convenêÂ§êÂµes. Leitura de quem mexe no cêÂ³digo.
-- [`docs/instalar-analisevideo.md`](docs/instalar-analisevideo.md) ê¢â¬â plugar um repo
-  externo (o [`analisevideo`](https://github.com/linnoff88-dev/analisevideo)) no bot, êÂ  mêÂ£o,
-  pelas duas rotas: skill de catêÂ¡logo e repo de domêÂ­nio. Serve de molde para qualquer
-  outra integraêÂ§êÂ£o.
-- [`docs/integrar-um-repo.md`](docs/integrar-um-repo.md) ê¢â¬â **por que o manifesto e o
-  plugar existem**: o bot conhece a ficha do repo, nêÂ£o o cêÂ³digo; a metade cara (modelo,
-  uma vez) e a barata (determinêÂ­stica, toda mêÂ¡quina); entrada, contrato de saêÂ­da,
-  skill vs. fluxo, portêÂµes, e os modos de falha jêÂ¡ vividos
-- [`docs/plugar-por-manifesto.md`](docs/plugar-por-manifesto.md) ê¢â¬â a versêÂ£o automêÂ¡tica
+- [`docs/pipeline-e-custo.md`](docs/pipeline-e-custo.md) — por que a fase de reel deixou
+  de ser agente, onde o custo de um fluxo realmente está, e por que a legenda é decidida
+  no estúdio.
+- [`docs/arquitetura.md`](docs/arquitetura.md) — boot, desligamento, filas, tarefas
+  `function`, convenções. Leitura de quem mexe no código.
+- [`docs/instalar-analisevideo.md`](docs/instalar-analisevideo.md) — plugar um repo
+  externo (o [`analisevideo`](https://github.com/linnoff88-dev/analisevideo)) no bot, à mão,
+  pelas duas rotas: skill de catálogo e repo de domínio. Serve de molde para qualquer
+  outra integração.
+- [`docs/integrar-um-repo.md`](docs/integrar-um-repo.md) — **por que o manifesto e o
+  plugar existem**: o bot conhece a ficha do repo, não o código; a metade cara (modelo,
+  uma vez) e a barata (determinística, toda máquina); entrada, contrato de saída,
+  skill vs. fluxo, portões, e os modos de falha já vividos
+- [`docs/plugar-por-manifesto.md`](docs/plugar-por-manifesto.md) — a versão automática
   do de cima (rota A): o par `gerar-manifesto` (uma vez, com modelo) + `plugar-repo`
-  (determinêÂ­stico, em qualquer mêÂ¡quina), o esquema do manifesto e o que cada validaêÂ§êÂ£o
+  (determinístico, em qualquer máquina), o esquema do manifesto e o que cada validação
   evita.
-- [`docs/plugar-fluxo.md`](docs/plugar-fluxo.md) ê¢â¬â o mesmo para a rota B (fluxo): o par
+- [`docs/plugar-fluxo.md`](docs/plugar-fluxo.md) — o mesmo para a rota B (fluxo): o par
   `gerar-manifesto-fluxo` + `plugar-fluxo`, por que o manifesto de fluxo CARREGA a
-  definiêÂ§êÂ£o (um fluxo nêÂ£o cabe do lado do bot), a regra de conflito que impede
-  sobrescrever o repo de domêÂ­nio, e por que a ordem materializar ê¢â â registrar nêÂ£o êÂ©
-  negociêÂ¡vel. Mais: **roteiro do teste na VPS**, tabela sintoma ê¢â â conserto, o que
-  jêÂ¡ foi verificado e o que nêÂ£o, e os limites do desenho automêÂ¡tico (o modelo
-  colapsa portêÂµes; `alvos` êÂ© sempre chute).
+  definição (um fluxo não cabe do lado do bot), a regra de conflito que impede
+  sobrescrever o repo de domínio, e por que a ordem materializar → registrar não é
+  negociável. Mais: **roteiro do teste na VPS**, tabela sintoma → conserto, o que
+  já foi verificado e o que não, e os limites do desenho automático (o modelo
+  colapsa portões; `alvos` é sempre chute).
 
-**Trocar o motor de agente** (o `claude` êÂ© o padrêÂ£o, nêÂ£o o êÂºnico):
+**Trocar o motor de agente** (o `claude` é o padrão, não o único):
 
-- [`docs/motor-codex.md`](docs/motor-codex.md) ê¢â¬â rodar os jobs pela CLI da OpenAI
-  (`codex exec`). Ligar nêÂ£o mexe em nada do que jêÂ¡ roda: `| motor=codex` num job,
-  depois na skill, e sêÂ³ entêÂ£o no `.env`. Traz o que funciona e o que **nêÂ£o**
-  funciona (as skills que dizem "Use a skill X" sêÂ£o de Claude Code e falham em
-  silêÂªncio em qualquer outro motor).
-- [`docs/motor-opencode.md`](docs/motor-opencode.md) ê¢â¬â o mesmo pela CLI aberta
+- [`docs/motor-codex.md`](docs/motor-codex.md) — rodar os jobs pela CLI da OpenAI
+  (`codex exec`). Ligar não mexe em nada do que já roda: `| motor=codex` num job,
+  depois na skill, e só então no `.env`. Traz o que funciona e o que **não**
+  funciona (as skills que dizem "Use a skill X" são de Claude Code e falham em
+  silêncio em qualquer outro motor).
+- [`docs/motor-opencode.md`](docs/motor-opencode.md) — o mesmo pela CLI aberta
   `opencode`, que fala com Anthropic, OpenAI, Groq, DeepSeek ou modelo local.
-  **Runner ainda nêÂ£o verificado contra a CLI real** ê¢â¬â o documento traz o roteiro
-  de verificaêÂ§êÂ£o e a tabela de sintoma ê¢â â conserto.
+  **Runner ainda não verificado contra a CLI real** — o documento traz o roteiro
+  de verificação e a tabela de sintoma → conserto.
 
-**DomêÂ­nios** (pêÂºblico, gatilho, canal, prompt, template ê¢â¬â nada disso êÂ© do bot):
+**Domínios** (público, gatilho, canal, prompt, template — nada disso é do bot):
 
-- [`promoavatar3`](https://github.com/linnoff88-dev/promoavatar3) ê¢â¬â o domêÂ­nio **ativo**.
-- [`promoavatar`](https://github.com/linnoff88-dev/promoavatar) ê¢â¬â **congelado** desde
-  2026-08-06; mantido de pêÂ©, sem receber mudanêÂ§a de comportamento.
-- [`musicavideo`](https://github.com/linnoff88-dev/musicavideo) ê¢â¬â `/musicavideo`: frase ê¢â â mêÂºsica, capa e clipe, com portêÂ£o em cada fase.
-- [`r7ex`](https://github.com/linnoff88-dev/r7ex) ê¢â¬â `/r7ex`: reel viral 9:16 de 7 etapas, sem portêÂ£o humano.
-- [`rtex`](https://github.com/linnoff88-dev/rtex) ê¢â¬â `/rtex`: reel 9:16 de N peêÂ§as com pergunta de opiniêÂ£o e avatar real, sem portêÂ£o humano.
-- [`rtexjp`](https://github.com/linnoff88-dev/rtexjp) ê¢â¬â `/rtexjp`: reel ilustrado 9:16 azul-marinho, tudo local, sem portêÂ£o humano.
-- [`explicavideos`](https://github.com/linnoff88-dev/explicavideos) ê¢â¬â `/explicavideo`: explicavideo com avatar em 16:9, 9:16 ou os dois, publicado no canal, sem portêÂ£o humano.
-- Todos os fluxos, com prefixo, fases e portêÂ£o: [`docs/fluxos.md`](docs/fluxos.md).
+- [`promoavatar3`](https://github.com/linnoff88-dev/promoavatar3) — o domínio **ativo**.
+- [`promoavatar`](https://github.com/linnoff88-dev/promoavatar) — **congelado** desde
+  2026-08-06; mantido de pé, sem receber mudança de comportamento.
+- [`musicavideo`](https://github.com/linnoff88-dev/musicavideo) — `/musicavideo`: frase → música, capa e clipe, com portão em cada fase.
+- [`r7ex`](https://github.com/linnoff88-dev/r7ex) — `/r7ex`: reel viral 9:16 de 7 etapas, sem portão humano.
+- [`rtex`](https://github.com/linnoff88-dev/rtex) — `/rtex`: reel 9:16 de N peças com pergunta de opinião e avatar real, sem portão humano.
+- [`rtexjp`](https://github.com/linnoff88-dev/rtexjp) — `/rtexjp`: reel ilustrado 9:16 azul-marinho, tudo local, sem portão humano.
+- [`explicavideos`](https://github.com/linnoff88-dev/explicavideos) — `/explicavideo`: explicavideo com avatar em 16:9, 9:16 ou os dois, publicado no canal, sem portão humano.
+- Todos os fluxos, com prefixo, fases e portão: [`docs/fluxos.md`](docs/fluxos.md).
 
-**HistêÂ³rico e anêÂ¡lises:**
+**Histórico e análises:**
 
-- **Comece por aqui se estêÂ¡ retomando o projeto:** `docs/HANDOFF.md`
-- Avatar pela API (`| api`) e portêÂ£o opcional (`| sem-portao`): `docs/fase-avatar-via-api.md`
-- **Custo, tempo e token por FASE (A#19ê¢â¬âA#29):** [`docs/custo-por-fase-a19-a29.md`](docs/custo-por-fase-a19-a29.md) ê¢â¬â êÂ© a mediêÂ§êÂ£o que motivou a fase de reel virar funêÂ§êÂ£o e a rota `| estudio`
-- Rota `| navega` (o agente no estêÂºdio), que a `| estudio` substitui sem apagar: [`docs/rota-navega-avatar.md`](docs/rota-navega-avatar.md)
-- **Conversas abertas (retomar):** `docs/conversas-abertas.md` ê¢â¬â layout/templates do reel, imagens, e o custo em tokens da fase de navegaêÂ§êÂ£o
-- Arquitetura: `docs/superpowers/specs/2026-07-30-ARCKHÉccbot-design.md`
-- Perfil de execuêÂ§êÂ£o (motor/modelo/esforêÂ§o): `docs/perfil-de-execucao.md`
+- **Comece por aqui se está retomando o projeto:** `docs/HANDOFF.md`
+- Avatar pela API (`| api`) e portão opcional (`| sem-portao`): `docs/fase-avatar-via-api.md`
+- **Custo, tempo e token por FASE (A#19–A#29):** [`docs/custo-por-fase-a19-a29.md`](docs/custo-por-fase-a19-a29.md) — é a medição que motivou a fase de reel virar função e a rota `| estudio`
+- Rota `| navega` (o agente no estúdio), que a `| estudio` substitui sem apagar: [`docs/rota-navega-avatar.md`](docs/rota-navega-avatar.md)
+- **Conversas abertas (retomar):** `docs/conversas-abertas.md` — layout/templates do reel, imagens, e o custo em tokens da fase de navegação
+- Arquitetura: `docs/superpowers/specs/2026-07-30-arckheccbot-design.md`
+- Perfil de execução (motor/modelo/esforço): `docs/perfil-de-execucao.md`
 - Planos: `docs/superpowers/plans/` (uma etapa por arquivo, 0 a 5 + promoclub, aposentado)
 - Testes herdados do v1 e onde cada um foi parar: `docs/herdado-do-v1.md`
-- CrêÂ­tica externa ao design (respondida na êÂ§13 do spec): `docs/analise_critica_ARCKHÉccbot_design.md`
+- Crítica externa ao design (respondida na §13 do spec): `docs/analise_critica_arckheccbot_design.md`
 
-AnêÂ¡lises abertas (o que ainda nêÂ£o foi decidido):
+Análises abertas (o que ainda não foi decidido):
 
-- **Sair do Telegram ê¢â¬â WhatsApp, e-mail ou chatbot:**
+- **Sair do Telegram — WhatsApp, e-mail ou chatbot:**
   [`docs/analise-canais-alem-do-telegram.md`](docs/analise-canais-alem-do-telegram.md).
-  A costura do gateway jêÂ¡ existe; o que trava êÂ© `chat_id` ser `INTEGER`.
-  RecomendaêÂ§êÂ£o: nêÂ£o trocar, acrescentar.
+  A costura do gateway já existe; o que trava é `chat_id` ser `INTEGER`.
+  Recomendação: não trocar, acrescentar.
 - **Imagem e link como material de um fluxo:**
   [`docs/analise-imagem-e-link-como-material.md`](docs/analise-imagem-e-link-como-material.md)
 
-## Estrutura do cêÂ³digo
+## Estrutura do código
 
 ```
 src/
@@ -836,17 +836,17 @@ src/
   fila/         types.ts (Job/Perfil/Fila/ContextoTarefa), store.ts (FilaSqlite),
                 runner.ts (contrato Runner/Execucao), runner-claude.ts (motor claude),
                 worker.ts (stepper: passo/bater/drenar/abortar)
-    tarefas/    catêÂ¡logo FECHADO de tarefas `function`: http.ts (http.get), ffmpeg.ts
+    tarefas/    catálogo FECHADO de tarefas `function`: http.ts (http.get), ffmpeg.ts
                 (ffmpeg.thumb), index.ts (criarTarefas)
-  dominio/      perfil.ts (resolverPerfil ê¢â¬â motor/modelo/esforêÂ§o; sem chamador em
-                produêÂ§êÂ£o nesta etapa, entra na etapa 2 com kind=agent)
+  dominio/      perfil.ts (resolverPerfil — motor/modelo/esforço; sem chamador em
+                produção nesta etapa, entra na etapa 2 com kind=agent)
   gateway/      telegram.ts (adaptador grammy + allowlist + corte de mensagem),
                 comandos.ts (parse/executa comandos, puro, sem grammy),
                 notificar.ts (job terminado -> mensagem no chat)
-  config.ts     carregarConfig ê¢â¬â lêÂª e valida o ambiente
+  config.ts     carregarConfig — lê e valida o ambiente
   integracao/   testes que legitimamente cruzam camadas
   arquitetura.test.ts   verifica as fronteiras entre camadas (agora com gateway/)
-  index.ts      boot, laêÂ§o, agendamento e desligamento ê¢â¬â o miolo do processo
+  index.ts      boot, laço, agendamento e desligamento — o miolo do processo
 ```
 
 ## Desenvolvimento
@@ -855,60 +855,53 @@ src/
 npm install
 npm test           # vitest run
 npm run typecheck  # tsc --noEmit
-npm run build      # tsc -> dist/index.js (dist/ êÂ© o outDir do tsconfig, rootDir=src)
+npm run build      # tsc -> dist/index.js (dist/ é o outDir do tsconfig, rootDir=src)
 ```
 
-Em produêÂ§êÂ£o: `node dist/index.js` com o `.env` no `WorkingDirectory` (ver `deploy/ARCKHÉccbot.service`).
+Em produção: `node dist/index.js` com o `.env` no `WorkingDirectory` (ver `deploy/arckheccbot.service`).
 
 ### `.env`
 
-VariêÂ¡veis lidas por `carregarConfig` (`src/config.ts`) ê¢â¬â as quatro primeiras sêÂ£o **obrigatêÂ³rias**;
+Variáveis lidas por `carregarConfig` (`src/config.ts`) — as quatro primeiras são **obrigatórias**;
 sem uma delas o boot falha alto e cedo, antes de subir qualquer worker:
 
-| variêÂ¡vel | obrigatêÂ³ria | default | para quêÂª |
+| variável | obrigatória | default | para quê |
 |---|---|---|---|
-| `BOT_TOKEN` | sim | ê¢â¬â | token do bot no Telegram (nunca commitar o valor real) |
-| `QUEUE_DB` | sim | ê¢â¬â | caminho do arquivo SQLite da fila |
-| `STATE_DIR` | sim | ê¢â¬â | raiz de estado do processo; `STATE_DIR/midia` vira a raiz de mêÂ­dia (ver `ffmpeg.thumb` abaixo) |
-| `LOG_FILE` | sim | ê¢â¬â | arquivo onde `main()` tambêÂ©m grava cada linha de log (alêÂ©m de stderr) |
-| `ALLOWED_CHAT_IDS` | sim | ê¢â¬â | lista de chat ids separados por vêÂ­rgula; a allowlist do gateway |
-| `MOTOR_PADRAO` | nêÂ£o | `claude` | fallback de motor pro perfil de execuêÂ§êÂ£o (etapa 2) |
-| `MODELO_PADRAO` | nêÂ£o | `sonnet` | idem, modelo |
-| `ESFORCO_PADRAO` | nêÂ£o | `low` | idem, esforêÂ§o |
-| `HEYGEN_PERFIL_CHROME` | nêÂ£o | `~/.cache/ARCKHÉccbot/perfil-heygen` | perfil de Chromium **jêÂ¡ logado no HeyGen**, usado pela rota `\| estudio`. Caminho, nêÂ£o segredo ê¢â¬â os cookies moram lêÂ¡ dentro, fora do repo |
+| `BOT_TOKEN` | sim | — | token do bot no Telegram (nunca commitar o valor real) |
+| `QUEUE_DB` | sim | — | caminho do arquivo SQLite da fila |
+| `STATE_DIR` | sim | — | raiz de estado do processo; `STATE_DIR/midia` vira a raiz de mídia (ver `ffmpeg.thumb` abaixo) |
+| `LOG_FILE` | sim | — | arquivo onde `main()` também grava cada linha de log (além de stderr) |
+| `ALLOWED_CHAT_IDS` | sim | — | lista de chat ids separados por vírgula; a allowlist do gateway |
+| `MOTOR_PADRAO` | não | `claude` | fallback de motor pro perfil de execução (etapa 2) |
+| `MODELO_PADRAO` | não | `sonnet` | idem, modelo |
+| `ESFORCO_PADRAO` | não | `low` | idem, esforço |
+| `HEYGEN_PERFIL_CHROME` | não | `~/.cache/arckheccbot/perfil-heygen` | perfil de Chromium **já logado no HeyGen**, usado pela rota `\| estudio`. Caminho, não segredo — os cookies moram lá dentro, fora do repo |
 
-`.env` fica fora do git, modo 600. O parser (`lerEnv` em `src/index.ts`) êÂ© minimalista de
-propêÂ³sito (`CHAVE=valor`, `#` comenta, aspas opcionais) ê¢â¬â nêÂ£o êÂ© `dotenv`, êÂ© o suficiente pro boot.
-O ambiente real do processo (systemd `EnvironmentFile`, ou override manual) sempre vence o que estêÂ¡
+`.env` fica fora do git, modo 600. O parser (`lerEnv` em `src/index.ts`) é minimalista de
+propósito (`CHAVE=valor`, `#` comenta, aspas opcionais) — não é `dotenv`, é o suficiente pro boot.
+O ambiente real do processo (systemd `EnvironmentFile`, ou override manual) sempre vence o que está
 escrito no arquivo quando os dois definem a mesma chave.
 
-**O `.env` tambêÂ©m êÂ© publicado no ambiente do processo** (`exportarParaAmbiente`, chamado
-por `main()`), e nêÂ£o sêÂ³ lido para o `Config`. Isso existe porque os scripts das fases
-herdam o ambiente do bot (o `spawn` de `reel.ts` nêÂ£o passa `env:`), e sem essa publicaêÂ§êÂ£o
-o bot ficava assimêÂ©trico: sob systemd o `EnvironmentFile` jêÂ¡ resolvia, mas pelo `./start.sh`
-os filhos nêÂ£o viam nada. Estas **nêÂ£o** sêÂ£o lidas por `carregarConfig` ê¢â¬â sêÂ³ repassadas:
+**O `.env` também é publicado no ambiente do processo** (`exportarParaAmbiente`, chamado
+por `main()`), e não só lido para o `Config`. Isso existe porque os scripts das fases
+herdam o ambiente do bot (o `spawn` de `reel.ts` não passa `env:`), e sem essa publicação
+o bot ficava assimétrico: sob systemd o `EnvironmentFile` já resolvia, mas pelo `./start.sh`
+os filhos não viam nada. Estas **não** são lidas por `carregarConfig` — só repassadas:
 
-| variêÂ¡vel | default | quem usa |
+| variável | default | quem usa |
 |---|---|---|
-| `ARCKHÉIMG_HOST` | `http://localhost:8000` | `gen-imagem.py` (imagens do reel). Numa VPS, têÂºnel para a GPU de casa: `ssh -R 8000:localhost:8000 <vps>` |
-| `ARCKHÉIMG_MODEL` | `flux2-klein` | idem |
-| `IMG_PROVEDOR` | `ARCKHÉimg` | quem gera a imagem: `ARCKHÉimg` (GPU local, **seed respeitado**) ou `agnes` (API, US$ 0, **sem seed** ê¢â¬â o determinismo do reel cai). `kie`/`fal` recusam: nêÂ£o implementados |
-| `IMG_ENV_PATH` | ê¢â¬â | arquivo com a chave do provedor (ex.: `AGNES_API_KEY=`). Alternativa: a variêÂ¡vel direto no ambiente |
-| `GROQ_ENV_PATH` | `~/projetos/wifi/.env` | `transcribe-groq.sh`. Alternativa: `GROQ_API_KEY` direto no ambiente, que tem precedêÂªncia |
-| `HEYGEN_API_KEY` | ê¢â¬â | sêÂ³ se `HEYGEN_ENV_PATH` apontar para o prêÂ³prio `.env` (ver `.env.example`) |
+| `ARCKHÉ AIIMG_HOST` | `http://localhost:8000` | `gen-imagem.py` (imagens do reel). Numa VPS, túnel para a GPU de casa: `ssh -R 8000:localhost:8000 <vps>` |
+| `ARCKHÉ AIIMG_MODEL` | `flux2-klein` | idem |
+| `IMG_PROVEDOR` | `arckheimg` | quem gera a imagem: `arckheimg` (GPU local, **seed respeitado**) ou `agnes` (API, US$ 0, **sem seed** — o determinismo do reel cai). `kie`/`fal` recusam: não implementados |
+| `IMG_ENV_PATH` | — | arquivo com a chave do provedor (ex.: `AGNES_API_KEY=`). Alternativa: a variável direto no ambiente |
+| `GROQ_ENV_PATH` | `~/projetos/wifi/.env` | `transcribe-groq.sh`. Alternativa: `GROQ_API_KEY` direto no ambiente, que tem precedência |
+| `HEYGEN_API_KEY` | — | só se `HEYGEN_ENV_PATH` apontar para o próprio `.env` (ver `.env.example`) |
 
-## Arquitetura em operaêÂ§êÂ£o ê¢â â [`docs/arquitetura.md`](docs/arquitetura.md)
+## Arquitetura em operação → [`docs/arquitetura.md`](docs/arquitetura.md)
 
-Boot (a ordem importa e nêÂ£o êÂ© arbitrêÂ¡ria), o que `drenar()` garante no desligamento
-e o que nêÂ£o garante, filas e concorrêÂªncia, as tarefas `function`, convenêÂ§êÂµes do
-cêÂ³digo e por que o `Worker` êÂ© um stepper e nêÂ£o um serviêÂ§o.
+Boot (a ordem importa e não é arbitrária), o que `drenar()` garante no desligamento
+e o que não garante, filas e concorrência, as tarefas `function`, convenções do
+código e por que o `Worker` é um stepper e não um serviço.
 
-êâ° leitura de quem vai mexer no cêÂ³digo. Para instalar, configurar e usar, o que estêÂ¡
+É leitura de quem vai mexer no código. Para instalar, configurar e usar, o que está
 acima basta.
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>

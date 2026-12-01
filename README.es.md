@@ -6,10 +6,10 @@ Gateway de Telegram + cola duradera. Sucesor de `ARCKHÉccvbot`.
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-arckheccbot/arckhe-/guia/es/**
 
 Mapa de la arquitectura (diagramas del bot, de `promoavatar` y de `promoavatar3`, los archivos de
-configuración y dónde cambiar cada cosa): **https://linnoff88-dev.github.io/arckhe-/guia/es/arquitetura.html**
+configuración y dónde cambiar cada cosa): **https://linnoff88-dev.github.io/arckhe-arckheccbot/arckhe-/guia/es/arquitetura.html**
 
 **Estado: etapas 0 a 5 concluidas, además de los flujos de dominio.** La cola es duradera (SQLite en
 WAL, lease con heartbeat, drain, claim atómico), el gateway se comunica con Telegram, las skills

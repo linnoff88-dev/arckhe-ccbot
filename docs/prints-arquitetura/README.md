@@ -2,7 +2,7 @@
 
 Capturas da página `guia/arquitetura.html` renderizada no navegador, feitas em
 2026-08-15 direto do GitHub Pages
-(`https://linnoff88-dev.github.io/arckhe-/guia/arquitetura.html`).
+(`https://linnoff88-dev.github.io/arckhe-arckheccbot/arckhe-/guia/arquitetura.html`).
 
 Servem para dois usos: verificar que os diagramas SVG renderizam de verdade
 (claro e escuro), e ilustrar o sistema fora do navegador — slide, README,

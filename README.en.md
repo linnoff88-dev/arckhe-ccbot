@@ -6,9 +6,9 @@ Telegram gateway + durable queue. Successor to `ARCKHÉccvbot`.
 
 ## 📖 User guide
 
-Complete guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Complete guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-arckheccbot/arckhe-/guia/en/**
 
-Architecture map (diagrams of the bot, `promoavatar`, and `promoavatar3`, the configuration files, and where to change each thing): **https://linnoff88-dev.github.io/arckhe-/guia/en/arquitetura.html**
+Architecture map (diagrams of the bot, `promoavatar`, and `promoavatar3`, the configuration files, and where to change each thing): **https://linnoff88-dev.github.io/arckhe-arckheccbot/arckhe-/guia/en/arquitetura.html**
 
 **Status: steps 0 to 5 complete, plus the domain workflows.** The queue is durable (SQLite in WAL mode, lease with heartbeat, drain, atomic claim), the gateway talks to Telegram, the skills run as agents (`transcrever`, `dublar`, `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`), and the workflow engine runs pipelines with state by phase and target, a frozen definition, a human gate, and resumption. v1 (`ARCKHÉccvbot`, `mkivideos`, `mkitexto`) is turned off.
 
