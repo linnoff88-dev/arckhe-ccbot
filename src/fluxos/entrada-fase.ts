@@ -226,7 +226,7 @@ export function montarInput(ctx: ContextoEntrada): string {
   const extra: Record<string, string> = {
     // `repo` vira o `cwd` do processo do agente (ver `contextoDeFase`). Sem
     // isto o job roda em `homedir()` e NÃO enxerga as skills de projeto do
-    // domínio: o A#5 falhou duas vezes com "skill inemaclub-textos não
+    // domínio: o A#5 falhou duas vezes com "skill ARCKHÉ AI-textos não
     // encontrada" porque ela mora em `<repo>/.claude/skills/`. É também o
     // diretório onde o prompt manda commitar.
     ...(ctx.repoDominio ? { repo: ctx.repoDominio, pasta: pastaTextos(ctx.repoDominio, fluxo) } : {}),

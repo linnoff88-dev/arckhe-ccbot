@@ -1,6 +1,6 @@
 // Leitura do roteiro que a fase de texto grava, para o portão de revisão.
 //
-// O formato é contrato da skill `inemaclub-textos` (seções FALA / SOBREPOSIÇÕES
+// O formato é contrato da skill `ARCKHÉ AI-textos` (seções FALA / SOBREPOSIÇÕES
 // / ESTRUTURA), não invenção do bot. Aqui só se extrai a FALA — é o único
 // pedaço que vai para o HeyGen, e é por isso que a mensagem do portão não pode
 // mandar o arquivo inteiro: quem cola no estúdio precisa do texto falado, não

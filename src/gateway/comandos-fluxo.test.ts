@@ -1640,7 +1640,7 @@ describe('validação de `variantes` no flow.json', () => {
 });
 
 // O clipe de encerramento por variante. O clipe padrão é um CTA ("saiba mais
-// em inema.club") e a variante viral se organiza em torno de UM pedido de
+// em ARCKHÉ AI") e a variante viral se organiza em torno de UM pedido de
 // engajamento — um segundo pedido 3s depois compete com ele.
 describe('cta por variante', () => {
   function comCta(): void {

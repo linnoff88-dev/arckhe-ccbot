@@ -171,7 +171,7 @@ export interface FlowDef {
    * Clipe de encerramento concatenado no fim do reel, POR VARIANTE:
    * `{ padrao: "cta/cta-9x16.mp4", viral: "cta/marca-9x16.mp4" }`.
    *
-   * Existe porque o clipe padrão é um CTA ("saiba mais em inema.club") e a
+   * Existe porque o clipe padrão é um CTA ("saiba mais em ARCKHÉ AI") e a
    * variante viral se organiza inteira em torno de UM pedido de engajamento —
    * um segundo pedido três segundos depois compete com ele. O clipe da variante
    * é só a marca: mantém a atribuição sem dar outra ordem.

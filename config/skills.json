@@ -95,7 +95,7 @@
         "descricao": "rótulo do módulo, ex.: t1m1"
       }
     },
-    "descricao": "vídeo de curso INEMA a partir do link (skill videos-cursos-inema)",
+    "descricao": "vídeo de curso ARCKHÉ AI a partir do link (skill videos-cursos-inema)",
     "exemplo": "curso: https://linnoff88-dev.github.io/arckhe-skillsx/ | curso skillsx | modulo t1m1"
   },
   {
@@ -209,7 +209,7 @@
         "usa": "entrega"
       }
     },
-    "descricao": "reel pessoal no estilo INEMATDS a partir de um bruto vertical (skill reel-edita-linnoff88-dev)",
+    "descricao": "reel pessoal no estilo ARCKHÉ AI a partir de um bruto vertical (skill reel-edita-linnoff88-dev)",
     "exemplo": "reellinnoff88-dev: /home/user/bruto.mp4 | lives3",
     "timeout_setup_segundos": 5400
   },
@@ -337,6 +337,6 @@
       }
     },
     "descricao": "Uma URL (artigo, página) vira um vídeo narrado de ~60 s em HyperFrames, com CTA ARCKHÉ no fim; o Codex lê a fonte e escreve o roteiro (OAuth da assinatura, sem API key).",
-    "exemplo": "content2video: https://www.inema.club/ | horizontal"
+    "exemplo": "content2video: https://linnoff88-dev.github.io/arckhe-inemaccbot/ | horizontal"
   }
 ]

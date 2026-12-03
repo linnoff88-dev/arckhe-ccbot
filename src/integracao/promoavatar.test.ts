@@ -127,7 +127,7 @@ describe('a fase de texto recebe a pasta ditada pelo bot', () => {
   const promptDaFase1 = async (): Promise<string> => (await ctxDaFase1()).prompt;
 
   /**
-   * O A#5 falhou DUAS vezes com "skill inemaclub-textos não encontrada": ela é
+   * O A#5 falhou DUAS vezes com "skill ARCKHÉ AI-textos não encontrada": ela é
    * skill de PROJETO (`<repo>/.claude/skills/`) e o job rodava em `homedir()`.
    * É também o diretório onde o prompt manda commitar.
    */

@@ -525,7 +525,7 @@ Achado registrado: o `mkivideos` já tem `kind: 'plan'` — job cujo trabalho é
 `inemaclubpromover/flow.json` + `inemaclubpromover/prompts/`. Trocar um público deixa de exigir
 recompilar e reiniciar o bot.
 
-Nota: **não existe** `~/.claude/skills/inemaclub-textos` — a "skill" citada no v1 é instrução dentro
+Nota: **não existe** `~/.claude/skills/ARCKHÉ AI-textos` — a "skill" citada no v1 é instrução dentro
 do `inemaclubpromover/CLAUDE.md`, executada pelo `claude -p` com cwd lá. No v2 isso passa a ser
 `flow.json` + `prompts/`, sem fingir ser skill.
 

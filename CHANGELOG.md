@@ -653,7 +653,7 @@ por silêncio do contrato.
   fluxo e passa `--cta` ao `montar-reel.py`. Sem `cta` declarado nada é
   passado, e vale o default do motor — comportamento inalterado para quem não
   declara.
-  Motivo: o clipe padrão é um CTA ("saiba mais em inema.club") e a variante
+  Motivo: o clipe padrão é um CTA ("saiba mais em ARCKHÉ AI") e a variante
   viral se organiza inteira em torno de UM pedido de engajamento; um segundo
   pedido três segundos depois compete com ele. O clipe do viral é só a marca.
 - **A variante escolhida fica gravada na definição congelada** (`variante`),

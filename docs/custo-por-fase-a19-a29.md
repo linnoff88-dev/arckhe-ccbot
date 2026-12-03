@@ -19,7 +19,7 @@ sessão anterior, `cache_read` idêntico em duas fases diferentes. O novo:
 4. Sessões do projeto `claude-mem-observer-sessions` são excluídas (é o
    observador, não o agente).
 5. A fase `texto` não tem alvo, então o critério dela é a **assinatura do
-   prompt** (`inemaclub-textos`). Sem isso o casamento pegava uma sessão de
+   prompt** (`ARCKHÉ AI-textos`). Sem isso o casamento pegava uma sessão de
    navegação que rodava na mesma janela — foi exatamente o que produziu o
    "outlier" do A#28 na primeira passada (5.534k de cache_read eram de um job
    de HeyGen, não de texto).
@@ -55,7 +55,7 @@ diverge e o motivo não foi encontrado.
 | reel | `reel` / `reelpromo` | agent | 122 | 104 | 18 |
 | baixar | `heygen.baixar` | **function** | 102 | — | não gasta token |
 
-O texto do A#28 não tem sessão com a assinatura `inemaclub-textos` na janela —
+O texto do A#28 não tem sessão com a assinatura `ARCKHÉ AI-textos` na janela —
 ficou de fora em vez de receber o número errado.
 
 Dos 18 sem casamento no reel: **10 são do A#29** (`queued`, nunca rodaram) e 8

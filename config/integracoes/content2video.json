@@ -23,7 +23,7 @@
     "fontes": []
   },
   "descricao": "Uma URL (artigo, página) vira um vídeo narrado de ~60 s em HyperFrames, com CTA ARCKHÉ no fim; o Codex lê a fonte e escreve o roteiro (OAuth da assinatura, sem API key).",
-  "exemplo": "content2video: https://www.inema.club/ | horizontal",
+  "exemplo": "content2video: https://linnoff88-dev.github.io/arckhe-inemaccbot/ | horizontal",
   "gerado": {
     "em": "2026-09-07",
     "por": "claude",

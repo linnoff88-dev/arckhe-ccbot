@@ -3,7 +3,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 
 /**
- * Níveis de modelo do ecossistema INEMA — fonte única em ~/.config/inema/modelos.env
+ * Níveis de modelo do ecossistema ARCKHÉ AI — fonte única em ~/.config/inema/modelos.env
  * (doc: ~/projetos/wifi/MODELOS.md). Ordem: variável de ambiente → arquivo central.
  *
  * Nível neutro (`super|topo|executor|menor`) vira o ID de cada motor:

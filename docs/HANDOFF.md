@@ -18,7 +18,7 @@ em teste. 616 testes verdes ao fim.
 | fase de fluxo aceitava QUALQUER stdout como sucesso | `fila/skills.ts` | A#3 declarou `ERRO:` e virou `done`, abrindo o portão de uma fase falhada. `resultado` virava o texto inteiro, e a fase seguinte recebia prosa onde esperava caminho |
 | filtro de alvos não chegava ao prompt | `fluxos/entrada-fase.ts` | A#4 nasceu com 1 público e o agente escreveu 12 arquivos |
 | prompt pedia caminho RELATIVO com `cwd: homedir()` | `promoavatar/prompts/fase1-texto.md` | A#1 gravou os 12 textos e o commit no repo do promoclub |
-| skill de PROJETO invisível | `fila/skills.ts` | A#5 falhou 2x: `inemaclub-textos` mora em `<repo>/.claude/skills/` e o job rodava no home. Hoje o `cwd` é o repo de domínio |
+| skill de PROJETO invisível | `fila/skills.ts` | A#5 falhou 2x: `ARCKHÉ AI-textos` mora em `<repo>/.claude/skills/` e o job rodava no home. Hoje o `cwd` é o repo de domínio |
 | `.err` vencia o artefato pronto | `fila/render.ts` | A#8/criadores: log dizia "Render complete", MP4 com 50 MB, job declarado morto |
 | entrega nunca rodava para fluxo | `gateway/notificar.ts` | A#8: 11 reels prontos, ZERO entregues no `livesN`. `chat_id === null` pulava entrega E aviso |
 | contrato não tolerava markdown | `dominio/artefato.ts` | agente declarou `` `ERRO: …` `` com crase e o bot disse "terminou sem declarar" |

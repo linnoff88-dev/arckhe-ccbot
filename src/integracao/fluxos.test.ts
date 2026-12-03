@@ -407,7 +407,7 @@ describe('a fase roda pelo WORKER (não só por ack manual)', () => {
 
   /**
    * O A#3 rodou assim em produção: o agente respondeu
-   * `ERRO: skill inemaclub-textos não encontrada`, o job virou `done` e o
+   * `ERRO: skill ARCKHÉ AI-textos não encontrada`, o job virou `done` e o
    * portão abriu numa fase que tinha falhado. A fase usava
    * `interpretarSaida: (bruto) => bruto.trim()` — aceitava qualquer stdout.
    */
@@ -426,7 +426,7 @@ describe('a fase roda pelo WORKER (não só por ack manual)', () => {
   it('agente que declara ERRO: NÃO passa por fase feita', async () => {
     const id = criar();
     const w = workerDeFase(new FakeRunner({
-      respostas: ['tentei\nERRO: skill inemaclub-textos não encontrada'],
+      respostas: ['tentei\nERRO: skill ARCKHÉ AI-textos não encontrada'],
     }));
     // `max_tentativas` do flow.json de teste: roda até esgotar.
     for (let i = 0; i < 5 && await w.passo(); i += 1) fila.recuperarLeasesVencidos();
@@ -434,7 +434,7 @@ describe('a fase roda pelo WORKER (não só por ack manual)', () => {
     expect(faseDe(id, 'texto').estado).toBe('falhou');
     const job = fila.listar().find((j) => j.flow_ref?.includes('//texto'))!;
     expect(job.status).toBe('failed');
-    expect(job.erro).toContain('inemaclub-textos');
+    expect(job.erro).toContain('ARCKHÉ AI-textos');
   });
 
   it('agente que não declara nada também falha', async () => {

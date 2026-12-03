@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { primeiraFala } from './roteiro.js';
 
-const ARQUIVO_REAL = `# INEMA Agentes HUB V — mulheres
+const ARQUIVO_REAL = `# ARCKHÉ AI Agentes HUB V — mulheres
 
 ## Versão 1 — Autonomia de verdade
 ### FALA (texto para o HeyGen — falar exatamente isto)
 Autonomia de verdade com IA não é usar chatbot, é saber construir sistema.
-Comece pela trilha de IA do seu perfil no inema.club.
+Comece pela trilha de IA do seu perfil no ARCKHÉ AI.
 ### SOBREPOSIÇÕES DE TELA (fase do reel — NÃO falar)
 - Headline gancho: "Autonomia de verdade com IA"
 
@@ -22,7 +22,7 @@ describe('primeiraFala', () => {
   it('extrai a fala e para no cabeçalho seguinte', () => {
     expect(primeiraFala(ARQUIVO_REAL)).toBe(
       'Autonomia de verdade com IA não é usar chatbot, é saber construir sistema.\n'
-      + 'Comece pela trilha de IA do seu perfil no inema.club.',
+      + 'Comece pela trilha de IA do seu perfil no ARCKHÉ AI.',
     );
   });
 
