@@ -1,3 +1,5 @@
+[![arckhe-inemaccbot — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-inemaccbot/)
+
 # inemaccbot
 
 **ðŸ‡§ðŸ‡· [PortuguÃªs](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [EspaÃ±ol](README.es.md)**
