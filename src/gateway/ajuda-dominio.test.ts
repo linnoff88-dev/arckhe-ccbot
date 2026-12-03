@@ -1,9 +1,9 @@
 // A REGRA DO SISTEMA, verificada: todo domínio que entra no catálogo responde
 // ajuda utilizável.
 //
-// Este arquivo existe para que a regra nêo dependa de disciplina. Alguém
+// Este arquivo existe para que a regra não dependa de disciplina. Alguém
 // acrescenta uma skill nova no `config/skills.json` ou um fluxo no
-// `config/fluxos.json` e nêo escreve ajuda nenhuma? A suíte fica vermelha aqui,
+// `config/fluxos.json` e não escreve ajuda nenhuma? A suíte fica vermelha aqui,
 // com o nome do domínio mudo — e o conserto é escrever o arquivo de ajuda OU
 // preencher `descricao`/`exemplo` no registro.
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -24,18 +24,18 @@ const fluxos = carregarFluxos(join(REPO, 'config', 'fluxos.json'), PROJETOS);
 const comandosSkill = skills.map((s) => s.command);
 
 describe('REGRA: todo domínio do catálogo é documentado', () => {
-  it('há domínios para verificar (senêo este teste seria decoraçêo)', () => {
+  it('há domínios para verificar (senão este teste seria decoração)', () => {
     expect(skills.length + fluxos.length).toBeGreaterThan(0);
   });
 
   for (const def of skills) {
     it(`skill "${def.command}" responde ajuda utilizável`, () => {
       const ajuda = ajudaDaSkill(def, REPO);
-      // Utilizável = diz o nome, diz como usar, e nêo é um esqueleto vazio.
+      // Utilizável = diz o nome, diz como usar, e não é um esqueleto vazio.
       expect(ajuda).toContain(def.command);
       expect(ajuda.length).toBeGreaterThan(60);
       expect(ajuda).toMatch(/uso:/i);
-      // Todo campo que a skill aceita aparece — senêo o usuário nêo tem como
+      // Todo campo que a skill aceita aparece — senão o usuário não tem como
       // descobrir que ele existe.
       for (const campo of Object.keys(def.campos)) expect(ajuda).toContain(campo);
     });
@@ -50,13 +50,13 @@ describe('REGRA: todo domínio do catálogo é documentado', () => {
       expect(ajuda).toMatch(/#N|#\d/);
     });
 
-    // O cartêo derivado anunciava `| legenda=nao` para TODO domínio, mesmo onde
-    // o campo nêo faz nada: ele só age substituindo `{legenda}` no `entrega` de
-    // alguma fase. O musicavideo, plugado em 2026-08-20, nêo tem `entrega`
-    // nenhum — e a linha aparecia igual, mandando desligar uma legenda que nêo
+    // O cartão derivado anunciava `| legenda=nao` para TODO domínio, mesmo onde
+    // o campo não faz nada: ele só age substituindo `{legenda}` no `entrega` de
+    // alguma fase. O musicavideo, plugado em 2026-08-20, não tem `entrega`
+    // nenhum — e a linha aparecia igual, mandando desligar uma legenda que não
     // existe. Ajuda que mente custa mais que ajuda ausente.
     it(`fluxo "${reg.command}" só oferece | legenda onde ela age`, () => {
-      // O CARTêO DERIVADO, forçado com `ler` mudo: domínio com `HELP.md` escreve
+      // O CARTÃO DERIVADO, forçado com `ler` mudo: domínio com `HELP.md` escreve
       // a própria ajuda e responde por ela — quem tem que parar de mentir é o
       // texto que o bot gera sozinho.
       const ajuda = ajudaDoFluxo(reg, comandosSkill, undefined, () => undefined);
@@ -66,7 +66,7 @@ describe('REGRA: todo domínio do catálogo é documentado', () => {
       };
       expect(
         flow.fases.some((f) => f.tarefa === 'reel.montar' || f.entrega?.includes('{legenda}')),
-        `${reg.command} anuncia | legenda mas nêo tem fase reel.montar nem {legenda}`,
+        `${reg.command} anuncia | legenda mas não tem fase reel.montar nem {legenda}`,
       ).toBe(true);
     });
   }
@@ -77,7 +77,7 @@ describe('ajudaDaSkill', () => {
   let def: SkillDef;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-ajuda-'));
+    dir = mkdtempSync(join(tmpdir(), 'inemaccbot-ajuda-'));
     mkdirSync(join(dir, 'prompts'));
     writeFileSync(join(dir, 'prompts', 'x.md'), '{{input}} {{saida}}');
     def = validarSkills([{
@@ -85,19 +85,19 @@ describe('ajudaDaSkill', () => {
       artefato_exts: ['txt'], max_tentativas: 2, timeout_segundos: 600,
       aceita_destino: true, descricao: 'faz alguma coisa útil',
       exemplo: 'exemplo: http://x',
-      campos: { vertical: { tipo: 'bandeira', padrao: 'nêo', descricao: 'formato 9:16' } },
+      campos: { vertical: { tipo: 'bandeira', padrao: 'não', descricao: 'formato 9:16' } },
     }], dir)[0]!;
   });
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
   // Quem entende do assunto escreve; o bot só serve.
   it('usa o arquivo escrito ao lado do prompt, quando existe', () => {
-    writeFileSync(join(dir, 'prompts', 'x.help.md'), 'ajuda escrita à mêo');
-    expect(ajudaDaSkill(def, dir)).toBe('ajuda escrita à mêo');
+    writeFileSync(join(dir, 'prompts', 'x.help.md'), 'ajuda escrita à mão');
+    expect(ajudaDaSkill(def, dir)).toBe('ajuda escrita à mão');
   });
 
   // E é isto que torna escrever OPCIONAL sem virar buraco: o derivado sai da
-  // mesma fonte que o bot usa para executar, entêo nêo pode divergir.
+  // mesma fonte que o bot usa para executar, então não pode divergir.
   it('sem arquivo, DERIVA do registro — fila, prazo, entrega e campos', () => {
     const a = ajudaDaSkill(def, dir);
     expect(a).toContain('faz alguma coisa útil');
@@ -107,10 +107,10 @@ describe('ajudaDaSkill', () => {
     expect(a).toContain('.txt');           // entrega
     expect(a).toContain('livesN');         // aceita destino
     expect(a).toContain('vertical');       // campo declarado
-    expect(a).toContain('formato 9:16');   // com a descriçêo do campo
+    expect(a).toContain('formato 9:16');   // com a descrição do campo
   });
 
-  it('arquivo vazio nêo conta como ajuda escrita', () => {
+  it('arquivo vazio não conta como ajuda escrita', () => {
     writeFileSync(join(dir, 'prompts', 'x.help.md'), '   \n  ');
     expect(ajudaDaSkill(def, dir)).toContain('faz alguma coisa útil');
   });

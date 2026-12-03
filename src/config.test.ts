@@ -19,7 +19,7 @@ describe('carregarConfig', () => {
     expect(c.chatsPermitidos).toEqual([42, 7]);
   });
 
-  it('aplica os defaults de perfil quando nêo vêm no ambiente', () => {
+  it('aplica os defaults de perfil quando não vêm no ambiente', () => {
     const c = carregarConfig(base);
     expect(c.motorPadrao).toBe('claude');
     expect(c.modeloPadrao).toBe('executor');
@@ -33,17 +33,17 @@ describe('carregarConfig', () => {
   });
 
   // O C#77 e o C#78 falharam porque o `claude` do PATH do systemd era uma
-  // instalaçêo de março que pede permissêo a cada `Write`. O binário passa a
-  // ser declarado, e o default é a instalaçêo por usuário — nunca o PATH.
-  it('CLAUDE_BIN default aponta para a instalaçêo do HOME, nêo para o PATH', () => {
+  // instalação de março que pede permissão a cada `Write`. O binário passa a
+  // ser declarado, e o default é a instalação por usuário — nunca o PATH.
+  it('CLAUDE_BIN default aponta para a instalação do HOME, não para o PATH', () => {
     const c = carregarConfig({ ...base, HOME: '/casa' });
     expect(c.claudeBin).toBe('/casa/.local/bin/claude');
   });
 
-  // Os repos de domínio sêo clonados como irmêos do ARCKHÉccbot, entêo o pai do
+  // Os repos de domínio são clonados como irmãos do inemaccbot, então o pai do
   // clone acerta onde `$HOME/projetos` errava: VPS com o clone em /root, /opt
   // ou /srv, ou serviço rodando com outro usuário.
-  it('PROJETOS_DIR default é a pasta que contém este clone, nêo o HOME', () => {
+  it('PROJETOS_DIR default é a pasta que contém este clone, não o HOME', () => {
     const c = carregarConfig({ ...base, HOME: '/casa' });
     expect(c.projetosDir).toBe(dirname(dirname(dirname(fileURLToPath(import.meta.url)))));
     expect(c.projetosDir).not.toBe('/casa/projetos');
@@ -53,7 +53,7 @@ describe('carregarConfig', () => {
     expect(carregarConfig({ ...base, PROJETOS_DIR: '/srv/p' }).projetosDir).toBe('/srv/p');
   });
 
-  // Segredo de terceiro mora no COFRE único (`~/projetos/wifi/.env`), e nêo no
+  // Segredo de terceiro mora no COFRE único (`~/projetos/wifi/.env`), e não no
   // .env de outro projeto: o default antigo só valia na máquina de origem.
   it('HEYGEN_ENV_PATH default é o cofre wifi/.env', () => {
     expect(carregarConfig({ ...base, HOME: '/casa' }).heygenEnvPath).toBe('/casa/projetos/wifi/.env');
@@ -68,11 +68,11 @@ describe('carregarConfig', () => {
     expect(() => carregarConfig(semToken)).toThrow(/BOT_TOKEN/);
   });
 
-  it('falha quando a allowlist está vazia — bot aberto é falha de segurança, nêo default', () => {
+  it('falha quando a allowlist está vazia — bot aberto é falha de segurança, não default', () => {
     expect(() => carregarConfig({ ...base, ALLOWED_CHAT_IDS: '' })).toThrow(/ALLOWED_CHAT_IDS/);
   });
 
-  it('falha quando a allowlist tem entrada nêo numérica', () => {
+  it('falha quando a allowlist tem entrada não numérica', () => {
     expect(() => carregarConfig({ ...base, ALLOWED_CHAT_IDS: '42,abc' })).toThrow(/abc/);
   });
 

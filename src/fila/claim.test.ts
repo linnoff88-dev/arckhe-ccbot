@@ -18,7 +18,7 @@ function conectar(): FilaSqlite {
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
   caminho = join(dir, 'fila.db');
   t = 1_000;
 });
@@ -52,7 +52,7 @@ describe('pegar', () => {
     expect(fila.pegar('io', 60, 'w1')?.tarefa).toBe('segundo');
   });
 
-  it('nêo pega job agendado para o futuro', () => {
+  it('não pega job agendado para o futuro', () => {
     const fila = conectar();
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'depois', input: '', disponivel_em: 2_000 });
     expect(fila.pegar('io', 60, 'w1')).toBeUndefined();

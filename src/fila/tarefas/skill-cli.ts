@@ -3,16 +3,16 @@
 //
 // A rota de fluxo perdeu o agente das fases mecânicas em 2026-08-21
 // (`cli.rodar`); a de skill continuou como estava — `kind: agent` com a
-// invocaçêo escrita dentro de um prompt. O `analisevideo` era isso: um modelo
+// invocação escrita dentro de um prompt. O `analisevideo` era isso: um modelo
 // pago para montar UMA linha de bash.
 //
 // O que aconteceu na prática, no mesmo dia: o agente rodou o script em SEGUNDO
 // PLANO — que o prompt proíbe em negrito, com o motivo ao lado — e encerrou o
-// turno dizendo "vou aguardar a notificaçêo". O job terminou sem contrato, a
+// turno dizendo "vou aguardar a notificação". O job terminou sem contrato, a
 // árvore de processos foi morta e a análise morreu junto. Duas tentativas, dois
 // downloads de 22 MB, nenhuma análise.
 //
-// Ele nêo desobedeceu por capricho: o trabalho passa do teto de 10 minutos da
+// Ele não desobedeceu por capricho: o trabalho passa do teto de 10 minutos da
 // ferramenta dele, e destacar era a única saída que ele tinha. Quem sabe
 // destacar E vigiar é o bot — é o que `espera` faz aqui, igual às fases
 // `heygen.*` e ao clipe do musicavideo.
@@ -69,9 +69,9 @@ export function criarSkillCli(def: SkillDef, opts: OpcoesSkillCli): Tarefa {
     try {
       e = JSON.parse(ctx.job.input || '{}') as EntradaSkill;
     } catch {
-      throw new Error(`${def.command}: input do job nêo é JSON`);
+      throw new Error(`${def.command}: input do job não é JSON`);
     }
-    // Determinístico por JOB, e nêo por conteúdo: uma retentativa nasce com
+    // Determinístico por JOB, e não por conteúdo: uma retentativa nasce com
     // outro id e deve escrever outro recibo — ao contrário do artefato do
     // domínio, que o próprio domínio nomeia (e desambigua).
     const saida = join(opts.raizArtefatos, def.command, `${ctx.job.id}.txt`);
@@ -100,9 +100,9 @@ export function criarSkillCli(def: SkillDef, opts: OpcoesSkillCli): Tarefa {
 }
 
 /**
- * O ARTEFATO que o domínio imprimiu, quando ele imprimiu — senêo o recibo.
+ * O ARTEFATO que o domínio imprimiu, quando ele imprimiu — senão o recibo.
  *
- * Skill é de uma etapa só: o que a pessoa quer no chat é a ANÁLISE, nêo um
+ * Skill é de uma etapa só: o que a pessoa quer no chat é a ANÁLISE, não um
  * `.txt` dizendo onde ela está. E o contrato já existe e é declarado:
  * `artefato_exts` diz o que a skill produz, e o CLI do domínio imprime o
  * caminho na última linha (o `analisevideo.sh` faz isso desde sempre — era o
@@ -122,7 +122,7 @@ function artefatoOuRecibo(recibo: string, def: SkillDef): string {
   const exts = def.artefato_exts.map((e) => e.toLowerCase());
   for (const linha of [...linhas].reverse()) {
     // Uma linha que é SÓ um caminho: nada de garimpar caminho dentro de prosa,
-    // que é adivinhaçêo e erra quando o domínio muda uma mensagem.
+    // que é adivinhação e erra quando o domínio muda uma mensagem.
     if (/\s/.test(linha)) continue;
     const ext = linha.split('.').pop()?.toLowerCase() ?? '';
     if (exts.includes(ext) && existsSync(linha)) return linha;

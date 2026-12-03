@@ -2,23 +2,22 @@
 
 <html lang="pt-BR">
 <head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>ARCKHÉccbot — gateway Telegram + fila durável para rodar agentes</title>
-<meta content="Bot de Telegram com fila durável em SQLite que roda skills e fluxos de várias fases com estado, portêo humano e retomada. Domínio novo entra sem uma linha de código." name="description"/>
+<title>inemaccbot — gateway Telegram + fila durável para rodar agentes</title>
+<meta content="Bot de Telegram com fila durável em SQLite que roda skills e fluxos de várias fases com estado, portão humano e retomada. Domínio novo entra sem uma linha de código." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
   :root{
-    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
-    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
+    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -38,8 +37,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .ARCKHÉ{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .ARCKHÉ:hover{filter:brightness(1.15)}
+  nav .arckhe{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .arckhe:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -47,7 +46,7 @@
   nav .links a.sec{color:var(--mut);white-space:nowrap} nav .links a.sec:hover{color:var(--txt)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:1180px){nav .links a.sec{display:none}}
   .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
@@ -76,7 +75,7 @@
   pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
   pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
   .step{display:grid;grid-template-columns:46px 1fr;gap:16px;margin-bottom:26px}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -92,16 +91,15 @@
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
 </style>
-<link href="https://linnoff88-dev.github.io/arckhe-arckheccbot/arckhe-/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-arckheccbot/arckhe-/guia/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-arckheccbot/arckhe-/guia/es/" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">PT</a><a href="en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-inemaccbot/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-inemaccbot/guia/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-inemaccbot/guia/es/" hreflang="es" rel="alternate"/></head>
+<body><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="./" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">PT</a><a href="en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="es/" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">ES</a></div>
 <nav><div class="wrap">
-<a class="brand" href="#top"><span class="emoji">🤖</span> ARCKHÉccbot</a>
+<a class="brand" href="#top"><span class="emoji">🤖</span> inemaccbot</a>
 <span class="sep">|</span>
 <span class="clubpro">
-<a class="ARCKHÉ" href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a>
+<a class="arckhe" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ</a>
 <span class="sep">-</span>
-<a class="pro" href="https://ARCKHÉ AI" rel="noopener" target="_blank">PRO</a>
+<a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">PRO</a>
 </span>
 <div class="links">
 <a class="sec" href="#oque">O que é</a>
@@ -113,7 +111,7 @@
 <a class="sec" href="#roadmap">Estado</a>
 <a class="sec" href="arquitetura.html">Arquitetura</a>
 <button aria-label="Alternar tema" class="tgl" id="themeToggle" title="Alternar tema">🌙</button>
-<a class="btn" href="https://github.com/linnoff88-dev/ARCKHÉccbot" rel="noopener" target="_blank">GitHub</a>
+<a class="btn" href="https://github.com/linnoff88-dev/arckhe-inemaccbot" rel="noopener" target="_blank">GitHub</a>
 </div>
 </div></nav>
 <header class="hero" id="top">
@@ -122,22 +120,22 @@
 <div>
 <span class="chip">Gateway Telegram · fila durável</span>
 <h1>Você manda uma linha no chat. O <span class="amb">trabalho pesado</span> acontece sozinho.</h1>
-<p class="lead">Bot de Telegram com fila durável em SQLite: roda skills de uma etapa e fluxos de várias fases com estado, portêo humano e retomada depois de queda.</p>
+<p class="lead">Bot de Telegram com fila durável em SQLite: roda skills de uma etapa e fluxos de várias fases com estado, portão humano e retomada depois de queda.</p>
 <div class="cta">
 <a class="btn" href="#guia">Começar o guia</a>
-<a class="btn ghost" href="https://github.com/linnoff88-dev/ARCKHÉccbot" rel="noopener" target="_blank">Ver no GitHub</a>
+<a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-inemaccbot" rel="noopener" target="_blank">Ver no GitHub</a>
 </div>
 </div>
-<figure><img alt="ARCKHÉccbot — gateway Telegram e fila durável" src="assets/hero.png"/></figure>
+<figure><img alt="inemaccbot — gateway Telegram e fila durável" src="assets/hero.png"/></figure>
 </div>
 </header>
 <section id="oque"><div class="wrap">
 <span class="chip">O que é</span>
-<h2>Um operador que nêo perde trabalho no meio</h2>
+<h2>Um operador que não perde trabalho no meio</h2>
 <p class="sub">O bot recebe comandos no Telegram, enfileira o trabalho e o executa como agente. A fila é durável: se o processo cair no meio de um render, na próxima subida ele reclama o que ficou em voo antes de aceitar trabalho novo.</p>
 <div class="grid g3">
-<div class="card"><h3>🗄️ Fila durável de verdade</h3><p>SQLite em WAL, claim atômico, lease com heartbeat e drain no desligamento. Um <code>kill -9</code> no meio de um job nêo deixa estado indefinido — nada fica <code>running</code> com lease vivo.</p></div>
-<div class="card"><h3>⏸️ Fluxos com portêo humano</h3><p>Pipeline com estado por fase e por alvo, definiçêo congelada na criaçêo, pausa para você fazer sua parte (<code>/aprovar</code>) e retomada seletiva com <code>/refazer</code>.</p></div>
+<div class="card"><h3>🗄️ Fila durável de verdade</h3><p>SQLite em WAL, claim atômico, lease com heartbeat e drain no desligamento. Um <code>kill -9</code> no meio de um job não deixa estado indefinido — nada fica <code>running</code> com lease vivo.</p></div>
+<div class="card"><h3>⏸️ Fluxos com portão humano</h3><p>Pipeline com estado por fase e por alvo, definição congelada na criação, pausa para você fazer sua parte (<code>/aprovar</code>) e retomada seletiva com <code>/refazer</code>.</p></div>
 <div class="card"><h3>🧩 Domínio novo sem código</h3><p>Uma skill é um prompt + uma entrada no registry. Um fluxo é um repo com <code>flow.json</code> + <code>prompts/</code>. Nenhum dos dois pede uma linha de TypeScript no bot.</p></div>
 </div>
 </div></section>
@@ -154,9 +152,9 @@
 <span>artefato + aviso no chat</span>
 </div>
 <div class="grid g3" style="margin-top:28px">
-<div class="card"><h3>Cinco filas, concorrências diferentes</h3><p><code>io</code> (10) · <code>cpu</code> (1) · <code>texto</code> (2) · <code>render</code> (1) · <code>navegador</code> (1). Um render pesado nêo trava a fila de texto.</p></div>
+<div class="card"><h3>Cinco filas, concorrências diferentes</h3><p><code>io</code> (10) · <code>cpu</code> (1) · <code>texto</code> (2) · <code>render</code> (1) · <code>navegador</code> (1). Um render pesado não trava a fila de texto.</p></div>
 <div class="card"><h3>Skill × fluxo</h3><p>Skill = uma etapa, sem estado — refazer do zero é aceitável. Fluxo = várias fases com estado, quando jogar fora o trabalho parcial seria absurdo.</p></div>
-<div class="card"><h3>Boot em ordem</h3><p>Migrations → raiz de mídia → recuperaçêo de leases vencidos → só entêo workers e bot. É essa ordem que torna o processo recuperável de uma queda.</p></div>
+<div class="card"><h3>Boot em ordem</h3><p>Migrations → raiz de mídia → recuperação de leases vencidos → só então workers e bot. É essa ordem que torna o processo recuperável de uma queda.</p></div>
 </div>
 </div></section>
 <section id="pre"><div class="wrap">
@@ -170,15 +168,15 @@
 <div class="card"><h3>Bot no Telegram</h3><p>Crie o bot no <code>@BotFather</code> e guarde o token. O valor real nunca vai para o git.</p><pre><span class="c"># .env (modo 600, fora do git)</span>
 BOT_TOKEN=<span class="s">…</span>
 ALLOWED_CHAT_IDS=<span class="s">123,456</span></pre></div>
-<div class="card"><h3>Estado em disco</h3><p>Caminho do banco da fila, raiz de estado e arquivo de log — as outras três obrigatórias.</p><pre>QUEUE_DB=<span class="s">./ARCKHÉccbot.db</span>
+<div class="card"><h3>Estado em disco</h3><p>Caminho do banco da fila, raiz de estado e arquivo de log — as outras três obrigatórias.</p><pre>QUEUE_DB=<span class="s">./inemaccbot.db</span>
 STATE_DIR=<span class="s">./estado</span>
-LOG_FILE=<span class="s">./ARCKHÉccbot.log</span></pre></div>
+LOG_FILE=<span class="s">./inemaccbot.log</span></pre></div>
 </div>
 </div></section>
 <section id="guia"><div class="wrap">
 <span class="chip">Guia de uso · passo a passo</span>
 <h2>Subir o serviço e operar pelo chat</h2>
-<p class="sub">Todos os comandos abaixo sêo reais — os de shell rodam no repo, os que começam com barra você digita no Telegram.</p>
+<p class="sub">Todos os comandos abaixo são reais — os de shell rodam no repo, os que começam com barra você digita no Telegram.</p>
 <div class="step"><div class="b">1</div><div>
 <h3>Instale, teste e compile</h3>
 <p>O registry de skills e fluxos é validado no boot: uma entrada inválida derruba o serviço de propósito.</p>
@@ -189,13 +187,13 @@ LOG_FILE=<span class="s">./ARCKHÉccbot.log</span></pre></div>
 </div></div>
 <div class="step"><div class="b">2</div><div>
 <h3>Suba o processo</h3>
-<p>Em produçêo via systemd, com o <code>.env</code> no mesmo diretório de trabalho (<code>deploy/ARCKHÉccbot.service</code>).</p>
+<p>Em produção via systemd, com o <code>.env</code> no mesmo diretório de trabalho (<code>deploy/inemaccbot.service</code>).</p>
 <pre><span class="k">node dist/index.js</span>                       <span class="c"># direto</span>
-<span class="k">systemctl --user start ARCKHÉccbot</span>       <span class="c"># como serviço</span></pre>
+<span class="k">systemctl --user start inemaccbot</span>       <span class="c"># como serviço</span></pre>
 </div></div>
 <div class="step"><div class="b">3</div><div>
 <h3>Confirme que está vivo</h3>
-<p>No chat autorizado. <code>/ajuda</code> lista tudo; <code>/skills</code> e <code>/fluxos</code> sêo os dois catálogos.</p>
+<p>No chat autorizado. <code>/ajuda</code> lista tudo; <code>/skills</code> e <code>/fluxos</code> são os dois catálogos.</p>
 <pre><span class="k">/ping</span>
 <span class="k">/ajuda</span>
 <span class="k">/skills</span>   <span class="c"># uma etapa, sem estado</span>
@@ -210,7 +208,7 @@ LOG_FILE=<span class="s">./ARCKHÉccbot.log</span></pre></div>
 </div></div>
 <div class="step"><div class="b">5</div><div>
 <h3>Rode um fluxo — sempre em sombra primeiro</h3>
-<p><code>| sombra</code> imprime fase × alvo × fila × tarefa e <strong>nêo enfileira nada</strong>. É o jeito barato de descobrir que você ia disparar 12 públicos por engano.</p>
+<p><code>| sombra</code> imprime fase × alvo × fila × tarefa e <strong>não enfileira nada</strong>. É o jeito barato de descobrir que você ia disparar 12 públicos por engano.</p>
 <pre><span class="k">/promoavatar &lt;assunto&gt; | sombra</span>
 <span class="k">/promoavatar &lt;assunto&gt; --alvo=jovens</span>
 <span class="k">/promoavatar &lt;assunto&gt; | alvos=mulheres | legenda</span>
@@ -218,12 +216,12 @@ LOG_FILE=<span class="s">./ARCKHÉccbot.log</span></pre></div>
 <span class="k">/explicavideo &lt;assunto&gt; | sombra</span>  <span class="c"># 16:9, 9:16 ou os dois</span></pre>
 </div></div>
 <div class="step"><div class="b">6</div><div>
-<h3>Acompanhe e libere o portêo</h3>
-<p><code>/status</code> é o painel dos fluxos ABERTOS; <code>/completos</code> lista os que terminaram. <code>A#9</code>, <code>a#9</code>, <code>A9</code> e <code>a9</code> sêo a mesma coisa — só número (<code>13</code>) é sempre job.</p>
+<h3>Acompanhe e libere o portão</h3>
+<p><code>/status</code> é o painel dos fluxos ABERTOS; <code>/completos</code> lista os que terminaram. <code>A#9</code>, <code>a#9</code>, <code>A9</code> e <code>a9</code> são a mesma coisa — só número (<code>13</code>) é sempre job.</p>
 <pre><span class="k">/status</span>            <span class="c"># fluxos abertos</span>
 <span class="k">/status A#9</span>        <span class="c"># detalhe fase × alvo</span>
 <span class="k">/fila</span>              <span class="c"># rodando, pendentes, erro em 24h</span>
-<span class="k">/pronto A#9</span>        <span class="c"># = /aprovar — libera o portêo</span></pre>
+<span class="k">/pronto A#9</span>        <span class="c"># = /aprovar — libera o portão</span></pre>
 </div></div>
 <div class="step"><div class="b">7</div><div>
 <h3>Conserte o que falhou, sem refazer tudo</h3>
@@ -241,8 +239,8 @@ LOG_FILE=<span class="s">./ARCKHÉccbot.log</span></pre></div>
 </div></div>
 <div class="step"><div class="b">9</div><div>
 <h3>Antes de reiniciar, confira a fila</h3>
-<p><code>claude saiu com código 143</code> é <code>128 + 15</code> = SIGTERM: o job foi morto por um restart do serviço, nêo por erro do agente. Um render de reel leva 10–15 min — dois restarts seguidos esgotam as duas tentativas do mesmo job.</p>
-<pre><span class="k">sqlite3 ARCKHÉccbot.db</span> \
+<p><code>claude saiu com código 143</code> é <code>128 + 15</code> = SIGTERM: o job foi morto por um restart do serviço, não por erro do agente. Um render de reel leva 10–15 min — dois restarts seguidos esgotam as duas tentativas do mesmo job.</p>
+<pre><span class="k">sqlite3 inemaccbot.db</span> \
   <span class="s">"select id,fila,tarefa,status,flow_ref from jobs
    where status in ('queued','running');"</span>
 <span class="c"># vazio → reinicie à vontade. Com render em voo → espere.</span></pre>
@@ -250,16 +248,16 @@ LOG_FILE=<span class="s">./ARCKHÉccbot.log</span></pre></div>
 </div></section>
 <section id="catalogo"><div class="wrap">
 <span class="chip">Catálogo</span>
-<h2>Os fluxos que já estêo no bot</h2>
-<p class="sub">Cada um mora no próprio repo, irmêo do ARCKHÉccbot. O bot só guarda o comando e o repo (<code>config/fluxos.json</code>); fases, prompts e scripts sêo do domínio. <code>/&lt;fluxo&gt; help</code> explica qualquer um. Ficha de cada fluxo: <a href="https://github.com/linnoff88-dev/ARCKHÉccbot/blob/main/docs/fluxos.md">docs/fluxos.md</a>.</p>
-<div class="phase"><div class="tag">C#</div><div class="d"><strong>/promoavatar3 · <a href="https://github.com/linnoff88-dev/promoavatar3">promoavatar3</a></strong><span>Um assunto vira reels para 12 públicos, três por público (alcance, autoridade, promocional): textos → avatar no HeyGen → download → reel. Para em <code>/aprovar</code> depois do texto e do download.</span></div></div>
-<div class="phase"><div class="tag">A#</div><div class="d"><strong>/promoavatar · <a href="https://github.com/linnoff88-dev/promoavatar">promoavatar</a></strong><span>O mesmo caminho, um vídeo por público. Congelado desde 06/08/2026: fica de pé, sem mudança de comportamento.</span></div></div>
-<div class="phase"><div class="tag">MVD#</div><div class="d"><strong>/musicavideo · <a href="https://github.com/linnoff88-dev/musicavideo">musicavideo</a></strong><span>Uma frase vira música, capa e clipe, planejados juntos. Cada fase para e espera <code>/aprovar</code>, menos a última; a música é a única parte paga.</span></div></div>
-<div class="phase"><div class="tag">RX#</div><div class="d"><strong>/r7ex · <a href="https://github.com/linnoff88-dev/r7ex">r7ex</a></strong><span>Tema ou tese vira o reel viral 9:16 de 7 etapas: ficha com portões automáticos → avatar no HeyGen, montagem e revisor → fila do canal. Sem <code>/aprovar</code>: o comando vale como OK do avatar. Canal e "agora" saem do texto.</span></div></div>
-<div class="phase"><div class="tag">RT#</div><div class="d"><strong>/rtex · <a href="https://github.com/linnoff88-dev/rtex">rtex</a></strong><span>Tema ou tese vira o reel de N peças com pergunta de opiniêo e o avatar real do Nei: roteiro, checar e crítico → avatar no HeyGen, montagem, QA e revisor → fila do canal. Sem <code>/aprovar</code>: o comando vale como OK do avatar.</span></div></div>
-<div class="phase"><div class="tag">RJ#</div><div class="d"><strong>/rtexjp · <a href="https://github.com/linnoff88-dev/rtexjp">rtexjp</a></strong><span>Tema ou tese vira o reel ilustrado azul-marinho, tudo local (voz do Nei, avatar desenhado, sem HeyGen): roteiro e print da prova → voz, render, QA de beleza e revisor → fila do canal.</span></div></div>
-<div class="phase"><div class="tag">EV#</div><div class="d"><strong>/explicavideo · <a href="https://github.com/linnoff88-dev/explicavideos">explicavideos</a></strong><span>Assunto vira explicavideo com o avatar do Nei, em 16:9, 9:16 ou os dois: ficha → avatar no HeyGen → visual v2 → render, QA e publicaçêo no canal (link no ARCKHÉytbot, arquivo no v3). Sem <code>/aprovar</code>; formato e canal saem do texto.</span></div></div>
-<pre><span class="k">/r7ex hackers vêo atacar todo mundo, no lives1 agora</span>
+<h2>Os fluxos que já estão no bot</h2>
+<p class="sub">Cada um mora no próprio repo, irmão do inemaccbot. O bot só guarda o comando e o repo (<code>config/fluxos.json</code>); fases, prompts e scripts são do domínio. <code>/&lt;fluxo&gt; help</code> explica qualquer um. Ficha de cada fluxo: <a href="https://github.com/linnoff88-dev/arckhe-inemaccbot/blob/main/docs/fluxos.md">docs/fluxos.md</a>.</p>
+<div class="phase"><div class="tag">C#</div><div class="d"><strong>/promoavatar3 · <a href="https://github.com/linnoff88-dev/arckhe-promoavatar3">promoavatar3</a></strong><span>Um assunto vira reels para 12 públicos, três por público (alcance, autoridade, promocional): textos → avatar no HeyGen → download → reel. Para em <code>/aprovar</code> depois do texto e do download.</span></div></div>
+<div class="phase"><div class="tag">A#</div><div class="d"><strong>/promoavatar · <a href="https://github.com/linnoff88-dev/arckhe-promoavatar">promoavatar</a></strong><span>O mesmo caminho, um vídeo por público. Congelado desde 06/08/2026: fica de pé, sem mudança de comportamento.</span></div></div>
+<div class="phase"><div class="tag">MVD#</div><div class="d"><strong>/musicavideo · <a href="https://github.com/linnoff88-dev/arckhe-musicavideo">musicavideo</a></strong><span>Uma frase vira música, capa e clipe, planejados juntos. Cada fase para e espera <code>/aprovar</code>, menos a última; a música é a única parte paga.</span></div></div>
+<div class="phase"><div class="tag">RX#</div><div class="d"><strong>/r7ex · <a href="https://github.com/linnoff88-dev/arckhe-r7ex">r7ex</a></strong><span>Tema ou tese vira o reel viral 9:16 de 7 etapas: ficha com portões automáticos → avatar no HeyGen, montagem e revisor → fila do canal. Sem <code>/aprovar</code>: o comando vale como OK do avatar. Canal e "agora" saem do texto.</span></div></div>
+<div class="phase"><div class="tag">RT#</div><div class="d"><strong>/rtex · <a href="https://github.com/linnoff88-dev/arckhe-rtex">rtex</a></strong><span>Tema ou tese vira o reel de N peças com pergunta de opinião e o avatar real do Nei: roteiro, checar e crítico → avatar no HeyGen, montagem, QA e revisor → fila do canal. Sem <code>/aprovar</code>: o comando vale como OK do avatar.</span></div></div>
+<div class="phase"><div class="tag">RJ#</div><div class="d"><strong>/rtexjp · <a href="https://github.com/linnoff88-dev/arckhe-rtexjp">rtexjp</a></strong><span>Tema ou tese vira o reel ilustrado azul-marinho, tudo local (voz do Nei, avatar desenhado, sem HeyGen): roteiro e print da prova → voz, render, QA de beleza e revisor → fila do canal.</span></div></div>
+<div class="phase"><div class="tag">EV#</div><div class="d"><strong>/explicavideo · <a href="https://github.com/linnoff88-dev/arckhe-explicavideos">explicavideos</a></strong><span>Assunto vira explicavideo com o avatar do Nei, em 16:9, 9:16 ou os dois: ficha → avatar no HeyGen → visual v2 → render, QA e publicação no canal (link no inemaytbot, arquivo no v3). Sem <code>/aprovar</code>; formato e canal saem do texto.</span></div></div>
+<pre><span class="k">/r7ex hackers vão atacar todo mundo, no lives1 agora</span>
 <span class="k">/explicavideo a geleira do juízo final vai subir o mar, nos dois formatos, no lives10</span>
 <span class="k">/explicavideo &lt;assunto&gt; | portao</span>   <span class="c"># para depois da ficha e do visual para você aprovar</span>
 <span class="k">/promoavatar3 &lt;assunto&gt; | sem-portao</span> <span class="c"># o contrário: segue sem parar</span></pre>
@@ -267,7 +265,7 @@ LOG_FILE=<span class="s">./ARCKHÉccbot.log</span></pre></div>
 <section id="dominio"><div class="wrap">
 <span class="chip">Domínio novo</span>
 <h2>Acrescentar trabalho sem tocar no bot</h2>
-<p class="sub">Este é o teste do desenho: domínio novo nêo deve exigir linha de código no bot. Escolha entre skill e fluxo pelo critério do trabalho parcial.</p>
+<p class="sub">Este é o teste do desenho: domínio novo não deve exigir linha de código no bot. Escolha entre skill e fluxo pelo critério do trabalho parcial.</p>
 <div class="grid g2">
 <div class="card">
 <h3>Uma SKILL — uma etapa, sem estado</h3>
@@ -282,7 +280,7 @@ LOG_FILE=<span class="s">./ARCKHÉccbot.log</span></pre></div>
 </div>
 <div class="card">
 <h3>Um FLUXO — várias fases, com estado</h3>
-<p>Vale quando há trabalho parcial que seria absurdo jogar fora. Ganha <code>/status</code>, <code>/refazer</code> seletivo, retomada e definiçêo congelada. O domínio diz para QUEM; o bot sabe ONDE — nunca ponha caminho no <code>flow.json</code>.</p>
+<p>Vale quando há trabalho parcial que seria absurdo jogar fora. Ganha <code>/status</code>, <code>/refazer</code> seletivo, retomada e definição congelada. O domínio diz para QUEM; o bot sabe ONDE — nunca ponha caminho no <code>flow.json</code>.</p>
 <pre><span class="c"># 1. repo ~/projetos/&lt;nome&gt; com flow.json + prompts/</span>
 <span class="c"># 2. flow.json: nome, prefixo (o P de P#16), versao_def,</span>
 <span class="c">#    alvos e fases (id, escopo, fila, kind, tarefa…)</span>
@@ -291,7 +289,7 @@ LOG_FILE=<span class="s">./ARCKHÉccbot.log</span></pre></div>
 <span class="k">/&lt;fluxo&gt; &lt;assunto&gt; | sombra</span></pre>
 </div>
 </div>
-<p class="sub" style="margin-top:22px">Todo domínio que entra no catálogo <strong>responde ajuda</strong> — nêo por disciplina, por construçêo: quem entende escreve (<code>HELP.md</code> no fluxo, <code>&lt;prompt&gt;.help.md</code> na skill) e, se nêo escreveu, a ajuda é derivada do mesmo registro que o bot usa para executar. Um teste varre os dois catálogos e falha se algum domínio nêo responder ajuda utilizável.</p>
+<p class="sub" style="margin-top:22px">Todo domínio que entra no catálogo <strong>responde ajuda</strong> — não por disciplina, por construção: quem entende escreve (<code>HELP.md</code> no fluxo, <code>&lt;prompt&gt;.help.md</code> na skill) e, se não escreveu, a ajuda é derivada do mesmo registro que o bot usa para executar. Um teste varre os dois catálogos e falha se algum domínio não responder ajuda utilizável.</p>
 <div class="flow">
 <span>promoavatar (A#)</span><span class="arr">·</span>
 <span>promoavatar3 (C#)</span><span class="arr">·</span>
@@ -304,28 +302,28 @@ LOG_FILE=<span class="s">./ARCKHÉccbot.log</span></pre></div>
 </div></section>
 <section id="roadmap"><div class="wrap">
 <span class="chip">Estado</span>
-<h2>O que está pronto, e o que nêo existe de propósito</h2>
-<p class="sub">Etapas 0 a 5 concluídas, mais os fluxos de domínio. O v1 (<code>ARCKHÉccvbot</code>, <code>mkivideos</code>, <code>mkitexto</code>) está desligado.</p>
-<div class="phase"><div class="tag">Pronto</div><div class="d"><strong>Fila durável</strong><span>SQLite em WAL, lease com heartbeat, drain, claim atômico, recuperaçêo no boot.</span></div></div>
-<div class="phase"><div class="tag">Pronto</div><div class="d"><strong>Gateway Telegram</strong><span>Allowlist de chat, parse de comandos puro (sem grammy), corte de mensagem, notificaçêo de job terminado.</span></div></div>
+<h2>O que está pronto, e o que não existe de propósito</h2>
+<p class="sub">Etapas 0 a 5 concluídas, mais os fluxos de domínio. O v1 (<code>inemaccvbot</code>, <code>mkivideos</code>, <code>mkitexto</code>) está desligado.</p>
+<div class="phase"><div class="tag">Pronto</div><div class="d"><strong>Fila durável</strong><span>SQLite em WAL, lease com heartbeat, drain, claim atômico, recuperação no boot.</span></div></div>
+<div class="phase"><div class="tag">Pronto</div><div class="d"><strong>Gateway Telegram</strong><span>Allowlist de chat, parse de comandos puro (sem grammy), corte de mensagem, notificação de job terminado.</span></div></div>
 <div class="phase"><div class="tag">Pronto</div><div class="d"><strong>Skills como agente</strong><span>transcrever · dublar · explicativo · curso · demo · reel · reellinnoff88-dev · historia · imagem.</span></div></div>
-<div class="phase"><div class="tag">Pronto</div><div class="d"><strong>Motor de fluxos</strong><span>Estado por fase e alvo, definiçêo congelada, portêo humano e retomada.</span></div></div>
-<div class="phase"><div class="tag">Pronto</div><div class="d"><strong>Fluxos de domínio</strong><span>promoavatar3 · musicavideo · r7ex (0.24.11) · explicavideo (0.25.11). Os dois últimos rodam sem portêo humano; <code>| portao</code> liga a aprovaçêo.</span></div></div>
-<div class="phase"><div class="tag">Aberto</div><div class="d"><strong>Sair do Telegram</strong><span>WhatsApp, e-mail ou chatbot: a costura do gateway já existe; o que trava é <code>chat_id</code> ser <code>INTEGER</code>. Recomendaçêo em análise: nêo trocar, acrescentar.</span></div></div>
-<div class="phase"><div class="tag">Aberto</div><div class="d"><strong>Imagem e link como material</strong><span>Aceitar imagem e link como entrada de um fluxo — análise escrita, decisêo nêo tomada.</span></div></div>
-<div class="phase"><div class="tag">Fora</div><div class="d"><strong>O que nêo existe de propósito</strong><span>Barreira entre fases, preempçêo de job, teto global de agentes, multiusuário — cada um com o gatilho documentado para reconsiderar.</span></div></div>
+<div class="phase"><div class="tag">Pronto</div><div class="d"><strong>Motor de fluxos</strong><span>Estado por fase e alvo, definição congelada, portão humano e retomada.</span></div></div>
+<div class="phase"><div class="tag">Pronto</div><div class="d"><strong>Fluxos de domínio</strong><span>promoavatar3 · musicavideo · r7ex (0.24.11) · explicavideo (0.25.11). Os dois últimos rodam sem portão humano; <code>| portao</code> liga a aprovação.</span></div></div>
+<div class="phase"><div class="tag">Aberto</div><div class="d"><strong>Sair do Telegram</strong><span>WhatsApp, e-mail ou chatbot: a costura do gateway já existe; o que trava é <code>chat_id</code> ser <code>INTEGER</code>. Recomendação em análise: não trocar, acrescentar.</span></div></div>
+<div class="phase"><div class="tag">Aberto</div><div class="d"><strong>Imagem e link como material</strong><span>Aceitar imagem e link como entrada de um fluxo — análise escrita, decisão não tomada.</span></div></div>
+<div class="phase"><div class="tag">Fora</div><div class="d"><strong>O que não existe de propósito</strong><span>Barreira entre fases, preempção de job, teto global de agentes, multiusuário — cada um com o gatilho documentado para reconsiderar.</span></div></div>
 </div></section>
 <footer>
 <div class="wrap">
 <div class="pill">TypeScript</div><div class="pill">SQLite (WAL)</div><div class="pill">grammY</div><div class="pill">vitest</div><div class="pill">systemd</div>
-<p style="margin-top:18px">ARCKHÉccbot · gateway Telegram + fila durável ·
-      <a href="https://github.com/linnoff88-dev/ARCKHÉccbot">linnoff88-dev/ARCKHÉccbot</a> ·
-      <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
+<p style="margin-top:18px">inemaccbot · gateway Telegram + fila durável ·
+      <a href="https://github.com/linnoff88-dev/arckhe-inemaccbot">linnoff88-dev/inemaccbot</a> ·
+      <a href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ</a></p>
 </div>
 </footer>
 <script>
   (function(){
-    var KEY='ARCKHÉccbot-theme';
+    var KEY='inemaccbot-theme';
     var b=document.body, t=document.getElementById('themeToggle');
     if(localStorage.getItem(KEY)==='light'){ b.classList.add('light'); t.textContent='☀️'; }
     t.addEventListener('click',function(){

@@ -1,4 +1,4 @@
-# Análise crítica do design do `ARCKHÉccbot`
+# Análise crítica do design do `inemaccbot`
 
 ## Veredito geral
 
@@ -9,23 +9,23 @@ O desenho está bem acima da média para um sistema interno desse porte. Ele res
 - introduz claim atômico e lease;
 - organiza filas por tipo de recurso;
 - transforma o `/promoclub` em um caso do motor de fluxos;
-- prevê migraçêo incremental;
-- exige testes de concorrência e recuperaçêo.
+- prevê migração incremental;
+- exige testes de concorrência e recuperação.
 
-### Avaliaçêo
+### Avaliação
 
 - **Conceito arquitetural:** 8,5/10
-- **Clareza da especificaçêo:** 9/10
-- **Prontidêo para produçêo:** 7/10
+- **Clareza da especificação:** 9/10
+- **Prontidão para produção:** 7/10
 - **Estimativa de esforço:** provavelmente otimista
 
-A arquitetura é boa para uma máquina, um operador e volume controlado, mas alguns pontos precisam ser corrigidos antes da implementaçêo.
+A arquitetura é boa para uma máquina, um operador e volume controlado, mas alguns pontos precisam ser corrigidos antes da implementação.
 
 ---
 
 ## Pontos fortes
 
-### 1. Skill direta nêo vira workflow artificial
+### 1. Skill direta não vira workflow artificial
 
 ```text
 skill → um job direto na fila
@@ -48,7 +48,7 @@ texto
 leve
 ```
 
-Fila representa consumo e concorrência, nêo o nome da skill ou do produto.
+Fila representa consumo e concorrência, não o nome da skill ou do produto.
 
 ### 3. Avanço transacional no lugar de watcher
 
@@ -75,7 +75,7 @@ A fila passa a ter disciplina durável:
 - `disponivel_em`;
 - drain no encerramento.
 
-### 5. Migraçêo incremental
+### 5. Migração incremental
 
 A ordem proposta é segura:
 
@@ -93,14 +93,14 @@ fila básica
 
 # Problemas e riscos
 
-## 1. “Um repo” nêo corresponde ao desenho real
+## 1. “Um repo” não corresponde ao desenho real
 
 O documento afirma “1 repo”, mas também prevê um repo de domínio para cada fluxo.
 
-A definiçêo mais correta seria:
+A definição mais correta seria:
 
 ```text
-1 repo de plataforma: ARCKHÉccbot
+1 repo de plataforma: inemaccbot
 N repos ou pacotes de domínio
 1 serviço principal
 1 banco operacional
@@ -110,9 +110,9 @@ Isso afeta deploy, versionamento, rollback, testes e compatibilidade.
 
 ---
 
-## 2. Falta congelar a definiçêo do workflow
+## 2. Falta congelar a definição do workflow
 
-Um fluxo em andamento nêo pode depender do `flow.json` atual, porque ele pode mudar durante a execuçêo.
+Um fluxo em andamento não pode depender do `flow.json` atual, porque ele pode mudar durante a execução.
 
 Ao criar o fluxo, grave:
 
@@ -122,13 +122,13 @@ fluxos.versao
 fluxos.hash_definicao
 ```
 
-Cada execuçêo deve continuar usando a definiçêo imutável com a qual começou.
+Cada execução deve continuar usando a definição imutável com a qual começou.
 
 ---
 
-## 3. Lease nêo garante execuçêo única
+## 3. Lease não garante execução única
 
-Lease evita dois claims simultâneos, mas nêo evita repetir uma operaçêo externa.
+Lease evita dois claims simultâneos, mas não evita repetir uma operação externa.
 
 Exemplo:
 
@@ -149,11 +149,11 @@ Exemplo:
 P#16/mulheres/render
 ```
 
-A tarefa deve procurar uma operaçêo ou artefato já existente antes de criar outro.
+A tarefa deve procurar uma operação ou artefato já existente antes de criar outro.
 
 ---
 
-## 4. Nêo liberar lease enquanto o processo ainda está vivo
+## 4. Não liberar lease enquanto o processo ainda está vivo
 
 Durante o `SIGTERM`, o sistema deve:
 
@@ -161,7 +161,7 @@ Durante o `SIGTERM`, o sistema deve:
 2. continuar renovando leases;
 3. aguardar os jobs;
 4. encerrar a árvore de subprocessos ao atingir o timeout;
-5. somente entêo devolver o job ou deixar o lease expirar.
+5. somente então devolver o job ou deixar o lease expirar.
 
 Liberar o lease cedo pode causar duas execuções simultâneas.
 
@@ -171,7 +171,7 @@ Liberar o lease cedo pode causar duas execuções simultâneas.
 
 API, download, polling e FFmpeg têm custos muito diferentes.
 
-Sugestêo inicial:
+Sugestão inicial:
 
 ```text
 io         concorrência 10
@@ -181,13 +181,13 @@ render     concorrência 1
 navegador  concorrência 1
 ```
 
-FFmpeg nêo deve ser automaticamente tratado como tarefa leve.
+FFmpeg não deve ser automaticamente tratado como tarefa leve.
 
 ---
 
-## 6. Nem toda funçêo precisa de processo ou thread
+## 6. Nem toda função precisa de processo ou thread
 
-Classificaçêo mais correta:
+Classificação mais correta:
 
 ```text
 HTTP/API/poll     → async no worker
@@ -196,7 +196,7 @@ CPU em JavaScript → worker_thread
 Claude            → child_process
 ```
 
-O princípio deve ser: o gateway nêo executa trabalho. Isso nêo exige criar processo para todo `fetch`.
+O princípio deve ser: o gateway não executa trabalho. Isso não exige criar processo para todo `fetch`.
 
 ---
 
@@ -231,9 +231,9 @@ fluxo_execucoes
 
 ## 8. O escopo `fluxo` precisa ser modelado claramente
 
-A fase global de texto e as fases por alvo nêo devem ser forçadas na mesma estrutura.
+A fase global de texto e as fases por alvo não devem ser forçadas na mesma estrutura.
 
-Sugestêo:
+Sugestão:
 
 ```text
 fluxo_fases
@@ -285,8 +285,8 @@ Adicionar explicitamente:
 - allowlist de `chat_id`;
 - catálogo fechado de tarefas;
 - `spawn`/`execFile` sem `shell=true`;
-- validaçêo de `cwd`;
-- proteçêo contra path traversal;
+- validação de `cwd`;
+- proteção contra path traversal;
 - limites de upload;
 - mascaramento de segredos;
 - permissões restritas;
@@ -301,7 +301,7 @@ Com WAL, copiar apenas o arquivo principal pode gerar backup incompleto.
 É necessário:
 
 - SQLite Backup API ou `.backup`;
-- política de retençêo;
+- política de retenção;
 - teste de restore;
 - migrations versionadas;
 - checksum das migrations.
@@ -319,7 +319,7 @@ schema_migrations
 
 Também acompanhar:
 
-- duraçêo por tarefa;
+- duração por tarefa;
 - retries;
 - leases expirados;
 - tamanho das filas;
@@ -345,9 +345,9 @@ fila render:
 
 A escolha é correta para o momento atual.
 
-Contudo, “um processo” nêo descreve exatamente a operaçêo, pois o serviço abrirá Claude, Chromium, FFmpeg e outros subprocessos.
+Contudo, “um processo” não descreve exatamente a operação, pois o serviço abrirá Claude, Chromium, FFmpeg e outros subprocessos.
 
-Descriçêo mais precisa:
+Descrição mais precisa:
 
 > Um serviço supervisor principal com processos de trabalho filhos.
 
@@ -355,7 +355,7 @@ Descriçêo mais precisa:
 
 # Crítica ao cutover
 
-Desligar a fila antiga assim que a nova for validada é uma boa decisêo.
+Desligar a fila antiga assim que a nova for validada é uma boa decisão.
 
 O risco está na etapa de fluxos, descrita como quase sem rollback.
 
@@ -366,7 +366,7 @@ exportar fluxo do DB → JSON
 importar JSON → fluxo no DB
 ```
 
-Também vale executar uma validaçêo em sombra: o sistema novo interpreta e monta o plano, mas ainda nêo executa.
+Também vale executar uma validação em sombra: o sistema novo interpreta e monta o plano, mas ainda não executa.
 
 ---
 
@@ -374,7 +374,7 @@ Também vale executar uma validaçêo em sombra: o sistema novo interpreta e mon
 
 A estimativa de 9–12 sessões parece agressiva.
 
-Uma previsêo mais segura:
+Uma previsão mais segura:
 
 | Parte | Sessões |
 |---|---:|
@@ -385,14 +385,14 @@ Uma previsêo mais segura:
 | Paridade operacional | 2 |
 | Motor de fluxos | 3–5 |
 | PromoClub e navegador | 2–4 |
-| Cutover e estabilizaçêo | 1–2 |
+| Cutover e estabilização | 1–2 |
 | **Total** | **15–24** |
 
 ---
 
-# Mudanças obrigatórias antes da implementaçêo
+# Mudanças obrigatórias antes da implementação
 
-1. Congelar a definiçêo de cada workflow.
+1. Congelar a definição de cada workflow.
 2. Adicionar chave idempotente por fase e alvo.
 3. Corrigir a semântica do drain.
 4. Separar estado atual de histórico.
@@ -400,17 +400,17 @@ Uma previsêo mais segura:
 6. Definir cancelamento e árvore de subprocessos.
 7. Criar migrations, backup consistente e restore.
 8. Adicionar requisitos mínimos de segurança.
-9. Corrigir a afirmaçêo “1 repo”.
-10. Retirar FFmpeg da classificaçêo automática de tarefa leve.
+9. Corrigir a afirmação “1 repo”.
+10. Retirar FFmpeg da classificação automática de tarefa leve.
 
 ## Mudanças recomendadas
 
 - métricas operacionais;
-- exportaçêo e importaçêo de estado;
+- exportação e importação de estado;
 - limite global de processos Claude;
 - heartbeat de jobs longos;
-- validaçêo forte dos registries;
-- hash da definiçêo e dos prompts;
+- validação forte dos registries;
+- hash da definição e dos prompts;
 - histórico de execuções;
 - testes de incompatibilidade entre versões.
 
@@ -436,7 +436,7 @@ Roteador
           ↓
       Workflow Engine
           ↓
-      definiçêo congelada
+      definição congelada
           ↓
       fases globais ou por alvo
           ↓
@@ -459,18 +459,18 @@ SQLite
 
 ---
 
-# Conclusêo
+# Conclusão
 
-A direçêo do projeto é correta:
+A direção do projeto é correta:
 
 > **Monólito modular, filas duráveis, workers disciplinados e workflow opcional.**
 
-Os principais riscos sêo garantias mais fortes do que a implementaçêo realmente oferece:
+Os principais riscos são garantias mais fortes do que a implementação realmente oferece:
 
-- retomada sem duplicaçêo;
+- retomada sem duplicação;
 - cancelamento seguro;
 - continuidade com `flow.json` mutável;
 - rollback do estado;
 - histórico incompleto.
 
-Corrigindo esses pontos antes de programar, o `ARCKHÉccbot` pode permanecer simples de operar e, ao mesmo tempo, robusto para crescer.
+Corrigindo esses pontos antes de programar, o `inemaccbot` pode permanecer simples de operar e, ao mesmo tempo, robusto para crescer.

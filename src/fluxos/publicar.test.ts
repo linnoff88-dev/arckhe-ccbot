@@ -8,7 +8,7 @@ import { publicarVideo } from './publicar.js';
 let dir: string;
 let origem: string;
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-pub-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-pub-'));
   origem = join(dir, 'artefato', 'reel.mp4');
   mkdirSync(join(dir, 'artefato'), { recursive: true });
   writeFileSync(origem, 'video');
@@ -25,7 +25,7 @@ describe('publicarVideo', () => {
   });
 
   // Dois fluxos, duas pastas: é o que permite limpar um sem tocar no outro.
-  it('fluxos diferentes nêo se misturam', () => {
+  it('fluxos diferentes não se misturam', () => {
     publicarVideo(origem, 'A9-jovens-v1', join(dir, 'pub'), BASES, 'promoavatar');
     publicarVideo(origem, 'C3-jovens-v1', join(dir, 'pub'), BASES, 'promoavatar3');
     expect(existsSync(join(dir, 'pub', 'promoavatar', 'A9-jovens-v1.mp4'))).toBe(true);
@@ -37,9 +37,9 @@ describe('publicarVideo', () => {
     expect(p.links[0]).toBe('http://rede.club:8202/A9-jovens-v1.mp4');
   });
 
-  // O alvo vem do `flow.json`, que é editável por fora: um tipo com barra nêo
+  // O alvo vem do `flow.json`, que é editável por fora: um tipo com barra não
   // pode escrever fora da pasta publicada.
-  it('nêo deixa o nome do fluxo escapar da pasta', () => {
+  it('não deixa o nome do fluxo escapar da pasta', () => {
     const p = publicarVideo(origem, 'A9-x-v1', join(dir, 'pub'), BASES, '../../etc')!;
     expect(p.arquivo.startsWith(join(dir, 'pub'))).toBe(true);
   });
@@ -48,7 +48,7 @@ describe('publicarVideo', () => {
     expect(publicarVideo(join(dir, 'nao-existe.mp4'), 'A9-x-v1', join(dir, 'pub'), BASES, 'promoavatar')).toBeUndefined();
   });
 
-  it('sem base de URL nêo publica', () => {
+  it('sem base de URL não publica', () => {
     expect(publicarVideo(origem, 'A9-x-v1', join(dir, 'pub'), [], 'promoavatar')).toBeUndefined();
   });
 });

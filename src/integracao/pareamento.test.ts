@@ -36,7 +36,7 @@ describe('pareamento ponta a ponta', () => {
     // Um boot futuro lê o mesmo dono do arquivo...
     const depois = carregarConfig(lerEnv(disco));
     expect(depois.chatsPermitidos).toEqual([4242]);
-    // ...e nêo está mais em pareamento: a porta fechou.
+    // ...e não está mais em pareamento: a porta fechou.
     expect(emPareamento(depois.chatsPermitidos)).toBe(false);
     // O comentário do dono sobreviveu à reescrita.
     expect(disco).toContain('# preencha com o id do seu chat');
@@ -44,7 +44,7 @@ describe('pareamento ponta a ponta', () => {
     expect(lerEnv(disco).BOT_TOKEN).toBe('123:abc');
   });
 
-  it('voltar ALLOWED_CHAT_IDS=0 à mêo reabre o pareamento no boot seguinte', () => {
+  it('voltar ALLOWED_CHAT_IDS=0 à mão reabre o pareamento no boot seguinte', () => {
     const comDono = ENV_INICIAL.replace('ALLOWED_CHAT_IDS=0', 'ALLOWED_CHAT_IDS=4242');
     expect(emPareamento(carregarConfig(lerEnv(comDono)).chatsPermitidos)).toBe(false);
 
@@ -52,7 +52,7 @@ describe('pareamento ponta a ponta', () => {
     expect(emPareamento(carregarConfig(lerEnv(reaberto)).chatsPermitidos)).toBe(true);
   });
 
-  it('ALLOWED_CHAT_IDS vazio continua derrubando o boot — vazio nêo é pareamento', () => {
+  it('ALLOWED_CHAT_IDS vazio continua derrubando o boot — vazio não é pareamento', () => {
     const vazio = ENV_INICIAL.replace('ALLOWED_CHAT_IDS=0', 'ALLOWED_CHAT_IDS=');
     expect(() => carregarConfig(lerEnv(vazio))).toThrow(/ALLOWED_CHAT_IDS/);
   });

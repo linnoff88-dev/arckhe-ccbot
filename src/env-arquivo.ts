@@ -1,8 +1,8 @@
 // Reescrita cirúrgica de UMA linha do .env. Texto puro aqui, I/O injetado no
-// `gravarEnv` — o teste nêo escreve no disco, e o .env do dono nêo vira efeito
+// `gravarEnv` — o teste não escreve no disco, e o .env do dono não vira efeito
 // colateral de rodar a suíte.
 
-/** Escrita do .env como três operações mínimas. Interface (e nêo `fs` direto)
+/** Escrita do .env como três operações mínimas. Interface (e não `fs` direto)
  * porque o pareamento precisa ser testável sem tocar em arquivo de verdade. */
 export interface EscritaEnv {
   escrever(caminho: string, texto: string): void;
@@ -19,11 +19,11 @@ export function trocarValorEnv(texto: string, chave: string, valor: string): str
   let achou = false;
 
   const saida = texto.split('\n').map((linha) => {
-    // Comentário nêo é definiçêo: `# ALLOWED_CHAT_IDS=exemplo` continua exemplo.
+    // Comentário não é definição: `# ALLOWED_CHAT_IDS=exemplo` continua exemplo.
     if (linha.trimStart().startsWith('#')) return linha;
     const i = linha.indexOf('=');
     if (i <= 0) return linha;
-    // Comparaçêo da chave INTEIRA, senêo `ALLOWED_CHAT_IDS_ANTIGO` seria pego.
+    // Comparação da chave INTEIRA, senão `ALLOWED_CHAT_IDS_ANTIGO` seria pego.
     if (linha.slice(0, i).trim() !== chave) return linha;
     achou = true;
     return `${chave}=${valor}`;
@@ -39,7 +39,7 @@ export function trocarValorEnv(texto: string, chave: string, valor: string): str
 /**
  * Grava atômico: escreve num temporário ao lado e renomeia por cima. Sem isso,
  * uma queda no meio da escrita deixaria o .env truncado — e um .env truncado
- * nêo faz o bot rejeitar mensagem, faz o bot nêo subir mais.
+ * não faz o bot rejeitar mensagem, faz o bot não subir mais.
  */
 export function gravarEnv(caminho: string, texto: string, io: EscritaEnv): void {
   const temporario = `${caminho}.tmp`;

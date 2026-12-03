@@ -6,11 +6,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { AindaNao, type ContextoTarefa } from '../types.js';
 import { criarReelMontar, montarComando } from './reel.js';
 
-/** Vigília rápida: em produçêo valem os padrões (5s de poll, 12s de estabilidade). */
+/** Vigília rápida: em produção valem os padrões (5s de poll, 12s de estabilidade). */
 const VIGIA = { intervaloMs: 10, estavelMs: 20 };
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-reel-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-reel-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 function ctx(input: string, over: Partial<ContextoTarefa> = {}): ContextoTarefa {
@@ -42,7 +42,7 @@ describe('reel.montar: dispara o pipeline sem agente', () => {
   it('dispara o montar-reel.py com os argumentos do job', async () => {
     const chamadas: { comando: string }[] = [];
     // O `.err` logo depois de disparar encerra a espera: o teste é sobre O QUE
-    // foi disparado, nêo sobre a vigília.
+    // foi disparado, não sobre a vigília.
     const tarefa = criarReelMontar({
       disparar: (d) => { chamadas.push(d); writeFileSync(`${d.saida}.err`, ''); },
       vigia: VIGIA,
@@ -52,7 +52,7 @@ describe('reel.montar: dispara o pipeline sem agente', () => {
     expect(d.comando).toContain('montar-reel.py');
     expect(d.comando).toContain('--alvo jovens');
     expect(d.comando).toContain('A29-jovens-v1.mp4');
-    // O `.err` é o que faz um pipeline morto falhar em segundos, nêo em 2h.
+    // O `.err` é o que faz um pipeline morto falhar em segundos, não em 2h.
     expect(d.comando).toContain('.err');
     // O PID vem de DENTRO do bash -c: é por ele que o /cancelar mata o render.
     expect(d.comando).toContain('echo $$');
@@ -61,18 +61,18 @@ describe('reel.montar: dispara o pipeline sem agente', () => {
   it('devolve a saída quando o arquivo já existe (procure antes de criar)', async () => {
     const saida = join(dir, 'pronto.mp4');
     writeFileSync(saida, 'mp4-pronto');
-    const tarefa = criarReelMontar({ disparar: () => { throw new Error('nêo deve disparar'); } });
+    const tarefa = criarReelMontar({ disparar: () => { throw new Error('não deve disparar'); } });
     await expect(tarefa(ctx(entrada({ saida })))).resolves.toBe(saida);
   });
 
-  it('falha quando o texto do público nêo existe — nêo dispara render torto', async () => {
-    const tarefa = criarReelMontar({ disparar: () => { throw new Error('nêo deve disparar'); } });
+  it('falha quando o texto do público não existe — não dispara render torto', async () => {
+    const tarefa = criarReelMontar({ disparar: () => { throw new Error('não deve disparar'); } });
     const inp = entrada({ textos: join(dir, 'nao-existe.md') });
     await expect(tarefa(ctx(inp))).rejects.toThrow(/nao-existe\.md/);
   });
 
-  it('falha quando o avatar nêo existe', async () => {
-    const tarefa = criarReelMontar({ disparar: () => { throw new Error('nêo deve disparar'); } });
+  it('falha quando o avatar não existe', async () => {
+    const tarefa = criarReelMontar({ disparar: () => { throw new Error('não deve disparar'); } });
     const inp = entrada({ avatar: join(dir, 'sem-avatar.mp4') });
     await expect(tarefa(ctx(inp))).rejects.toThrow(/sem-avatar\.mp4/);
   });
@@ -83,7 +83,7 @@ describe('reel.montar: dispara o pipeline sem agente', () => {
     writeFileSync(`${saida}.log`, 'render andando');
     writeFileSync(`${saida}.pid`, String(process.pid)); // vivo de verdade
     const tarefa = criarReelMontar({
-      disparar: () => { throw new Error('nêo deve disparar'); }, vigia: VIGIA,
+      disparar: () => { throw new Error('não deve disparar'); }, vigia: VIGIA,
     });
     // Adotar é ESPERAR o mesmo render; o `.err` encerra a espera no teste.
     const c = new AbortController();
@@ -95,7 +95,7 @@ describe('reel.montar: dispara o pipeline sem agente', () => {
   // O defeito que custou 24 renders simultâneos no A#30/A#31 (2026-08-06): a
   // tarefa devolvia `aindaNao` depois de disparar, liberando a vaga da fila
   // `render` (concorrência 1 = a GPU) para o job seguinte disparar o SEU.
-  it('SEGURA o job enquanto o render corre — nêo devolve a vaga da fila', async () => {
+  it('SEGURA o job enquanto o render corre — não devolve a vaga da fila', async () => {
     const saida = join(dir, 'saida', '604.mp4');
     let dispararam = 0;
     const tarefa = criarReelMontar({ disparar: () => { dispararam++; }, vigia: VIGIA });
@@ -110,7 +110,7 @@ describe('reel.montar: dispara o pipeline sem agente', () => {
     await expect(p).rejects.toThrow();
   });
 
-  // O reel tem que CHEGAR AO CANAL. Quando a fase virou funçêo, o `destino`
+  // O reel tem que CHEGAR AO CANAL. Quando a fase virou função, o `destino`
   // deixou de ser montado (só o branch de skill o fazia, porque quem copiava
   // era o agente) e 24 reels do A#30/A#31 ficaram no artefato do bot sem nunca
   // ir para o `yt-pub-livesN` — com link no chat, o que fazia parecer entregue.
@@ -126,23 +126,23 @@ describe('reel.montar: dispara o pipeline sem agente', () => {
     expect(readFileSync(join(destino, '700.mp4'), 'utf8')).toBe('reel-pronto');
   });
 
-  it('nêo recopia quando o canal já tem o arquivo do mesmo tamanho', async () => {
+  it('não recopia quando o canal já tem o arquivo do mesmo tamanho', async () => {
     const saida = join(dir, 'saida', '701.mp4');
     const destino = join(dir, 'canal');
     mkdirSync(join(dir, 'saida'), { recursive: true });
     mkdirSync(destino, { recursive: true });
     writeFileSync(saida, 'pronto');
     writeFileSync(join(destino, '701.mp4'), 'MARCA!');  // MESMO tamanho (6 bytes)
-    const tarefa = criarReelMontar({ disparar: () => { throw new Error('nêo deve disparar'); } });
+    const tarefa = criarReelMontar({ disparar: () => { throw new Error('não deve disparar'); } });
     await expect(tarefa(ctx(entrada({ saida, destino })))).resolves.toBe(saida);
     expect(readFileSync(join(destino, '701.mp4'), 'utf8')).toBe('MARCA!');
   });
 
-  it('canal inacessível NêO derruba o job — o reel já está pronto', async () => {
+  it('canal inacessível NÃO derruba o job — o reel já está pronto', async () => {
     const saida = join(dir, 'saida', '702.mp4');
     mkdirSync(join(dir, 'saida'), { recursive: true });
     writeFileSync(saida, 'pronto');
-    const tarefa = criarReelMontar({ disparar: () => { throw new Error('nêo deve disparar'); } });
+    const tarefa = criarReelMontar({ disparar: () => { throw new Error('não deve disparar'); } });
     const inp = entrada({ saida, destino: '/dev/null/videos' });
     await expect(tarefa(ctx(inp))).resolves.toBe(saida);
   });
@@ -161,7 +161,7 @@ describe('reel.montar: dispara o pipeline sem agente', () => {
   it('estoura o prazo da fase em vez de pollar para sempre', async () => {
     const inp = entrada({ espera: { intervalo: 60, timeout: 100 } });
     const tarefa = criarReelMontar({ disparar: () => {} });
-    await expect(tarefa(ctx(inp, { agora: () => 5_000 }))).rejects.toThrow(/nêo ficou pronto/);
+    await expect(tarefa(ctx(inp, { agora: () => 5_000 }))).rejects.toThrow(/não ficou pronto/);
   });
 
   /**
@@ -169,7 +169,7 @@ describe('reel.montar: dispara o pipeline sem agente', () => {
    * é serial, e quem estava do meio para o fim do lote foi chamado com o prazo
    * já vencido pela ESPERA — morreu em milissegundos sem tocar na GPU. 49 assim.
    */
-  it('conta o prazo da primeira tentativa, nêo do tempo parado na fila', async () => {
+  it('conta o prazo da primeira tentativa, não do tempo parado na fila', async () => {
     const inp = entrada({ espera: { intervalo: 60, timeout: 100 } });
     const job = { input: inp, criado_em: 0, iniciado_em: 5_000 } as never;
     const chamadas: { saida: string }[] = [];
@@ -186,18 +186,18 @@ describe('reel.montar: dispara o pipeline sem agente', () => {
     expect(chamadas).toHaveLength(1);
   });
 
-  it('estoura o prazo quando o RENDER (nêo a fila) passou do teto', async () => {
+  it('estoura o prazo quando o RENDER (não a fila) passou do teto', async () => {
     const inp = entrada({ espera: { intervalo: 60, timeout: 100 } });
     const job = { input: inp, criado_em: 0, iniciado_em: 1_000 } as never;
     const tarefa = criarReelMontar({ disparar: () => {} });
     await expect(tarefa(ctx(inp, { job, agora: () => 5_000 })))
-      .rejects.toThrow(/nêo ficou pronto/);
+      .rejects.toThrow(/não ficou pronto/);
   });
 
-  it('nêo começa quando o worker já largou o job', async () => {
+  it('não começa quando o worker já largou o job', async () => {
     const c = new AbortController();
     c.abort(new Error('desligando'));
-    const tarefa = criarReelMontar({ disparar: () => { throw new Error('nêo deve disparar'); } });
+    const tarefa = criarReelMontar({ disparar: () => { throw new Error('não deve disparar'); } });
     await expect(tarefa(ctx(entrada(), { sinal: c.signal }))).rejects.toThrow(/desligando/);
   });
 
@@ -214,7 +214,7 @@ describe('reel.montar: dispara o pipeline sem agente', () => {
   });
 });
 
-// O último elo: o clipe escolhido na criaçêo precisa virar argumento do
+// O último elo: o clipe escolhido na criação precisa virar argumento do
 // `montar-reel.py`. Sem `--cta`, o script usa o default dele e a escolha por
 // variante morre em silêncio no caminho.
 describe('--cta', () => {
@@ -228,18 +228,18 @@ describe('--cta', () => {
       .toContain(`--cta '/dom/cta/marca-9x16.mp4'`);
   });
 
-  it('some quando nêo há clipe declarado', () => {
+  it('some quando não há clipe declarado', () => {
     expect(montarComando(base)).not.toContain('--cta');
   });
 
-  it('caminho com aspas nêo vira comando', () => {
+  it('caminho com aspas não vira comando', () => {
     expect(montarComando({ ...base, cta: "/dom/it's.mp4" })).toContain(`'/dom/it'\\''s.mp4'`);
   });
 });
 
-// A ponta que faltava do `| legenda=nao`. Até 2026-08-21 a opçêo era aceita no
+// A ponta que faltava do `| legenda=nao`. Até 2026-08-21 a opção era aceita no
 // chat, virava prosa dentro de `entrega` — campo que nenhum domínio tem desde
-// que o reel virou funçêo — e MORRIA ali: o comando saía idêntico, e o
+// que o reel virou função — e MORRIA ali: o comando saía idêntico, e o
 // `montar-reel.py` legendava porque legendar é o default dele.
 describe('--sem-legenda', () => {
   const base = {
@@ -251,8 +251,8 @@ describe('--sem-legenda', () => {
     expect(montarComando({ ...base, semLegenda: true })).toContain('--sem-legenda');
   });
 
-  // O default é LEGENDAR (`promoavatar/docs/legenda.md`, 2026-08-07): quem nêo
-  // pediu nada nêo pode receber a flag, ou o default se inverte calado.
+  // O default é LEGENDAR (`promoavatar/docs/legenda.md`, 2026-08-07): quem não
+  // pediu nada não pode receber a flag, ou o default se inverte calado.
   it('some quando ninguém desligou', () => {
     expect(montarComando(base)).not.toContain('--sem-legenda');
     expect(montarComando({ ...base, semLegenda: false })).not.toContain('--sem-legenda');

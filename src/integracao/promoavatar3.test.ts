@@ -1,15 +1,15 @@
 // O promoavatar3 é AUTÔNOMO: motor, templates e skill próprios.
 //
 // A primeira tentativa foi compartilhar o motor do promoavatar (`motor_repo`),
-// para nêo duplicar código que envelhece — foi cópia velha de `preparar.py` que
-// produziu o `template: None` do A#23. A decisêo mudou quando o dono declarou o
-// promoavatar **congelado** (2026-08-06): "promoavatar3 nêo é evoluçêo, é um
-// sistema diferente, e os dois podem evoluir". Com a origem parada, a cópia nêo
-// diverge — ela vira a única versêo viva, e cada domínio ajusta a sua.
+// para não duplicar código que envelhece — foi cópia velha de `preparar.py` que
+// produziu o `template: None` do A#23. A decisão mudou quando o dono declarou o
+// promoavatar **congelado** (2026-08-06): "promoavatar3 não é evolução, é um
+// sistema diferente, e os dois podem evoluir". Com a origem parada, a cópia não
+// diverge — ela vira a única versão viva, e cada domínio ajusta a sua.
 //
-// O que estes testes protegem: que o promoavatar3 nêo volte a depender do outro
+// O que estes testes protegem: que o promoavatar3 não volte a depender do outro
 // repo em silêncio. `preparar.py` deriva o repo da pasta-pai do PRÓPRIO script,
-// entêo um `script` apontando para fora levaria o layout do domínio errado.
+// então um `script` apontando para fora levaria o layout do domínio errado.
 import { existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
@@ -23,7 +23,7 @@ const PROJETOS = join(homedir(), 'projetos');
 const REPO_DOMINIO = join(PROJETOS, 'promoavatar3');
 const SKILLS = ['reel', 'reelpromo', 'explicativo'];
 
-// `congelar` é o que o runtime faz na criaçêo: sem ele a fase de texto nêo
+// `congelar` é o que o runtime faz na criação: sem ele a fase de texto não
 // tem `prompt_texto` (o prompt ainda é um caminho no disco).
 const def = congelar(carregarFlow(REPO_DOMINIO, SKILLS), REPO_DOMINIO);
 const fluxo = { id: 16, prefixo: 'C', versao: 1, assunto: 'x' } as Fluxo;
@@ -37,7 +37,7 @@ function entrada(faseId: string, alvo: string): Record<string, string> {
 }
 
 describe('promoavatar3: motor compartilhado, domínio próprio', () => {
-  it('a fase de reel é funçêo e usa o motor DESTE repo', () => {
+  it('a fase de reel é função e usa o motor DESTE repo', () => {
     const reel = def.fases.find((f) => f.id === 'reel')!;
     expect(reel.kind).toBe('function');
     expect(reel.tarefa).toBe('reel.montar');
@@ -76,13 +76,13 @@ describe('promoavatar3: motor compartilhado, domínio próprio', () => {
   it('o prazo do `baixar` cobre a fila real do HeyGen (36h), e o reel os 36 alvos', () => {
     const porId = (id: string) => def.fases.find((f) => f.id === id)!;
     expect(porId('baixar').espera!.timeout).toBeGreaterThanOrEqual(129_600);
-    // 36 alvos em série a ~165s sêo ~100 min: o default interno (3h) nêo daria
+    // 36 alvos em série a ~165s são ~100 min: o default interno (3h) não daria
     // margem a um requeue.
     expect(porId('reel').espera!.timeout).toBeGreaterThanOrEqual(21_600);
     expect(Object.keys(def.alvos)).toHaveLength(36);
   });
 
-  it('o prompt da fase de texto pede a seçêo IMAGENS — é o portêo do motor', () => {
+  it('o prompt da fase de texto pede a seção IMAGENS — é o portão do motor', () => {
     // Sem `## IMAGENS` com headline/hook por segmento o `preparar.py` sai com
     // exit 3, e TODOS os públicos falhariam no primeiro job.
     const fase = def.fases.find((f) => f.id === 'texto')!;
@@ -92,7 +92,7 @@ describe('promoavatar3: motor compartilhado, domínio próprio', () => {
   });
 });
 
-// As variantes de prompt sêo declaradas pelo DOMÍNIO — é isso que faz
+// As variantes de prompt são declaradas pelo DOMÍNIO — é isso que faz
 // `| prompt=viral` existir no bot sem o bot conhecer nome de arquivo nenhum.
 describe('variantes de prompt declaradas', () => {
   const texto = () => def.fases.find((f) => f.id === 'texto')!;
@@ -101,19 +101,19 @@ describe('variantes de prompt declaradas', () => {
     expect(Object.keys(texto().variantes ?? {}).sort()).toEqual(['manifesto', 'viral']);
   });
 
-  // O validador já exige que o arquivo exista; isto protege o que ele NêO vê:
-  // que a variante nêo aponte de volta para o prompt padrêo por copiar-e-colar.
-  it('nenhuma variante aponta para o prompt padrêo', () => {
+  // O validador já exige que o arquivo exista; isto protege o que ele NÃO vê:
+  // que a variante não aponte de volta para o prompt padrão por copiar-e-colar.
+  it('nenhuma variante aponta para o prompt padrão', () => {
     for (const caminho of Object.values(texto().variantes ?? {})) {
       expect(caminho).not.toBe(texto().prompt);
     }
   });
 });
 
-// O clipe de encerramento é declarado por variante: o padrêo é o CTA
-// ("saiba mais em ARCKHÉ AI"), o do viral é só a marca.
+// O clipe de encerramento é declarado por variante: o padrão é o CTA
+// ("saiba mais em inema.club"), o do viral é só a marca.
 describe('clipe de encerramento por variante', () => {
-  it('declara padrao e viral, e sêo arquivos diferentes que existem', () => {
+  it('declara padrao e viral, e são arquivos diferentes que existem', () => {
     expect(def.cta?.padrao).toBe('cta/cta-9x16.mp4');
     expect(def.cta?.viral).toBe('cta/marca-9x16.mp4');
     for (const rel of Object.values(def.cta ?? {})) {

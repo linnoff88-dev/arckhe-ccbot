@@ -6,12 +6,12 @@ import { ehNivel, nivel } from '../modelos.js';
 import { RUNNERS, type ContextoExecucao, type Execucao, type Runner } from './runner.js';
 
 /**
- * Traduz o perfil de execuçêo nas flags da CLI. Funçêo pura de propósito: é o
- * ponto de comparaçêo quando se escreve o runner de outro motor.
+ * Traduz o perfil de execução nas flags da CLI. Função pura de propósito: é o
+ * ponto de comparação quando se escreve o runner de outro motor.
  *
  * `modelo` é um ALIAS da CLI (`opus`, `sonnet`, `fable`, `haiku`) — os mesmos
- * nomes que `dominio/perfil.ts` valida. Se um dia for preciso fixar uma versêo
- * exata, o mapa alias → id entra AQUI, nêo no ranking do domínio.
+ * nomes que `dominio/perfil.ts` valida. Se um dia for preciso fixar uma versão
+ * exata, o mapa alias → id entra AQUI, não no ranking do domínio.
  */
 export function argumentosClaude(ctx: ContextoExecucao): string[] {
   // Nível (`super|topo|executor|menor`) vira o ID do central; o esforço continua
@@ -27,7 +27,7 @@ export function argumentosClaude(ctx: ContextoExecucao): string[] {
  * das duas pontas (worker, banco) tem defesa própria — o v1 tinha `maxBuffer:
  * 10MB` no `execFile` e aqui isso tinha se perdido.
  *
- * Guardamos o INÍCIO e nêo o fim porque o contrato `RESULT:`/`ERRO:` é a ÚLTIMA
+ * Guardamos o INÍCIO e não o fim porque o contrato `RESULT:`/`ERRO:` é a ÚLTIMA
  * linha… mas quem estoura 4 MB de stdout já quebrou o contrato de qualquer jeito;
  * o que se quer nesse caso é a primeira evidência do que deu errado.
  */
@@ -49,7 +49,7 @@ class Buffer_ {
 export interface OpcoesClaudeRunner {
   binario?: string;
   /** Só os testes trocam: permite exercitar timeout e teto com um processo real
-   * que nêo seja o `claude` (que nêo existe no ambiente de teste). */
+   * que não seja o `claude` (que não existe no ambiente de teste). */
   montarArgs?: (ctx: ContextoExecucao) => string[];
   limiteSaidaBytes?: number;
 }
@@ -69,7 +69,7 @@ export class ClaudeRunner implements Runner {
 
   iniciar(ctx: ContextoExecucao): Execucao {
     // `detached: true` cria um process group próprio: cancelar mata a ÁRVORE
-    // (o agente abre subprocessos), nêo só o pai. Nunca `shell: true`.
+    // (o agente abre subprocessos), não só o pai. Nunca `shell: true`.
     const filho = spawn(this.binario, this.montarArgs(ctx), {
       cwd: ctx.cwd,
       detached: true,
@@ -104,9 +104,9 @@ export class ClaudeRunner implements Runner {
     if (timeoutMs !== undefined && timeoutMs > 0) {
       relogioTimeout = setTimeout(() => {
         expirou = true;
-        matarArvore('SIGKILL'); // já passou do prazo: nêo há por que negociar
+        matarArvore('SIGKILL'); // já passou do prazo: não há por que negociar
       }, timeoutMs);
-      // Nêo segura o event loop no desligamento — o timer só existe enquanto o
+      // Não segura o event loop no desligamento — o timer só existe enquanto o
       // processo filho existe.
       relogioTimeout.unref?.();
     }
@@ -117,9 +117,9 @@ export class ClaudeRunner implements Runner {
         clearTimeout(relogioTimeout);
         marcarFechado();
         if (expirou) {
-          return reject(new Error(`${this.binario}: timeout de ${Math.round((timeoutMs ?? 0) / 1000)}s — execuçêo encerrada`));
+          return reject(new Error(`${this.binario}: timeout de ${Math.round((timeoutMs ?? 0) / 1000)}s — execução encerrada`));
         }
-        if (cancelado) return reject(new Error('execuçêo cancelada'));
+        if (cancelado) return reject(new Error('execução cancelada'));
         if (code === 0) return resolve(stdout.texto.trim());
         const cauda = stderr.texto.trim().slice(0, 500);
         reject(new Error(`${this.binario} saiu com código ${code}: ${cauda}`));
@@ -128,7 +128,7 @@ export class ClaudeRunner implements Runner {
     // Marca a promessa como observada desde o nascimento: ela pode rejeitar (via `close`)
     // antes de o chamador chamar `aguardar()`, e sem isto o Node emite
     // PromiseRejectionHandledWarning. `aguardar()` continua devolvendo a promessa
-    // original, entêo quem espera ainda recebe a rejeiçêo normalmente.
+    // original, então quem espera ainda recebe a rejeição normalmente.
     promessa.catch(() => {});
 
     return {
@@ -148,7 +148,7 @@ export class ClaudeRunner implements Runner {
         clearTimeout(relogio);
         if (quem === 'prazo') matarArvore('SIGKILL');
       },
-      limpar: async () => { /* o runner do Claude nêo deixa parciais próprios */ },
+      limpar: async () => { /* o runner do Claude não deixa parciais próprios */ },
     };
   }
 }

@@ -32,15 +32,15 @@ describe('redigir', () => {
   });
 
   it('troca o home do usuário por ~', () => {
-    const r = redigir('nêo achei /home/fulano/projetos/x.mp4', { home: '/home/fulano' });
-    expect(r).toBe('nêo achei ~/projetos/x.mp4');
+    const r = redigir('não achei /home/fulano/projetos/x.mp4', { home: '/home/fulano' });
+    expect(r).toBe('não achei ~/projetos/x.mp4');
   });
 
   it('corta no limite pedido', () => {
     expect(redigir('a'.repeat(50), { limite: 10 })).toHaveLength(10);
   });
 
-  it('nêo lança em entrada nêo-string (é chamada no caminho de falha)', () => {
+  it('não lança em entrada não-string (é chamada no caminho de falha)', () => {
     expect(() => redigir(undefined as unknown as string)).not.toThrow();
   });
 });

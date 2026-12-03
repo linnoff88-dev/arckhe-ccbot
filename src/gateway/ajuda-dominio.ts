@@ -1,12 +1,12 @@
 // Ajuda de UM domínio — skill ou fluxo.
 //
-// REGRA DO SISTEMA: todo domínio que entra no catálogo é documentado. Nêo por
-// disciplina (que falha), mas por construçêo:
+// REGRA DO SISTEMA: todo domínio que entra no catálogo é documentado. Não por
+// disciplina (que falha), mas por construção:
 //
 //   1. quem entende do assunto escreve a ajuda no repo/arquivo do domínio;
-//   2. se nêo escreveu, ela é DERIVADA do registro — e o derivado nunca mente,
+//   2. se não escreveu, ela é DERIVADA do registro — e o derivado nunca mente,
 //      porque sai da mesma fonte que o bot usa para executar;
-//   3. um teste varre os dois catálogos e falha se algum domínio nêo responder
+//   3. um teste varre os dois catálogos e falha se algum domínio não responder
 //      ajuda utilizável.
 //
 // O item 2 é o que torna o item 1 opcional sem virar buraco: o mínimo existe
@@ -17,7 +17,7 @@ import { join } from 'node:path';
 
 import type { SkillDef } from '../dominio/registry.js';
 
-/** Leitura tolerante: ajuda ausente é o caso NORMAL, nêo erro. */
+/** Leitura tolerante: ajuda ausente é o caso NORMAL, não erro. */
 export function lerAjuda(caminho: string): string | undefined {
   try {
     const t = readFileSync(caminho, 'utf8').trim();

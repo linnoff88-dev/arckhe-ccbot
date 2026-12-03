@@ -1,5 +1,5 @@
-// Posse do lease (`lease_owner`). O `status = 'running'` sozinho nêo distingue
-// "o job ainda é meu" de "meu lease venceu, a recuperaçêo devolveu o job à fila
+// Posse do lease (`lease_owner`). O `status = 'running'` sozinho não distingue
+// "o job ainda é meu" de "meu lease venceu, a recuperação devolveu o job à fila
 // e outra instância o pegou". Sem `lease_owner`, o worker zumbi que acorda
 // depois sobrescreve trabalho VIVO — é o cenário que estes testes travam.
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -19,7 +19,7 @@ let fila: FilaSqlite;
 let t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
   t = 1_000;
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
@@ -35,7 +35,7 @@ describe('lease_owner no store', () => {
     expect(fila.obter(job.id)!.lease_owner).toBe('A');
   });
 
-  it('renovar com dono errado devolve false e nêo empurra o lease', () => {
+  it('renovar com dono errado devolve false e não empurra o lease', () => {
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '' });
     const job = fila.pegar('io', 60, 'A')!;
     t = 1_050;
@@ -43,13 +43,13 @@ describe('lease_owner no store', () => {
     expect(fila.obter(job.id)!.lease_ate).toBe(1_060);   // intacto
   });
 
-  it('o worker estolado NêO consegue concluir um job já reclamado por outro', () => {
+  it('o worker estolado NÃO consegue concluir um job já reclamado por outro', () => {
     fila.enfileirar({
       fila: 'render', kind: 'agent', tarefa: 'a', input: '', max_tentativas: 3,
     });
     const jobA = fila.pegar('render', 60, 'A')!;
 
-    // A estola; o lease vence; a recuperaçêo devolve o job à fila; B pega.
+    // A estola; o lease vence; a recuperação devolve o job à fila; B pega.
     t = 1_061;
     expect(fila.recuperarLeasesVencidos()).toEqual({ requeued: 1, falhados: [] });
     const jobB = fila.pegar('render', 60, 'B')!;
@@ -77,7 +77,7 @@ describe('lease_owner no store', () => {
 });
 
 describe('Worker.bater', () => {
-  it('larga o job em voo quando o lease nêo é mais nosso', async () => {
+  it('larga o job em voo quando o lease não é mais nosso', async () => {
     const runner = new FakeRunner({ respostas: ['nunca'], travar: true });
     const w = new Worker(fila, {
       fila: 'io', dono: 'A', concorrencia: 1, leaseSegundos: 60,
@@ -95,7 +95,7 @@ describe('Worker.bater', () => {
     await new Promise((r) => setTimeout(r, 10));
     expect(w.emVoo).toBe(1);
 
-    // B rouba o job: lease de A vence, recuperaçêo devolve à fila, B pega.
+    // B rouba o job: lease de A vence, recuperação devolve à fila, B pega.
     t = 1_061;
     fila.recuperarLeasesVencidos();
     expect(fila.pegar('io', 60, 'B')!.id).toBe(job.id);
@@ -105,14 +105,14 @@ describe('Worker.bater', () => {
     expect(runner.cancelamentos).toBe(1);
 
     await emCurso;
-    // A nêo dá ack nenhum: o job continua running e pertencendo a B.
+    // A não dá ack nenhum: o job continua running e pertencendo a B.
     const d = fila.obter(job.id)!;
     expect(d.status).toBe('running');
     expect(d.lease_owner).toBe('B');
     expect(d.erro).toBeNull();
   });
 
-  it('job roubado nêo gera log de "failed" (o ack já é bloqueado pela posse, o log nêo pode mentir)', async () => {
+  it('job roubado não gera log de "failed" (o ack já é bloqueado pela posse, o log não pode mentir)', async () => {
     const logs: string[] = [];
     const runner = new FakeRunner({ respostas: ['nunca'], travar: true });
     const w = new Worker(fila, {
@@ -131,7 +131,7 @@ describe('Worker.bater', () => {
     const emCurso = w.passo();
     await new Promise((r) => setTimeout(r, 10));
 
-    // B rouba o job: lease de A vence, recuperaçêo devolve à fila, B pega.
+    // B rouba o job: lease de A vence, recuperação devolve à fila, B pega.
     t = 1_061;
     fila.recuperarLeasesVencidos();
     fila.pegar('io', 60, 'B');

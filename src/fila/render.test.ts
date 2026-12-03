@@ -21,7 +21,7 @@ function relogio(): { agoraMs: () => number; dormir: (ms: number) => Promise<voi
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-render-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-render-'));
   alvo = join(dir, 'video.mp4');
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
@@ -33,7 +33,7 @@ describe('esperarArtefato', () => {
     const { agoraMs, dormir } = relogio();
     let poll = 0;
     // O ffmpeg cria o .mp4 no primeiro frame e escreve nele por 40 minutos:
-    // "arquivo existe" nêo é "arquivo pronto".
+    // "arquivo existe" não é "arquivo pronto".
     const crescendo = async (ms: number): Promise<void> => {
       poll += 1;
       writeFileSync(alvo, 'x'.repeat(poll <= 3 ? poll * 10 : 30));
@@ -60,7 +60,7 @@ describe('esperarArtefato', () => {
     await expect(esperarArtefato(alvo, {
       timeoutMs: 7_200_000, sinal: semSinal, agoraMs, dormir: morrendo,
     })).rejects.toThrow(/passo destacado morreu/);
-    // O ponto do teste: falhou em segundos, nêo nas 2h do backstop.
+    // O ponto do teste: falhou em segundos, não nas 2h do backstop.
     expect(agoraMs() - t0).toBeLessThan(60_000);
   });
 
@@ -76,17 +76,17 @@ describe('esperarArtefato', () => {
     })).rejects.toThrow(/CUDA out of memory/);
   });
 
-  // Limpar marcador é responsabilidade de quem DISPARA (`limparMarcadores`), nêo
+  // Limpar marcador é responsabilidade de quem DISPARA (`limparMarcadores`), não
   // de quem vigia. Se a vigília limpasse, ela apagaria a prova do passo que
   // morreu depressa — o `.err` chega ANTES de a vigília começar — e o serviço
-  // esperaria as 2h inteiras. Achado por teste vermelho, nêo por revisêo.
+  // esperaria as 2h inteiras. Achado por teste vermelho, não por revisão.
   // Este teste afirmava que `.err` + artefato pronto = FALHA. O A#8/criadores
   // mostrou que está errado: o render tinha completado, o MP4 tinha 50 MB, e o
   // job morreu. O próprio `trabalhoEmCurso` já discordava
   // (`if (existsSync(alvo)) return true; // pronto: adotar é o certo`).
-  // A intençêo original — `esperarArtefato` NêO apaga marcador, quem limpa é
+  // A intenção original — `esperarArtefato` NÃO apaga marcador, quem limpa é
   // quem dispara — continua provada abaixo.
-  it('com .err e artefato pronto, o ARTEFATO vence — e o marcador nêo é apagado', async () => {
+  it('com .err e artefato pronto, o ARTEFATO vence — e o marcador não é apagado', async () => {
     const { agoraMs, dormir } = relogio();
     writeFileSync(`${alvo}.err`, '');
     writeFileSync(alvo, 'pronto');
@@ -102,8 +102,8 @@ describe('esperarArtefato', () => {
       .rejects.toThrow(RenderFalhou);
   });
 
-  // Abortar NêO é falha do render: o processo destacado segue vivo, e a próxima
-  // tentativa o adota. O texto do erro tem que dizer isso, senêo o operador vai
+  // Abortar NÃO é falha do render: o processo destacado segue vivo, e a próxima
+  // tentativa o adota. O texto do erro tem que dizer isso, senão o operador vai
   // procurar defeito onde houve só um desligamento.
   it('abortar interrompe a espera dizendo que o render continua', async () => {
     const { agoraMs, dormir } = relogio();
@@ -122,7 +122,7 @@ describe('limparMarcadores', () => {
     expect(trabalhoEmCurso(alvo)).toBe(false);
   });
 
-  it('nêo reclama quando nêo há o que limpar', () => {
+  it('não reclama quando não há o que limpar', () => {
     expect(() => limparMarcadores(alvo)).not.toThrow();
   });
 });
@@ -141,8 +141,8 @@ describe('trabalhoEmCurso', () => {
 
   // O ponto mais sutil desta etapa: com `.err`, a tentativa anterior ENCERROU.
   // Adotar aí faria a retentativa ler o marcador velho e falhar na hora — o
-  // `max_tentativas` nêo compraria nada exatamente no caso para o qual existe.
-  it('com .err presente NêO está em curso: a retentativa dispara de novo', () => {
+  // `max_tentativas` não compraria nada exatamente no caso para o qual existe.
+  it('com .err presente NÃO está em curso: a retentativa dispara de novo', () => {
     writeFileSync(`${alvo}.log`, '');
     writeFileSync(`${alvo}.err`, '');
     expect(trabalhoEmCurso(alvo)).toBe(false);
@@ -151,7 +151,7 @@ describe('trabalhoEmCurso', () => {
   // MVD#90 e MVD#91, 2026-08-22: `.log` de ontem, SEM `.pid` (o processo morreu
   // sem deixar rastro), e a tentativa seguinte ADOTOU o morto — 180 min olhando
   // um arquivo que ninguém escrevia, com a fila `render` (1 por vez) parada.
-  it('sem .pid e com .log PARADO, o trabalho nêo está em curso', () => {
+  it('sem .pid e com .log PARADO, o trabalho não está em curso', () => {
     writeFileSync(`${alvo}.log`, 'progresso: 33/47');
     const mtime = statSync(`${alvo}.log`).mtimeMs;
     expect(trabalhoEmCurso(alvo, () => mtime + 5 * 60_000)).toBe(true);    // 5 min: lento
@@ -159,8 +159,8 @@ describe('trabalhoEmCurso', () => {
   });
 
   it('.pid VIVO manda mais que o relógio do log', () => {
-    // Nunca declarar morto quem tem prova de vida: a geraçêo já paga vale mais
-    // que a suspeita de lentidêo.
+    // Nunca declarar morto quem tem prova de vida: a geração já paga vale mais
+    // que a suspeita de lentidão.
     writeFileSync(`${alvo}.log`, 'progresso: 33/47');
     writeFileSync(`${alvo}.pid`, String(process.pid));
     const mtime = statSync(`${alvo}.log`).mtimeMs;
@@ -169,13 +169,13 @@ describe('trabalhoEmCurso', () => {
 
   it('.pid MORTO encerra, mesmo com log recém-escrito', () => {
     writeFileSync(`${alvo}.log`, 'progresso: 33/47');
-    writeFileSync(`${alvo}.pid`, '2147483646');   // pid que nêo existe
+    writeFileSync(`${alvo}.pid`, '2147483646');   // pid que não existe
     expect(trabalhoEmCurso(alvo, () => Date.now())).toBe(false);
   });
 });
 
 /**
- * A#8/criadores em produçêo: o `.err` foi criado 02:23, o MP4 terminou 02:24 —
+ * A#8/criadores em produção: o `.err` foi criado 02:23, o MP4 terminou 02:24 —
  * "Render complete" no log, 50 MB no disco — e o job foi declarado morto. A
  * checagem do marcador vinha ANTES da do artefato.
  */
@@ -207,29 +207,29 @@ describe('marcador de erro com artefato a caminho', () => {
       timeoutMs: 600_000, estavelMs: 1_000, intervaloMs: 1_000,
       sinal: new AbortController().signal, agoraMs: () => t, dormir,
     })).rejects.toThrow(/passo destacado morreu/);
-    // Rápido: a carência é curta, nêo o timeout inteiro de 10 min.
+    // Rápido: a carência é curta, não o timeout inteiro de 10 min.
     expect(t).toBeLessThan(10_000);
   });
 });
 
 /**
- * Um processo MORTO nêo escreve `.err`: o marcador vem do `|| touch` do próprio
+ * Um processo MORTO não escreve `.err`: o marcador vem do `|| touch` do próprio
  * comando, e quem é morto (`systemctl restart` derrubando o cgroup, OOM, kill
- * -9) nêo chega lá. Sem isto, o serviço esperava o timeout INTEIRO.
+ * -9) não chega lá. Sem isto, o serviço esperava o timeout INTEIRO.
  *
  * Custou 108 min de fila parada no A#25/40mais (2026-08-05): eu reiniciei o
  * serviço 2 min depois de o render disparar, e os outros 10 reels ficaram atrás
  * dele — a fila `render` é 1 por vez.
  */
 describe('processo destacado morto sem marcador', () => {
-  /** Um PID que seguramente nêo existe. Sobe até achar um livre. */
+  /** Um PID que seguramente não existe. Sobe até achar um livre. */
   function pidMorto(): number {
     for (let p = 4_194_300; p > 4_000_000; p -= 7) {
       try { process.kill(p, 0); } catch (e) {
         if ((e as NodeJS.ErrnoException).code === 'ESRCH') return p;
       }
     }
-    throw new Error('nêo achei pid livre');
+    throw new Error('não achei pid livre');
   }
 
   it('processoVivo distingue vivo, morto e desconhecido', () => {
@@ -242,7 +242,7 @@ describe('processo destacado morto sem marcador', () => {
     expect(processoVivo(alvo)).toBe(false);
   });
 
-  it('nêo adota render cujo processo já morreu', () => {
+  it('não adota render cujo processo já morreu', () => {
     writeFileSync(`${alvo}.log`, 'comecou e morreu');
     writeFileSync(`${alvo}.pid`, String(pidMorto()));
     expect(trabalhoEmCurso(alvo)).toBe(false);
@@ -260,7 +260,7 @@ describe('processo destacado morto sem marcador', () => {
     await expect(esperarArtefato(alvo, {
       timeoutMs: 7_200_000, sinal: semSinal, ...r,
     })).rejects.toThrow(/foi MORTO/);
-    // Muito antes das 2h: a carência é de segundos, nêo de horas.
+    // Muito antes das 2h: a carência é de segundos, não de horas.
     expect(r.agoraMs()).toBeLessThan(120_000);
   });
 
@@ -278,7 +278,7 @@ describe('processo destacado morto sem marcador', () => {
 // hora de re-disparar matava o número exatamente quando ele mais serve: o
 // `/status` de uma fase que falhou. MVD#100, 2026-08-23 — o clipe morreu no
 // shot 6 de 42 por cota da Agnes, a tentativa seguinte limpou o log, e o chat
-// nêo tinha número nenhum para mostrar.
+// não tinha número nenhum para mostrar.
 describe('limparMarcadores guarda o log da tentativa anterior', () => {
   it('renomeia o `.log` em vez de apagar', () => {
     const alvo = join(dir, 'clipe.mp4');
@@ -291,7 +291,7 @@ describe('limparMarcadores guarda o log da tentativa anterior', () => {
     expect(readFileSync(`${alvo}.log.anterior`, 'utf8')).toContain('6/42');
   });
 
-  it('sem log anterior, nêo inventa arquivo', () => {
+  it('sem log anterior, não inventa arquivo', () => {
     const alvo = join(dir, 'sem-log.mp4');
     limparMarcadores(alvo);
     expect(existsSync(`${alvo}.log.anterior`)).toBe(false);

@@ -4,10 +4,10 @@ import { cauda } from './cli.js';
 
 // MVD#132 chegou no chat como "Traceback ... / File main.py line 403 /
 // sys.exit(main(...))" — três linhas de cabeçalho e nenhuma causa. Num
-// traceback Python a causa é a ÚLTIMA linha, entêo ancorar no primeiro
+// traceback Python a causa é a ÚLTIMA linha, então ancorar no primeiro
 // "parece erro" cortava exatamente o que se queria ler.
 describe('cauda', () => {
-  it('traceback: fica com a causa (o fim), nêo com o cabeçalho', () => {
+  it('traceback: fica com a causa (o fim), não com o cabeçalho', () => {
     const tb = [
       'Traceback (most recent call last):',
       '  File "src/main.py", line 403, in <module>',
@@ -21,7 +21,7 @@ describe('cauda', () => {
     expect(s).not.toContain('Traceback (most recent');
   });
 
-  it('erro de uma linha continua ancorando no erro, nêo na cauda', () => {
+  it('erro de uma linha continua ancorando no erro, não na cauda', () => {
     const s = cauda('preparando...\nerro: chave ausente\ndetalhe A\ndetalhe B\ndetalhe C\ndetalhe D\nrodapé');
     expect(s.startsWith('erro: chave ausente')).toBe(true);
   });

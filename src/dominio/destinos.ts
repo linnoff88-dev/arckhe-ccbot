@@ -1,6 +1,6 @@
 // Registry de DESTINOS — para onde um artefato pode ser entregue.
 //
-// Portado do `dests.ts` do v1 (23L, "porta igual" na tabela de migraçêo §5.1).
+// Portado do `dests.ts` do v1 (23L, "porta igual" na tabela de migração §5.1).
 // A regra do §3.2 vale desde já: o domínio referencia canal por NOME
 // (`lives21`), nunca por caminho; quem sabe onde isso fica no disco é o bot, e
 // num lugar só — evitando N cópias divergentes da lista de canais.
@@ -10,8 +10,8 @@ import { join } from 'node:path';
 const TOKEN = /^lives(\d+)$/;
 
 /** `lives3` → `<projetosDir>/yt-pub-lives3/imports/videos`, ou null se a pasta
- * do projeto nêo existir. Descoberta pelo disco de propósito: criar um canal
- * novo nêo deve exigir editar (nem recompilar) o bot. */
+ * do projeto não existir. Descoberta pelo disco de propósito: criar um canal
+ * novo não deve exigir editar (nem recompilar) o bot. */
 export function resolverDestino(token: string, projetosDir: string): string | null {
   const m = token.trim().toLowerCase().match(TOKEN);
   if (!m) return null;
@@ -21,7 +21,7 @@ export function resolverDestino(token: string, projetosDir: string): string | nu
 }
 
 /** Tokens válidos, em ordem numérica. Alimenta as mensagens de erro e a ajuda —
- * "destino nêo existe" sem dizer quais existem é atrito puro. */
+ * "destino não existe" sem dizer quais existem é atrito puro. */
 export function listarDestinos(projetosDir: string): string[] {
   let entradas: string[] = [];
   try {

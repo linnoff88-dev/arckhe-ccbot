@@ -1,22 +1,22 @@
 // Espera por um artefato produzido por trabalho DESTACADO.
 //
 // Por que existe (plano da etapa 3, §1): um render leva de 15 min a 2h. Se o
-// agente segurasse a sessêo inteira, um `systemctl restart` mataria o trabalho —
-// o dreno aborta o que sobra depois de 110s, e junto vêo a GPU e os tokens já
-// gastos. Entêo o agente faz o setup, dispara SÓ o render final destacado
+// agente segurasse a sessão inteira, um `systemctl restart` mataria o trabalho —
+// o dreno aborta o que sobra depois de 110s, e junto vão a GPU e os tokens já
+// gastos. Então o agente faz o setup, dispara SÓ o render final destacado
 // (`nohup … || touch "<alvo>.err"`), declara `RENDER: <alvo>` e sai; quem espera
 // é isto aqui.
 //
 // Portado do `waitForFile` do `mkivideos`, incluindo as duas lições que ele
-// pagou em produçêo:
+// pagou em produção:
 //
 //  1. **marcador `.err`** — sem ele, um passo que morre 10 segundos depois de
 //     disparado deixa o serviço esperando o timeout INTEIRO (o comentário lá
 //     nomeia o caso real: um `transcrever_v1.py` que crashava logo no início).
-//  2. **estabilidade de tamanho** — arquivo que existe nêo é arquivo pronto: o
+//  2. **estabilidade de tamanho** — arquivo que existe não é arquivo pronto: o
 //     ffmpeg cria o `.mp4` no primeiro frame e escreve nele por 40 minutos.
 //
-// O que NêO foi portado é a passividade do v1: aqui quem espera detém um lease,
+// O que NÃO foi portado é a passividade do v1: aqui quem espera detém um lease,
 // renovado pelo heartbeat do worker, e obedece ao `sinal` (encerramento do
 // serviço ou lease perdido).
 import { existsSync, readFileSync, renameSync, statSync, unlinkSync } from 'node:fs';
@@ -48,7 +48,7 @@ export interface OpcoesEspera {
   intervaloMs?: number;
   sinal: AbortSignal;
   log?: (m: string) => void;
-  /** Injetáveis para o teste nêo depender de relógio real. */
+  /** Injetáveis para o teste não depender de relógio real. */
   agoraMs?: () => number;
   dormir?: (ms: number) => Promise<void>;
 }
@@ -70,19 +70,19 @@ const INTERVALO_PADRAO_MS = 5_000;
  * qualquer marcador visto durante a vigília é verdadeiro.
  */
 export function limparMarcadores(alvo: string): void {
-  // O `.log` é GUARDADO, nêo apagado. Ele é a única memória de onde a tentativa
+  // O `.log` é GUARDADO, não apagado. Ele é a única memória de onde a tentativa
   // anterior parou (`progresso: 6/42`), e apagá-lo aqui matava o número
   // exatamente quando ele mais serve: no `/status` de uma fase que falhou. Foi
   // o MVD#100 em 2026-08-23 — o clipe morreu no shot 6 de 42 por cota da Agnes,
-  // a tentativa seguinte limpou o log e o chat passou a nêo ter número nenhum
+  // a tentativa seguinte limpou o log e o chat passou a não ter número nenhum
   // para mostrar.
   //
   // Um nível só de história: `.log.anterior` é sobrescrito a cada tentativa.
   // Guardar N gerações encheria o disco com o log de renders que ninguém vai
   // ler — o que se quer é "onde parou da última vez".
-  try { renameSync(`${alvo}.log`, `${alvo}.log.anterior`); } catch { /* nêo existia */ }
+  try { renameSync(`${alvo}.log`, `${alvo}.log.anterior`); } catch { /* não existia */ }
   for (const f of [`${alvo}.err`, `${alvo}.log`, `${alvo}.pid`]) {
-    try { unlinkSync(f); } catch { /* nêo existia */ }
+    try { unlinkSync(f); } catch { /* não existia */ }
   }
 }
 
@@ -90,17 +90,17 @@ export function limparMarcadores(alvo: string): void {
  * O trabalho está EM CURSO (ou já terminou bem) — a tentativa seguinte deve
  * adotá-lo em vez de disparar um segundo render na mesma GPU.
  *
- * Note o `!existsSync(err)`: "foi disparado alguma vez" NêO é a pergunta certa.
+ * Note o `!existsSync(err)`: "foi disparado alguma vez" NÃO é a pergunta certa.
  * Se o passo destacado morreu, ele deixou `.log` E `.err`; adotar aí faria a
  * retentativa ler o marcador velho e falhar na hora — ou seja, o
- * `max_tentativas: 2` nêo compraria nada exatamente no caso para o qual existe
+ * `max_tentativas: 2` não compraria nada exatamente no caso para o qual existe
  * (CUDA sem memória, yt-dlp instável). Marcador de erro presente significa
  * tentativa anterior ENCERRADA: limpa e dispara de novo.
  */
 export function trabalhoEmCurso(alvo: string, agoraMs: () => number = Date.now): boolean {
   if (existsSync(alvo)) return true; // pronto: adotar é o certo
   if (!existsSync(`${alvo}.log`) || existsSync(`${alvo}.err`)) return false;
-  // Disparado E ainda vivo. O `.log` sozinho nêo prova vida: o processo pode ter
+  // Disparado E ainda vivo. O `.log` sozinho não prova vida: o processo pode ter
   // sido morto sem chance de rodar o `|| touch .err` — é o que um
   // `systemctl restart` faz, porque o render é neto do serviço e cai junto com o
   // cgroup. Aconteceu em 2026-08-05 (A#25/40mais): a tentativa seguinte ADOTOU
@@ -108,10 +108,10 @@ export function trabalhoEmCurso(alvo: string, agoraMs: () => number = Date.now):
   // parada atrás dela.
   const vivo = processoVivo(alvo);
   if (vivo !== null) return vivo;
-  // SEM `.pid` nêo há veredito pelo processo — e "sem prova de morte" nêo pode
+  // SEM `.pid` não há veredito pelo processo — e "sem prova de morte" não pode
   // significar esperar 3h. O `.log` é a segunda prova: o domínio escreve nele a
-  // cada shot (`progresso: 33/47`), entêo um log PARADO há muito tempo é um
-  // trabalho que nêo está mais andando.
+  // cada shot (`progresso: 33/47`), então um log PARADO há muito tempo é um
+  // trabalho que não está mais andando.
   //
   // Foi assim que MVD#90 e MVD#91 queimaram 180 min cada um, duas vezes: o
   // `.log` ficou de ontem, sem `.pid`, e a tentativa seguinte ADOTOU o morto e
@@ -122,21 +122,21 @@ export function trabalhoEmCurso(alvo: string, agoraMs: () => number = Date.now):
 
 /** Quanto tempo sem escrever no `.log` já conta como trabalho parado. Folgado
  *  de propósito: a Agnes espera 60s quando a fila dela enche, e um shot leva
- *  minutos — declarar morto quem só está lento custaria a geraçêo já paga. */
+ *  minutos — declarar morto quem só está lento custaria a geração já paga. */
 export const LOG_PARADO_MS = 20 * 60_000;
 
 export function logParado(alvo: string, agoraMs: number, tetoMs = LOG_PARADO_MS): boolean {
   try {
     return agoraMs - statSync(`${alvo}.log`).mtimeMs > tetoMs;
   } catch {
-    return false;   // sem log para medir, nêo afirmamos morte
+    return false;   // sem log para medir, não afirmamos morte
   }
 }
 
 /**
  * O processo destacado ainda existe?
  *
- * `true` vivo · `false` morto · `null` nêo dá para saber (sem `.pid`, ilegível,
+ * `true` vivo · `false` morto · `null` não dá para saber (sem `.pid`, ilegível,
  * ou de outro dono). O `null` é deliberado e conservador: sem prova de morte,
  * quem chama deve continuar esperando — declarar morto um render vivo custa a
  * GPU e os tokens já gastos.
@@ -179,22 +179,22 @@ export async function esperarArtefato(alvo: string, opts: OpcoesEspera): Promise
 
   while (agora() < prazo) {
     if (opts.sinal.aborted) {
-      // Nêo é falha do render: o processo destacado segue vivo e a próxima
+      // Não é falha do render: o processo destacado segue vivo e a próxima
       // tentativa vai adotá-lo. Dizer isso no erro evita o operador procurar
       // defeito onde houve só um desligamento.
       throw new RenderFalhou('espera abortada (serviço encerrando ou lease perdido) — o render destacado continua');
     }
 
-    // O marcador de erro NêO é veredito final enquanto o artefato pode aparecer.
+    // O marcador de erro NÃO é veredito final enquanto o artefato pode aparecer.
     //
-    // Aconteceu em produçêo (A#8/criadores): o `.err` foi criado 02:23, o MP4
+    // Aconteceu em produção (A#8/criadores): o `.err` foi criado 02:23, o MP4
     // terminou 02:24 — o log dizia "Render complete", o arquivo tinha 50 MB, e
     // o job foi declarado morto assim mesmo. Um passo interno devolveu código
-    // nêo-zero e o `|| touch .err` disparou, mas o render seguiu e completou.
+    // não-zero e o `|| touch .err` disparou, mas o render seguiu e completou.
     //
-    // Entêo: visto o marcador, dá-se uma CARÊNCIA curta para o artefato
+    // Então: visto o marcador, dá-se uma CARÊNCIA curta para o artefato
     // aparecer e estabilizar. Se aparecer, ele é a verdade — arquivo pronto e
-    // validado vale mais que um marcador de saída. Se nêo aparecer, falha
+    // validado vale mais que um marcador de saída. Se não aparecer, falha
     // rápido, que é o motivo de o marcador existir.
     if (existsSync(marcadorErro) && prazoDeCarencia === null) {
       prazoDeCarencia = agora() + estavelMs * 2 + intervaloMs;
@@ -202,9 +202,9 @@ export async function esperarArtefato(alvo: string, opts: OpcoesEspera): Promise
     }
     // Processo MORTO sem marcador e sem artefato: mesma carência, mesmo destino.
     //
-    // O `.err` é escrito pelo `|| touch` do próprio comando, entêo ele só existe
+    // O `.err` é escrito pelo `|| touch` do próprio comando, então ele só existe
     // quando o comando teve a chance de terminar. Quem é MORTO — `systemctl
-    // restart` derrubando o cgroup, OOM killer, `kill -9` — nêo escreve nada, e
+    // restart` derrubando o cgroup, OOM killer, `kill -9` — não escreve nada, e
     // aí o serviço esperava o timeout INTEIRO (120 min), com a fila `render`
     // parada atrás. Foi o A#25/40mais em 2026-08-05: 108 min de espera por um
     // processo morto 2 min depois de disparado.
@@ -213,7 +213,7 @@ export async function esperarArtefato(alvo: string, opts: OpcoesEspera): Promise
     // `bash -c`, que pode sair antes do ffmpeg terminar de fechar o arquivo.
     if (prazoDeCarencia === null && processoVivo(alvo) === false && !existsSync(alvo)) {
       prazoDeCarencia = agora() + estavelMs * 2 + intervaloMs;
-      log(`processo destacado de ${alvo} nêo existe mais — carência antes de declarar morto`);
+      log(`processo destacado de ${alvo} não existe mais — carência antes de declarar morto`);
     }
     let tamanho = -1;
     try { tamanho = statSync(alvo).size; } catch { tamanho = -1; }
@@ -227,7 +227,7 @@ export async function esperarArtefato(alvo: string, opts: OpcoesEspera): Promise
       } else {
         ultimoTamanho = tamanho;
         paradoDesde = 0;
-        // Cresceu = está vivo. Um marcador visto antes nêo pode matar um render
+        // Cresceu = está vivo. Um marcador visto antes não pode matar um render
         // que ainda está escrevendo.
         if (prazoDeCarencia !== null) prazoDeCarencia = agora() + estavelMs * 2 + intervaloMs;
       }
@@ -236,7 +236,7 @@ export async function esperarArtefato(alvo: string, opts: OpcoesEspera): Promise
       let trecho = '';
       try { trecho = readFileSync(arquivoLog, 'utf8').slice(-2_000); } catch { /* sem log */ }
       const semMarcador = !existsSync(marcadorErro)
-        ? ' — sem marcador de erro: foi MORTO (restart do serviço, OOM ou kill), nêo falhou sozinho'
+        ? ' — sem marcador de erro: foi MORTO (restart do serviço, OOM ou kill), não falhou sozinho'
         : '';
       throw new RenderFalhou(
         `o passo destacado morreu (ver ${arquivoLog})${semMarcador}${trecho ? `\n${trecho}` : ''}`,
@@ -246,5 +246,5 @@ export async function esperarArtefato(alvo: string, opts: OpcoesEspera): Promise
     await dormir(intervaloMs);
   }
 
-  throw new RenderFalhou(`o render nêo terminou em ${Math.round(opts.timeoutMs / 60_000)} min — alvo ${alvo}`);
+  throw new RenderFalhou(`o render não terminou em ${Math.round(opts.timeoutMs / 60_000)} min — alvo ${alvo}`);
 }

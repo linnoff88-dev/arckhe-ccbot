@@ -3,7 +3,7 @@
 #
 #   ./scripts/plugar-repo.sh <nome>            # mostra o que faria e PARA
 #   ./scripts/plugar-repo.sh <nome> --sim      # aplica
-#   ./scripts/plugar-repo.sh <url>  --sim      # repo ainda nêo clonado, manifesto vem dele
+#   ./scripts/plugar-repo.sh <url>  --sim      # repo ainda não clonado, manifesto vem dele
 #   ./scripts/plugar-repo.sh <nome> --desfazer # restaura o backup da última vez
 #
 # O manifesto é procurado em DUAS fontes, nesta ordem:
@@ -12,7 +12,7 @@
 # Local vence: é a saída para quando o manifesto do repo estiver errado ou velho,
 # sem depender de PR no projeto dos outros. Ao aplicar um manifesto vindo do
 # repo, o bot o ADOTA (copia manifesto e prompt para dentro de si): o que vale
-# passa a ser auditável, versionado, e nêo muda sozinho no próximo git pull do
+# passa a ser auditável, versionado, e não muda sozinho no próximo git pull do
 # repo alheio.
 #
 # DETERMINÍSTICO: nenhum modelo no caminho. Quem lê o repo e decide fila,
@@ -26,22 +26,22 @@ set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # A árvore de projetos vem do MESMO lugar que o bot lê: `PROJETOS_DIR` do
-# ambiente, senêo do `.env` do repo, senêo a pasta-pai do clone (o
+# ambiente, senão do `.env` do repo, senão a pasta-pai do clone (o
 # `PAI_DO_CLONE` de `src/config.ts`).
 #
-# Nêo é preciosismo: na VPS o `.env.example` traz `PROJETOS_DIR=/root/projetos`,
+# Não é preciosismo: na VPS o `.env.example` traz `PROJETOS_DIR=/root/projetos`,
 # e um script que assumisse a pasta-pai validaria a entrada contra uma árvore
-# diferente da que o bot usa no boot — "plugou" aqui, "diretório nêo existe" no
+# diferente da que o bot usa no boot — "plugou" aqui, "diretório não existe" no
 # restart.
 le_projetos_dir() {
   local do_env=""
   if [ -f "$REPO/.env" ]; then
     # As três limpezas fazem o MESMO que o `lerEnv` do boot, e por isso existem:
-    # aspas, comentário no fim da linha (só depois de espaço, para nêo comer um
+    # aspas, comentário no fim da linha (só depois de espaço, para não comer um
     # `#` que seja DADO) e espaço à direita. Sem a do meio,
     # `PROJETOS_DIR=/root/projetos   # default: ...` virava um caminho com o
     # comentário dentro, e o script ia procurar cofre e clone num diretório que
-    # nêo existe — dizendo isso numa mensagem de erro ilegível.
+    # não existe — dizendo isso numa mensagem de erro ilegível.
     do_env="$(sed -n 's/^[[:space:]]*PROJETOS_DIR[[:space:]]*=[[:space:]]*//p' "$REPO/.env" \
       | tail -1 \
       | sed 's/^["'"'"']\(.*\)["'"'"']$/\1/; s/[[:space:]]#.*$//; s/[[:space:]]*$//')"
@@ -59,7 +59,7 @@ for a in "$@"; do
   case "$a" in
     --sim) APLICAR=1 ;;
     --desfazer) DESFAZER=1 ;;
-    -*) echo "opçêo desconhecida: $a" >&2; exit 2 ;;
+    -*) echo "opção desconhecida: $a" >&2; exit 2 ;;
     *) [ -z "$NOME" ] && NOME="$a" || { echo "nome repetido: $a" >&2; exit 2; } ;;
   esac
 done
@@ -77,14 +77,14 @@ case "$NOME" in
 esac
 MANIFESTO="$REPO/config/integracoes/$NOME.json"
 # Provisório: o definitivo sai do manifesto (`repo.pasta`), porque o comando do
-# chat nêo precisa ter o nome do repositório.
+# chat não precisa ter o nome do repositório.
 CLONE="$PROJETOS/$NOME"
 BACKUP="$SKILLS.bak-$NOME"
 ORIGEM=local
 
 if [ "$DESFAZER" = 1 ]; then
   titulo "Desfazer"
-  [ -f "$BACKUP" ] || morre "nêo há backup de $NOME ($BACKUP)"
+  [ -f "$BACKUP" ] || morre "não há backup de $NOME ($BACKUP)"
   cp "$BACKUP" "$SKILLS"
   rm -f "$BACKUP"
   ok "config/skills.json restaurado do backup"
@@ -96,7 +96,7 @@ titulo "1. Manifesto"
 if [ -f "$MANIFESTO" ]; then
   ok "manifesto local: config/integracoes/$NOME.json"
 else
-  # Nêo achou o adaptador local: talvez o próprio repo declare como ser plugado.
+  # Não achou o adaptador local: talvez o próprio repo declare como ser plugado.
   # Para ler isso, o clone precisa existir — e se veio URL, clonamos agora.
   if [ ! -d "$CLONE/.git" ] && [ -n "$URL_ARG" ]; then
     if [ "$APLICAR" = 1 ] || true; then
@@ -108,11 +108,11 @@ else
     MANIFESTO="$CLONE/integracao.json"
     ORIGEM=repo
     aviso "sem adaptador local — usando o manifesto DO REPO ($CLONE/integracao.json)"
-    aviso "ele é escrito por quem mantém aquele repo: leia a invocaçêo abaixo antes do --sim"
+    aviso "ele é escrito por quem mantém aquele repo: leia a invocação abaixo antes do --sim"
   else
     # Sem manifesto nenhum o script PARA. Adivinhar fila, timeout e prompt produz
     # job que termina sem entregar arquivo — o defeito mais caro daqui.
-    morre "nêo há manifesto para \"$NOME\"
+    morre "não há manifesto para \"$NOME\"
      Procurei em:  config/integracoes/$NOME.json
                    $CLONE/integracao.json
      Gere um numa máquina com modelo:  ./scripts/gerar-manifesto.sh <url-do-repo>
@@ -120,7 +120,7 @@ else
   fi
 fi
 
-# O `dist/` é o que o helper importa. Compilar quando FALTA nêo basta: um
+# O `dist/` é o que o helper importa. Compilar quando FALTA não basta: um
 # `git pull` na VPS traz `src/` novo e deixa o `dist/` velho no disco, e o
 # sintoma é um SyntaxError de export inexistente vindo do meio do helper —
 # ilegível para quem só queria plugar. Mesma regra do `start.sh`: velho conta
@@ -140,7 +140,7 @@ CLONE="$PROJETOS/$M_PASTA"
 ok "manifesto válido: $M_COMMAND (fila $M_FILA, artefato .$M_EXT, timeout ${M_TIMEOUT}s)"
 case "$M_INVOCACAO" in
   *'"{{input}}"'*) : ;;
-  *) aviso 'a invocaçêo usa {{input}} SEM aspas — entrada com espaço ou "&" quebra o comando' ;;
+  *) aviso 'a invocação usa {{input}} SEM aspas — entrada com espaço ou "&" quebra o comando' ;;
 esac
 [ -n "$M_CHUTES" ] && aviso "campos que o gerador CHUTOU (confira se ainda valem): $M_CHUTES"
 
@@ -149,7 +149,7 @@ if [ -d "$CLONE/.git" ]; then
   ok "clone existe: $CLONE"
   if [ "$APLICAR" = 1 ]; then (cd "$CLONE" && git pull --ff-only >/dev/null 2>&1) && ok "atualizado" || aviso "git pull falhou — seguindo com o que está no disco"; fi
 else
-  [ -n "$M_URL" ] || morre "o repo nêo está em $CLONE e o manifesto nêo traz repo.url
+  [ -n "$M_URL" ] || morre "o repo não está em $CLONE e o manifesto não traz repo.url
      Clone-o você, ou rode com a URL: ./scripts/plugar-repo.sh <url> --sim"
   if [ "$APLICAR" = 1 ]; then
     git clone "$M_URL" "$CLONE" >/dev/null 2>&1 || morre "clone falhou: $M_URL"
@@ -159,7 +159,7 @@ else
   fi
 fi
 # Proveniência: o manifesto foi escrito olhando UM commit. Se o repo andou, as
-# decisões dele (invocaçêo, armadilhas no prompt) podem nêo valer mais.
+# decisões dele (invocação, armadilhas no prompt) podem não valer mais.
 if [ -n "$M_COMMIT" ] && [ -d "$CLONE/.git" ]; then
   ATUAL="$(cd "$CLONE" && git rev-parse HEAD 2>/dev/null | cut -c1-${#M_COMMIT})"
   [ "$ATUAL" = "$M_COMMIT" ] && ok "repo no commit do manifesto ($M_COMMIT)" \
@@ -167,7 +167,7 @@ if [ -n "$M_COMMIT" ] && [ -d "$CLONE/.git" ]; then
 fi
 
 titulo "3. Dependências"
-# Sugestêo de instalaçêo por binário. É SUGESTêO: o script nêo instala nada, nem
+# Sugestão de instalação por binário. É SUGESTÃO: o script não instala nada, nem
 # aqui nem no agente — quem decide o que entra na máquina é o dono. Mas dizer
 # "instale você" sem o comando é atrito puro numa VPS.
 comoInstalar() {
@@ -192,7 +192,7 @@ done
 if [ -n "${FALTAM_BIN// /}" ]; then
   morre "faltando:${FALTAM_BIN}
      Instale e rode de novo. O prompt PROÍBE o agente de instalar: sem isto a
-     fase nêo falha na instalaçêo, falha no primeiro job com 'ERRO: falta <o quê>'."
+     fase não falha na instalação, falha no primeiro job com 'ERRO: falta <o quê>'."
 fi
 [ -z "$M_BIN" ] && ok "nenhum binário exigido"
 
@@ -209,7 +209,7 @@ else
 fi
 
 # FONTES exigidas (o material de entrada: trilha, b-roll). Era campo declarado,
-# validado, exportado — e ignorado por este script. Mecanismo que nêo é
+# validado, exportado — e ignorado por este script. Mecanismo que não é
 # conferido é mecanismo morto, e o custo aparece no primeiro job que precisa do
 # material.
 if SAIDA_FON="$(node "$REPO/scripts/plugar-ajuda.mjs" conferir-fontes $M_FONTES 2>&1)"; then
@@ -225,13 +225,13 @@ titulo "5. Prompt"
 #
 # Manifesto vindo do REPO aponta prompt do repo. Adotar = copiar para dentro do
 # bot, que é onde o registry procura, e onde ele fica sob o SEU git — imune ao
-# próximo pull do repo alheio. Em modo seco nada é copiado: a validaçêo do passo
-# 6 roda contra uma raiz temporária, para nêo escrever no repo sem --sim.
+# próximo pull do repo alheio. Em modo seco nada é copiado: a validação do passo
+# 6 roda contra uma raiz temporária, para não escrever no repo sem --sim.
 RAIZ_VALIDACAO="$REPO"
 PROMPT_DO_REPO=""
 if [ "$ORIGEM" = repo ] && [ ! -s "$REPO/$M_PROMPT" ]; then
   PROMPT_DO_REPO="$CLONE/$M_PROMPT"
-  [ -s "$PROMPT_DO_REPO" ] || morre "o manifesto do repo aponta um prompt que nêo existe lá: $M_PROMPT"
+  [ -s "$PROMPT_DO_REPO" ] || morre "o manifesto do repo aponta um prompt que não existe lá: $M_PROMPT"
   if [ "$APLICAR" = 1 ]; then
     mkdir -p "$REPO/$(dirname "$M_PROMPT")"
     cp "$PROMPT_DO_REPO" "$REPO/$M_PROMPT"
@@ -239,7 +239,7 @@ if [ "$ORIGEM" = repo ] && [ ! -s "$REPO/$M_PROMPT" ]; then
     PROMPT_DO_REPO=""
   else
     aviso "adotaria o prompt do repo: $M_PROMPT (nada é copiado sem --sim)"
-    # A raiz temporária precisa conter TODOS os prompts, nêo só o novo: o
+    # A raiz temporária precisa conter TODOS os prompts, não só o novo: o
     # validador confere o array inteiro do skills.json, e as outras skills
     # sumiriam. Espelha por symlink e sobrepõe o que vem do repo.
     RAIZ_VALIDACAO="$(mktemp -d)"
@@ -251,11 +251,11 @@ fi
 ALVO_PROMPT="$RAIZ_VALIDACAO/$M_PROMPT"
 [ -s "$ALVO_PROMPT" ] || morre "prompt ausente ou vazio: $M_PROMPT
      Ele é gerado junto com o manifesto e deveria estar versionado."
-grep -q '{{input}}' "$ALVO_PROMPT" || aviso "o prompt nêo cita {{input}} — a skill ignoraria o pedido"
-grep -q '{{saida}}' "$ALVO_PROMPT" || aviso "o prompt nêo cita {{saida}} — o bot nêo acharia o artefato"
-grep -q 'RESULT:'   "$ALVO_PROMPT" || aviso "o prompt nêo fecha com RESULT: — a fase nêo teria como declarar sucesso"
+grep -q '{{input}}' "$ALVO_PROMPT" || aviso "o prompt não cita {{input}} — a skill ignoraria o pedido"
+grep -q '{{saida}}' "$ALVO_PROMPT" || aviso "o prompt não cita {{saida}} — o bot não acharia o artefato"
+grep -q 'RESULT:'   "$ALVO_PROMPT" || aviso "o prompt não fecha com RESULT: — a fase não teria como declarar sucesso"
 ok "prompt: $M_PROMPT"
-printf '     invocaçêo: %s\n' "$(node "$REPO/scripts/plugar-ajuda.mjs" invocacao "$MANIFESTO" "$CLONE")"
+printf '     invocação: %s\n' "$(node "$REPO/scripts/plugar-ajuda.mjs" invocacao "$MANIFESTO" "$CLONE")"
 
 titulo "6. Entrada no config/skills.json"
 NOVO="$(mktemp)"; trap 'rm -f "$NOVO"' EXIT
@@ -263,7 +263,7 @@ NOVO="$(mktemp)"; trap 'rm -f "$NOVO"' EXIT
 # faz "plugou" e "o serviço sobe" serem a mesma coisa.
 ACAO="$(node "$REPO/scripts/plugar-ajuda.mjs" entrada \
   "$MANIFESTO" "$SKILLS" "$RAIZ_VALIDACAO" 2>&1 >"$NOVO")" \
-  || { cat "$NOVO" >&2; morre "a entrada NêO passou no validador do boot — nada foi escrito"; }
+  || { cat "$NOVO" >&2; morre "a entrada NÃO passou no validador do boot — nada foi escrito"; }
 ok "entrada $ACAO, e válida para o boot"
 
 if command -v diff >/dev/null; then
@@ -276,7 +276,7 @@ if [ "$APLICAR" != 1 ]; then
   exit 0
 fi
 
-# Backup só quando ainda NêO existe um: rodar `--sim` duas vezes salvava, na
+# Backup só quando ainda NÃO existe um: rodar `--sim` duas vezes salvava, na
 # segunda, um arquivo que JÁ continha a entrada, e `--desfazer` "restaurava" o
 # que se queria desfazer. O backup é o estado ANTERIOR ao primeiro plug, e é o
 # `--desfazer` que o consome.

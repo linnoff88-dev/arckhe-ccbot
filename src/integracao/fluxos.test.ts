@@ -1,8 +1,8 @@
 // O motor de fluxos com fila REAL e runner fake, contra um `flow.json` de
 // brinquedo — 3 fases, 2 alvos, a primeira de escopo `fluxo` (§6.3).
 //
-// É aqui que as propriedades da etapa 5 sêo provadas: avanço independente por
-// alvo, falha isolada, definiçêo congelada, atomicidade, `/refazer` seletivo e
+// É aqui que as propriedades da etapa 5 são provadas: avanço independente por
+// alvo, falha isolada, definição congelada, atomicidade, `/refazer` seletivo e
 // export/import.
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -43,8 +43,8 @@ function escreverDominio(): void {
       { id: 'texto', escopo: 'fluxo', fila: 'texto', kind: 'agent', tarefa: 'fluxo-agente', prompt: 'prompts/texto.md' },
       { id: 'render', escopo: 'alvo', fila: 'render', kind: 'agent', tarefa: 'fluxo-agente', prompt: 'prompts/render.md', max_tentativas: 2 },
       // Só existe UMA tarefa de fase implementada hoje (`fluxo-agente`), e a
-      // validaçêo recusa qualquer outra — é o catálogo fechado do §9 aplicado a
-      // fases. Tarefas de funçêo entram com o primeiro fluxo que precisar.
+      // validação recusa qualquer outra — é o catálogo fechado do §9 aplicado a
+      // fases. Tarefas de função entram com o primeiro fluxo que precisar.
       { id: 'entregar', escopo: 'alvo', fila: 'io', kind: 'agent', tarefa: 'fluxo-agente', prompt: 'prompts/render.md' },
     ],
   }, null, 2));
@@ -52,21 +52,21 @@ function escreverDominio(): void {
 
 beforeEach(() => {
   t = 1_000;
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-fluxos-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-fluxos-'));
   escreverDominio();
   db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
   fila = new FilaSqlite(db, () => t);
   estado = new EstadoFluxos(db, () => t);
   // `repoDe` porque a fase `gerar` lê a FALA do roteiro no repo de domínio —
-  // o mesmo arquivo que o portêo manda no chat.
+  // o mesmo arquivo que o portão manda no chat.
   fluxos = new Fluxos({ fila, estado, agora: () => t, repoDe: () => dominio });
   def = carregarFlow(dominio);
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
-/** Cria como o gateway cria: com a definiçêo CONGELADA (texto dos prompts
- * embutido). Passar a definiçêo crua era o que fazia a fase chegar ao worker
+/** Cria como o gateway cria: com a definição CONGELADA (texto dos prompts
+ * embutido). Passar a definição crua era o que fazia a fase chegar ao worker
  * sem prompt. */
 function criar(alvos?: string[]): number {
   return fluxos.criar({
@@ -87,10 +87,10 @@ function reclamar(id: number): void {
     const pego = fila.pegar(alvo.fila, 600, 'W');
     if (!pego || pego.id === id) return;
   }
-  throw new Error(`nêo consegui reclamar o job ${id}`);
+  throw new Error(`não consegui reclamar o job ${id}`);
 }
 
-/** Fecha um job como o worker faria — com o avanço DENTRO da transaçêo do ack. */
+/** Fecha um job como o worker faria — com o avanço DENTRO da transação do ack. */
 function concluirJob(id: number, resultado = 'ok'): void {
   reclamar(id);
   fila.concluir(id, resultado, 'W', (job) => fluxos.avancar(job));
@@ -103,7 +103,7 @@ function falharJob(id: number, erro = 'deu ruim'): 'requeued' | 'failed' {
 
 const faseDe = (fluxoId: number, fase: string, alvo = '') => estado.fase(fluxoId, fase, alvo)!;
 
-describe('criaçêo e primeira fase', () => {
+describe('criação e primeira fase', () => {
   it('cria as fases de todos os alvos e enfileira só a primeira', () => {
     const id = criar();
     // 1 fase global + 2 fases por alvo × 2 alvos = 5 linhas.
@@ -123,7 +123,7 @@ describe('criaçêo e primeira fase', () => {
     expect(() => criar(['inexistente'])).toThrow(/alvo desconhecido/);
   });
 
-  it('o input do job carrega o alvo e os dados dele (canal por NOME, nêo caminho)', () => {
+  it('o input do job carrega o alvo e os dados dele (canal por NOME, não caminho)', () => {
     const id = criar();
     concluirJob(fila.listar()[0]!.id);
     const render = fila.listar().find((j) => j.flow_ref?.includes('/render'))!;
@@ -169,14 +169,14 @@ describe('avanço', () => {
 });
 
 describe('falha isolada (§3.6)', () => {
-  it('um alvo que falha nêo impede o outro, e o fluxo fecha como falhou', () => {
+  it('um alvo que falha não impede o outro, e o fluxo fecha como falhou', () => {
     const id = criar();
     concluirJob(fila.listar()[0]!.id);
 
     // `mulheres` esgota as tentativas da fase render (max_tentativas 2).
     const jobM = fila.listar().find((j) => j.flow_ref === 'B#1/mulheres/render')!;
     expect(falharJob(jobM.id)).toBe('requeued');
-    // Retentativa NêO marca a fase como falhada: ela ainda vai tentar sozinha.
+    // Retentativa NÃO marca a fase como falhada: ela ainda vai tentar sozinha.
     expect(faseDe(id, 'render', 'mulheres').estado).toBe('rodando');
     t += 60;
     expect(falharJob(jobM.id)).toBe('failed');
@@ -187,7 +187,7 @@ describe('falha isolada (§3.6)', () => {
     concluirJob(fila.listar().find((j) => j.flow_ref === 'B#1/pais/entregar')!.id);
 
     expect(faseDe(id, 'entregar', 'pais').estado).toBe('feito');
-    // 11 prontos e 1 falhado NêO é um fluxo feito — dizer que é esconderia o
+    // 11 prontos e 1 falhado NÃO é um fluxo feito — dizer que é esconderia o
     // alvo que precisa de /refazer.
     expect(estado.obter(id)!.status).toBe('falhou');
   });
@@ -202,7 +202,7 @@ describe('fases inalcançáveis depois de uma falha', () => {
     const j = fila.listar().find((x) => x.flow_ref === 'B#1/mulheres/render')!;
     falharJob(j.id); t += 60; falharJob(j.id);
     expect(faseDe(id, 'entregar', 'mulheres').estado).toBe('pulado');
-    // O outro alvo nêo é tocado.
+    // O outro alvo não é tocado.
     expect(faseDe(id, 'entregar', 'pais').estado).toBe('pendente');
   });
 
@@ -239,7 +239,7 @@ describe('/refazer seletivo (§3.6.3)', () => {
     expect(fluxos.refazer(id).refeitos).toBe(0);
   });
 
-  it('refazer de um alvo só nêo toca no outro', () => {
+  it('refazer de um alvo só não toca no outro', () => {
     const id = criar();
     concluirJob(fila.listar()[0]!.id);
     for (const alvo of ['mulheres', 'pais']) {
@@ -252,8 +252,8 @@ describe('/refazer seletivo (§3.6.3)', () => {
   });
 });
 
-describe('definiçêo congelada (§3.4)', () => {
-  it('editar o flow.json no disco NêO muda um fluxo em voo', () => {
+describe('definição congelada (§3.4)', () => {
+  it('editar o flow.json no disco NÃO muda um fluxo em voo', () => {
     const id = criar();
     // Alguém acrescenta um alvo e troca uma fase enquanto o fluxo roda.
     writeFileSync(join(dominio, 'flow.json'), JSON.stringify({
@@ -263,15 +263,15 @@ describe('definiçêo congelada (§3.4)', () => {
     }));
 
     concluirJob(fila.listar()[0]!.id);
-    // O fluxo em voo continua com 2 alvos e 3 fases — as regras nêo mudaram.
+    // O fluxo em voo continua com 2 alvos e 3 fases — as regras não mudaram.
     expect(estado.definicaoDe(estado.obter(id)!).fases).toHaveLength(3);
     expect(fila.listar().filter((j) => j.flow_ref?.includes('/render'))).toHaveLength(2);
     expect(estado.fases(id).some((f) => f.alvo === 'novo')).toBe(false);
   });
 
-  it('o hash cobre o CONTEÚDO dos prompts, nêo só o JSON', () => {
+  it('o hash cobre o CONTEÚDO dos prompts, não só o JSON', () => {
     const antes = hashDefinicao(def, dominio);
-    writeFileSync(join(dominio, 'prompts', 'texto.md'), 'instruçêo completamente outra {{input}} {{saida}}');
+    writeFileSync(join(dominio, 'prompts', 'texto.md'), 'instrução completamente outra {{input}} {{saida}}');
     expect(hashDefinicao(def, dominio)).not.toBe(antes);
   });
 });
@@ -279,7 +279,7 @@ describe('definiçêo congelada (§3.4)', () => {
 describe('atomicidade do avanço (o defeito do v1)', () => {
   // No v1 eram duas escritas: o watcher via `done` e depois enfileirava. Um
   // crash no meio deixava a fase feita e a próxima nunca enfileirada — ou
-  // enfileirada duas vezes. Aqui é uma transaçêo só.
+  // enfileirada duas vezes. Aqui é uma transação só.
   it('gancho que lança desfaz o ack inteiro — nada fica pela metade', () => {
     const id = criar();
     const job = fila.listar()[0]!;
@@ -289,7 +289,7 @@ describe('atomicidade do avanço (o defeito do v1)', () => {
       throw new Error('crash no meio do avanço');
     })).toThrow(/crash/);
 
-    // O job NêO ficou done, a fase NêO ficou feita, e nenhuma fase nova entrou.
+    // O job NÃO ficou done, a fase NÃO ficou feita, e nenhuma fase nova entrou.
     expect(fila.obter(job.id)!.status).toBe('running');
     expect(faseDe(id, 'texto').estado).toBe('rodando');
     expect(fila.listar()).toHaveLength(1);
@@ -306,7 +306,7 @@ describe('cancelamento (§3.7)', () => {
     expect(fila.listar()[0]!.status).toBe('canceled');
   });
 
-  it('cancelar um alvo nêo mexe no outro', () => {
+  it('cancelar um alvo não mexe no outro', () => {
     const id = criar();
     concluirJob(fila.listar()[0]!.id);
     fluxos.cancelar(id, 'pais');
@@ -335,7 +335,7 @@ describe('export/import (§7.6)', () => {
     expect(copia.every((f) => f.job_id === null)).toBe(true);
   });
 
-  it('a definiçêo vem do PACOTE, nêo do disco de hoje', () => {
+  it('a definição vem do PACOTE, não do disco de hoje', () => {
     const id = criar();
     const pacote = exportarFluxo(estado, id);
     writeFileSync(join(dominio, 'flow.json'), '{"quebrado": true}');
@@ -352,32 +352,32 @@ describe('rede de segurança do boot (§3.6c)', () => {
   it('fase pendente sem job é reenfileirada', () => {
     const id = criar();
     concluirJob(fila.listar()[0]!.id); // libera a fase render
-    // Simula o banco restaurado de um backup: a fase existe, o job nêo.
+    // Simula o banco restaurado de um backup: a fase existe, o job não.
     estado.atualizarFase(id, 'render', 'mulheres', { estado: 'pendente', job_id: null });
     expect(fluxos.reenfileirarOrfas()).toBe(1);
     expect(faseDe(id, 'render', 'mulheres').estado).toBe('rodando');
   });
 
-  it('nêo reenfileira fase que já tem job', () => {
+  it('não reenfileira fase que já tem job', () => {
     criar();
     expect(fluxos.reenfileirarOrfas()).toBe(0);
   });
 
   // Toda fase futura nasce `pendente` sem job: ela espera a vez. Enfileirá-la
   // atropelaria a ordem do fluxo inteiro.
-  it('fase futura (a anterior ainda nêo terminou) NêO é considerada órfê', () => {
+  it('fase futura (a anterior ainda não terminou) NÃO é considerada órfã', () => {
     const id = criar();
     expect(faseDe(id, 'render', 'mulheres').estado).toBe('pendente');
     expect(fluxos.reenfileirarOrfas()).toBe(0);
   });
 });
 
-describe('a fase roda pelo WORKER (nêo só por ack manual)', () => {
+describe('a fase roda pelo WORKER (não só por ack manual)', () => {
   // Sem este teste, o motor parecia pronto e nenhum job de fase era executável:
   // `criarPromptDe` procuraria "fluxo-agente" no registry de skills e falharia.
   // É a mesma forma do `promptDe` que lançava na etapa 1 — código alcançável
-  // sem implementaçêo atrás.
-  it('o worker executa a fase com o prompt CONGELADO, nêo com o do disco', async () => {
+  // sem implementação atrás.
+  it('o worker executa a fase com o prompt CONGELADO, não com o do disco', async () => {
     const id = criar();
     // A resposta obedece ao contrato: fase, como skill, só é sucesso com
     // `RESULT: <caminho>.txt` na última linha.
@@ -392,23 +392,23 @@ describe('a fase roda pelo WORKER (nêo só por ack manual)', () => {
       aoAckar: (job) => fluxos.avancar(job),
     }, () => t);
 
-    // Alguém edita o prompt no repo de domínio DEPOIS da criaçêo do fluxo.
-    writeFileSync(join(dominio, 'prompts', 'texto.md'), 'INSTRUÇêO NOVA {{input}} {{saida}}');
+    // Alguém edita o prompt no repo de domínio DEPOIS da criação do fluxo.
+    writeFileSync(join(dominio, 'prompts', 'texto.md'), 'INSTRUÇÃO NOVA {{input}} {{saida}}');
 
     expect(await w.passo()).toBe(true);
     expect(runner.chamadas[0]!.prompt).toContain('escreva sobre');
-    expect(runner.chamadas[0]!.prompt).not.toContain('INSTRUÇêO NOVA');
+    expect(runner.chamadas[0]!.prompt).not.toContain('INSTRUÇÃO NOVA');
     expect(runner.chamadas[0]!.prompt).toContain('Assunto de teste');
 
-    // E o avanço aconteceu na mesma transaçêo do ack.
+    // E o avanço aconteceu na mesma transação do ack.
     expect(faseDe(id, 'texto').estado).toBe('feito');
     expect(fila.listar().filter((j) => j.flow_ref?.includes('/render'))).toHaveLength(2);
   });
 
   /**
-   * O A#3 rodou assim em produçêo: o agente respondeu
-   * `ERRO: skill ARCKHÉclub-textos nêo encontrada`, o job virou `done` e o
-   * portêo abriu numa fase que tinha falhado. A fase usava
+   * O A#3 rodou assim em produção: o agente respondeu
+   * `ERRO: skill inemaclub-textos não encontrada`, o job virou `done` e o
+   * portão abriu numa fase que tinha falhado. A fase usava
    * `interpretarSaida: (bruto) => bruto.trim()` — aceitava qualquer stdout.
    */
   function workerDeFase(runner: FakeRunner): Worker {
@@ -423,10 +423,10 @@ describe('a fase roda pelo WORKER (nêo só por ack manual)', () => {
     }, () => t);
   }
 
-  it('agente que declara ERRO: NêO passa por fase feita', async () => {
+  it('agente que declara ERRO: NÃO passa por fase feita', async () => {
     const id = criar();
     const w = workerDeFase(new FakeRunner({
-      respostas: ['tentei\nERRO: skill ARCKHÉclub-textos nêo encontrada'],
+      respostas: ['tentei\nERRO: skill inemaclub-textos não encontrada'],
     }));
     // `max_tentativas` do flow.json de teste: roda até esgotar.
     for (let i = 0; i < 5 && await w.passo(); i += 1) fila.recuperarLeasesVencidos();
@@ -434,10 +434,10 @@ describe('a fase roda pelo WORKER (nêo só por ack manual)', () => {
     expect(faseDe(id, 'texto').estado).toBe('falhou');
     const job = fila.listar().find((j) => j.flow_ref?.includes('//texto'))!;
     expect(job.status).toBe('failed');
-    expect(job.erro).toContain('ARCKHÉclub-textos');
+    expect(job.erro).toContain('inemaclub-textos');
   });
 
-  it('agente que nêo declara nada também falha', async () => {
+  it('agente que não declara nada também falha', async () => {
     const id = criar();
     const w = workerDeFase(new FakeRunner({ respostas: ['fiz um monte de coisa e esqueci de dizer onde'] }));
     for (let i = 0; i < 5 && await w.passo(); i += 1) fila.recuperarLeasesVencidos();
@@ -450,7 +450,7 @@ describe('a fase roda pelo WORKER (nêo só por ack manual)', () => {
    * e é ele que a fase SEGUINTE recebe como `anterior`. A fase de reel ganhava
    * um blob de prosa onde esperava um caminho de arquivo.
    */
-  it('o resultado gravado é o CAMINHO, nêo o texto do agente', async () => {
+  it('o resultado gravado é o CAMINHO, não o texto do agente', async () => {
     criar();
     const alvo = join(dir, 'art', 'fluxos', '1.txt');
     const w = workerDeFase(new FakeRunner({ respostas: [`prosa que ninguém quer no chat\nRESULT: ${alvo}`] }));
@@ -461,7 +461,7 @@ describe('a fase roda pelo WORKER (nêo só por ack manual)', () => {
     expect(job.resultado).not.toContain('prosa');
   });
 
-  it('a fase recebe as variáveis do alvo (canal), sem receber as que o prompt nêo pede', async () => {
+  it('a fase recebe as variáveis do alvo (canal), sem receber as que o prompt não pede', async () => {
     criar();
     concluirJob(fila.listar()[0]!.id);
     const jobRender = fila.listar().find((j) => j.flow_ref === 'B#1/mulheres/render')!;
@@ -469,8 +469,8 @@ describe('a fase roda pelo WORKER (nêo só por ack manual)', () => {
       defs: [], raizRepo: dir, projetosDir: dir, raizArtefatos: join(dir, 'art'), cwd: dir,
       perfilPadrao: { motor: 'fake', modelo: 'sonnet', esforco: 'low' },
     })(fila.obter(jobRender.id)!);
-    // O template usa só {{input}} e {{saida}}; `canal` existe no job e NêO é
-    // passado — `renderizarPrompt` recusaria variável nêo usada.
+    // O template usa só {{input}} e {{saida}}; `canal` existe no job e NÃO é
+    // passado — `renderizarPrompt` recusaria variável não usada.
     expect(ctx.prompt).toContain('Assunto de teste');
     expect(ctx.prompt).not.toContain('{{');
   });
@@ -479,8 +479,8 @@ describe('a fase roda pelo WORKER (nêo só por ack manual)', () => {
 describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
   function comEventos(): { eventos: { chatId: number; texto: string }[]; f: Fluxos } {
     const eventos: { chatId: number; texto: string }[] = [];
-    // MESMA conexêo do resto do teste: abrir uma segunda sobre o mesmo arquivo
-    // dá "database is locked" — o WAL permite leitores concorrentes, nêo dois
+    // MESMA conexão do resto do teste: abrir uma segunda sobre o mesmo arquivo
+    // dá "database is locked" — o WAL permite leitores concorrentes, não dois
     // escritores no mesmo processo.
     const f = new Fluxos({
       fila, estado: new EstadoFluxos(db, () => t), agora: () => t,
@@ -518,7 +518,7 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
     ack('B#1//texto');
     ack('B#1/mulheres/render');
     ack('B#1/mulheres/entregar');
-    // `some` e nêo `at(-1)`: depois do aviso de fim vem o link do vídeo final.
+    // `some` e não `at(-1)`: depois do aviso de fim vem o link do vídeo final.
     expect(eventos.some((e) => e.texto.includes('terminou: feito'))).toBe(true);
   });
 
@@ -531,7 +531,7 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
     mkdirSync(join(projetos, 'yt-pub-lives21', 'imports', 'videos'), { recursive: true });
     const pacote = join(dir, 'chuva-de-verao', 'publicacao');
     mkdirSync(pacote, { recursive: true });
-    writeFileSync(join(pacote, 'manifest.json'), '{"clips":[{"title":"Chuva de Verêo"}]}');
+    writeFileSync(join(pacote, 'manifest.json'), '{"clips":[{"title":"Chuva de Verão"}]}');
     const recibo = join(dir, 'recibo-entrega.txt');
     writeFileSync(recibo, `slug: chuva-de-verao\npublicacao: ${pacote}\n`);
 
@@ -553,13 +553,13 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
     ack('B#1/mulheres/entregar', 'ok');
 
     const lote = join(projetos, 'yt-pub-lives21', 'imports', 'chuva-de-verao');
-    expect(readFileSync(join(lote, 'manifest.json'), 'utf8')).toContain('Chuva de Verêo');
+    expect(readFileSync(join(lote, 'manifest.json'), 'utf8')).toContain('Chuva de Verão');
     expect(eventos.some((e) => e.texto.includes('entregue em lives21'))).toBe(true);
     rmSync(projetos, { recursive: true, force: true });
   });
 
   it('o MESMO pacote em dois recibos entrega uma vez só', () => {
-    // Como no musicavideo de verdade: `clipe` e `entrega` sêo AMBAS de escopo
+    // Como no musicavideo de verdade: `clipe` e `entrega` são AMBAS de escopo
     // fluxo, e as duas terminam com a linha `publicacao:` no recibo — a entrega
     // roda no fim do `faz` e de novo no `pacote`. Sem dedup, dois avisos.
     const eventos: { chatId: number; texto: string }[] = [];
@@ -604,18 +604,18 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
     rmSync(projetos, { recursive: true, force: true });
   });
 
-  it('fluxo SEM alvo nenhum ainda entrega o que o portêo declara', () => {
+  it('fluxo SEM alvo nenhum ainda entrega o que o portão declara', () => {
     // O musicavideo: todas as fases de escopo `fluxo`, nenhuma linha com alvo.
-    // `alvosDoFluxo` devolvia [] e o laço da entrega nêo rodava — portêo mudo,
+    // `alvosDoFluxo` devolvia [] e o laço da entrega não rodava — portão mudo,
     // sem nem um aviso de que algo faltou.
     const eventos: { chatId: number; texto: string }[] = [];
     const dom3 = join(dir, 'dominio3');
     mkdirSync(join(dom3, 'prompts'), { recursive: true });
     writeFileSync(join(dom3, 'prompts', 'p.md'), 'faça {{input}} em {{saida}}');
     const plano = join(dir, 'PLANO-do-teste.md');
-    writeFileSync(plano, '# Chuva de Verêo\n\nplano inteiro aqui.');
+    writeFileSync(plano, '# Chuva de Verão\n\nplano inteiro aqui.');
     const recibo = join(dir, 'recibo-plano.txt');
-    // Duas linhas `plano:` de propósito: a narraçêo no meio, o recibo no fim.
+    // Duas linhas `plano:` de propósito: a narração no meio, o recibo no fim.
     writeFileSync(recibo, `plano: gerando...\nplano: ${plano}\n`);
     writeFileSync(join(dom3, 'flow.json'), JSON.stringify({
       nome: 'semalvo', prefixo: 'S', versao_def: 1,
@@ -644,9 +644,9 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
   });
 
   // MOSTRA E SEGUE, declarado no `flow.json` (r7ex, 22/10/2026): o Nei manda
-  // `/r7ex <tema>` e nêo quer aprovar nada, mas quer ver o que o bot entendeu.
+  // `/r7ex <tema>` e não quer aprovar nada, mas quer ver o que o bot entendeu.
   // Antes isso só existia pelo `| sem-portao` digitado a cada vez.
-  it('portêo SEM pausa_apos no flow.json: mostra o declarado e segue sem pedir /aprovar', () => {
+  it('portão SEM pausa_apos no flow.json: mostra o declarado e segue sem pedir /aprovar', () => {
     const eventos: { chatId: number; texto: string }[] = [];
     const dom4 = join(dir, 'dominio4');
     mkdirSync(join(dom4, 'prompts'), { recursive: true });
@@ -686,7 +686,7 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
     expect(fila.listar().some((x) => x.flow_ref === 'M#1//segue')).toBe(true);
   });
 
-  it('portêo com RESPOSTAS continua exigindo pausa_apos', () => {
+  it('portão com RESPOSTAS continua exigindo pausa_apos', () => {
     const dom5 = join(dir, 'dominio5');
     mkdirSync(join(dom5, 'prompts'), { recursive: true });
     writeFileSync(join(dom5, 'prompts', 'p.md'), 'faça {{input}} em {{saida}}');
@@ -705,7 +705,7 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
   // `{{molde}}?` — OPCIONAL. O Suno entrega DUAS faixas e o musicavideo só
   // declarava uma: a segunda ficava no disco, paga no mesmo custo e nunca
   // ouvida (MVD#96). Mas `--faixa-pronta` produz UMA, e um molde obrigatório
-  // para a segunda avisaria "nêo consegui resolver" justamente aí.
+  // para a segunda avisaria "não consegui resolver" justamente aí.
   function fluxoComOpcional(recibo: string): { chatId: number; texto: string }[] {
     const eventos: { chatId: number; texto: string }[] = [];
     const dom = join(dir, `dom-opc-${recibo.length}`);
@@ -742,14 +742,14 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
     writeFileSync(recibo, `musica: ${f1}\nmusica_alt: ${f2}\n`);
     const eventos = fluxoComOpcional(recibo);
     expect(eventos.some((e) => e.texto.includes('faixa-1.mp3'))).toBe(true);
-    // `📎` e nêo só o nome: sem tirar o `?` o caminho vira `...mp3?`, que nêo
+    // `📎` e não só o nome: sem tirar o `?` o caminho vira `...mp3?`, que não
     // é reconhecido como mídia e só apareceria dentro de um aviso de erro.
     expect(eventos.some((e) => e.texto.includes('📎 faixa-2.mp3')), 'a segunda faixa também').toBe(true);
   });
 
-  // RESPONDER ao portêo: o que nêo fosse "sim" nêo existia. O domínio declara o
+  // RESPONDER ao portão: o que não fosse "sim" não existia. O domínio declara o
   // que se pode responder (`portao.respostas`), o bot executa e a fase REABRE.
-  describe('responder ao portêo', () => {
+  describe('responder ao portão', () => {
     function montarFluxoComRespostas(): {
       f: Fluxos; eventos: { chatId: number; texto: string }[]; recibo: string; art: string;
     } {
@@ -787,7 +787,7 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
       return { f, eventos, recibo, art };
     }
 
-    /** Leva a fase até o portêo. */
+    /** Leva a fase até o portão. */
     function ateOPortao(f: Fluxos, recibo: string): number {
       const j = fila.listar().find((x) => x.flow_ref?.startsWith('R#') && !x.flow_ref.includes('#resposta'))!;
       reclamar(j.id);
@@ -795,7 +795,7 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
       return j.id;
     }
 
-    it('a resposta declarada vira job, e o portêo continua aberto até ela terminar', () => {
+    it('a resposta declarada vira job, e o portão continua aberto até ela terminar', () => {
       const { f, recibo } = montarFluxoComRespostas();
       ateOPortao(f, recibo);
       const r = f.responder(1, 'clipe', 'reprova', '4,17,23');
@@ -803,14 +803,14 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
       const resp = fila.listar().find((x) => x.flow_ref?.includes('#resposta:reprova'))!;
       // O comando é o do DOMÍNIO, com o texto da pessoa num argumento só e aspado.
       expect(JSON.parse(resp.input).comando).toContain("clipe '4,17,23'");
-      // Enquanto a resposta roda, a fase NêO mente: continua no portêo.
+      // Enquanto a resposta roda, a fase NÃO mente: continua no portão.
       expect(f.status(1)!.fases[0]!.estado).toBe('aguardando-ok');
     });
 
-    it('resposta OK REABRE a fase — e ela roda de verdade, nêo adota o recibo velho', () => {
+    it('resposta OK REABRE a fase — e ela roda de verdade, não adota o recibo velho', () => {
       const { f, recibo, art } = montarFluxoComRespostas();
       ateOPortao(f, recibo);
-      // O recibo da fase existe no disco, como na produçêo: é ele que faria a
+      // O recibo da fase existe no disco, como na produção: é ele que faria a
       // fase reaberta terminar em zero segundo mostrando o material reprovado.
       const reciboDaFase = join(art, 'fluxos', 'R1', 'clipe.txt');
       mkdirSync(dirname(reciboDaFase), { recursive: true });
@@ -824,12 +824,12 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
       expect(existsSync(reciboDaFase), 'o recibo velho tem que sair da frente').toBe(false);
       const fase = f.status(1)!.fases.find((x) => x.fase === 'clipe')!;
       expect(fase.estado).toBe('rodando');
-      // E é um job NOVO da fase, nêo o de resposta.
+      // E é um job NOVO da fase, não o de resposta.
       const novo = fila.listar().find((x) => x.id === fase.job_id)!;
       expect(novo.flow_ref).toBe('R#1//clipe');
     });
 
-    it('o portêo REABRE com o material novo depois do refazer', () => {
+    it('o portão REABRE com o material novo depois do refazer', () => {
       const { f, eventos, recibo } = montarFluxoComRespostas();
       ateOPortao(f, recibo);
       f.responder(1, 'clipe', 'reprova', '4');
@@ -843,23 +843,23 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
       reclamar(novoJob.id);
       fila.concluir(novoJob.id, novoRecibo, 'W', (job) => f.avancar(job));
 
-      expect(f.status(1)!.fases[0]!.estado, 'o portêo reabre').toBe('aguardando-ok');
+      expect(f.status(1)!.fases[0]!.estado, 'o portão reabre').toBe('aguardando-ok');
       expect(eventos.some((e) => e.texto.includes('NOVO.mp4'))).toBe(true);
     });
 
-    it('resposta que FALHA deixa o portêo como estava, e diz', () => {
+    it('resposta que FALHA deixa o portão como estava, e diz', () => {
       const { f, eventos, recibo } = montarFluxoComRespostas();
       ateOPortao(f, recibo);
       f.responder(1, 'clipe', 'reprova', '99');
       const resp = fila.listar().find((x) => x.flow_ref?.includes('#resposta:'))!;
       fila.pegar('io', 60, 'W');
-      fila.falhar(resp.id, 'shot 99 nêo existe', 'W', 1, (job) => f.avancar(job));
+      fila.falhar(resp.id, 'shot 99 não existe', 'W', 1, (job) => f.avancar(job));
       expect(f.status(1)!.fases[0]!.estado).toBe('aguardando-ok');
-      expect(eventos.some((e) => e.texto.includes('nêo pegou'))).toBe(true);
+      expect(eventos.some((e) => e.texto.includes('não pegou'))).toBe(true);
       expect(eventos.some((e) => e.texto.includes('nada foi refeito'))).toBe(true);
     });
 
-    it('o portêo DIZ o que aceita como resposta', () => {
+    it('o portão DIZ o que aceita como resposta', () => {
       const { f, eventos, recibo } = montarFluxoComRespostas();
       ateOPortao(f, recibo);
       const portao = eventos.find((e) => e.texto.includes('AGUARDANDO você'))!;
@@ -869,7 +869,7 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
       expect(portao.texto).toContain('clipe: R#1 ritmo');
     });
 
-    it('resposta com `reabre: false` NêO refaz a fase — só reaponta', () => {
+    it('resposta com `reabre: false` NÃO refaz a fase — só reaponta', () => {
       const { f, eventos, recibo } = montarFluxoComRespostas();
       ateOPortao(f, recibo);
       f.responder(1, 'clipe', 'b', '');
@@ -879,16 +879,16 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
       reclamar(resp.id);
       fila.concluir(resp.id, recibo2, 'W', (job) => f.avancar(job));
 
-      // A fase NêO voltou para a fila: nada foi regerado, nada foi pago.
+      // A fase NÃO voltou para a fila: nada foi regerado, nada foi pago.
       expect(f.status(1)!.fases[0]!.estado).toBe('aguardando-ok');
       expect(fila.listar().filter((x) => x.flow_ref === 'R#1//clipe')).toHaveLength(1);
       expect(eventos.some((e) => e.texto.includes('sem re-render'))).toBe(true);
-      // E o material é MOSTRADO de novo: o arquivo mudou e a fase nêo roda mais.
+      // E o material é MOSTRADO de novo: o arquivo mudou e a fase não roda mais.
       expect(eventos.filter((e) => e.texto.includes('📎 clipe.mp4')).length,
-        'o portêo mostra de novo: o arquivo mudou e a fase nêo roda mais').toBe(2);
+        'o portão mostra de novo: o arquivo mudou e a fase não roda mais').toBe(2);
     });
 
-    it('palavra nêo declarada diz QUAIS valem', () => {
+    it('palavra não declarada diz QUAIS valem', () => {
       const { f, recibo } = montarFluxoComRespostas();
       ateOPortao(f, recibo);
       const r = f.responder(1, 'clipe', 'apaga-tudo', '');
@@ -896,25 +896,25 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
       expect('erro' in r && r.erro).toContain('ritmo');
     });
 
-    it('fora do portêo, nêo responde', () => {
+    it('fora do portão, não responde', () => {
       const { f } = montarFluxoComRespostas();
       const r = f.responder(1, 'clipe', 'reprova', '4');
-      expect('erro' in r && r.erro).toContain('nêo está esperando no portêo');
+      expect('erro' in r && r.erro).toContain('não está esperando no portão');
     });
   });
 
-  it('molde OPCIONAL que nêo resolve fica CALADO (nêo vira aviso)', () => {
+  it('molde OPCIONAL que não resolve fica CALADO (não vira aviso)', () => {
     const f1 = join(dir, 'so-uma.mp3');
     writeFileSync(f1, 'audio1');
     const recibo = join(dir, 'recibo-1-faixa.txt');
     writeFileSync(recibo, `musica: ${f1}\n`);
     const eventos = fluxoComOpcional(recibo);
     expect(eventos.some((e) => e.texto.includes('so-uma.mp3'))).toBe(true);
-    expect(eventos.some((e) => e.texto.includes('nêo consegui resolver')),
-      'faixa que nêo existe nêo é erro').toBe(false);
+    expect(eventos.some((e) => e.texto.includes('não consegui resolver')),
+      'faixa que não existe não é erro').toBe(false);
   });
 
-  it('fase sem pacote no recibo nêo inventa entrega ao canal', () => {
+  it('fase sem pacote no recibo não inventa entrega ao canal', () => {
     const eventos: { chatId: number; texto: string }[] = [];
     const projetos = mkdtempSync(join(tmpdir(), 'projetos-'));
     mkdirSync(join(projetos, 'yt-pub-lives21', 'imports'), { recursive: true });
@@ -935,7 +935,7 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
     rmSync(projetos, { recursive: true, force: true });
   });
 
-  it('fluxo sem chat_id nêo gera evento nenhum', () => {
+  it('fluxo sem chat_id não gera evento nenhum', () => {
     const { eventos, f } = comEventos();
     fluxos.criar({ tipo: 'brinquedo', definicao: congelar(def, dominio), hash: 'h', assunto: 'A', chatId: null });
     const j = fila.listar().find((x) => x.flow_ref === 'B#1//texto')!;
@@ -947,7 +947,7 @@ describe('o fluxo AVISA no chat (§3.6.2 e §8)', () => {
 
 describe('view fluxo_historico', () => {
   // A view junta `fluxo_fases` (estado atual) com as linhas de `jobs` daquele
-  // flow_ref (o histórico, que nunca é deletado). Se a expressêo do JOIN
+  // flow_ref (o histórico, que nunca é deletado). Se a expressão do JOIN
   // divergir do `flowRef()`, ela devolve vazio em silêncio — e ninguém nota
   // até precisar do histórico.
   it('casa fase com job pelo flow_ref e traz o histórico', () => {
@@ -961,7 +961,7 @@ describe('view fluxo_historico', () => {
     expect(linhas[0]!.job_status).toBe('done');
   });
 
-  it('traz TODAS as tentativas daquela fase, nêo só a última', () => {
+  it('traz TODAS as tentativas daquela fase, não só a última', () => {
     const id = criar();
     concluirJob(fila.listar()[0]!.id);
     const j = fila.listar().find((x) => x.flow_ref === 'B#1/mulheres/render')!;
@@ -990,12 +990,12 @@ describe('modo sombra (§7.5)', () => {
 });
 
 /**
- * A fase `gerar` (opçêo `| api`): o input dela é montado pelo BOT, e é o que
+ * A fase `gerar` (opção `| api`): o input dela é montado pelo BOT, e é o que
  * decide o que o avatar diz, com que rosto e com que voz.
  *
  * O título é o mesmo da fase `baixar` de propósito — é o que dispensa carregar
- * `video_id` de uma fase para a outra e o que faz `baixar` nêo precisar saber
- * se o vídeo veio da API ou da mêo de alguém.
+ * `video_id` de uma fase para a outra e o que faz `baixar` não precisar saber
+ * se o vídeo veio da API ou da mão de alguém.
  */
 describe('input da fase gerar', () => {
   function dominioComGerar(): FlowDef {
@@ -1019,7 +1019,7 @@ describe('input da fase gerar', () => {
       assunto: 'assunto', alvos: ['um', 'dois'], chatId: 1,
       opcoes: { api: true },
     });
-    // A fase de texto grava a FALA no arquivo que o portêo já lê.
+    // A fase de texto grava a FALA no arquivo que o portão já lê.
     const pasta = join(dominio, 'textos', `B${f.id}`);
     mkdirSync(pasta, { recursive: true });
     for (const a of ['um', 'dois']) {
@@ -1036,7 +1036,7 @@ describe('input da fase gerar', () => {
     expect(inputDoGerar('um').titulo).toBe('B1-um-v1');
   });
 
-  it('leva a FALA do roteiro daquele alvo, nêo o assunto', () => {
+  it('leva a FALA do roteiro daquele alvo, não o assunto', () => {
     expect(inputDoGerar('um').texto).toBe('fala do um');
   });
 
@@ -1049,12 +1049,12 @@ describe('input da fase gerar', () => {
     expect(inputDoGerar('dois')).toMatchObject({ avatarId: 'avatar-do-dominio', voiceId: 'voz-do-alvo' });
   });
 
-  it('leva a janela de poll da definiçêo congelada', () => {
+  it('leva a janela de poll da definição congelada', () => {
     expect(inputDoGerar('um').espera).toEqual({ intervalo: 60, timeout: 3600 });
   });
 });
 
-describe('o portêo diz QUEM gera o avatar', () => {
+describe('o portão diz QUEM gera o avatar', () => {
   it('com a fase gerar no fluxo, avisa que quem gera é o bot', () => {
     const eventos: string[] = [];
     const f2 = new Fluxos({

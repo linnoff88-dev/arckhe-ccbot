@@ -5,9 +5,9 @@
 // serviços HTTP (`queue-client`) mais um arquivo de state paralelo, e cada um
 // podia estar fora do ar — daí metade do código ser tratamento de
 // indisponibilidade. Aqui a fila é uma tabela no mesmo processo: ou o bot está
-// de pé (e o contexto existe) ou nêo há a quem perguntar.
+// de pé (e o contexto existe) ou não há a quem perguntar.
 //
-// Duas regras que vieram inteiras do v1, porque sêo de segurança e nêo de
+// Duas regras que vieram inteiras do v1, porque são de segurança e não de
 // estilo: o contexto é ESCOPADO ao chat que perguntou (nunca vaza job de outro
 // chat), e o log entra saneado (§9).
 import { closeSync, existsSync, openSync, readSync, statSync } from 'node:fs';
@@ -19,7 +19,7 @@ import { textoSkills } from './gramatica.js';
 
 /**
  * Lê só o FIM do arquivo, sem nunca carregar o log inteiro na memória (ele
- * cresce sem teto em produçêo). Nunca lança: um log ilegível nêo pode impedir
+ * cresce sem teto em produção). Nunca lança: um log ilegível não pode impedir
  * a resposta.
  */
 export function caudaDoLog(arquivo: string, maxLinhas = 120, maxColunas = 300, bytes = 200_000): string {
@@ -71,8 +71,8 @@ export function montarPromptResposta(pergunta: string, ctx: ContextoResposta): s
     : '(nenhum job deste chat)';
   return [
     'Você é o assistente de um bot de fila de jobs. Responda em PT-BR, CURTO e FACTUAL, usando SOMENTE o contexto abaixo.',
-    'Se o contexto nêo tiver a resposta, diga que nêo sabe — NUNCA invente status, prazo ou açêo.',
-    'Nunca repita caminhos de configuraçêo, tokens ou trechos crus de log: resuma em linguagem natural.',
+    'Se o contexto não tiver a resposta, diga que não sabe — NUNCA invente status, prazo ou ação.',
+    'Nunca repita caminhos de configuração, tokens ou trechos crus de log: resuma em linguagem natural.',
     'Se a pergunta for sobre o que você CONSEGUE fazer, responda SÓ com base na lista de skills abaixo, e diga planamente o que está fora dela.',
     '',
     '--- skills registradas (fonte real) ---',
@@ -108,11 +108,11 @@ export async function responderPergunta(
   });
   try {
     const r = (await exec.aguardar()).trim();
-    return r || 'nêo consegui responder isso agora.';
+    return r || 'não consegui responder isso agora.';
   } catch (e) {
     // §8: silêncio nunca é estado válido — inclusive aqui, onde a falha é de
-    // uma pergunta e nêo de um job.
-    return `nêo consegui responder agora: ${(e as Error).message}`;
+    // uma pergunta e não de um job.
+    return `não consegui responder agora: ${(e as Error).message}`;
   } finally {
     await exec.limpar();
   }

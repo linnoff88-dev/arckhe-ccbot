@@ -3,7 +3,7 @@
   "rota": "skill",
   "command": "content2video",
   "repo": {
-    "url": "https://github.com/linnoff88-dev/content2video",
+    "url": "https://github.com/linnoff88-dev/arckhe-content2video",
     "commit": "12b885c",
     "pasta": "content2video"
   },
@@ -15,15 +15,15 @@
   "max_tentativas": 2,
   "aceita_destino": true,
   "campos": {
-    "horizontal": { "tipo": "bandeira", "padrao": "nêo", "descricao": "16:9 (YouTube) em vez do 9:16 padrêo" }
+    "horizontal": { "tipo": "bandeira", "padrao": "não", "descricao": "16:9 (YouTube) em vez do 9:16 padrão" }
   },
   "requer": {
     "bin": ["node", "npx", "codex", "ffmpeg", "ffprobe"],
     "chaves": [],
     "fontes": []
   },
-  "descricao": "Uma URL (artigo, página) vira um vídeo narrado de ~60 s em HyperFrames, com CTA ARCKHÉ AI no fim; o Codex lê a fonte e escreve o roteiro (OAuth da assinatura, sem API key).",
-  "exemplo": "content2video: https://www.ARCKHÉ AI/ | horizontal",
+  "descricao": "Uma URL (artigo, página) vira um vídeo narrado de ~60 s em HyperFrames, com CTA ARCKHÉ no fim; o Codex lê a fonte e escreve o roteiro (OAuth da assinatura, sem API key).",
+  "exemplo": "content2video: https://www.inema.club/ | horizontal",
   "gerado": {
     "em": "2026-09-07",
     "por": "claude",

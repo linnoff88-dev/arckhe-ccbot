@@ -3,7 +3,7 @@
   "rota": "fluxo",
   "command": "musicavideo",
   "repo": {
-    "url": "https://github.com/linnoff88-dev/musicavideo",
+    "url": "https://github.com/inematds/musicavideo",
     "commit": "49352f1",
     "pasta": "repo"
   },

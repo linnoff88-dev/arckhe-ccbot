@@ -5,12 +5,12 @@
 // terminal, e sem inventar um comando novo no bot para cada domínio: quem
 // declara o que dá para perguntar é o `flow.json`.
 //
-// LEITURA por contrato. Nêo entram na fila, nêo geram artefato, nêo gastam: se
-// uma consulta custa dinheiro ou demora, ela nêo é consulta — é fase.
+// LEITURA por contrato. Não entram na fila, não geram artefato, não gastam: se
+// uma consulta custa dinheiro ou demora, ela não é consulta — é fase.
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
 
-/** Teto curto: consulta que demora nêo é consulta. E o chat espera por ela. */
+/** Teto curto: consulta que demora não é consulta. E o chat espera por ela. */
 const TETO_MS = 20_000;
 
 /** O que cabe numa mensagem sem virar parede. O resto fica no CLI. */
@@ -32,13 +32,13 @@ export function resolverConsulta(molde: string, repo: string, entrada: string): 
 /**
  * Roda a consulta e devolve a saída para o chat.
  *
- * Erro do domínio volta como texto, nêo como exceçêo: quem perguntou "quais
- * estilos existem" merece a mensagem do CLI, nêo um "algo deu errado".
+ * Erro do domínio volta como texto, não como exceção: quem perguntou "quais
+ * estilos existem" merece a mensagem do CLI, não um "algo deu errado".
  */
 export async function rodarConsulta(
   comando: string, cwd: string,
 ): Promise<string> {
-  if (!existsSync(cwd)) return `o repo do domínio nêo existe nesta máquina: ${cwd}`;
+  if (!existsSync(cwd)) return `o repo do domínio não existe nesta máquina: ${cwd}`;
   return new Promise<string>((resolve) => {
     execFile('bash', ['-c', comando], { cwd, timeout: TETO_MS, maxBuffer: 1_000_000 },
       (erro, out, err) => {

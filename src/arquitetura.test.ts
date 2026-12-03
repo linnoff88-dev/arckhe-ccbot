@@ -1,10 +1,10 @@
 // src/arquitetura.test.ts
-// As fronteiras do monólito modular sêo verificadas por teste, nêo por revisêo
+// As fronteiras do monólito modular são verificadas por teste, não por revisão
 // humana. Regras do spec §4:
-//   fila/    nêo importa de gateway/ nem de fluxos/
-//   fluxos/  nêo importa de gateway/
-//   dominio/ nêo importa de gateway/, fila/ nem fluxos/ (exceto TIPOS de fila/)
-//   db/      nêo importa de nenhuma das outras
+//   fila/    não importa de gateway/ nem de fluxos/
+//   fluxos/  não importa de gateway/
+//   dominio/ não importa de gateway/, fila/ nem fluxos/ (exceto TIPOS de fila/)
+//   db/      não importa de nenhuma das outras
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -28,26 +28,26 @@ function arquivosTs(dir: string): string[] {
   return saida;
 }
 
-/** `../fila/types.js` importado por dominio/ é a ÚNICA exceçêo: tipo, nêo implementaçêo. */
+/** `../fila/types.js` importado por dominio/ é a ÚNICA exceção: tipo, não implementação. */
 const EXCECOES = [{ de: 'dominio', para: 'fila', arquivo: 'types.js' }];
 
-// A regra vale pra todo .ts, inclusive teste — teste nêo é isençêo de fronteira.
+// A regra vale pra todo .ts, inclusive teste — teste não é isenção de fronteira.
 // Teste que precisa legitimamente cruzar camadas mora em src/integracao/, que
 // fica de fora do mapa PROIBIDO de propósito. A lista de exceções acima tem
 // UMA entrada só, e é assim que deve continuar.
 
 describe('fronteiras entre camadas', () => {
   for (const [camada, vetados] of Object.entries(PROIBIDO)) {
-    it(`${camada}/ nêo importa de ${vetados.join(', ')}`, () => {
+    it(`${camada}/ não importa de ${vetados.join(', ')}`, () => {
       let dir: string;
       try {
         dir = join(RAIZ, camada);
         statSync(dir);
       } catch {
-        return; // camada ainda nêo existe nesta etapa
+        return; // camada ainda não existe nesta etapa
       }
-      // Sem esta asserçêo, uma lista vazia de arquivos passa verde e o teste
-      // vira decoraçêo — o mesmo defeito que ele existe pra impedir em
+      // Sem esta asserção, uma lista vazia de arquivos passa verde e o teste
+      // vira decoração — o mesmo defeito que ele existe pra impedir em
       // outros lugares.
       const arquivos = arquivosTs(dir);
       expect(

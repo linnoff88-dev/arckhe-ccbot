@@ -14,7 +14,7 @@ import { FilaSqlite } from '../fila/store.js';
 let dir: string;
 const t = 1_000;
 
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 it('backup carrega os jobs e o arquivo restaurado é operacional', async () => {

@@ -3,11 +3,11 @@
 // Portada do `parser.ts` do v1 (§5.1 "porta + estende"), com o que ela tinha de
 // domínio embutido tirado fora: lá o parser conhecia `vertical`, `pesquisa`,
 // `narracao`, `visuais`, `mover`, e cada skill nova exigia mexer nele. Aqui os
-// campos sêo genéricos — destino e perfil de execuçêo — e o que é específico de
+// campos são genéricos — destino e perfil de execução — e o que é específico de
 // uma skill vive no prompt dela.
 //
 // Duas portas (§1.1): o que casa com um `command` do registry vira job; o resto
-// é texto livre e vai para o `interpret`. Um `:` na frase ("hoje: choveu") nêo
+// é texto livre e vai para o `interpret`. Um `:` na frase ("hoje: choveu") não
 // pode virar comando por acidente, e por isso a checagem é por igualdade contra
 // o catálogo, nunca por formato.
 import { ehTokenDestino, listarDestinos, resolverDestino } from '../dominio/destinos.js';
@@ -45,7 +45,7 @@ export function analisar(texto: string, defs: SkillDef[], projetosDir: string): 
   if (!def) return { tipo: 'livre', texto: linha };
 
   // O primeiro segmento é a entrada, tomado POSICIONALMENTE — antes de filtrar
-  // vazios. Senêo uma entrada vazia "some" e o primeiro campo vira a entrada
+  // vazios. Senão uma entrada vazia "some" e o primeiro campo vira a entrada
   // (defeito real do v1, corrigido lá e preservado aqui).
   const partes = m[2].split('|').map((s) => s.trim());
   const entrada = partes.shift() ?? '';
@@ -76,12 +76,12 @@ export function analisar(texto: string, defs: SkillDef[], projetosDir: string): 
     }
     if (ehTokenDestino(campo)) {
       if (!def.aceita_destino) {
-        return { tipo: 'erro', mensagem: `"${def.command}" nêo entrega em destino — o resultado volta aqui no chat.` };
+        return { tipo: 'erro', mensagem: `"${def.command}" não entrega em destino — o resultado volta aqui no chat.` };
       }
       const destino = resolverDestino(campo, projetosDir);
       if (!destino) {
         const validos = listarDestinos(projetosDir).join(', ') || '(nenhum)';
-        return { tipo: 'erro', mensagem: `destino "${campo}" nêo existe — válidos: ${validos}` };
+        return { tipo: 'erro', mensagem: `destino "${campo}" não existe — válidos: ${validos}` };
       }
       pedido.destino = destino;
       pedido.destinoToken = campo.trim().toLowerCase();
@@ -102,9 +102,9 @@ export function analisar(texto: string, defs: SkillDef[], projetosDir: string): 
  *
  *   `| vertical`            → bandeira ligada
  *   `| curso skillsx`       → texto
- *   `| curso=skillsx`       → texto (as duas formas, porque as duas sêo digitadas)
+ *   `| curso=skillsx`       → texto (as duas formas, porque as duas são digitadas)
  *
- * Devolve `undefined` quando o segmento nêo é campo desta skill — aí quem tenta
+ * Devolve `undefined` quando o segmento não é campo desta skill — aí quem tenta
  * é o perfil, depois o destino, e por fim vira erro nomeado.
  */
 function casarCampoDeclarado(
@@ -120,15 +120,15 @@ function casarCampoDeclarado(
   if (c.tipo === 'bandeira') {
     if (valor === '') return { nome, valor: 'sim' };
     const v = valor.toLowerCase();
-    if (['sim', 'nao', 'nêo', 'true', '1'].includes(v)) return { nome, valor: 'sim' };
-    if (['nao', 'nêo', 'false', '0'].includes(v)) return { nome, valor: 'nêo' };
-    return { erro: `"${nome}" é bandeira: use só "| ${nome}" (ou "| ${nome}=nêo")` };
+    if (['sim', 'nao', 'não', 'true', '1'].includes(v)) return { nome, valor: 'sim' };
+    if (['nao', 'não', 'false', '0'].includes(v)) return { nome, valor: 'não' };
+    return { erro: `"${nome}" é bandeira: use só "| ${nome}" (ou "| ${nome}=não")` };
   }
 
   if (valor === '') return { erro: `"${nome}" precisa de um valor — ex.: "| ${nome} algo"` };
   // Sem espaço: estes valores viram nome de arquivo na entrega. Regra herdada do
   // v1, que rejeitava "curso t1 m1" pelo mesmo motivo.
-  if (/\s/.test(valor)) return { erro: `"${nome}" nêo pode ter espaço — ex.: "| ${nome} t1m1"` };
+  if (/\s/.test(valor)) return { erro: `"${nome}" não pode ter espaço — ex.: "| ${nome} t1m1"` };
   return { nome, valor };
 }
 
@@ -142,7 +142,7 @@ function dica(def: SkillDef): string {
   return ` — "${def.command}" aceita: ${partes.join(', ')}`;
 }
 
-/** Lista do `/skills`: é o catálogo real, nunca uma lista escrita à mêo. */
+/** Lista do `/skills`: é o catálogo real, nunca uma lista escrita à mão. */
 export function textoSkills(defs: SkillDef[]): string {
   return [
     'Skills disponíveis:',

@@ -2,7 +2,7 @@
 // e sem estado além da fila; aqui há leitura de disco (o `flow.json` do repo de
 // domínio) e um runtime.
 //
-// `/status`, `/refazer` e `/cancelar` sêo os MESMOS verbos dos jobs — o que
+// `/status`, `/refazer` e `/cancelar` são os MESMOS verbos dos jobs — o que
 // muda é o argumento: `12` é job, `P#16` é fluxo. Ter dois verbos para a mesma
 // pergunta seria atrito puro.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -23,13 +23,13 @@ export interface DepsFluxo {
   registrados: FluxoRegistrado[];
   chatId: number;
   /** Comandos das skills do catálogo. Uma FASE pode disparar uma skill (a
-   * última do promoavatar é a mesma `reel` do chat), e a validaçêo do `flow.json`
-   * precisa conhecê-las para nêo recusar o que existe. */
+   * última do promoavatar é a mesma `reel` do chat), e a validação do `flow.json`
+   * precisa conhecê-las para não recusar o que existe. */
   skills?: string[];
   /**
    * Jobs de SKILL vivos (sem fluxo). O painel é de fluxos, mas quem manda um
    * `analisevideo:` e digita `/status` está perguntando "o que o bot está
-   * fazendo" — e via um painel que nêo mencionava o trabalho em curso. O rodapé
+   * fazendo" — e via um painel que não mencionava o trabalho em curso. O rodapé
    * já apontava `/jobs`; uma linha aqui evita a viagem.
    */
   jobsSoltos?: () => { id: number; tarefa: string; status: string }[];
@@ -37,18 +37,18 @@ export interface DepsFluxo {
    * O progresso DENTRO de uma fase em curso (`23/47 shots`), quando o domínio
    * o declara.
    *
-   * Uma fase de uma hora aparecia como `▶️ rodando` do começo ao fim: nêo dava
+   * Uma fase de uma hora aparecia como `▶️ rodando` do começo ao fim: não dava
    * para saber se tinha avançado 2 ou 40 shots, nem se estava viva. O contrato
    * é o mesmo do recibo — o domínio IMPRIME `progresso: 23/47 shots` e o bot lê
-   * a última linha dessas do log da fase. Domínio que nêo imprime nêo mostra
+   * a última linha dessas do log da fase. Domínio que não imprime não mostra
    * nada, e nada quebra.
    */
   progressoDe?: (fluxo: Fluxo, fase: Fase) => string | undefined;
 }
 
-/** O estado do FLUXO inteiro, em um caractere. `rodando` e `falhou` sêo os dois
+/** O estado do FLUXO inteiro, em um caractere. `rodando` e `falhou` são os dois
  *  que precisam se separar de relance no painel; os outros vêm junto para a
- *  linha nêo ficar sem ícone e desalinhar a pilha. */
+ *  linha não ficar sem ícone e desalinhar a pilha. */
 const ICONE_FLUXO: Record<string, string> = {
   rodando: '▶️', falhou: '❌', feito: '✅', cancelado: '🚫', pausado: '⏸️',
 };
@@ -58,8 +58,8 @@ const ICONE: Record<Fase['estado'], string> = {
   falhou: '❌', pulado: '⏭️',
 };
 
-/** Nome de seçêo comparável: sem acento, minúsculo. Quem digita `| prompt=` no
- *  chat nêo vai acertar "VARIANTES DE TEXTO" — acerta "variantes". */
+/** Nome de seção comparável: sem acento, minúsculo. Quem digita `| prompt=` no
+ *  chat não vai acertar "VARIANTES DE TEXTO" — acerta "variantes". */
 function chaveSecao(s: string): string {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 }
@@ -69,11 +69,11 @@ function chaveSecao(s: string): string {
  *
  * O `HELP.md` do promoavatar3 tem ~150 linhas: numa mensagem só, o Telegram
  * entrega uma parede que ninguém lê até o fim, e o que a pessoa veio buscar
- * (como se chama o comando) fica no meio. Entêo o arquivo vira cartêo + seções:
- * tudo antes do primeiro `## ` é o cartêo, cada `## NOME` é uma seçêo pedível
+ * (como se chama o comando) fica no meio. Então o arquivo vira cartão + seções:
+ * tudo antes do primeiro `## ` é o cartão, cada `## NOME` é uma seção pedível
  * com `/<fluxo> help <nome>`.
  *
- * Arquivo SEM `## ` nenhum volta inteiro — é o caso do promoavatar, e nêo faz
+ * Arquivo SEM `## ` nenhum volta inteiro — é o caso do promoavatar, e não faz
  * sentido obrigar um domínio a se reorganizar para continuar respondendo.
  */
 function recortarAjuda(texto: string, comando: string, pedida?: string): string {
@@ -85,7 +85,7 @@ function recortarAjuda(texto: string, comando: string, pedida?: string): string 
 
   const secoes = inicios.map((x, k) => {
     const bloco = linhas.slice(x.i, k + 1 < inicios.length ? inicios[k + 1]!.i : linhas.length);
-    // O `##` é marcaçêo de arquivo, nêo de chat: o bot manda texto puro e o
+    // O `##` é marcação de arquivo, não de chat: o bot manda texto puro e o
     // Telegram mostraria os dois cerquilhas na cara do título.
     bloco[0] = x.m[1];
     return { titulo: x.m[1], corpo: bloco.join('\n').trimEnd() };
@@ -98,26 +98,26 @@ function recortarAjuda(texto: string, comando: string, pedida?: string): string 
       ?? secoes.find((s) => chaveSecao(s.titulo).startsWith(alvo))
       ?? secoes.find((s) => chaveSecao(s.titulo).includes(alvo));
     if (achada) return `${achada.corpo}\n\nVoltar: /${comando} help`;
-    return `nêo achei a seçêo "${pedida}" na ajuda do /${comando}.\nTem: ${menu}`;
+    return `não achei a seção "${pedida}" na ajuda do /${comando}.\nTem: ${menu}`;
   }
 
   const cartao = linhas.slice(0, inicios[0]!.i).join('\n').trimEnd();
-  return `${cartao}\n\nMais: /${comando} help <seçêo>\n  ${menu}`;
+  return `${cartao}\n\nMais: /${comando} help <seção>\n  ${menu}`;
 }
 
 /**
  * `/<fluxo> help` — a ajuda COMPLETA, que mora no repo de domínio.
  *
- * Por que lá e nêo aqui: o domínio já é dono do `flow.json`, dos públicos e dos
+ * Por que lá e não aqui: o domínio já é dono do `flow.json`, dos públicos e dos
  * prompts. A ajuda é conhecimento do mesmo tipo — mantê-la no bot criaria dois
  * lugares para atualizar quando um público mudasse, e um deles envelheceria
  * calado.
  *
  * Lida do disco A CADA pedido, ao contrário do prompt (que é congelado por
- * fluxo): ajuda nêo afeta execuçêo nenhuma, e ajuda desatualizada é pior que
+ * fluxo): ajuda não afeta execução nenhuma, e ajuda desatualizada é pior que
  * ajuda que muda.
  *
- * Sem `HELP.md` no domínio, o fallback NêO é um texto fixo: é a ajuda derivada
+ * Sem `HELP.md` no domínio, o fallback NÃO é um texto fixo: é a ajuda derivada
  * do próprio `flow.json`. Assim o mínimo nunca mente, mesmo que ninguém tenha
  * escrito nada.
  */
@@ -131,7 +131,7 @@ export function ajudaDoFluxo(
   try {
     def = carregarFlow(registrado.repo, skills);
   } catch (e) {
-    return `/${registrado.command} — ${registrado.descricao}\n(nêo consegui ler a definiçêo: ${(e as Error).message})`;
+    return `/${registrado.command} — ${registrado.descricao}\n(não consegui ler a definição: ${(e as Error).message})`;
   }
 
   const alvos = Object.keys(def.alvos);
@@ -158,22 +158,22 @@ export function ajudaDoFluxo(
     '  | alvos=a,b   só esses públicos (ou --alvo=a --alvo=b)',
     '  | de=<fase>   começa nessa fase (as anteriores ficam puladas)',
     // Condicional pelo mesmo critério das linhas abaixo: só aparece onde faz
-    // algo. Sêo os dois caminhos por onde a decisêo chega ao render — a fase de
-    // reel como FUNÇêO (vira `--sem-legenda`) ou o `{legenda}` no `entrega` de
-    // uma fase de agente. Sem nenhum dos dois o campo é aceito pelo parser e nêo
+    // algo. São os dois caminhos por onde a decisão chega ao render — a fase de
+    // reel como FUNÇÃO (vira `--sem-legenda`) ou o `{legenda}` no `entrega` de
+    // uma fase de agente. Sem nenhum dos dois o campo é aceito pelo parser e não
     // muda nada, e anunciá-lo é ajuda que mente.
     ...(def.fases.some((f) => f.tarefa === 'reel.montar' || f.entrega?.includes('{legenda}'))
-      ? ['  | legenda=nao desliga a legenda do reel (padrêo: COM, palavra a palavra)'] : []),
-    '  | versao=N    versêo do assunto',
+      ? ['  | legenda=nao desliga a legenda do reel (padrão: COM, palavra a palavra)'] : []),
+    '  | versao=N    versão do assunto',
     '  | sombra      mostra o plano sem enfileirar nada',
-    // Derivada do `variantes` das fases: um domínio sem variante nêo vê a linha,
+    // Derivada do `variantes` das fases: um domínio sem variante não vê a linha,
     // e renomear uma variante no flow.json reescreve o help sozinho.
-    // Separadas por " ou ", NêO por "|": o "|" é o separador de CAMPOS, e quem
-    // copiasse `prompt=promocao|viral` do help mandaria um campo "viral" que nêo
+    // Separadas por " ou ", NÃO por "|": o "|" é o separador de CAMPOS, e quem
+    // copiasse `prompt=promocao|viral` do help mandaria um campo "viral" que não
     // existe. A linha de ajuda tem que ser colável.
     ...(variantesDe(def).length
       ? [`  | prompt=<variante>  escreve o texto com outra estratégia — `
-        + `${variantesDe(def).join(' ou ')} (padrêo: o prompt normal)`] : []),
+        + `${variantesDe(def).join(' ou ')} (padrão: o prompt normal)`] : []),
     ...(def.fases.some((f) => f.opcional === 'api')
       ? ['  | api        o BOT gera (carteira em US$)'] : []),
     ...(def.fases.some((f) => f.opcional === 'creditos')
@@ -183,7 +183,7 @@ export function ajudaDoFluxo(
     ...(def.fases.some((f) => f.opcional === 'estudio')
       ? ['  | estudio    o BOT gera no estúdio por SCRIPT, clonando o template (créditos)'] : []),
     ...(def.fases.some((f) => f.pausa_apos)
-      ? ['  | sem-portao  nêo para para você aprovar'] : []),
+      ? ['  | sem-portao  não para para você aprovar'] : []),
     ...(def.fases.some((f) => f.portao && !f.pausa_apos)
       ? ['  | portao     para antes de seguir, para você aprovar (/aprovar)'] : []),
     '',
@@ -196,59 +196,59 @@ export function ajudaDoFluxo(
     `Acompanhar: /status ${def.prefixo}#N · /refazer ${def.prefixo}#N [público] · /cancelar ${def.prefixo}#N`,
   ];
   if (def.fases.some((f) => f.pausa_apos || f.portao)) {
-    linhas.push(`Liberar o portêo: /aprovar ${def.prefixo}#N [nota=1-5 | por quê]`);
+    linhas.push(`Liberar o portão: /aprovar ${def.prefixo}#N [nota=1-5 | por quê]`);
   }
   return linhas.join('\n');
 }
 
 /**
- * Resolve as opções DO FLUXO dentro da definiçêo congelada.
+ * Resolve as opções DO FLUXO dentro da definição congelada.
  *
- * Por que aqui e nêo numa coluna nova no banco: a definiçêo já é congelada por
+ * Por que aqui e não numa coluna nova no banco: a definição já é congelada por
  * fluxo — é exatamente o lugar onde "este fluxo foi criado com estas regras"
- * mora. Um fluxo em andamento nêo muda de regra no meio (§3.4), e o `/status`
+ * mora. Um fluxo em andamento não muda de regra no meio (§3.4), e o `/status`
  * continua contando a verdade sem tabela nova.
  *
  * `{legenda}` — default é COM, desde 2026-08-07, decidido pelo dono do canal
  * ao desenhar `promoavatar/docs/legenda.md`. Vale para promoavatar e
  * promoavatar3. Desliga com `| legenda=nao`.
  *
- * O que mudou em relaçêo à regra anterior (2026-08-03, default SEM): naquela
- * data o `montar-reel.py` NêO legendava, entêo a única legenda possível era a
+ * O que mudou em relação à regra anterior (2026-08-03, default SEM): naquela
+ * data o `montar-reel.py` NÃO legendava, então a única legenda possível era a
  * queimada no estúdio, e ligar a nossa por cima daria legenda dupla. Agora o
  * pipeline legenda: palavra a palavra, caixa alta, acento na palavra-chave.
- * A troca de default é a decisêo de parar de legendar no ESTÚDIO — a legenda
+ * A troca de default é a decisão de parar de legendar no ESTÚDIO — a legenda
  * do estúdio continua vindo queimada no avatar (o download prefere
  * `video_url_caption` quando existe, ver `fila/tarefas/heygen.ts`) e continua
- * sem remoçêo possível. Ligar as duas ainda dá legenda dupla; agora quem
+ * sem remoção possível. Ligar as duas ainda dá legenda dupla; agora quem
  * escolhe a do estúdio é que precisa dizer `| legenda=nao`.
  *
  * (Este default já foi invertido por engano antes, em 2026-08-03. Desta vez a
- * inversêo é a decisêo explícita do dono do canal, com o motor pronto e
- * verificado do outro lado. Nêo desinverta sem falar com ele.)
- * `{cta}` — o clipe padrêo do PRÓPRIO domínio (`<repo>/cta/cta-9x16.mp4`).
+ * inversão é a decisão explícita do dono do canal, com o motor pronto e
+ * verificado do outro lado. Não desinverta sem falar com ele.)
+ * `{cta}` — o clipe padrão do PRÓPRIO domínio (`<repo>/cta/cta-9x16.mp4`).
  * Cada fluxo tem o seu, editável sem tocar no bot; sem arquivo, o CTA volta a
  * ser desenhado pelo agente.
  *
  * `api` — a fase de avatar é feita pela API em vez de uma pessoa no estúdio.
- * DESLIGADA, a fase `gerar` é REMOVIDA da definiçêo congelada, e nêo apenas
+ * DESLIGADA, a fase `gerar` é REMOVIDA da definição congelada, e não apenas
  * marcada como pulada: um fluxo normal tem que ficar idêntico ao de antes desta
- * opçêo existir — mesmo `/status`, mesmo `| sombra`, sem uma linha a mais
- * dizendo "gerar: pulado" para explicar algo que nêo vai acontecer.
+ * opção existir — mesmo `/status`, mesmo `| sombra`, sem uma linha a mais
+ * dizendo "gerar: pulado" para explicar algo que não vai acontecer.
  *
- * `semPortao` — tira o `pausa_apos` de todas as fases. Default NêO: o portêo é
+ * `semPortao` — tira o `pausa_apos` de todas as fases. Default NÃO: o portão é
  * onde discordar de um roteiro custa um texto em vez de um render, e com a API
- * ele fica MAIS barato de manter, nêo menos (um texto ruim que passa direto
+ * ele fica MAIS barato de manter, não menos (um texto ruim que passa direto
  * vira dinheiro gasto).
  */
 interface OpcoesDoFluxo {
   legenda: boolean;
-  /** O espelho do `semPortao` (0.25.11): fluxo que nasce sem portêo (r7ex,
+  /** O espelho do `semPortao` (0.25.11): fluxo que nasce sem portão (r7ex,
    *  explicavideo) e a pessoa QUER aprovar. Liga `pausa_apos` em toda fase que
    *  declara `portao` — é ela que diz o que mostrar na pausa. */
   comPortao?: boolean;
   /** Ligada, mantém no fluxo as fases marcadas `opcional: "api"` no
-   *  `flow.json`. Quem REMOVE as nêo pedidas é o runtime (`definicaoEfetiva`),
+   *  `flow.json`. Quem REMOVE as não pedidas é o runtime (`definicaoEfetiva`),
    *  para que import e teste passem pelo mesmo ponto. */
   api: boolean;
   semPortao: boolean;
@@ -261,45 +261,45 @@ function resolverOpcoes(def: FlowDef, repo: string, opcoes: OpcoesDoFluxo): Flow
   const textoCta = temClipe
     ? `use o clipe pronto ${clipe} — 1080x1920, 3s, com áudio. Concatene-o no FIM, `
       + 'sem re-desenhar CTA nenhum e sem recodificar o resto do reel'
-    : 'desenhe o CTA "Saiba mais no ARCKHÉ AI", fixo e legível';
-  // A descriçêo segue `promoavatar/docs/legenda.md` — se ela mudar lá, muda
-  // aqui. (Esta prosa só alcança fase `kind: agent`; onde o reel é funçêo,
+    : 'desenhe o CTA "Saiba mais no inema.club", fixo e legível';
+  // A descrição segue `promoavatar/docs/legenda.md` — se ela mudar lá, muda
+  // aqui. (Esta prosa só alcança fase `kind: agent`; onde o reel é função,
   // quem manda é o `montar-reel.py`, que já tem o mesmo desenho no código.)
   const textoLegenda = legenda
     ? 'UMA palavra por vez, em caixa alta, sem fundo: branca com contorno preto '
       + 'grosso, e âmbar só na palavra-chave. Fica colada na BASE da faixa do '
-      + 'avatar, nêo no terço inferior do quadro (lá é o painel de texto).'
-    : 'NêO gere legenda neste reel. Sem texto de fala na tela.';
+      + 'avatar, não no terço inferior do quadro (lá é o painel de texto).'
+    : 'NÃO gere legenda neste reel. Sem texto de fala na tela.';
   const fases = def.fases
     .map((f) => (f.entrega
       ? { ...f, entrega: f.entrega.replace('{cta}', textoCta).replace('{legenda}', textoLegenda) }
       : f))
-    // `pausa_apos` sai da definiçêo inteira, nêo só da fase de texto: se um dia
-    // um domínio tiver dois portões, "sem portêo" tem que valer para os dois.
+    // `pausa_apos` sai da definição inteira, não só da fase de texto: se um dia
+    // um domínio tiver dois portões, "sem portão" tem que valer para os dois.
     .map((f) => {
       if (!semPortao || !f.pausa_apos) return f;
-      // O campo é REMOVIDO, nêo posto em `false`: a definiçêo congelada é lida
+      // O campo é REMOVIDO, não posto em `false`: a definição congelada é lida
       // por gente (`/status`, diff de fluxo) e um `pausa_apos: false` gravado
-      // parece portêo desligado por engano, em vez de fluxo pedido sem portêo.
+      // parece portão desligado por engano, em vez de fluxo pedido sem portão.
       const { pausa_apos: _, ...semPausa } = f;
       return semPausa;
     })
-    // A ÚLTIMA fase nêo ganha pausa: depois dela nêo há o que liberar, e o fluxo
-    // ficaria esperando um /aprovar que nêo leva a lugar nenhum.
+    // A ÚLTIMA fase não ganha pausa: depois dela não há o que liberar, e o fluxo
+    // ficaria esperando um /aprovar que não leva a lugar nenhum.
     .map((f, i, todas): FlowDef['fases'][number] => (comPortao && f.portao
       && !(f as FlowDef['fases'][number]).pausa_apos && i < todas.length - 1
       ? { ...f, pausa_apos: true } : f));
   // A recusa que existia aqui caiu em 2026-08-07: o `montar-reel.py` PASSOU a
-  // legendar (ver `promoavatar/docs/legenda.md`). Enquanto ele nêo legendava,
-  // aceitar a opçêo em silêncio seria mentir; agora recusá-la é que seria.
-  // A decisêo VIAJA na definiçêo congelada, e nêo só como prosa dentro de
-  // `entrega`: a fase de reel é funçêo (`reel.montar`), nêo lê prompt nenhum,
-  // e era aí que a opçêo se perdia. Gravada só quando DESLIGADA, pelo mesmo
+  // legendar (ver `promoavatar/docs/legenda.md`). Enquanto ele não legendava,
+  // aceitar a opção em silêncio seria mentir; agora recusá-la é que seria.
+  // A decisão VIAJA na definição congelada, e não só como prosa dentro de
+  // `entrega`: a fase de reel é função (`reel.montar`), não lê prompt nenhum,
+  // e era aí que a opção se perdia. Gravada só quando DESLIGADA, pelo mesmo
   // motivo do `pausa_apos` acima — o normal fica igual ao de sempre.
   return { ...def, fases, ...(legenda ? {} : { legenda: false }) };
 }
 
-/** Leitura tolerante: ajuda ausente é o caso NORMAL, nêo erro. */
+/** Leitura tolerante: ajuda ausente é o caso NORMAL, não erro. */
 function lerArquivo(caminho: string): string | undefined {
   try {
     return readFileSync(caminho, 'utf8');
@@ -326,55 +326,55 @@ interface ArgumentoFluxo {
   versao?: number;
   de?: string;
   sombra: boolean;
-  /** Legenda no reel. Default NêO: quem quer, liga na criaçêo. */
+  /** Legenda no reel. Default NÃO: quem quer, liga na criação. */
   legenda: boolean;
-  /** A fase de avatar é feita pela API, nêo por uma pessoa no estúdio.
-   *  Default NêO — sem isto o fluxo é exatamente o de hoje. */
+  /** A fase de avatar é feita pela API, não por uma pessoa no estúdio.
+   *  Default NÃO — sem isto o fluxo é exatamente o de hoje. */
   api: boolean;
   /** A fase de avatar é feita pela CLI (OAuth), debitando dos CRÉDITOS da
    *  assinatura em vez da carteira em dólar. Exclusiva com `api`. */
   creditos: boolean;
   /** A fase de avatar é feita pelo BOT no NAVEGADOR, clonando um template do
    *  estúdio (`Edit as New`). Também sai dos créditos da assinatura, mas pelo
-   *  estúdio e nêo pela CLI. Exclusiva com `api` e `creditos`. */
+   *  estúdio e não pela CLI. Exclusiva com `api` e `creditos`. */
   navega: boolean;
   /** A fase de avatar é feita pelo BOT no estúdio, por um SCRIPT de navegador
-   *  (Playwright), nêo por um agente. Mesmo efeito e mesma cobrança do
+   *  (Playwright), não por um agente. Mesmo efeito e mesma cobrança do
    *  `navega` — clona o template, herda cenário/avatar/voz/motor —, e o
    *  `navega` fica de pé ao lado como caminho de volta se o DOM mudar. */
   estudio: boolean;
-  /** Tira o portêo humano. Default NêO: o fluxo continua parando. */
+  /** Tira o portão humano. Default NÃO: o fluxo continua parando. */
   semPortao: boolean;
-  /** Põe o portêo humano nas fases que só MOSTRAM (`portao` sem `pausa_apos`). */
+  /** Põe o portão humano nas fases que só MOSTRAM (`portao` sem `pausa_apos`). */
   comPortao: boolean;
   /** Variante de prompt pedida (`| prompt=viral`). Quais existem é o domínio
    *  que diz, no `variantes` da fase — aqui só chega o nome digitado. */
   prompt?: string;
 }
 
-/** Nomes de campo que o comando entende. Uma fonte só: a guarda de digitaçêo
- * abaixo casa contra ESTA lista, senêo ela envelhece sozinha quando alguém
+/** Nomes de campo que o comando entende. Uma fonte só: a guarda de digitação
+ * abaixo casa contra ESTA lista, senão ela envelhece sozinha quando alguém
  * acrescentar um campo. */
 const CAMPOS = [
-  'alvos', 'alvo', 'versao', 'versêo', 'de', 'legenda', 'prompt',
+  'alvos', 'alvo', 'versao', 'versão', 'de', 'legenda', 'prompt',
   'api', 'creditos', 'créditos', 'navega', 'estudio', 'estúdio',
-  'sem-portao', 'sem-portêo', 'com-portao', 'com-portêo', 'portao', 'portêo',
+  'sem-portao', 'sem-portão', 'com-portao', 'com-portão', 'portao', 'portão',
 ] as const;
 
-/** Campos que sêo BANDEIRA: existir já é ligar, valor é opcional. */
+/** Campos que são BANDEIRA: existir já é ligar, valor é opcional. */
 const BANDEIRAS = new Set([
   'legenda', 'api', 'creditos', 'créditos', 'navega', 'estudio', 'estúdio',
-  'sem-portao', 'sem-portêo', 'com-portao', 'com-portêo', 'portao', 'portêo',
+  'sem-portao', 'sem-portão', 'com-portao', 'com-portão', 'portao', 'portão',
 ]);
 
-/** `--alvo=x`, `--alvos=a,b`, `--sombra`. Repetível, e em qualquer posiçêo. */
+/** `--alvo=x`, `--alvos=a,b`, `--sombra`. Repetível, e em qualquer posição. */
 const BANDEIRA = new RegExp(String.raw`--(${CAMPOS.join('|')}|sombra)(?:\s*=\s*([^\s|]+))?`, 'gi');
 
 /**
  * Campo escrito SEM o `|` e SEM o `--`, sobrando dentro do assunto.
  *
  * Existe por um defeito real: `/promoavatar <assunto> alvos=mulheres` (sem a
- * barra) nêo filtrou nada — o `alvos=mulheres` virou TEXTO do assunto, o fluxo
+ * barra) não filtrou nada — o `alvos=mulheres` virou TEXTO do assunto, o fluxo
  * nasceu com os 12 públicos, e o agente ainda leu aquilo como ordem e gerou um
  * público só. Três comportamentos errados, nenhum aviso. Recusar é melhor que
  * adivinhar: os dois consertos possíveis (era campo / era assunto mesmo) têm
@@ -387,7 +387,7 @@ const CAMPO_SOLTO = new RegExp(String.raw`(^|\s)(${CAMPOS.join('|')})\s*=`, 'i')
  *
  * Também aceita a forma de bandeira, que é a que se digita sem pensar:
  * `/<fluxo> <assunto> --alvo=mulheres --alvo=40mais`. As duas convivem porque
- * as duas sêo digitadas — mesma decisêo do `casarCampoDeclarado` na gramática
+ * as duas são digitadas — mesma decisão do `casarCampoDeclarado` na gramática
  * de skill, que aceita `| curso x` e `| curso=x`.
  */
 function interpretarArgumento(argumento: string): ArgumentoFluxo | { erro: string } {
@@ -412,7 +412,7 @@ function interpretarArgumento(argumento: string): ArgumentoFluxo | { erro: strin
     if (!valor) { erro ??= `"${chave}" precisa de um valor — ex.: --${chave}=mulheres`; return; }
     if (chave === 'alvo' || chave === 'alvos') {
       // `--alvo=a --alvo=b` e `--alvos=a,b` chegam ao mesmo lugar: quem digita
-      // nêo deveria ter que saber qual das duas o parser prefere.
+      // não deveria ter que saber qual das duas o parser prefere.
       alvos = [...(alvos ?? []), ...valor.split(',').map((a) => a.trim()).filter(Boolean)];
       return;
     }
@@ -421,22 +421,22 @@ function interpretarArgumento(argumento: string): ArgumentoFluxo | { erro: strin
     // parser a conhecer o domínio, e ele nem leu o disco ainda. Só normaliza.
     if (chave === 'prompt') { prompt = valor.toLowerCase(); return; }
     // As três bandeiras aceitam `=nao` para desligar explicitamente — quem
-    // escreve `| api=nao` está dizendo o que quer, nêo errando.
-    const ligado = !/^(n|nêo|nao|0|false)/i.test(valor);
+    // escreve `| api=nao` está dizendo o que quer, não errando.
+    const ligado = !/^(n|não|nao|0|false)/i.test(valor);
     if (chave === 'legenda') { legenda = ligado; return; }
     if (chave === 'api') { api = ligado; return; }
     if (chave === 'creditos' || chave === 'créditos') { creditos = ligado; return; }
     if (chave === 'navega') { navega = ligado; return; }
     if (chave === 'estudio' || chave === 'estúdio') { estudio = ligado; return; }
-    if (chave === 'sem-portao' || chave === 'sem-portêo') { semPortao = ligado; return; }
-    if (/^(com-)?port(ao|êo)$/.test(chave)) { comPortao = ligado; return; }
+    if (chave === 'sem-portao' || chave === 'sem-portão') { semPortao = ligado; return; }
+    if (/^(com-)?port(ao|ão)$/.test(chave)) { comPortao = ligado; return; }
     const n = Number(valor);
-    if (!Number.isInteger(n) || n <= 0) { erro ??= `versêo inválida: "${valor}"`; return; }
+    if (!Number.isInteger(n) || n <= 0) { erro ??= `versão inválida: "${valor}"`; return; }
     versao = n;
   };
 
   // Bandeiras saem do texto ANTES do corte por `|`, para poderem aparecer em
-  // qualquer posiçêo sem que o pedaço vire assunto.
+  // qualquer posição sem que o pedaço vire assunto.
   const semBandeiras = argumento.replace(BANDEIRA, (_todo, nome: string, valor?: string) => {
     // `--legenda`/`--api` sem valor LIGAM: bandeira sem valor é "quero isto".
     acrescentar(nome, BANDEIRAS.has(nome.toLowerCase()) ? (valor ?? 'sim') : valor);
@@ -449,16 +449,16 @@ function interpretarArgumento(argumento: string): ArgumentoFluxo | { erro: strin
   if (!assunto) return { erro: 'sem-assunto' };
 
   for (const bruto of partes.filter(Boolean)) {
-    // Pontuaçêo no fim do comando é hábito de quem escreve frase, nêo erro de
+    // Pontuação no fim do comando é hábito de quem escreve frase, não erro de
     // uso: `| sombra.` era recusado como campo desconhecido "sombra.". O
-    // assunto NêO passa por aqui (é `partes.shift()`), entêo a pontuaçêo dele
-    // fica intacta — só os campos depois do `|` sêo aparados.
+    // assunto NÃO passa por aqui (é `partes.shift()`), então a pontuação dele
+    // fica intacta — só os campos depois do `|` são aparados.
     const campo = bruto.replace(/[.;,!?]+$/, '').trim();
     if (!campo) continue;
     // `est[uú]dio` faltava aqui: estava em CAMPOS e em BANDEIRAS, mas sem esta
-    // alternaçêo `| estudio=nao` caía como campo desconhecido. Toda flag nova
+    // alternação `| estudio=nao` caía como campo desconhecido. Toda flag nova
     // precisa entrar nos TRÊS lugares.
-    const m = campo.match(/^(alvos|alvo|versao|versêo|de|legenda|prompt|api|cr[eé]ditos|navega|est[uú]dio|sem-port(?:ao|êo)|(?:com-)?port(?:ao|êo))\s*=\s*(.+)$/i);
+    const m = campo.match(/^(alvos|alvo|versao|versão|de|legenda|prompt|api|cr[eé]ditos|navega|est[uú]dio|sem-port(?:ao|ão)|(?:com-)?port(?:ao|ão))\s*=\s*(.+)$/i);
     if (m) {
       acrescentar(m[1], m[2]);
       if (erro) return { erro };
@@ -479,14 +479,14 @@ function interpretarArgumento(argumento: string): ArgumentoFluxo | { erro: strin
     return {
       erro: `"${nome}=" ficou dentro do assunto — faltou o "|" ou o "--".\n`
         + `Use: /<fluxo> <assunto> | ${nome}=valor   ou   --${nome}=valor\n`
-        + 'Sem isso o campo nêo filtra nada e o fluxo nasce com TODOS os públicos.',
+        + 'Sem isso o campo não filtra nada e o fluxo nasce com TODOS os públicos.',
     };
   }
 
   // Duas rotas juntas gerariam o MESMO vídeo duas vezes — uma cobrando da
   // carteira em dólar, as outras dos créditos. Escolher por conta própria qual
   // vale seria decidir onde gastar o dinheiro de alguém. A checagem é por
-  // CONTAGEM, e nêo `api && creditos`: com três rotas, o par a par envelhece
+  // CONTAGEM, e não `api && creditos`: com três rotas, o par a par envelhece
   // sozinho na próxima que entrar.
   const rotas = [
     ['api', api, 'carteira em US$'],
@@ -505,7 +505,7 @@ function interpretarArgumento(argumento: string): ArgumentoFluxo | { erro: strin
   }
 
   if (comPortao && semPortao) {
-    return { erro: 'peça "| portao" OU "| sem-portao" — um liga a aprovaçêo, o outro tira.' };
+    return { erro: 'peça "| portao" OU "| sem-portao" — um liga a aprovação, o outro tira.' };
   }
 
   return {
@@ -522,7 +522,7 @@ export function criarFluxo(
   // ASSUNTO: no MVD#90 o texto que foi para o planejador começava com
   // "/musicavideo Para a música...", e o domínio planejou uma música sobre isso.
   // Tirar o eco é seguro porque o comando já foi consumido pelo roteamento; o
-  // que sobra aqui é assunto por definiçêo.
+  // que sobra aqui é assunto por definição.
   const lido = interpretarArgumento(
     argumento.replace(new RegExp(`^\\s*/${registrado.command}\\b\\s*`, 'i'), ''),
   );
@@ -534,37 +534,37 @@ export function criarFluxo(
     prompt: variante,
   } = lido;
 
-  // A definiçêo é lida do disco AQUI e congelada na criaçêo. Um `flow.json`
-  // inválido é recusado agora, com o usuário na frente, e nêo no primeiro job.
+  // A definição é lida do disco AQUI e congelada na criação. Um `flow.json`
+  // inválido é recusado agora, com o usuário na frente, e não no primeiro job.
   let definicao;
   let hash: string;
   try {
     // A variante troca o CAMINHO do prompt antes do hash e do congelamento —
     // é o que faz o texto congelado e o hash serem os da variante pedida. Se a
-    // troca viesse depois de `congelar`, o `prompt_texto` seria o do padrêo e a
-    // flag nêo mudaria nada, em silêncio.
+    // troca viesse depois de `congelar`, o `prompt_texto` seria o do padrão e a
+    // flag não mudaria nada, em silêncio.
     const doDisco = variante
       ? aplicarVariante(carregarFlow(registrado.repo, deps.skills ?? []), variante)
       : carregarFlow(registrado.repo, deps.skills ?? []);
     hash = hashDefinicao(doDisco, registrado.repo);
-    // Congela AQUI: daqui para frente o fluxo nêo depende mais do disco do repo
+    // Congela AQUI: daqui para frente o fluxo não depende mais do disco do repo
     // de domínio, nem para o texto dos prompts.
     definicao = resolverOpcoes(
       congelar(doDisco, registrado.repo), registrado.repo, { legenda, api, semPortao, comPortao },
     );
   } catch (e) {
     const msg = (e as Error).message;
-    // Variante errada é erro de QUEM DIGITOU, nêo definiçêo ilegível: embrulhá-lo
-    // em "nêo consegui ler a definiçêo" mandaria a pessoa procurar defeito no
+    // Variante errada é erro de QUEM DIGITOU, não definição ilegível: embrulhá-lo
+    // em "não consegui ler a definição" mandaria a pessoa procurar defeito no
     // flow.json quando o conserto é trocar uma palavra no comando.
-    if (/^(variante desconhecida|este fluxo nêo declara)/.test(msg)) return msg;
-    return `nêo consegui ler a definiçêo do fluxo: ${msg}`;
+    if (/^(variante desconhecida|este fluxo não declara)/.test(msg)) return msg;
+    return `não consegui ler a definição do fluxo: ${msg}`;
   }
 
   const pedido = {
     tipo: registrado.command, definicao, hash, assunto, alvos, versao, de,
     chatId: deps.chatId,
-    // A chave é o NOME da opçêo no `flow.json` (`opcional: "estudio"`): quem
+    // A chave é o NOME da opção no `flow.json` (`opcional: "estudio"`): quem
     // filtra é `definicaoEfetiva`, comparando por essa string.
     opcoes: { api, creditos, navega, estudio, semPortao, comPortao },
   };
@@ -599,16 +599,16 @@ export function criarFluxo(
 }
 
 /**
- * `/<fluxo> status` — a situaçêo do ÚLTIMO fluxo daquele domínio.
+ * `/<fluxo> status` — a situação do ÚLTIMO fluxo daquele domínio.
  *
  * Existe pelo mesmo motivo que `/<fluxo> help` existe (ver o roteamento em
- * `mensagem.ts`): a palavra depois do comando é o ASSUNTO, entêo quem digitava
+ * `mensagem.ts`): a palavra depois do comando é o ASSUNTO, então quem digitava
  * `/musicavideo status` querendo ver as fases criava um fluxo novo com o
  * assunto "status" — e ele rodou, gastou uma fase e falhou (MVD#88, 2026-08-21).
  * Perguntar pelo andamento é a coisa mais natural de se digitar; virar comando
  * é mais barato que ensinar todo mundo a escrever `/status MVD#87`.
  *
- * O ÚLTIMO, e nêo uma lista: com um domínio na mêo, a pergunta é sobre o que
+ * O ÚLTIMO, e não uma lista: com um domínio na mão, a pergunta é sobre o que
  * acabou de ser mandado. Para os outros, o painel (`/status`) continua lá.
  */
 export function statusDoDominio(registrado: FluxoRegistrado, deps: DepsFluxo): string {
@@ -630,7 +630,7 @@ export function statusFluxo(ref: string, deps: DepsFluxo): string | undefined {
   // NÚMERO PURO (`/status 90`): historicamente era job, e o comentário do
   // roteamento diz isso. Só que o painel logo acima lista `MVD#90`, e digitar
   // o número que se acabou de ler é o reflexo — a resposta vinha sobre um job
-  // antigo de mesmo id, e parecia que "o /status nêo mostra as fases".
+  // antigo de mesmo id, e parecia que "o /status não mostra as fases".
   //
   // Se existe fluxo com aquele id, ele ganha: é o que estava na tela. O job
   // continua alcançável por `/jobs`, e a resposta diz isso quando há os dois.
@@ -646,10 +646,10 @@ export function statusFluxo(ref: string, deps: DepsFluxo): string | undefined {
   const r = parseRef(ref);
   if (!r) return undefined;
   const visao = deps.fluxos.status(r.id);
-  // Prefixo errado é recusa, nêo "acha o mais parecido": `P#16` e `B#16` sêo
-  // fluxos diferentes, e agir no errado seria pior que nêo agir.
+  // Prefixo errado é recusa, não "acha o mais parecido": `P#16` e `B#16` são
+  // fluxos diferentes, e agir no errado seria pior que não agir.
   if (!visao || visao.fluxo.prefixo !== r.prefixo) {
-    return `${ref} nêo existe neste bot.`;
+    return `${ref} não existe neste bot.`;
   }
 
   return tabelaFluxo(visao, true, deps.progressoDe);
@@ -672,7 +672,7 @@ export function tabelaFluxo(
   // Três linhas curtas em vez de duas longas: o celular quebra por volta de 40
   // colunas, e `C#15 — promoavatar3: KIMI K3 mal saiu…` com o assunto junto
   // voltava em quatro. O assunto ganha linha própria e é CORTADO — o do C#15
-  // tem posiçêo e pergunta para os comentários, e despejá-lo inteiro empurrava
+  // tem posição e pergunta para os comentários, e despejá-lo inteiro empurrava
   // o estado (o que se veio ver) para o fim da mensagem.
   const linhas = [
     `${fluxo.prefixo}#${fluxo.id} — ${fluxo.tipo}`,
@@ -680,8 +680,8 @@ export function tabelaFluxo(
     // O status do FLUXO com ícone, e o ícone primeiro: com três fluxos na tela,
     // "status: falhou" e "status: rodando" só se distinguem lendo a palavra —
     // e a pilha de fases logo abaixo tem ícones que puxam o olho antes. Sem
-    // isto nêo dá para saber, de relance, se o que está ali está andando ou
-    // parado (reclamaçêo do dono em 2026-08-22).
+    // isto não dá para saber, de relance, se o que está ali está andando ou
+    // parado (reclamação do dono em 2026-08-22).
     `${ICONE_FLUXO[fluxo.status] ?? '·'} ${fluxo.status} · def v${fluxo.versao_def}`,
   ];
   const porFase = new Map<string, Fase[]>();
@@ -692,15 +692,15 @@ export function tabelaFluxo(
   }
   const largura = Math.max(LARGURA_FASE, ...[...porFase.keys()].map((f) => f.length));
   // O NÚMERO DO PASSO na frente de cada fase. Sem ele a pilha diz o que
-  // aconteceu, mas nêo ONDE o fluxo está: "capa-clipe ❌" nêo conta que isso é
+  // aconteceu, mas não ONDE o fluxo está: "capa-clipe ❌" não conta que isso é
   // o passo 3 de 4, nem que sobrou um. O total aparece pelo próprio último
-  // número, e por isso ele nêo precisa se repetir em toda linha.
+  // número, e por isso ele não precisa se repetir em toda linha.
   const nomes = [...porFase.keys()];
   for (const [i, fase] of nomes.entries()) {
     linhas.push(...linhasDaFase(fase, porFase.get(fase)!, comandos, largura, fluxo.status,
       (f) => progressoDe?.(fluxo, f), `${i + 1}/${nomes.length}`));
   }
-  // A legenda NêO entra aqui. Ela entrava uma vez por fluxo, e com três fluxos
+  // A legenda NÃO entra aqui. Ela entrava uma vez por fluxo, e com três fluxos
   // na tela viravam três legendas idênticas separando o que se quer comparar —
   // exatamente o ruído que ela existia para evitar. Agora sai uma só, no fim do
   // painel inteiro (`painelFluxos`).
@@ -711,7 +711,7 @@ export function tabelaFluxo(
       : `⏸️ esperando você em "${esperando[0]!.fase}"`);
   }
   // A lista de falhas é do DETALHE (`/status C#61`). No painel de vários fluxos
-  // ela nêo entra: 25 falhas empurrariam os outros fluxos para fora da tela, e
+  // ela não entra: 25 falhas empurrariam os outros fluxos para fora da tela, e
   // a contagem por fase (`estudio: 8 ❌ falhou`) já diz que há o que olhar.
   const falhas = fases.filter((f) => f.estado === 'falhou');
   if (falhas.length && comandos) {
@@ -726,8 +726,8 @@ export function tabelaFluxo(
  *
  * O erro chega assim: `heygen.estudio: C61-jovens-alc-v1 — 0 cards com o nome
  * exato "TEMPLATE-AVATAR"`. Numa lista de 21, o nome da tarefa e o título do
- * estúdio ocupam metade da largura do celular em toda linha e nêo distinguem
- * nada — o que distingue vem depois do travessêo. Some os dois, e o que sobra é
+ * estúdio ocupam metade da largura do celular em toda linha e não distinguem
+ * nada — o que distingue vem depois do travessão. Some os dois, e o que sobra é
  * a causa, que é o que se agrupa.
  */
 export function causaDaFalha(erro: string | null, alvo: string): string {
@@ -745,7 +745,7 @@ export function causaDaFalha(erro: string | null, alvo: string): string {
   // empurram a causa de verdade para fora do corte.
   m = m.replace(/\s*[—-]\s*alvo\s+\S+$/i, '');
   m = m.replace(/\s*[—-]\s*sa[íi]da do agente em\s+\S+$/i, '');
-  // Sobra de corte: um travessêo ou vírgula pendurados no fim sêo o cadáver do
+  // Sobra de corte: um travessão ou vírgula pendurados no fim são o cadáver do
   // trecho que acabou de sair, e leem-se como frase interrompida.
   return m.replace(/[\s—,;:-]+$/, '');
 }
@@ -761,8 +761,8 @@ const CAUSA_NO_PAINEL = 58;
 /**
  * As falhas agrupadas: por fase, e dentro dela por CAUSA.
  *
- * Vinte e cinco falhas com três causas distintas sêo três problemas, nêo vinte
- * e cinco — e é assim que se conserta. Todos os alvos sêo nomeados, sem teto:
+ * Vinte e cinco falhas com três causas distintas são três problemas, não vinte
+ * e cinco — e é assim que se conserta. Todos os alvos são nomeados, sem teto:
  * aqui o usuário pediu o detalhe explicitamente, e cortar seria esconder
  * justamente o que ele veio ver.
  */
@@ -813,14 +813,14 @@ const NOME_ESTADO: Record<Fase['estado'], string> = {
 
 /** Estados que EXIGEM o nome do alvo, mesmo no meio de 36.
  *
- * `aguardando-ok` pede decisêo sua. `rodando` entrou em 2026-08-12: com 35/36
- * prontos e 1 rodando, "1 ▶️ rodando" nêo diz QUAL — e é exatamente a que se
- * quer olhar, porque o fluxo está vivo, nêo há falha para nomear e o `/refazer`
- * (com razêo) responde "nada a refazer".
+ * `aguardando-ok` pede decisão sua. `rodando` entrou em 2026-08-12: com 35/36
+ * prontos e 1 rodando, "1 ▶️ rodando" não diz QUAL — e é exatamente a que se
+ * quer olhar, porque o fluxo está vivo, não há falha para nomear e o `/refazer`
+ * (com razão) responde "nada a refazer".
  *
- * `falhou` SAIU em 2026-08-13: as falhas passaram a ter seçêo própria no
+ * `falhou` SAIU em 2026-08-13: as falhas passaram a ter seção própria no
  * detalhe (`linhasDeFalhas`), agrupada por causa e com todos os alvos. Nomeá-las
- * aqui também duplicaria a informaçêo no detalhe e encheria o painel — onde o
+ * aqui também duplicaria a informação no detalhe e encheria o painel — onde o
  * pedido é o oposto, só a contagem.
  *
  * `pendente` continua de fora de propósito: 35 na fila viram a parede de nomes
@@ -844,7 +844,7 @@ function n2(n: number): string {
 }
 
 /** Largura MÍNIMA do nome da fase na pilha, para os números começarem juntos. A
- *  fonte do Telegram é proporcional, entêo isto aproxima — nêo alinha ao pixel.
+ *  fonte do Telegram é proporcional, então isto aproxima — não alinha ao pixel.
  *  Fase com nome mais longo (`capa-clipe`) manda: alinhar pelo maior é o que
  *  mantém a coluna, e fixar em 8 fazia justamente essa linha sair do prumo. */
 const LARGURA_FASE = 8;
@@ -855,14 +855,14 @@ function linhasDaFase(
 ): string[] {
   const rotulo = `${passo ? `${passo} ` : ''}${fase.padEnd(largura)}`;
   // `pulado` significa duas coisas MUITO diferentes, e o mesmo ⏭️ contava as
-  // duas: "nêo entrou neste fluxo" (fase opcional, `| de=`) e "nêo chegou a
+  // duas: "não entrou neste fluxo" (fase opcional, `| de=`) e "não chegou a
   // rodar porque uma fase anterior quebrou". Num fluxo falhado, o segundo caso
   // é o que importa — e ⏭️ lido como "pulei de propósito" faz o painel parecer
   // mais saudável do que está.
   const icone = (f: Fase): string => {
     if (f.estado === 'pulado' && statusFluxo === 'falhou') return '⛔';
     // `pendente` tem ícone PRÓPRIO no painel (⏳): o dele é `·`, o mesmo
-    // separador da linha, e sozinho nêo significa nada. No detalhe a palavra
+    // separador da linha, e sozinho não significa nada. No detalhe a palavra
     // vem junto e o `·` volta a servir.
     if (!detalhe && f.estado === 'pendente') return '⏳';
     return ICONE[f.estado];
@@ -872,7 +872,7 @@ function linhasDaFase(
   // caso do musicavideo, que é de um alvo só: `/status MVD#98` mostrava
   // "clipe 🔄 (todos)" durante quatro horas de render, sem o número que o
   // domínio estava imprimindo no log a cada shot. No painel (`detalhe: false`)
-  // o progresso aparecia; no detalhe, que é onde se vai procurar, nêo.
+  // o progresso aparecia; no detalhe, que é onde se vai procurar, não.
   if (lista.length > 1 && lista.length <= ALVOS_ANTES_DE_CONTAR && detalhe) {
     const alvos = lista.map((f) => {
       // Também aqui: 2 a 6 alvos rodando e nenhum número. O progresso é por
@@ -885,20 +885,20 @@ function linhasDaFase(
 
   // FLUXO DE UM ALVO SÓ: contagem é ruído. `capa-clipe 00/01 · 01 ❌` faz o
   // leitor decodificar dois números para descobrir o que um ícone já diz, e o
-  // que ele veio buscar — POR QUE falhou — nêo está em lugar nenhum da tela.
+  // que ele veio buscar — POR QUE falhou — não está em lugar nenhum da tela.
   // Com um alvo, a linha vira o estado e, na falha, a CAUSA.
   if (lista.length === 1) {
     const f = lista[0]!;
     const nome = f.estado === 'pulado' && statusFluxo === 'falhou' ? 'bloqueada' : NOME_ESTADO[f.estado];
     // Progresso em curso E em falha. Excluir a falhada foi erro meu: "o ponto
-    // onde parou já vem na causa" nêo é verdade — a causa diz "o render nêo
-    // terminou em 180 min" e nêo diz que 11 dos 47 clipes ficaram prontos, que
+    // onde parou já vem na causa" não é verdade — a causa diz "o render não
+    // terminou em 180 min" e não diz que 11 dos 47 clipes ficaram prontos, que
     // é o número de que se precisa para decidir se vale retomar.
-    // Fase FEITA nêo mostra: ali o número seria o total repetido.
+    // Fase FEITA não mostra: ali o número seria o total repetido.
     const quanto = f.estado === 'rodando' || f.estado === 'falhou' ? progresso?.(f) : undefined;
     // O nome do alvo, quando há um: um fluxo de UM público (`| alvos=jovens`)
-    // nêo pode virar uma linha que nêo diz de quem é. Alvo vazio (o musicavideo
-    // inteiro) nêo ganha `(todos)` aqui — seria uma palavra por linha dizendo
+    // não pode virar uma linha que não diz de quem é. Alvo vazio (o musicavideo
+    // inteiro) não ganha `(todos)` aqui — seria uma palavra por linha dizendo
     // sempre a mesma coisa.
     const quem = detalhe && f.alvo ? ` ${f.alvo}` : '';
     const linha = `${rotulo} ${icone(f)}${quem}${detalhe ? ` ${nome}` : ''}${quanto ? ` ${quanto}` : ''}`;
@@ -926,7 +926,7 @@ function linhasDaFase(
     if (estado === 'feito') continue;
     // No painel a palavra do estado sai: ela se repete em toda fase de todo
     // fluxo e o ícone já a carrega — a legenda no rodapé diz o que cada um é.
-    // No detalhe ela fica, porque ali nêo há repetiçêo para cansar.
+    // No detalhe ela fica, porque ali não há repetição para cansar.
     // `pendente` tem ícone PRÓPRIO no painel: o dele é `·`, o mesmo separador
     // da linha, e sem a palavra ao lado "29 ·" deixa de significar coisa
     // alguma. No detalhe a palavra volta e o `·` original serve.
@@ -938,7 +938,7 @@ function linhasDaFase(
   }
   const linhas = [`${rotulo} ${partes.join(' · ')}`];
 
-  // Os nomes sêo do DETALHE. No painel de vários fluxos eles sêo a parede que a
+  // Os nomes são do DETALHE. No painel de vários fluxos eles são a parede que a
   // contagem existe para evitar: com 36 alvos, `rodando` e `esperando você`
   // sozinhos empurravam o fluxo seguinte para fora da tela.
   if (!detalhe) return linhas;
@@ -963,7 +963,7 @@ function resumoAssunto(assunto: string, limite = 70): string {
   return limpo.length <= limite ? limpo : `${limpo.slice(0, limite - 1)}…`;
 }
 
-/** A situaçêo de um fluxo em UMA palavra, para a lista de cima. */
+/** A situação de um fluxo em UMA palavra, para a lista de cima. */
 function situacao(visao: { fluxo: Fluxo; fases: Fase[] }): string {
   const { fluxo, fases } = visao;
   if (fases.some((f) => f.estado === 'aguardando-ok')) return '⏸️ esperando você';
@@ -979,10 +979,10 @@ function situacao(visao: { fluxo: Fluxo; fases: Fase[] }): string {
  * `/status` sem argumento — o painel dos fluxos ABERTOS.
  *
  * Duas camadas de propósito: primeiro a lista de uma linha por fluxo (o número
- * e a situaçêo, que é o que se olha de relance), depois o detalhe fase × alvo
- * de cada um. Os atalhos ficam UMA vez no rodapé, nêo repetidos por fluxo.
+ * e a situação, que é o que se olha de relance), depois o detalhe fase × alvo
+ * de cada um. Os atalhos ficam UMA vez no rodapé, não repetidos por fluxo.
  *
- * `cancelado` nêo é aberto nem completo — nêo entra em lista nenhuma. Quem
+ * `cancelado` não é aberto nem completo — não entra em lista nenhuma. Quem
  * cancelou sabe que cancelou.
  */
 export function painelFluxos(deps: DepsFluxo): string {
@@ -997,7 +997,7 @@ export function painelFluxos(deps: DepsFluxo): string {
     const rodando = soltos.filter((j) => j.status === 'running');
     const falhados = soltos.filter((j) => j.status === 'failed');
     const fila = soltos.filter((j) => j.status !== 'running' && j.status !== 'failed');
-    // O NOME da skill, nêo só a contagem: "⏳ 2 na fila" nêo diz se o que espera
+    // O NOME da skill, não só a contagem: "⏳ 2 na fila" não diz se o que espera
     // é a análise que você acabou de mandar ou outra coisa. Acima de três, a
     // contagem volta — a parede é o defeito que o painel existe para evitar.
     const nomes = fila.slice(0, 3).map((j) => j.tarefa);
@@ -1042,7 +1042,7 @@ export function painelFluxos(deps: DepsFluxo): string {
   }
   // O ref do rodapé é o REAL, nunca um número de exemplo: `C#12` cravado no
   // código mandava agir num fluxo que podia nem estar aberto (visto em
-  // produçêo com o C#15 na tela e o rodapé pedindo C#12). Com um fluxo só, o
+  // produção com o C#15 na tela e o rodapé pedindo C#12). Com um fluxo só, o
   // atalho é dele — dá para copiar e colar. Com vários, `<ref>`, porque eleger
   // um seria escolher pelo leitor.
   const ref = visoes.length === 1
@@ -1079,12 +1079,12 @@ export function fluxosCompletos(deps: DepsFluxo): string {
 }
 
 /**
- * Nota e motivo que podem vir junto do comando do portêo (LOOP-R, "medir"):
+ * Nota e motivo que podem vir junto do comando do portão (LOOP-R, "medir"):
  *
  *     /aprovar MVD#97 nota=4 | ritmo bom, capa fraca
  *     /refazer A#9 jovens | motivo=texto longo demais
  *
- * Mesma convençêo do `| arquivo=` do `capa:`. Tudo opcional: sem nada, o
+ * Mesma convenção do `| arquivo=` do `capa:`. Tudo opcional: sem nada, o
  * comando funciona como sempre. Depois do `|`, texto solto é o motivo.
  */
 export function separarOpiniao(argumento: string): {
@@ -1127,18 +1127,18 @@ function eco(opiniao: Opiniao): string {
   return partes.length ? ` (${partes.join(' e ')} anotado${partes.length > 1 ? 's' : ''})` : '';
 }
 
-/** `/aprovar P#16 [nota=1-5] [| motivo]` — solta o portêo humano. */
+/** `/aprovar P#16 [nota=1-5] [| motivo]` — solta o portão humano. */
 export function aprovarFluxo(ref: string, deps: DepsFluxo, opiniao: Opiniao = {}): string | undefined {
   const r = parseRef(ref);
   if (!r) return undefined;
   const visao = deps.fluxos.status(r.id);
-  if (!visao || visao.fluxo.prefixo !== r.prefixo) return `${ref} nêo existe neste bot.`;
+  if (!visao || visao.fluxo.prefixo !== r.prefixo) return `${ref} não existe neste bot.`;
   const { liberados, fase } = deps.fluxos.aprovar(r.id, { ...opiniao, chatId: deps.chatId });
-  // "Nêo está esperando" é verdade e nêo ajuda: quem digitou quer saber se
+  // "Não está esperando" é verdade e não ajuda: quem digitou quer saber se
   // precisa fazer algo. Aconteceu de verdade — depois de um `/refazer`, o
   // fluxo já estava trabalhando e a pessoa insistiu no `/aprovar` achando que
   // faltava liberar, até criar um fluxo novo por engano.
-  if (!liberados) return `${ref} nêo está esperando aprovaçêo.\n${oQueEstaFazendo(visao)}`;
+  if (!liberados) return `${ref} não está esperando aprovação.\n${oQueEstaFazendo(visao)}`;
   return `${ref}: ${fase} aprovada${eco(opiniao)} — ${liberados} job(s) enfileirado(s).`;
 }
 
@@ -1148,26 +1148,26 @@ export function refazerFluxo(
   const r = parseRef(ref);
   if (!r) return undefined;
   const visao = deps.fluxos.status(r.id);
-  if (!visao || visao.fluxo.prefixo !== r.prefixo) return `${ref} nêo existe neste bot.`;
+  if (!visao || visao.fluxo.prefixo !== r.prefixo) return `${ref} não existe neste bot.`;
   const { refeitos, itens } = deps.fluxos.refazer(r.id, alvo, { ...opiniao, chatId: deps.chatId });
   if (!refeitos) return `nada a refazer em ${ref}${alvo ? ` (alvo ${alvo})` : ''} — nenhuma fase falhou.`;
-  // Dizer O QUE voltou e que NêO precisa aprovar. Antes era só a contagem, e o
-  // silêncio dos minutos seguintes fazia parecer que o comando nêo pegou — a
-  // pessoa mandava `/aprovar`, nêo acontecia nada, e ela criava um fluxo novo.
+  // Dizer O QUE voltou e que NÃO precisa aprovar. Antes era só a contagem, e o
+  // silêncio dos minutos seguintes fazia parecer que o comando não pegou — a
+  // pessoa mandava `/aprovar`, não acontecia nada, e ela criava um fluxo novo.
   return [
     `${ref}: ${refeitos} fase(s) de volta na fila${eco(opiniao)}.`,
     ...itens.map((i) => `  ▶️ ${i.fase}${i.alvo ? ` (${i.alvo})` : ''} — job ${i.jobId}`),
-    'Nêo precisa aprovar: o portêo já foi passado. Eu aviso quando terminar.',
+    'Não precisa aprovar: o portão já foi passado. Eu aviso quando terminar.',
   ].join('\n');
 }
 
 
 /**
- * Esta fase declara ESTA palavra e está parada no portêo?
+ * Esta fase declara ESTA palavra e está parada no portão?
  *
  * É o desempate do roteador: `capa: A#25 jovens` (promoavatar, roteiro por
- * público) e `capa: MVD#97 reprova` (resposta ao portêo) começam igual. Quem
- * separa nêo é a sintaxe — é o `flow.json` do domínio.
+ * público) e `capa: MVD#97 reprova` (resposta ao portão) começam igual. Quem
+ * separa não é a sintaxe — é o `flow.json` do domínio.
  */
 export function aceitaResposta(ref: string, fase: string, palavra: string, deps: DepsFluxo): boolean {
   const r = parseRef(ref);
@@ -1180,14 +1180,14 @@ export function aceitaResposta(ref: string, fase: string, palavra: string, deps:
 }
 
 /**
- * `clipe: MVD#97 reprova 4,17,23` — RESPONDER ao portêo.
+ * `clipe: MVD#97 reprova 4,17,23` — RESPONDER ao portão.
  *
  * A gramática é a do `capa:` do promoavatar (verbo, ref, resto), e por um
- * motivo: é a que a mêo já aprendeu. O verbo é o nome da FASE, porque um fluxo
+ * motivo: é a que a mão já aprendeu. O verbo é o nome da FASE, porque um fluxo
  * pode ter dois portões abertos e "reprova" sozinho seria ambíguo.
  *
  * O que se pode responder é do DOMÍNIO (`portao.respostas` no `flow.json`) — o
- * bot nêo conhece `reprova` nem `ritmo`, só sabe que a fase declarou.
+ * bot não conhece `reprova` nem `ritmo`, só sabe que a fase declarou.
  */
 export function parseResposta(texto: string): { fase: string; ref?: string; palavra?: string; resto: string } {
   const t = String(texto ?? '').trim();
@@ -1202,28 +1202,28 @@ export function parseResposta(texto: string): { fase: string; ref?: string; pala
 }
 
 /**
- * O que a fase aceita como resposta, para a mensagem do portêo. Sem isto a
+ * O que a fase aceita como resposta, para a mensagem do portão. Sem isto a
  * pessoa teria que adivinhar as palavras que o `flow.json` declarou — e o
- * portêo que nêo diz o que aceita é têo mudo quanto o que nêo mostra nada.
+ * portão que não diz o que aceita é tão mudo quanto o que não mostra nada.
  */
 export function linhaDeRespostas(ref: string, fase: string, respostas?: Record<string, string>): string | null {
   if (!respostas || !Object.keys(respostas).length) return null;
-  return `Nêo gostou? ${Object.keys(respostas).map((p) => `\`${fase}: ${ref} ${p} …\``).join(' · ')}`;
+  return `Não gostou? ${Object.keys(respostas).map((p) => `\`${fase}: ${ref} ${p} …\``).join(' · ')}`;
 }
 
-/** `clipe: MVD#97 reprova 4,17` → executa a resposta declarada e reabre o portêo. */
+/** `clipe: MVD#97 reprova 4,17` → executa a resposta declarada e reabre o portão. */
 export function responderPortao(
   ref: string, fase: string, palavra: string, resto: string, deps: DepsFluxo,
 ): string | undefined {
   const r = parseRef(ref);
   if (!r) return undefined;
   const visao = deps.fluxos.status(r.id);
-  if (!visao || visao.fluxo.prefixo !== r.prefixo) return `${ref} nêo existe neste bot.`;
+  if (!visao || visao.fluxo.prefixo !== r.prefixo) return `${ref} não existe neste bot.`;
   const saida = deps.fluxos.responder(r.id, fase, palavra, resto, { chatId: deps.chatId });
   if ('erro' in saida) return saida.erro;
   return [
     `🔁 ${ref} — "${palavra}" em ${fase} (job ${saida.jobId}).`,
-    'Quando pegar, eu refaço a fase e abro o portêo de novo com o material novo.',
+    'Quando pegar, eu refaço a fase e abro o portão de novo com o material novo.',
   ].join('\n');
 }
 
@@ -1232,11 +1232,11 @@ export function pausarFluxo(ref: string, deps: DepsFluxo): string | undefined {
   const r = refDe(ref);
   if (!r) return undefined;
   const visao = deps.fluxos.status(r.id);
-  if (!visao || (r.prefixo && visao.fluxo.prefixo !== r.prefixo)) return `${ref} nêo existe neste bot.`;
+  if (!visao || (r.prefixo && visao.fluxo.prefixo !== r.prefixo)) return `${ref} não existe neste bot.`;
   const { tirados, emCurso } = deps.fluxos.pausar(r.id);
   return [
     `⏸️ ${ref} pausado — ${tirados} job(s) tirado(s) da fila.`,
-    // O que está rodando NêO é morto: dizer isso evita a interpretaçêo de que
+    // O que está rodando NÃO é morto: dizer isso evita a interpretação de que
     // a pausa desfez o trabalho em curso.
     ...(emCurso ? [`A fase em curso continua até terminar (${emCurso}); a próxima espera.`] : []),
     `Retomar: /retomar ${ref}`,
@@ -1247,24 +1247,24 @@ export function retomarFluxo(ref: string, deps: DepsFluxo): string | undefined {
   const r = refDe(ref);
   if (!r) return undefined;
   const visao = deps.fluxos.status(r.id);
-  if (!visao || (r.prefixo && visao.fluxo.prefixo !== r.prefixo)) return `${ref} nêo existe neste bot.`;
+  if (!visao || (r.prefixo && visao.fluxo.prefixo !== r.prefixo)) return `${ref} não existe neste bot.`;
   const { enfileirados } = deps.fluxos.retomar(r.id);
   return enfileirados
     ? `▶️ ${ref} retomado — ${enfileirados} fase(s) na fila.`
-    : `${ref} retomado, mas nêo havia fase liberada para enfileirar. Veja /status ${ref}.`;
+    : `${ref} retomado, mas não havia fase liberada para enfileirar. Veja /status ${ref}.`;
 }
 
 export function priorizarFluxo(ref: string, deps: DepsFluxo): string | undefined {
   const r = refDe(ref);
   if (!r) return undefined;
   const visao = deps.fluxos.status(r.id);
-  if (!visao || (r.prefixo && visao.fluxo.prefixo !== r.prefixo)) return `${ref} nêo existe neste bot.`;
+  if (!visao || (r.prefixo && visao.fluxo.prefixo !== r.prefixo)) return `${ref} não existe neste bot.`;
   const { furados } = deps.fluxos.priorizar(r.id);
   return furados
     ? `⏫ ${ref} furou a fila — ${furados} job(s) passam na frente.`
     // Job `running` já saiu da fila: dizer isso é o que impede alguém de repetir
-    // o comando achando que nêo pegou.
-    : `${ref} nêo tem job ESPERANDO na fila (o que está rodando já saiu dela).`;
+    // o comando achando que não pegou.
+    : `${ref} não tem job ESPERANDO na fila (o que está rodando já saiu dela).`;
 }
 
 /** `A#9`, `a9` ou o número puro — a mesma tolerância do `/status`. */
@@ -1278,27 +1278,27 @@ function refDe(ref: string): { id: number; prefixo: string } | null {
  * `/dados <ref>` — reentrega o que o fluxo já produziu.
  *
  * Complementa o `/status`, que responde "em que pé está" e nunca "me dá o que
- * saiu". Nêo regera nada: relê o que cada fase feita declarou em
+ * saiu". Não regera nada: relê o que cada fase feita declarou em
  * `portao.mostrar`.
  */
 export function dadosDoFluxo(ref: string, deps: DepsFluxo): string | undefined {
   const r = parseRef(ref) ?? (/^\d+$/.test(ref) ? { id: Number(ref), prefixo: '' } : null);
   if (!r) return undefined;
   const visao = deps.fluxos.status(r.id);
-  if (!visao || (r.prefixo && visao.fluxo.prefixo !== r.prefixo)) return `${ref} nêo existe neste bot.`;
+  if (!visao || (r.prefixo && visao.fluxo.prefixo !== r.prefixo)) return `${ref} não existe neste bot.`;
 
   const { fases, semDeclaracao } = deps.fluxos.reentregar(r.id);
   if (!fases.length && !semDeclaracao.length) {
-    return `${ref} ainda nêo terminou nenhuma fase — nada a entregar.`;
+    return `${ref} ainda não terminou nenhuma fase — nada a entregar.`;
   }
   const linhas = fases.length
     ? [`${ref}: reentregando ${fases.length} fase(s) — ${fases.join(', ')}.`]
     : [`${ref}: nenhuma fase declara o que entrega.`];
-  // Fase feita e MUDA é falta de `portao.mostrar` no flow.json do domínio, nêo
+  // Fase feita e MUDA é falta de `portao.mostrar` no flow.json do domínio, não
   // ausência de material: dizer isso poupa a caçada na pasta de saída.
   if (semDeclaracao.length) {
     linhas.push(
-      `Sem declaraçêo de entrega (o domínio nêo diz o que mostrar): ${semDeclaracao.join(', ')}.`,
+      `Sem declaração de entrega (o domínio não diz o que mostrar): ${semDeclaracao.join(', ')}.`,
     );
   }
   return linhas.join('\n');
@@ -1308,20 +1308,20 @@ export function cancelarFluxo(ref: string, alvo: string | undefined, deps: DepsF
   const r = parseRef(ref);
   if (!r) return undefined;
   const visao = deps.fluxos.status(r.id);
-  if (!visao || visao.fluxo.prefixo !== r.prefixo) return `${ref} nêo existe neste bot.`;
+  if (!visao || visao.fluxo.prefixo !== r.prefixo) return `${ref} não existe neste bot.`;
   const { cancelados } = deps.fluxos.cancelar(r.id, alvo);
   return [
     `${ref}${alvo ? ` (alvo ${alvo})` : ''} cancelado — ${cancelados} job(s) interrompido(s).`,
-    // §3.7: operaçêo externa já criada NêO é desfeita. Dizer isso é parte do
-    // contrato de cancelamento, nêo gentileza.
+    // §3.7: operação externa já criada NÃO é desfeita. Dizer isso é parte do
+    // contrato de cancelamento, não gentileza.
     'O que já tiver sido criado fora (render no estúdio, arquivo entregue) continua lá.',
   ].join('\n');
 }
 
 /**
  * Uma linha dizendo o que o fluxo está fazendo AGORA. Serve às respostas que
- * antes só negavam ("nêo está esperando aprovaçêo"): quem digitou precisa saber
- * se falta uma açêo dele ou se é só esperar.
+ * antes só negavam ("não está esperando aprovação"): quem digitou precisa saber
+ * se falta uma ação dele ou se é só esperar.
  */
 function oQueEstaFazendo(visao: { fluxo: { status: string }; fases: Fase[] }): string {
   const rodando = visao.fases.filter((f) => f.estado === 'rodando');
@@ -1340,16 +1340,16 @@ function oQueEstaFazendo(visao: { fluxo: { status: string }; fases: Fase[] }): s
  * `capa: A#22 jovens` + a imagem anexada — troca a imagem de um segmento pela
  * que a pessoa mandou no chat.
  *
- * Existe porque quem revisa está no Telegram. As imagens sêo decididas na fase
- * de texto (seçêo `## IMAGENS`, regra 11b do prompt) e o caminho anterior era
- * "edite o .md e acrescente `arquivo:`" — instruçêo que só funciona para quem
+ * Existe porque quem revisa está no Telegram. As imagens são decididas na fase
+ * de texto (seção `## IMAGENS`, regra 11b do prompt) e o caminho anterior era
+ * "edite o .md e acrescente `arquivo:`" — instrução que só funciona para quem
  * tem terminal. Aqui o bot escreve a linha.
  *
  * `alvo` aceita `*` para valer em TODOS os públicos do fluxo: com 12 públicos,
  * repetir o comando doze vezes é o mesmo tipo de trabalho manual que este
  * comando existe para eliminar.
  *
- * IO injetável para o teste nêo tocar disco.
+ * IO injetável para o teste não tocar disco.
  */
 /**
  * `capa: A#25 jovens 2 cover | arquivo=/x.png` → as partes.
@@ -1368,7 +1368,7 @@ export function parseCapa(texto: string): {
   const arquivo = campoArquivo?.split('=').slice(1).join('=').trim() || undefined;
   // `n` é o número da imagem no roteiro visual (1 = a capa do feed); `cover`
   // pede o enquadramento que CORTA. O default é `contain`: imagem enviada pelo
-  // dono nêo é cortada sem ele pedir — ela já vem composta.
+  // dono não é cortada sem ele pedir — ela já vem composta.
   const n = Number(opcoes.find((o) => /^\d+$/.test(o)) ?? 1);
   const modo = opcoes.some((o) => o.toLowerCase() === 'cover') ? 'cover' as const : undefined;
   return { ref, alvo, n, arquivo, ...(modo ? { modo } : {}) };
@@ -1386,12 +1386,12 @@ export function definirCapaFluxo(
   const r = parseRef(ref);
   if (!r) return undefined;
   const visao = deps.fluxos.status(r.id);
-  if (!visao || visao.fluxo.prefixo !== r.prefixo) return `${ref} nêo existe neste bot.`;
+  if (!visao || visao.fluxo.prefixo !== r.prefixo) return `${ref} não existe neste bot.`;
   if (!alvo) return `diga o público: \`capa: ${ref} <publico>\` (ou \`*\` para todos).`;
 
   const registrado = deps.registrados.find((x) => x.command === visao.fluxo.tipo);
   if (!registrado?.repo) {
-    return `${ref} nêo tem repo de domínio registrado — nêo sei onde ficam os textos.`;
+    return `${ref} não tem repo de domínio registrado — não sei onde ficam os textos.`;
   }
   const pasta = pastaTextos(registrado.repo, visao.fluxo);
 
@@ -1400,14 +1400,14 @@ export function definirCapaFluxo(
 
   const todos = [...new Set(visao.fases.map((f) => f.alvo).filter((a): a is string => Boolean(a)))];
   const alvos = alvo === '*' ? todos : [alvo];
-  if (!alvos.length) return `${ref} nêo tem públicos.`;
+  if (!alvos.length) return `${ref} não tem públicos.`;
 
   const ok: string[] = [];
   const erros: string[] = [];
   for (const a of alvos) {
     const caminho = `${pasta}/${a}.md`;
     const md = ler(caminho);
-    if (md === null) { erros.push(`${a}: nêo achei ${caminho}`); continue; }
+    if (md === null) { erros.push(`${a}: não achei ${caminho}`); continue; }
     const res = comCapa(md, pedido);
     if (!res.ok) { erros.push(`${a}: ${res.erro}`); continue; }
     gravar(caminho, res.texto);
@@ -1423,8 +1423,8 @@ export function definirCapaFluxo(
     ...ok.map((l) => `  ✅ ${l}`),
     ...erros.map((l) => `  ❌ ${l}`),
   ];
-  // O aviso importa: depois que o reel roda, mexer no texto nêo muda o vídeo —
-  // e a pessoa ficaria esperando um efeito que nêo vem.
+  // O aviso importa: depois que o reel roda, mexer no texto não muda o vídeo —
+  // e a pessoa ficaria esperando um efeito que não vem.
   const reelFeito = visao.fases.some((f) => f.fase === 'reel' && f.estado === 'feito');
   if (ok.length && reelFeito) {
     linhas.push('⚠️ o reel deste fluxo já foi montado — use /refazer para valer.');

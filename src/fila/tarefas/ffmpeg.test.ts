@@ -10,7 +10,7 @@ import type { ContextoTarefa } from '../types.js';
 let dir: string;
 let raiz: string;
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
   raiz = dir; // usa o próprio dir como raiz permitida para testes
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
@@ -22,10 +22,10 @@ const ctx = (input: string, sinal = new AbortController().signal): ContextoTaref
   });
 
 describe('ffmpeg.thumb', () => {
-  it('rejeita entrada que nêo existe, sem chamar o binário', async () => {
+  it('rejeita entrada que não existe, sem chamar o binário', async () => {
     const tarefa = criarFfmpegThumb('/bin/false', raiz);
     await expect(tarefa(ctx(JSON.stringify({ entrada: join(raiz, 'nao-existe.mp4') }))))
-      .rejects.toThrow(/nêo encontrado|nao encontrado/i);
+      .rejects.toThrow(/não encontrado|nao encontrado/i);
   });
 
   it('rejeita input sem entrada', async () => {
@@ -36,7 +36,7 @@ describe('ffmpeg.thumb', () => {
     const entrada = join(raiz, 'v.mp4');
     writeFileSync(entrada, 'x');
     // /bin/true ignora os argumentos e sai 0; o teste prova o contrato da tarefa
-    // (validaçêo, montagem de argumentos, caminho de saída), nêo o ffmpeg.
+    // (validação, montagem de argumentos, caminho de saída), não o ffmpeg.
     const saida = await criarFfmpegThumb('/bin/true', raiz)(ctx(JSON.stringify({ entrada })));
     expect(saida).toBe(`${entrada}.jpg`);
   });
@@ -49,7 +49,7 @@ describe('ffmpeg.thumb', () => {
   });
 
   it('rejeita arquivo fora da raiz permitida, sem chamar o binário', async () => {
-    const fora = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-fora-'));
+    const fora = mkdtempSync(join(tmpdir(), 'inemaccbot-fora-'));
     try {
       const entrada = join(fora, 'v.mp4');
       writeFileSync(entrada, 'x');
@@ -88,13 +88,13 @@ describe('ffmpeg.thumb', () => {
     writeFileSync(join(raiz, 'v.mp4'), 'x');
 
     const saida = await criarFfmpegThumb('/bin/true', raiz)(ctx(JSON.stringify({ entrada })));
-    // A saída deve ser o caminho RESOLVIDO, nêo a entrada bruta
+    // A saída deve ser o caminho RESOLVIDO, não a entrada bruta
     expect(saida).toBe(`${join(raiz, 'v.mp4')}.jpg`);
   });
 });
 
 describe('aborto', () => {
-  /** Wrapper que grava o PID do processo que ELE VIRA (`exec`), nêo de um
+  /** Wrapper que grava o PID do processo que ELE VIRA (`exec`), não de um
    * filho seu: assim o PID do arquivo é o mesmo processo que o Node gerou, e o
    * ESRCH depois prova que aquele processo morreu. */
   function wrapperSleep(pidFile: string): string {
@@ -112,7 +112,7 @@ describe('aborto', () => {
     return cond();
   }
 
-  /** PID já escrito por inteiro, ou 0 se o arquivo ainda nêo tem conteúdo válido. */
+  /** PID já escrito por inteiro, ou 0 se o arquivo ainda não tem conteúdo válido. */
   function lerPid(arquivo: string): number {
     try {
       const bruto = readFileSync(arquivo, 'utf8').trim();
@@ -132,12 +132,12 @@ describe('aborto', () => {
     const entrada = join(raiz, 'v.mp4');
     writeFileSync(entrada, 'x');
     const c = new AbortController();
-    // Captura a promise ANTES de abortar — senêo a rejeiçêo fica sem handler.
+    // Captura a promise ANTES de abortar — senão a rejeição fica sem handler.
     const p = criarFfmpegThumb(wrapperSleep(pidFile), raiz)(
       ctx(JSON.stringify({ entrada }), c.signal),
     );
-    p.catch(() => {}); // rejeiçêo já é esperada abaixo; evita unhandled no meio
-    // Espera o CONTEÚDO, nêo a existência: o `>` do shell cria o arquivo antes
+    p.catch(() => {}); // rejeição já é esperada abaixo; evita unhandled no meio
+    // Espera o CONTEÚDO, não a existência: o `>` do shell cria o arquivo antes
     // de escrever nele, e sob carga a leitura pegava string vazia — `Number('')`
     // é 0, e o teste falhava de forma intermitente. (Pior: podia ler um PID
     // truncado e passar verde pelo motivo errado.)

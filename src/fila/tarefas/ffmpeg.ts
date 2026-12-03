@@ -1,4 +1,4 @@
-// Tarefa da fila `cpu`. ffmpeg NêO é trabalho leve — compete por CPU com o
+// Tarefa da fila `cpu`. ffmpeg NÃO é trabalho leve — compete por CPU com o
 // render — por isso vive numa fila de concorrência 1, separada da `io`.
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -21,7 +21,7 @@ export function criarFfmpegThumb(binario: string, raizPermitida: string): Tarefa
     if (alvo !== raiz && !alvo.startsWith(raiz + sep)) {
       throw new Error('ffmpeg.thumb: arquivo fora da raiz permitida');
     }
-    if (!existsSync(alvo)) throw new Error(`ffmpeg.thumb: arquivo nêo encontrado: ${alvo}`);
+    if (!existsSync(alvo)) throw new Error(`ffmpeg.thumb: arquivo não encontrado: ${alvo}`);
     const saida = `${alvo}.jpg`;
     try {
       // Argumentos em array, nunca shell: o caminho vem do usuário.
@@ -33,7 +33,7 @@ export function criarFfmpegThumb(binario: string, raizPermitida: string): Tarefa
         signal: ctx.sinal,
       });
     } catch (e) {
-      // O erro de abort nêo tem `code`; sem este caso especial ele viraria
+      // O erro de abort não tem `code`; sem este caso especial ele viraria
       // "saiu com código ?" e seria indistinguível de um ffmpeg quebrado.
       if (ctx.sinal.aborted || (e as Error).name === 'AbortError') {
         throw new Error('ffmpeg.thumb: abortado (worker desistiu do job)');

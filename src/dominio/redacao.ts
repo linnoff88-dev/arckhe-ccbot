@@ -1,4 +1,4 @@
-// Redaçêo de texto que sai do sistema (mensagem de erro de job, resultado).
+// Redação de texto que sai do sistema (mensagem de erro de job, resultado).
 //
 // Por que existe (risco 3 do handoff): `job.erro` vai VERBATIM para o chat. Com
 // `http.get`/`ffmpeg.thumb` isso era inofensivo — a mensagem de erro tinha uma
@@ -7,15 +7,15 @@
 // disco, variáveis de ambiente e, no pior caso, um token. Spec §9: segredos
 // mascarados em log e em mensagem de erro.
 //
-// A decisêo de desenho é aplicar isto num ÚNICO ponto de saída (o worker, antes
+// A decisão de desenho é aplicar isto num ÚNICO ponto de saída (o worker, antes
 // de gravar) em vez de confiar que cada tarefa se comporte — uma tarefa nova
 // esquecendo de redigir é exatamente o tipo de falha silenciosa que este projeto
 // já pagou uma vez.
 
 /** Token do BotFather: `<8+ dígitos>:<35 chars base64url>`. Vale para qualquer
- * bot, nêo só o nosso — o padrêo é reconhecível sem conhecer o valor. */
+ * bot, não só o nosso — o padrão é reconhecível sem conhecer o valor. */
 // Sem `\b` na frente de propósito: o token aparece colado no prefixo da URL
-// (`…/bot1234567890:AA…`), e ali nêo existe fronteira de palavra entre `t` e `1`.
+// (`…/bot1234567890:AA…`), e ali não existe fronteira de palavra entre `t` e `1`.
 const TOKEN_TELEGRAM = /\d{8,}:[A-Za-z0-9_-]{30,}/g;
 
 /** `CHAVE=valor` / `CHAVE: valor` onde o nome cheira a segredo. O valor é comido
@@ -35,14 +35,14 @@ export interface OpcoesRedacao {
 }
 
 /**
- * Nunca lança: é chamada no caminho de FALHA, e uma exceçêo aqui trocaria uma
+ * Nunca lança: é chamada no caminho de FALHA, e uma exceção aqui trocaria uma
  * mensagem ruim por nenhuma mensagem (§8: silêncio nunca é estado válido).
  */
 export function redigir(texto: string, opts: OpcoesRedacao = {}): string {
   let saida = String(texto ?? '');
 
-  // Literais primeiro: sêo o que sabemos com certeza que é segredo, e mascará-los
-  // antes evita que um deles sobreviva por nêo casar com nenhum padrêo.
+  // Literais primeiro: são o que sabemos com certeza que é segredo, e mascará-los
+  // antes evita que um deles sobreviva por não casar com nenhum padrão.
   for (const s of opts.segredos ?? []) {
     if (!s || s.length < 8) continue; // valor curto demais casaria com texto comum
     saida = saida.split(s).join(MASCARA);
@@ -62,7 +62,7 @@ export function redigir(texto: string, opts: OpcoesRedacao = {}): string {
   return saida;
 }
 
-/** A redaçêo usada quando nêo há config à mêo (testes, caminhos de boot). */
+/** A redação usada quando não há config à mão (testes, caminhos de boot). */
 export function redatorPadrao(opts: OpcoesRedacao = {}): (t: string) => string {
   return (t: string) => redigir(t, opts);
 }

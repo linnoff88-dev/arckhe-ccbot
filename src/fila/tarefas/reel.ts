@@ -3,20 +3,20 @@
 // Por que ela existe: até o A#29 esta fase era `kind: agent`. O agente lia um
 // prompt de 86 linhas para (1) extrair `REF` e `público` do NOME do arquivo do
 // avatar, (2) escolher um slug de workspace, (3) conferir se o `.md` do público
-// existia e (4) montar uma linha de comando. Nada disso é decisêo: o bot já
+// existia e (4) montar uma linha de comando. Nada disso é decisão: o bot já
 // conhece os quatro dados — foi ele que GEROU o nome do arquivo
 // (`entrada-fase.ts:caminhoAvatar`).
 //
 // O que essa releitura custava, medido em `docs/custo-por-fase-a19-a29.md`:
 // ~US$ 0,18 e ~180k de cache_read por reel para produzir ~1k de saída. E três
-// defeitos de produçêo saíram daqui, nenhum do `montar-reel.py`:
+// defeitos de produção saíram daqui, nenhum do `montar-reel.py`:
 //
-//  - A#23: o agente usou a skill global e escreveu HTML à mêo (`template: None`);
+//  - A#23: o agente usou a skill global e escreveu HTML à mão (`template: None`);
 //  - A#25: leu `{canal}` como se fosse o público e procurou `textos/A25/lives2.md`;
-//  - A#29: o haiku escreveu um redirecionamento que o portêo de permissêo
+//  - A#29: o haiku escreveu um redirecionamento que o portão de permissão
 //    recusou, e o job seguinte ficou 1h47 sem produzir nada.
 //
-// O contrato com o resto do sistema NêO muda: o pipeline continua indo para
+// O contrato com o resto do sistema NÃO muda: o pipeline continua indo para
 // segundo plano destacado gravando `.pid`/`.log`/`.err`, e quem vigia continua
 // sendo `render.ts`. O que sai é o modelo no meio.
 import {
@@ -33,9 +33,9 @@ import type { Tarefa } from '../worker.js';
 export interface EntradaReel {
   /** MP4 do avatar que a fase `baixar` gravou. */
   avatar: string;
-  /** Nome do público — vem do `flow_ref`, nêo de parse de nome de arquivo. */
+  /** Nome do público — vem do `flow_ref`, não de parse de nome de arquivo. */
   alvo: string;
-  /** `<repo>/textos/<REF>/<alvo>.md`, o mesmo arquivo que o portêo mostrou. */
+  /** `<repo>/textos/<REF>/<alvo>.md`, o mesmo arquivo que o portão mostrou. */
   textos: string;
   /** Onde o `.mp4` final tem que aparecer. É o que `render.ts` vigia. */
   saida: string;
@@ -45,10 +45,10 @@ export interface EntradaReel {
   script: string;
   /** `flow.json` DO DOMÍNIO do job. Sem ele o `preparar.py` deriva o repo da
    *  pasta-pai do script, e um job do promoavatar3 leria o `flow.json` do
-   *  promoavatar — templates e padrêo de layout errados. */
+   *  promoavatar — templates e padrão de layout errados. */
   flow?: string;
   /** `<yt-pub-livesN>/imports/videos` — a pasta que o projeto do canal importa.
-   *  Ausente quando o público nêo declara canal. */
+   *  Ausente quando o público não declara canal. */
   destino?: string;
   /** Clipe de encerramento, quando o domínio declara um por variante. Ausente =
    *  o `montar-reel.py` usa o default dele (o `cta/cta-9x16.mp4` do domínio). */
@@ -59,20 +59,20 @@ export interface EntradaReel {
   espera?: { intervalo: number; timeout: number };
 }
 
-/** Como o processo destacado é disparado. Injetável para o teste nêo render. */
+/** Como o processo destacado é disparado. Injetável para o teste não render. */
 export interface Disparo {
   disparar: (d: { comando: string; saida: string }) => void;
-  /** Ritmo da vigília. Injetável só para o teste nêo esperar 12s de
-   *  estabilidade de arquivo — em produçêo valem os padrões do `render.ts`. */
+  /** Ritmo da vigília. Injetável só para o teste não esperar 12s de
+   *  estabilidade de arquivo — em produção valem os padrões do `render.ts`. */
   vigia?: { intervaloMs?: number; estavelMs?: number };
 }
 
 /**
  * O comando é o MESMO que o prompt do agente mandava montar, com uma diferença
- * que importa: aqui ele é uma f-string, nêo uma instruçêo. O `echo $$` vem de
+ * que importa: aqui ele é uma f-string, não uma instrução. O `echo $$` vem de
  * DENTRO do `bash -c` (o `$!` de fora pegava o shell encadeado, e o `/cancelar`
  * passava a matar o processo errado), e o `|| touch .err` é o que faz uma
- * reprovaçêo de portêo virar falha em segundos em vez de duas horas de espera.
+ * reprovação de portão virar falha em segundos em vez de duas horas de espera.
  */
 export function montarComando(e: EntradaReel): string {
   const py = [
@@ -104,13 +104,13 @@ export function disparoReal(): Disparo['disparar'] {
   return ({ comando, saida }) => {
     // O `.log` é aberto AQUI em vez de virar um `>` dentro do comando: é o
     // mesmo arquivo que o caminho do agente produzia, sem depender de um
-    // redirecionamento de shell — que foi exatamente o que o portêo de
-    // permissêo recusou do haiku no A#29.
+    // redirecionamento de shell — que foi exatamente o que o portão de
+    // permissão recusou do haiku no A#29.
     const log = openSync(`${saida}.log`, 'w');
     try {
       // `detached` + `unref` de propósito: o render tem que sobreviver ao
       // encerramento do serviço, para a tentativa seguinte ADOTÁ-LO em vez de
-      // queimar a GPU duas vezes. É a mesma razêo pela qual `render.ts` nêo
+      // queimar a GPU duas vezes. É a mesma razão pela qual `render.ts` não
       // mata o processo na perda de lease.
       const filho = spawn('bash', ['-c', comando], {
         detached: true,
@@ -139,13 +139,13 @@ export function criarReelMontar(opts: Disparo): Tarefa {
 
     // Procure ANTES de criar (§2.5): o arquivo pronto é a resposta. Mesmo aí a
     // entrega ao canal é conferida — uma retentativa depois de um restart tem
-    // que terminar de entregar, nêo só reconhecer que o vídeo existe.
+    // que terminar de entregar, não só reconhecer que o vídeo existe.
     if (existsSync(cheia.saida) && statSync(cheia.saida).size > 0) {
       entregarAoCanal(cheia, ctx);
       return cheia.saida;
     }
 
-    // Tentativa anterior ENCERRADA com erro: o `.log` tem o motivo (portêo que
+    // Tentativa anterior ENCERRADA com erro: o `.log` tem o motivo (portão que
     // reprovou, CUDA sem memória). Falhar COM o motivo vale mais que um erro
     // genérico — e limpar aqui é o que faz a retentativa começar limpa.
     if (existsSync(`${cheia.saida}.err`)) {
@@ -164,7 +164,7 @@ export function criarReelMontar(opts: Disparo): Tarefa {
     }
 
     // O teto conta da PRIMEIRA TENTATIVA (`iniciado_em`, gravado com COALESCE e
-    // nunca reescrito), nêo da criaçêo — o mesmo relógio que o `cli.rodar` e o
+    // nunca reescrito), não da criação — o mesmo relógio que o `cli.rodar` e o
     // `heygen.estudio` já usavam; só este ficou para trás.
     //
     // Os 36 reels de um C# nascem no mesmo segundo e a fila `render` é serial
@@ -175,18 +175,18 @@ export function criarReelMontar(opts: Disparo): Tarefa {
     // clipes de música de 1-2h cada.
     //
     // O que o teto ainda protege continua protegido: o render pendurado. Ele
-    // vive dentro de UMA tentativa (o job segura a vaga e vigia), entêo o
+    // vive dentro de UMA tentativa (o job segura a vaga e vigia), então o
     // relógio da primeira tentativa é o relógio dele.
     const relogio = ctx.job.iniciado_em ?? ctx.job.criado_em;
     if (cheia.espera && ctx.agora() - relogio > cheia.espera.timeout) {
       throw new Error(
-        `reel.montar: "${cheia.alvo}" nêo ficou pronto em ${Math.round(cheia.espera.timeout / 60)} min`,
+        `reel.montar: "${cheia.alvo}" não ficou pronto em ${Math.round(cheia.espera.timeout / 60)} min`,
       );
     }
 
-    // As duas conferências que o prompt pedia ao agente. Aqui elas sêo um
+    // As duas conferências que o prompt pedia ao agente. Aqui elas são um
     // `existsSync`, e falham COM o caminho — que era exatamente o que o agente
-    // do A#25 nêo conseguiu fazer quando procurou `textos/A25/lives2.md`.
+    // do A#25 não conseguiu fazer quando procurou `textos/A25/lives2.md`.
     if (!existsSync(cheia.avatar)) {
       throw new Error(`reel.montar: falta o avatar de "${cheia.alvo}": ${cheia.avatar}`);
     }
@@ -200,15 +200,15 @@ export function criarReelMontar(opts: Disparo): Tarefa {
     const comando = montarComando(cheia);
     opts.disparar({ comando, saida: cheia.saida });
     ctx.log(`reel.montar: ${cheia.alvo} disparado → ${cheia.saida}`);
-    // ESPERA SEGURANDO O JOB, e isso nêo é detalhe: a fila `render` tem
+    // ESPERA SEGURANDO O JOB, e isso não é detalhe: a fila `render` tem
     // concorrência 1 porque é a GPU. Devolver `aindaNao` aqui libera a vaga, o
     // job seguinte entra, dispara O SEU render, e assim por diante — foi
     // exatamente o que aconteceu no A#30/A#31 em 2026-08-06: **24 renders
-    // simultâneos**, 49 processos, a máquina no chêo. O caminho de agente nêo
+    // simultâneos**, 49 processos, a máquina no chão. O caminho de agente não
     // tinha esse buraco porque quem esperava era o `aguardarArtefato` do
     // worker, que segurava a vaga.
     //
-    // Segurar o job NêO prende o render a este processo: ele foi disparado
+    // Segurar o job NÃO prende o render a este processo: ele foi disparado
     // destacado, sobrevive a um restart, e a tentativa seguinte o adota pelo
     // `trabalhoEmCurso` acima.
     const pronto = await vigiar(cheia, ctx, opts.vigia);
@@ -220,13 +220,13 @@ export function criarReelMontar(opts: Disparo): Tarefa {
 /**
  * Copia o reel para a pasta que o projeto do canal importa.
  *
- * Idempotente: se o arquivo já está lá com o mesmo tamanho, nêo recopia — a
+ * Idempotente: se o arquivo já está lá com o mesmo tamanho, não recopia — a
  * fase pode ser reclamada mais de uma vez (poll, restart) e recopiar 26 MB a
  * cada passagem seria desperdício.
  *
- * NêO derruba o job: o vídeo está pronto e publicado no link do chat; falhar a
+ * NÃO derruba o job: o vídeo está pronto e publicado no link do chat; falhar a
  * fase inteira porque o repo do canal sumiu trocaria um problema pequeno
- * (entregar depois, à mêo) por um grande (refazer o render).
+ * (entregar depois, à mão) por um grande (refazer o render).
  */
 function entregarAoCanal(e: EntradaReel, ctx: ContextoTarefa): void {
   if (!e.destino) return;
@@ -238,7 +238,7 @@ function entregarAoCanal(e: EntradaReel, ctx: ContextoTarefa): void {
     copyFileSync(e.saida, alvo);
     ctx.log(`reel.montar: ${e.alvo} entregue ao canal → ${alvo}`);
   } catch (erro) {
-    ctx.log(`reel.montar: ${e.alvo} NêO foi entregue ao canal: ${(erro as Error).message}`);
+    ctx.log(`reel.montar: ${e.alvo} NÃO foi entregue ao canal: ${(erro as Error).message}`);
   }
 }
 

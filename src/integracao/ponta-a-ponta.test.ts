@@ -1,5 +1,5 @@
 // Teste ponta a ponta: cruza gateway/ e fila/ de propósito — vive em
-// src/integracao/ por isso (a exceçêo fixada na etapa 0 às regras de fronteira
+// src/integracao/ por isso (a exceção fixada na etapa 0 às regras de fronteira
 // de src/arquitetura.test.ts). É o único teste que prova que uma mensagem
 // digitada num chat vira job, roda, e volta como resposta — incluindo o
 // caminho triste (spec §8: silêncio nunca é estado válido) e a allowlist.
@@ -21,7 +21,7 @@ let t = 1_000;
 const agora = (): number => t;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-ponta-a-ponta-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-ponta-a-ponta-'));
   t = 1_000;
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
@@ -51,7 +51,7 @@ function fakeFetch(): typeof fetch {
   return (async (input: string | URL) => {
     const url = input.toString();
     if (url === 'https://exemplo.test/erro') {
-      return { ok: false, status: 500, text: async () => 'nêo usado' } as unknown as Response;
+      return { ok: false, status: 500, text: async () => 'não usado' } as unknown as Response;
     }
     return { ok: true, status: 200, text: async () => 'corpo-de-teste' } as unknown as Response;
   }) as typeof fetch;
@@ -60,7 +60,7 @@ function fakeFetch(): typeof fetch {
 /** Monta o serviço com um transporte fake que faz o MESMO roteamento que
  * `criarBot` faz de verdade (allowlist -> aoComando -> corte -> envio) via
  * `rotear`/`enviarPedacos` reais — só o `grammy` é trocado. É o que garante
- * que este teste exercita a allowlist de ponta a ponta, nêo só o `executar`. */
+ * que este teste exercita a allowlist de ponta a ponta, não só o `executar`. */
 function montar(): {
   svc: Servico;
   mensagens: { chatId: number; texto: string }[];
@@ -85,7 +85,7 @@ function montar(): {
         transporte,
       };
     },
-    log: () => { /* log do serviço nêo é parte deste teste */ },
+    log: () => { /* log do serviço não é parte deste teste */ },
     intervaloOciosoMs: 2,
     heartbeatMs: 5,
     timeoutDrenoMs: 2_000,
@@ -100,7 +100,7 @@ function montar(): {
       {
         permitido: (id) => cfg.chatsPermitidos.includes(id),
         aoComando: aoComandoCapturado!,
-        log: () => { /* log do gateway nêo é parte deste teste */ },
+        log: () => { /* log do gateway não é parte deste teste */ },
       },
     );
     for (const pedaco of pedacos) mensagens.push({ chatId, texto: pedaco });
@@ -115,10 +115,10 @@ async function ate(cond: () => boolean, limiteMs = 3_000): Promise<void> {
     if (cond()) return;
     await new Promise((r) => setTimeout(r, 5));
   }
-  throw new Error('condiçêo nêo atingida no tempo limite');
+  throw new Error('condição não atingida no tempo limite');
 }
 
-describe('ponta a ponta: chat -> job -> execuçêo -> resposta', () => {
+describe('ponta a ponta: chat -> job -> execução -> resposta', () => {
   it('caminho feliz: http <url> vira job, executa, notifica e some da fila', async () => {
     const { svc, mensagens, chegar } = montar();
     await svc.iniciar();
@@ -144,8 +144,8 @@ describe('ponta a ponta: chat -> job -> execuçêo -> resposta', () => {
     // 4. o notificador manda ao chat certo uma mensagem com o id do job.
     await ate(() => mensagens.some((m) => m.chatId === 42 && new RegExp(`Job ${id} conclu`).test(m.texto)));
 
-    // 5. /fila nêo mostra mais nada pendente na fila `io` — e fila sem nada a
-    // dizer é colapsada em "ociosas:", nêo uma linha de zeros.
+    // 5. /fila não mostra mais nada pendente na fila `io` — e fila sem nada a
+    // dizer é colapsada em "ociosas:", não uma linha de zeros.
     await chegar(42, '/fila');
     const resumo = mensagens.at(-1)!.texto;
     expect(resumo).toMatch(/ociosas:.*\bio\b/);
@@ -175,13 +175,13 @@ describe('ponta a ponta: chat -> job -> execuçêo -> resposta', () => {
     await svc.parar();
   });
 
-  it('allowlist: mensagem de chat fora da lista nêo vira job nem resposta', async () => {
+  it('allowlist: mensagem de chat fora da lista não vira job nem resposta', async () => {
     const { svc, mensagens, chegar } = montar();
     await svc.iniciar();
 
     await chegar(999, 'http https://exemplo.test/x');
 
-    // Nenhum ack, nenhum job, nenhuma tentativa de execuçêo: o roteamento
+    // Nenhum ack, nenhum job, nenhuma tentativa de execução: o roteamento
     // barra ANTES de `aoComando`.
     expect(mensagens).toEqual([]);
     expect(svc.fila.obter(1)).toBeUndefined();

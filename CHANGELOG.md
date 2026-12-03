@@ -2,26 +2,26 @@
 
 Versionamento `X.XX.YY`. Patch incrementa o `YY`; minor (feature ou mudança de
 comportamento) incrementa o `XX` e CARREGA o `YY`, sem zerar; só major zera o
-resto. A versêo fica no `package.json` e é lida de lá no boot — nêo há segunda
+resto. A versão fica no `package.json` e é lida de lá no boot — não há segunda
 cópia do número.
 
-Começou em 2026-08-13, com o repo já em produçêo: o histórico anterior está no
-`git log`, nêo aqui.
+Começou em 2026-08-13, com o repo já em produção: o histórico anterior está no
+`git log`, não aqui.
 
 ## 0.26.12 — 2026-11-05
 
-- **`/rtex` vira fluxo próprio e entra o `/rtexjp`** (Nei, 05/11/2026: "no ARCKHÉccbot pode ter
+- **`/rtex` vira fluxo próprio e entra o `/rtexjp`** (Nei, 05/11/2026: "no inemaccbot pode ter
   /rtex /rtexjp /r7ex"). Até aqui o `/rtex` era apelido do `/r7ex` (repo `r7ex`). Agora:
   `/r7ex` → repo `r7ex` (`RX#`, sem mudança); `/rtex` → repo `rtex` (`RT#`); `/rtexjp` → repo
   `rtexjp` (`RJ#`). Nada mudou no código do bot: só o catálogo (`config/fluxos.json`). Fases,
-  prompts, `HELP.md` e a produçêo sem sessêo (timers `rtex-producao` e `rtexjp-producao`) moram
+  prompts, `HELP.md` e a produção sem sessão (timers `rtex-producao` e `rtexjp-producao`) moram
   nos repos de domínio.
 
 ## 0.25.12 — 2026-10-23
 
-- **Documentaçêo dos fluxos do catálogo.** `docs/fluxos.md` (novo): comando,
-  prefixo, repo, fases e portêo de promoavatar3, promoavatar, musicavideo, r7ex e
-  explicavideo, com exemplo de cada um. Guia PT/EN/ES ganha a seçêo "Fluxos no
+- **Documentação dos fluxos do catálogo.** `docs/fluxos.md` (novo): comando,
+  prefixo, repo, fases e portão de promoavatar3, promoavatar, musicavideo, r7ex e
+  explicavideo, com exemplo de cada um. Guia PT/EN/ES ganha a seção "Fluxos no
   catálogo" com o link de cada repo, os exemplos de `/r7ex` e `/explicavideo` no
   passo 5 e a linha "Fluxos de domínio" no estado. READMEs PT/EN/ES: os clones de
   musicavideo, r7ex e explicavideos no passo 2 e os três na lista de domínios; EN e
@@ -29,49 +29,49 @@ Começou em 2026-08-13, com o repo já em produçêo: o histórico anterior est�
 
 ## 0.25.11 — 2026-10-22
 
-- **`| portao`** (também `| portêo`, `| com-portao`, `--portao`): o espelho do
-  `| sem-portao`. Num fluxo que nasce sem portêo, liga `pausa_apos` em toda fase
-  que declara `portao` (menos a última, que nêo tem o que liberar). `| portao`
-  com `| sem-portao` é recusado. O help mostra a opçêo quando há portêo que só
-  mostra. Corrigido de passagem: `| sem-portêo=nao` nêo casava (`[oõ]` nêo cobre
-  "êo").
+- **`| portao`** (também `| portão`, `| com-portao`, `--portao`): o espelho do
+  `| sem-portao`. Num fluxo que nasce sem portão, liga `pausa_apos` em toda fase
+  que declara `portao` (menos a última, que não tem o que liberar). `| portao`
+  com `| sem-portao` é recusado. O help mostra a opção quando há portão que só
+  mostra. Corrigido de passagem: `| sem-portão=nao` não casava (`[oõ]` não cobre
+  "ão").
 - **`/explicavideo`** registrado (repo `explicavideos`, prefixo EV): assunto →
   ficha (agente) → avatar no HeyGen (script) → visual v2 (agente) → render e
-  publicaçêo no canal (script). Sem `/aprovar`; o comando vale como OK do avatar
-  e da publicaçêo. Formato (16:9, 9:16, os dois) e canal saem do texto.
+  publicação no canal (script). Sem `/aprovar`; o comando vale como OK do avatar
+  e da publicação. Formato (16:9, 9:16, os dois) e canal saem do texto.
 
 ## 0.24.11 — 2026-10-22
 
-- **Portêo que só MOSTRA, declarado no `flow.json`.** `portao.mostrar` agora vale em
+- **Portão que só MOSTRA, declarado no `flow.json`.** `portao.mostrar` agora vale em
   fase SEM `pausa_apos`: a fase manda no chat o que declarou e o fluxo segue, sem
-  pedir `/aprovar` (o mesmo caminho do `| sem-portao`, sem precisar digitar a opçêo).
+  pedir `/aprovar` (o mesmo caminho do `| sem-portao`, sem precisar digitar a opção).
   `portao.respostas` continua exigindo `pausa_apos`. Dois testes novos em
   `integracao/fluxos.test.ts`.
 - **Fluxos `/r7ex` e `/rtex`** (mesmo repo `r7ex`, prefixo `RX`): o Nei manda o tema e
-  o bot faz a ficha com portões automáticos, entrega à produçêo do r7ex e espera a
-  ediçêo chegar na fila do canal. O comando vale como OK do avatar daquela produçêo.
-  Definiçêo no repo do domínio (`r7ex/flow.json`, `prompts/bot-ficha.md`, `HELP.md`).
+  o bot faz a ficha com portões automáticos, entrega à produção do r7ex e espera a
+  edição chegar na fila do canal. O comando vale como OK do avatar daquela produção.
+  Definição no repo do domínio (`r7ex/flow.json`, `prompts/bot-ficha.md`, `HELP.md`).
 
 ## 0.23.11 — 2026-10-21
 
-- **Nota e motivo no portêo (LOOP-R, camada "medir").** `/aprovar` (e `/ok`, `/pronto`,
+- **Nota e motivo no portão (LOOP-R, camada "medir").** `/aprovar` (e `/ok`, `/pronto`,
   `/aprovado`) aceita `nota=1-5` e um motivo depois do `|`:
   `/aprovar MVD#97 nota=4 | capa fraca`. `/refazer <ref> [alvo] | motivo=…` também.
   Tudo opcional: sem nada, o comando é o de sempre. Nota fora de 1–5 é recusada sem
   aprovar.
-- Cada aprovaçêo, refazer e **resposta ao portêo** (`clipe: MVD#97 reprova …`) vira uma
+- Cada aprovação, refazer e **resposta ao portão** (`clipe: MVD#97 reprova …`) vira uma
   linha na tabela nova `avaliacoes` (migration 5), com o `definicao_hash` do fluxo — a
-  versêo da definiçêo congelada, para comparar antes/depois de mudar um prompt de fase.
-  Aprovaçêo sem nota também grava ("passou no portêo" é dado). Job de skill avulsa
-  (`prompts/*.md`) fica fora: nêo passa por portêo.
-- A mensagem do portêo ensina a dar nota (`nota=1-5 | por quê`).
+  versão da definição congelada, para comparar antes/depois de mudar um prompt de fase.
+  Aprovação sem nota também grava ("passou no portão" é dado). Job de skill avulsa
+  (`prompts/*.md`) fica fora: não passa por portão.
+- A mensagem do portão ensina a dar nota (`nota=1-5 | por quê`).
 - `scripts/loopr-coletor.py`: lê o banco só para leitura, agrupa falhas e avaliações e
   registra as novas no SIL Loop R do projeto (`.sil/`, fora do git). Sem token, sem API.
 
 ## 0.22.11 — 2026-10-20
 
 - `reel.montar` entra na **fila única de GPU da máquina** (`~/projetos/wifi/scripts/gpu-fila`,
-  trava `~/.cache/ARCKHÉccbot/gpu.trava.1`, espera até 120 min). A fila `render` daqui só segurava
+  trava `~/.cache/inemaccbot/gpu.trava.1`, espera até 120 min). A fila `render` daqui só segurava
   os jobs do bot; às 3h de 20/10 r7ex, explicavideos e cadeias rodaram juntos por fora e
   esgotaram a memória (NVRM NO_MEMORY). Mesma ideia da trava do estúdio do HeyGen. Chamada
   aninhada (já dentro da fila) passa direto, sem trava eterna.
@@ -92,10 +92,10 @@ Começou em 2026-08-13, com o repo já em produçêo: o histórico anterior est�
   rota de skill `kind: function`, como o `analisevideo`: cada repo ganhou um
   `bot.sh` que imprime o caminho do MP4 na última linha e um `integracao.json`
   que o `plugar-repo.sh` aplica em qualquer máquina. Fila `cpu` para ambos —
-  sêo 15 a 40 min de ffmpeg e Codex, e a `cpu` (concorrência 1) nêo segura
+  são 15 a 40 min de ffmpeg e Codex, e a `cpu` (concorrência 1) não segura
   nem a GPU do reel nem o navegador do HeyGen. `aguarda_artefato` liga o modo
   destacado: o trabalho sobrevive a restart e a tentativa seguinte o adota.
-- Os wrappers cuidam do PATH que o systemd nêo herda (`~/.local/bin` para o
+- Os wrappers cuidam do PATH que o systemd não herda (`~/.local/bin` para o
   `yt-dlp`, `~/.npm-global/bin` para `npx` e `codex`) — a mesma classe de
   falha que o analisevideo teve em 2026-08-24.
 
@@ -103,7 +103,7 @@ Começou em 2026-08-13, com o repo já em produçêo: o histórico anterior est�
 
 - **`reel.montar`: o prazo de 360 min contava do momento errado.** O teto era
   medido contra `criado_em` — o mesmo defeito que o `heygen.estudio` corrigiu na
-  0.18.11, e que o `cli.rodar` já nêo tinha. Os 36 reels de um C# nascem no
+  0.18.11, e que o `cli.rodar` já não tinha. Os 36 reels de um C# nascem no
   mesmo segundo e a fila `render` é serial (concorrência 1, é a GPU): a espera
   na fila comia o orçamento do render, e quem estava do meio para o fim do lote
   era chamado com o prazo já vencido, morrendo em MILISSEGUNDOS sem nunca tocar
@@ -111,9 +111,9 @@ Começou em 2026-08-13, com o repo já em produçêo: o histórico anterior est�
   clipes de música de 1-2h cada. Agora o relógio é `iniciado_em` (primeira
   tentativa, gravado com COALESCE e nunca reescrito), igual às outras duas
   tarefas. O que o teto protegia continua protegido: o render pendurado vive
-  dentro de uma tentativa, entêo o relógio dela é o dele.
+  dentro de uma tentativa, então o relógio dela é o dele.
 - **O número MVD viaja com o pedido.** A fase `plano` do musicavideo passa a
-  receber `--mvd {{ref}}`, e a produçêo nasce numerada. Antes o número só
+  receber `--mvd {{ref}}`, e a produção nasce numerada. Antes o número só
   aparecia num `reindex` posterior, que ADIVINHAVA de qual fluxo a pasta veio
   casando prefixo de slug — e errava quando dois pedidos começavam igual.
 
@@ -139,29 +139,29 @@ para sempre e o `[1]` só aparece depois do clique. O script pegava `.first()`,
 ou seja, sempre o fantasma; o `fill` esperava 45s por um elemento que nunca
 ficaria visível e a fase morria com `locator.fill: Timeout`.
 
-A sessêo estava perfeitamente logada o tempo todo — a prova de sessêo do script
-é `count()` da busca, que nêo distingue "existe" de "dá para usar".
+A sessão estava perfeitamente logada o tempo todo — a prova de sessão do script
+é `count()` da busca, que não distingue "existe" de "dá para usar".
 
 Agora: clica na lupa quando preciso e usa o primeiro input **visível**. E a
 mensagem de erro carrega o ÚLTIMO PASSO anunciado pelo script quando o
-Playwright estoura sozinho — `locator.fill: Timeout` nêo diz qual campo, e sem
+Playwright estoura sozinho — `locator.fill: Timeout` não diz qual campo, e sem
 isso a caçada recomeça do zero (36 fases com a mesma linha muda).
 
 ## 0.18.9 — 2026-08-25
 
 **Skill que falha some do painel.** O `/status` listava jobs soltos `running` e
 `queued`; a análise que morreu existia só no instante da mensagem de erro — dez
-minutos depois nêo estava em lugar nenhum (`/completos` é de fluxo, nêo de
-skill). Quem perdeu a notificaçêo no meio do chat nêo tinha como saber o que
+minutos depois não estava em lugar nenhum (`/completos` é de fluxo, não de
+skill). Quem perdeu a notificação no meio do chat não tinha como saber o que
 tinha quebrado.
 
 Agora o painel mostra o que falhou nas **últimas 12h**, com o id ao lado — que é
-o que `/refazer` pede — e a linha diz onde ver o motivo. Teto de TEMPO e nêo de
-contagem: falha de ontem nêo é o que se está olhando agora.
+o que `/refazer` pede — e a linha diz onde ver o motivo. Teto de TEMPO e não de
+contagem: falha de ontem não é o que se está olhando agora.
 
 ## 0.17.9 — 2026-08-25
 
-**Vídeo grande mandado no chat dizia só "nêo consegui baixar esse arquivo".** O
+**Vídeo grande mandado no chat dizia só "não consegui baixar esse arquivo".** O
 teto de 20 MB (o que a API do Telegram deixa um bot baixar) existia e era
 inalcançável: o `getFile` responde **400** para arquivo grande, e o `throw` desse
 400 vinha ANTES da linha que checava `file_size`. Ou seja, a mensagem boa
@@ -177,14 +177,14 @@ motivo provável, como rede.
 **O log da tentativa anterior deixou de ser apagado.** `limparMarcadores` sumia
 com o `.log` na hora de re-disparar — e com ele, o único registro de ONDE o
 trabalho parou. O `/status` de uma fase FALHADA ficava sem número nenhum, que é
-justamente onde ele mais serve: a causa diz "cota diária da Agnes" e nêo diz que
+justamente onde ele mais serve: a causa diz "cota diária da Agnes" e não diz que
 6 dos 42 shots ficaram prontos. Agora vira `.log.anterior` (um nível só,
-sobrescrito a cada tentativa) e o progresso cai nele quando o log atual nêo
+sobrescrito a cada tentativa) e o progresso cai nele quando o log atual não
 existe. Foi o MVD#100, hoje.
 
 ## 0.17.7 — 2026-08-23
 
-**O `/status` de um fluxo nêo mostrava o progresso da fase.** O mecanismo existia
+**O `/status` de um fluxo não mostrava o progresso da fase.** O mecanismo existia
 desde ontem (o domínio imprime `progresso: 23/47 shots` no log, o bot lê a última
 linha e repete), e funcionava — no PAINEL. No detalhe, que é onde se vai
 procurar, um ramo mais antigo tratava "até 6 alvos" listando os alvos e devolvia
@@ -201,10 +201,10 @@ Era o buraco exato entre eles.
 
 ## 0.17.6 — 2026-08-23
 
-**O portêo aprendeu a ouvir "nêo".** Era de mêo única: `/aprovar` liberava e nêo
+**O portão aprendeu a ouvir "não".** Era de mão única: `/aprovar` liberava e não
 havia o contrário. Corrigir uma capa custava `/cancelar` — o fluxo inteiro, com
-o plano e a música junto. `/refazer` nêo servia: só pega fase em `falhou`, e a
-que espera no portêo está em `aguardando-ok`.
+o plano e a música junto. `/refazer` não servia: só pega fase em `falhou`, e a
+que espera no portão está em `aguardando-ok`.
 
 A fase agora DECLARA o que se pode responder, do mesmo jeito que declara o que
 mostrar:
@@ -227,18 +227,18 @@ saber o que "reprovar um clipe" significa: quem sabe é o domínio, que já tinh
 `{{resposta}}` é o resto da linha, num argumento só e aspado — a mesma
 filosofia do `--bruto`: quem interpreta flags é o domínio.
 
-`reabre: false` para o que nêo refaz nada. Escolher entre duas faixas já geradas
+`reabre: false` para o que não refaz nada. Escolher entre duas faixas já geradas
 é reapontar um arquivo (as duas ganham o mesmo vídeo em `montar_todas`);
 reabrir ali regeraria uma música paga.
 
 Três armadilhas fechadas com teste: o recibo velho é APAGADO na reabertura
-(senêo `cli.rodar` responde com ele em zero segundo e o portêo reabre mostrando
-exatamente o que foi reprovado); a resposta roda ANTES da fase (senêo o refazer
-regenera o que ainda nêo foi apagado); e `capa: A#25 jovens` do promoavatar
-continua caindo no tratador dele — o desempate é o `flow.json`, nêo a sintaxe.
+(senão `cli.rodar` responde com ele em zero segundo e o portão reabre mostrando
+exatamente o que foi reprovado); a resposta roda ANTES da fase (senão o refazer
+regenera o que ainda não foi apagado); e `capa: A#25 jovens` do promoavatar
+continua caindo no tratador dele — o desempate é o `flow.json`, não a sintaxe.
 
-O portêo passou a enumerar o que aceita: portêo que nêo diz suas respostas é têo
-mudo quanto o que nêo mostra material.
+O portão passou a enumerar o que aceita: portão que não diz suas respostas é tão
+mudo quanto o que não mostra material.
 
 ## 0.16.6 — 2026-08-22
 
@@ -246,31 +246,31 @@ mudo quanto o que nêo mostra material.
 entrega DUAS faixas e o musicavideo declarava uma só — a segunda ficava no
 disco, paga no mesmo US$ 0,08, e nunca era ouvida (MVD#96). Declarar a segunda
 como molde obrigatório resolveria isso e criaria outro defeito: com
-`--faixa-pronta` existe UMA faixa, e o portêo avisaria "nêo consegui resolver"
+`--faixa-pronta` existe UMA faixa, e o portão avisaria "não consegui resolver"
 justamente no fluxo em que a pessoa trouxe a música dela. Com o `?`, molde que
-nêo resolve segue calado; sem ele, o aviso continua — portêo mudo continua sendo
+não resolve segue calado; sem ele, o aviso continua — portão mudo continua sendo
 defeito.
 
-Campo PRÓPRIO (`musica_alt:`) e nêo uma segunda linha `musica:`: quem lê o
+Campo PRÓPRIO (`musica_alt:`) e não uma segunda linha `musica:`: quem lê o
 recibo pega a ÚLTIMA ocorrência do campo (é assim que a linha de progresso
-`musica: pronto → …` nêo vira caminho), e repetir o nome trocaria a faixa
+`musica: pronto → …` não vira caminho), e repetir o nome trocaria a faixa
 escolhida pela alternativa.
 
-Vale para o que vier: fluxo já criado carrega a definiçêo CONGELADA, entêo o
-MVD#96 nêo passa a entregar a faixa-2 — o recibo dele já está escrito.
+Vale para o que vier: fluxo já criado carrega a definição CONGELADA, então o
+MVD#96 não passa a entregar a faixa-2 — o recibo dele já está escrito.
 
 ## 0.15.6 — 2026-08-22
 
 **A tentativa 2 de uma fase destacada nascia vencida.** O guard do `cli.rodar`
 media `agora - criado_em` contra `espera.timeout` — o mesmo número que a
 vigília da tentativa 1 já tinha gasto INTEIRO. Toda tentativa 2 falhava em
-segundos sem disparar nada, e o `max_tentativas: 2` era decoraçêo em qualquer
+segundos sem disparar nada, e o `max_tentativas: 2` era decoração em qualquer
 skill com `aguarda_artefato`. Agora o prazo é o ORÇAMENTO do job
-(`espera.timeout × max_tentativas`), contado do primeiro início e nêo do
-enfileiramento — fila cheia nêo consome mais o prazo de trabalho.
+(`espera.timeout × max_tentativas`), contado do primeiro início e não do
+enfileiramento — fila cheia não consome mais o prazo de trabalho.
 
-**E o `cli.rodar` nêo gravava `.pid`.** O `reel.montar` grava desde sempre; esta
-rota nêo, entêo `processoVivo` devolvia sempre `null` e a decisêo caía no log
+**E o `cli.rodar` não gravava `.pid`.** O `reel.montar` grava desde sempre; esta
+rota não, então `processoVivo` devolvia sempre `null` e a decisão caía no log
 parado da 0.14.6. O `analisevideo` ficou mais de 20 min sem escrever no
 `.log` durante a análise, foi declarado morto — e terminou BEM 50 min depois, com o job já
 `failed` e a análise no disco sem entrega (jobs 5121/5122, 2026-08-22). Com o
@@ -278,28 +278,28 @@ parado da 0.14.6. O `analisevideo` ficou mais de 20 min sem escrever no
 re-dispararia comando caro por cima de um vivo.
 
 Também: recibo que chega ATRASADO vence o prazo vencido — trabalho feito e pago
-nêo se joga fora.
+não se joga fora.
 
-Fica de fora, de propósito: recibo órfêo de job já `failed` continua sem
-entrega automática (o 5121 foi entregue à mêo), e a fase `texto/transcrever` do
-job 5120 tem causa própria, nêo mexida aqui.
+Fica de fora, de propósito: recibo órfão de job já `failed` continua sem
+entrega automática (o 5121 foi entregue à mão), e a fase `texto/transcrever` do
+job 5120 tem causa própria, não mexida aqui.
 
 ## 0.14.6 — 2026-08-22
 
 **Adotar trabalho destacado agora exige prova de vida.** Sem `.pid`,
-`processoVivo` devolve `null` — e "nêo sei" estava valendo como "espere". Um
+`processoVivo` devolve `null` — e "não sei" estava valendo como "espere". Um
 `.log` de ontem bastava para a tentativa seguinte adotar um processo morto e
 ficar 180 min olhando um arquivo que ninguém escrevia, com a fila `render`
 (1 por vez) parada atrás. Foi o que matou MVD#90 e MVD#91, duas vezes cada.
 
-Agora o `.log` é a segunda prova: o domínio escreve nele a cada shot, entêo
+Agora o `.log` é a segunda prova: o domínio escreve nele a cada shot, então
 20 min sem escrita conta como parado. `.pid` vivo continua mandando mais que o
-relógio — declarar morto quem está só lento custaria a geraçêo já paga.
+relógio — declarar morto quem está só lento custaria a geração já paga.
 
 ## 0.13.6 — 2026-08-22
 
-**O dreno do `/dados` agora chega em produçêo.** A 0.12.5 criou o `aposResponder`
-e a 0.13.5 destravou o portêo, mas o adaptador real do Telegram nêo repassava o
+**O dreno do `/dados` agora chega em produção.** A 0.12.5 criou o `aposResponder`
+e a 0.13.5 destravou o portão, mas o adaptador real do Telegram não repassava o
 dreno ao `criarBot` — o comando seguia mudo. O teste passava porque o transporte
 falso chamava o hook direto, ou seja, testava o lado errado da fronteira. O
 campo virou OBRIGATÓRIO em `criarBot` (o compilador cobra quem monta o bot) e o
@@ -308,12 +308,12 @@ resposta.
 
 ## 0.13.5 — 2026-08-22
 
-**O portêo do musicavideo abria mudo — e ninguém sabia.** A entrega do que o
+**O portão do musicavideo abria mudo — e ninguém sabia.** A entrega do que o
 `portao.mostrar` declara iterava sobre os ALVOS do fluxo. Um fluxo cujas fases
-sêo todas de escopo `fluxo` (o musicavideo inteiro) nêo tem alvo nenhum: a
-lista vinha vazia, o laço nêo rodava, e o plano, a música e a capa nunca
+são todas de escopo `fluxo` (o musicavideo inteiro) não tem alvo nenhum: a
+lista vinha vazia, o laço não rodava, e o plano, a música e a capa nunca
 chegavam ao chat — sem nem o aviso de que algo faltou. Agora, lista vazia
-entrega uma vez, com alvo vazio. O promoavatar nêo muda: lá a fase de texto é
+entrega uma vez, com alvo vazio. O promoavatar não muda: lá a fase de texto é
 de escopo fluxo mas usa `{{alvo}}` para achar o roteiro de cada público.
 
 **O campo do recibo vale pela ÚLTIMA ocorrência.** O domínio narra enquanto
@@ -327,30 +327,30 @@ arquivo. Vale para `{{artefato:campo}}` e `{{anterior:campo}}`.
 A capa virou arte, e a entrega ao canal virou pacote.
 
 **Arte da capa (musicavideo).** A imagem do gerador passou a ser o FUNDO: o
-título é composto por cima por funçêo, e cada template de capa declara a sua
-tipografia. A crua fica guardada, entêo recompor nêo custa nada.
+título é composto por cima por função, e cada template de capa declara a sua
+tipografia. A crua fica guardada, então recompor não custa nada.
 
 **Entrega ao canal.** O `canal` declarado nos alvos do `flow.json` deixou de ser
 decorativo. Quando uma fase de escopo `fluxo` escreve `publicacao: <pasta>` no
 recibo, o fim do fluxo leva essa pasta para `imports/<lote>/` do projeto do
-canal — um lote próprio, IRMêO do `videos` que o reel usa, nunca dentro dele.
-O pacote leva vídeo, título, descriçêo e capa 16:9 com `manifest.json`: o
-destino nêo precisa refazer nada disso. O caminho do reel segue como estava —
+canal — um lote próprio, IRMÃO do `videos` que o reel usa, nunca dentro dele.
+O pacote leva vídeo, título, descrição e capa 16:9 com `manifest.json`: o
+destino não precisa refazer nada disso. O caminho do reel segue como estava —
 arquivo solto, nome = título.
 
-Falhar a entrega nêo derruba o fim do fluxo: o pacote continua no disco e o
+Falhar a entrega não derruba o fim do fluxo: o pacote continua no disco e o
 caminho vai na mensagem.
 
 **`/dados` voltou a entregar.** O dreno dos avisos de fluxo estava pendurado só
-na notificaçêo de JOB: com a fila vazia, `/dados` anunciava a reentrega e o
+na notificação de JOB: com a fila vazia, `/dados` anunciava a reentrega e o
 material ficava no buffer até o próximo job — que podia ser nunca. Agora o
 gateway drena depois de responder a qualquer comando.
 
 ## 0.11.4 — 2026-08-21
 
-O dia em que o agente saiu das fases onde ele nêo pensava — e o contrato entre
+O dia em que o agente saiu das fases onde ele não pensava — e o contrato entre
 bot e domínio passou a ser declarado em vez de narrado. Tudo nasceu da primeira
-execuçêo real do musicavideo (MVD#87 a #91), que falhou seis vezes seguidas, uma
+execução real do musicavideo (MVD#87 a #91), que falhou seis vezes seguidas, uma
 por silêncio do contrato.
 
 ### Adicionado
@@ -359,7 +359,7 @@ por silêncio do contrato.
   agente lendo prompt para digitar bash. Validado na CARGA (exige `{{repo}}`,
   recusa `kind: agent`, vocabulário de marcadores fechado); texto do chat entra
   sempre ASPADO; o recibo é nomeado pelo bot. Com `espera`, dispara destacado e
-  vigia — o mesmo contrato de marcadores do `reel.montar`, entêo `render.ts`
+  vigia — o mesmo contrato de marcadores do `reel.montar`, então `render.ts`
   serve aos dois. O musicavideo foi portado: 4 fases de agente viraram 4
   comandos, e 23 KB de prompt foram apagados.
 - **Skill sem agente** — `comando` + `kind: function` no `config/skills.json`
@@ -368,16 +368,16 @@ por silêncio do contrato.
   modelo destacava o processo (proibido no prompt), o job morria sem contrato e
   a análise ia junto. O que volta ao chat é o ARTEFATO que o domínio imprimiu,
   conferido contra `artefato_exts` e contra o disco.
-- **`portao.mostrar`** — o DOMÍNIO declara o que o portêo manda no chat, com
+- **`portao.mostrar`** — o DOMÍNIO declara o que o portão manda no chat, com
   `{{artefato:campo}}` lendo o recibo da fase. Texto vai inline, áudio e imagem
-  vêo como ARQUIVO, vídeo vai como LINK publicado (mp4 de música passa dos 50 MB
-  do Telegram). Antes o portêo só sabia a convençêo do promoavatar, e abria mudo
+  vão como ARQUIVO, vídeo vai como LINK publicado (mp4 de música passa dos 50 MB
+  do Telegram). Antes o portão só sabia a convenção do promoavatar, e abria mudo
   para qualquer outro domínio.
 - **`/<fluxo> status`** — a palavra que todo mundo digita deixou de criar um
   fluxo com o assunto "status".
 - **O plug IMPORTA do domínio** — repo com `flow.json` próprio é a FONTE, e o
   manifesto se atualiza a partir dele (`IMPORTAR`), inclusive nas remoções
-  (`DESCARTAR`). Antes a definiçêo chutada por um modelo competia de igual para
+  (`DESCARTAR`). Antes a definição chutada por um modelo competia de igual para
   igual com a que o domínio versiona.
 - **O plug confere mais** — `validar-repo` roda o validador REAL contra o
   `flow.json` do repo (ninguém rodava, nos caminhos em que o repo é a fonte),
@@ -386,31 +386,31 @@ por silêncio do contrato.
 
 ### Corrigido
 
-- **Recibo que anuncia erro nêo é sucesso**, mesmo com o `RESULT:` correto: o
+- **Recibo que anuncia erro não é sucesso**, mesmo com o `RESULT:` correto: o
   guarda do A#17 só cobria o resgate pelo arquivo. Um `erro:` no recibo abria o
-  portêo e mandava a fase seguinte rodar sobre trabalho que nêo existia.
+  portão e mandava a fase seguinte rodar sobre trabalho que não existia.
 - **`| legenda=nao` voltou a fazer algo** — era aceito e morria: só substituía
   `{legenda}` num campo `entrega` que nenhum domínio tem desde que o reel virou
-  funçêo. Agora viaja na definiçêo congelada e vira `--sem-legenda`.
+  função. Agora viaja na definição congelada e vira `--sem-legenda`.
 - **`| sem-portao` deixou de ser mudo** — tirava a pausa e levava junto tudo o
   que a fase mandaria no chat.
 - **"código null"** era o serviço matando o comando: agora a falha nomeia o
   sinal e as causas, em vez de culpar o domínio.
 - **O `/comando` ecoado** (copiar e colar a mensagem anterior) virava a primeira
   palavra do assunto.
-- **Valores lidos de recibo sêo saneados** (uma linha, sem controles, teto de
+- **Valores lidos de recibo são saneados** (uma linha, sem controles, teto de
   500 chars) — buraco aberto pelo próprio `{{artefato:campo}}`.
 - **`ID_FASE` tinha duas implementações divergentes** entre manifesto e flow;
-  agora é uma. Era o "segunda implementaçêo divergiria no primeiro campo novo"
+  agora é uma. Era o "segunda implementação divergiria no primeiro campo novo"
   que o comentário do `conferirDefinicao` previa.
-- **`analisevideo.json` apontava `repo.pasta: "repo"`**, pasta que nêo existe.
+- **`analisevideo.json` apontava `repo.pasta: "repo"`**, pasta que não existe.
 
 ## 0.10.4 — 2026-08-20
 
 ### Adicionado
 
-- **`docs/integrar-um-repo.md`** — o **porquê** da integraçêo por manifesto,
-  que faltava: o bot conhece a FICHA do repo e nêo o código dele; o par de
+- **`docs/integrar-um-repo.md`** — o **porquê** da integração por manifesto,
+  que faltava: o bot conhece a FICHA do repo e não o código dele; o par de
   scripts (a metade CARA, com modelo, uma vez por repo; a BARATA,
   determinística, em toda máquina); o que o `plugar` confere antes de escrever e
   por qual defeito cada passo existe; entrada (`{{input}}`, `{{repo}}`, os três
@@ -423,7 +423,7 @@ por silêncio do contrato.
 ### Adicionado
 
 - **"o modelo falhou" agora diz POR QUÊ.** A CLI do claude escreve
-  "nêo autenticado", "sem crédito" e rate limit no **stdout**, que os
+  "não autenticado", "sem crédito" e rate limit no **stdout**, que os
   geradores desviam para o arquivo de resposta — mostrar só o stderr produzia
   um `✗ o modelo falhou` sem uma linha de motivo, tendo o motivo no disco.
   Os quatro pontos de chamada (`gerar-manifesto` e `gerar-manifesto-fluxo`,
@@ -437,8 +437,8 @@ por silêncio do contrato.
 
 - **`gerar-manifesto-fluxo.sh` por URL nascia com `repo.pasta: "repo"`** — o
   mesmo `basename` da pasta temporária do clone que a 0.8.1 consertou no
-  `gerar-manifesto.sh` e que passou batido no irmêo. O nome agora sai da URL.
-  A falha nêo aparecia na geraçêo (a tela de revisêo só mostrava `pasta repo`):
+  `gerar-manifesto.sh` e que passou batido no irmão. O nome agora sai da URL.
+  A falha não aparecia na geração (a tela de revisão só mostrava `pasta repo`):
   aparecia no `plugar-fluxo`, procurando o clone em `~/projetos/repo`.
 
 ## 0.8.3 — 2026-08-20
@@ -447,7 +447,7 @@ por silêncio do contrato.
 
 - **Comentário no fim da linha do `.env` entrava no `PROJETOS_DIR` dos
   scripts.** O boot já sabia disso (`lerEnv` corta ` # ...` fora de aspas), mas
-  o `sed` do `plugar-repo`/`plugar-fluxo` nêo — e com
+  o `sed` do `plugar-repo`/`plugar-fluxo` não — e com
   `PROJETOS_DIR=/root/projetos   # default: ...` no `.env` da VPS o script
   procurava o clone e o cofre em `/root/projetos          # default: $HOME/...`.
   O erro que aparecia era "faltando (ou vazia) no cofre …: GOOGLE_API_KEY",
@@ -474,48 +474,48 @@ por silêncio do contrato.
 - **O `{{repo}}` do prompt passou a ser RESOLVIDO de verdade.** O
   `gerar-manifesto` sempre mandou o prompt citar `{{repo}}/script.sh` em vez de
   um caminho de máquina — é o que faz o prompt viajar para a VPS — e o próprio
-  gerador dizia ao modelo que "o `{{repo}}` já vem resolvido pelo bot". Nêo
+  gerador dizia ao modelo que "o `{{repo}}` já vem resolvido pelo bot". Não
   vinha: a montagem do prompt só conhecia `input`, `saida` e os campos
   declarados, e `renderizarPrompt` derruba o job em placeholder sem valor.
   Ou seja, TODA skill plugada por manifesto morreria no primeiro job real,
-  depois de a instalaçêo inteira ter dito "plugado". Agora a entrada de
+  depois de a instalação inteira ter dito "plugado". Agora a entrada de
   `config/skills.json` carrega `repo` (NOME da pasta do clone, nunca caminho
-  absoluto) e a execuçêo o resolve contra o `PROJETOS_DIR` do boot — o mesmo
+  absoluto) e a execução o resolve contra o `PROJETOS_DIR` do boot — o mesmo
   contrato dos fluxos. Pego pela suíte que o `plugar-repo` roda no fim, ao
   plugar o `analisevideo`.
 - **`stop.sh`** na raiz, gêmeo do `start.sh`: para o serviço e mata um
   `node dist/index.js` solto (um `start.sh` esquecido continua disputando o
   `getUpdates` com a próxima subida). Recusa parar quando há job em voo —
   restart mata render em andamento —, e `--forcar` passa por cima.
-- Skill `analisevideo` plugada: análise visual/cARCKHÉtográfica de vídeo com
+- Skill `analisevideo` plugada: análise visual/cinematográfica de vídeo com
   Gemini, fila `io`.
 
 ## 0.7.1 — 2026-08-20
 
 ### Adicionado
 
-- **A definiçêo do manifesto passa pelo validador REAL do `flow.json`.** O
-  `plugar-ajuda validar-fluxo` materializa a definiçêo num diretório
+- **A definição do manifesto passa pelo validador REAL do `flow.json`.** O
+  `plugar-ajuda validar-fluxo` materializa a definição num diretório
   TEMPORÁRIO e chama `carregarFlow` ali. Sem isso, um campo que o esquema do
-  manifesto nêo exige atravessava a geraçêo inteira e só era recusado no
+  manifesto não exige atravessava a geração inteira e só era recusado no
   PRIMEIRO COMANDO do fluxo — depois de já estar escrito no repo de domínio.
   Foi o caso do `versao_def`: obrigatório no `flow.json`, ausente do prompt do
   gerador, invisível para o esquema do manifesto. Validar num temporário porque
-  validar nêo pode escrever no repo dos outros.
+  validar não pode escrever no repo dos outros.
 - `docs/plugar-fluxo.md` ganhou **roteiro do teste na VPS**, limites conhecidos,
-  estado da verificaçêo e tabela sintoma → conserto.
+  estado da verificação e tabela sintoma → conserto.
 
 ### Corrigido
 
 - **`PROJETOS_DIR` era ignorado pelos scripts.** `plugar-fluxo` e `plugar-repo`
-  assumiam a pasta-pai do clone; o bot lê a variável (ambiente, senêo `.env`,
-  senêo a pasta-pai). Na VPS o `.env.example` traz `PROJETOS_DIR=/root/projetos`,
-  entêo os dois validariam contra árvores diferentes: "plugou" no script,
-  `diretório nêo existe` no boot. Agora os scripts seguem a MESMA ordem do bot.
+  assumiam a pasta-pai do clone; o bot lê a variável (ambiente, senão `.env`,
+  senão a pasta-pai). Na VPS o `.env.example` traz `PROJETOS_DIR=/root/projetos`,
+  então os dois validariam contra árvores diferentes: "plugou" no script,
+  `diretório não existe` no boot. Agora os scripts seguem a MESMA ordem do bot.
 - **Rodar `--sim` duas vezes destruía o backup**, nos dois scripts: a segunda
   rodada salvava um arquivo que já continha a entrada, e `--desfazer`
   "restaurava" exatamente o que se queria desfazer. O backup passa a ser criado
-  só quando ainda nêo existe (é o estado de ANTES do primeiro plug), e o
+  só quando ainda não existe (é o estado de ANTES do primeiro plug), e o
   `--desfazer` o consome.
 - O prompt do gerador agora pede `versao_def` e aceita prefixo de 1 a 3 letras
   (o validador sempre aceitou; o prompt pedia uma).
@@ -524,22 +524,22 @@ por silêncio do contrato.
 
 ### Corrigido
 
-- **O rascunho do manifesto sobrevive à falha de validaçêo.** Os dois geradores
-  diziam "edite à mêo: `$TMP/manifesto.json`" num script cujo `trap` acabara de
-  apagar o `$TMP` — instruçêo impossível de seguir, jogando fora as chamadas de
+- **O rascunho do manifesto sobrevive à falha de validação.** Os dois geradores
+  diziam "edite à mão: `$TMP/manifesto.json`" num script cujo `trap` acabara de
+  apagar o `$TMP` — instrução impossível de seguir, jogando fora as chamadas de
   modelo já pagas. Agora o rascunho é copiado para
   `config/integracoes/<nome>.json.rascunho` ANTES de validar, e removido no
   sucesso. Achado rodando o gerador de fluxo pela primeira vez de verdade.
-- **Manifesto de fluxo inválido vai para a REVISêO, nêo para a morte.** O
+- **Manifesto de fluxo inválido vai para a REVISÃO, não para a morte.** O
   gerador morria e descartava o desenho inteiro por causa de um campo — na
   primeira rodada real, o modelo escreveu a marca de confiança como
   `flow.alvos` em vez de `definicao.flow.alvos` e as quatro chamadas foram para
-  o lixo. Agora o erro cai na tela de revisêo, que já sabe editar e revalidar; e
+  o lixo. Agora o erro cai na tela de revisão, que já sabe editar e revalidar; e
   `[enter]` recusa aceitar enquanto estiver inválido, porque aceitar só adiaria
-  a mesma falha para o `plugar-fluxo`, numa máquina que talvez nêo tenha modelo.
+  a mesma falha para o `plugar-fluxo`, numa máquina que talvez não tenha modelo.
 - **`plugar-fluxo.sh` apontava um comando inexistente** (`gerar-manifesto.sh
-  --fluxo`) na mensagem que aparece justamente para quem nêo tem manifesto. O
-  script irmêo chama-se `gerar-manifesto-fluxo.sh`.
+  --fluxo`) na mensagem que aparece justamente para quem não tem manifesto. O
+  script irmão chama-se `gerar-manifesto-fluxo.sh`.
 - O prompt do gerador agora exige o caminho COMPLETO na marca de confiança.
 
 ## 0.6.0 — 2026-08-20
@@ -550,24 +550,24 @@ por silêncio do contrato.
   (uma vez, com modelo) + `plugar-fluxo.sh` (determinístico, em qualquer
   máquina). Antes o validador recusava `"rota": "fluxo"` apontando o caminho
   manual. Doc: [`docs/plugar-fluxo.md`](docs/plugar-fluxo.md).
-- **O manifesto de fluxo CARREGA a definiçêo** (`definicao.flow`,
+- **O manifesto de fluxo CARREGA a definição** (`definicao.flow`,
   `definicao.prompts`, `definicao.help`) e o `plugar-fluxo` a materializa no repo
-  de domínio. Sem isso o manifesto só serviria para repos que JÁ sêo domínio — e
+  de domínio. Sem isso o manifesto só serviria para repos que JÁ são domínio — e
   o caso que importa é o contrário. Repo que já tem `flow.json`: o manifesto sai
   só como registro.
 - **`planoMaterializacao`** (`dominio/plugar.ts`) — decide o que escrever no repo
-  alheio. **O repo é o dono da definiçêo**: arquivo divergente é CONFLITO e para
-  a instalaçêo, nunca sobrescrita; conteúdo idêntico (mesmo com `\n` a mais) nêo
-  é conflito, para que re-plugar seja operaçêo que nêo faz nada.
+  alheio. **O repo é o dono da definição**: arquivo divergente é CONFLITO e para
+  a instalação, nunca sobrescrita; conteúdo idêntico (mesmo com `\n` a mais) não
+  é conflito, para que re-plugar seja operação que não faz nada.
 - **`inserirEntradaFluxo`** — insere em `config/fluxos.json` validando com o
   validador do BOOT. Ele vai ao disco, e é por isso que a ordem
-  materializar → registrar nêo é negociável: entrada apontando para repo sem
+  materializar → registrar não é negociável: entrada apontando para repo sem
   `flow.json` derruba o serviço.
 - **`plugar-ajuda.mjs`**: `validar-fluxo`, `materializar`, `entrada-fluxo`.
 
 ### Mudado
 
-- **`Manifesto` virou uniêo** (`ManifestoSkill | ManifestoFluxo`), com `repo`,
+- **`Manifesto` virou união** (`ManifestoSkill | ManifestoFluxo`), com `repo`,
   `requer` e `gerado` extraídos em validadores compartilhados — duplicá-los seria
   garantir que divergissem no primeiro campo novo, e o campo novo aqui costuma
   ser uma regra de segurança.
@@ -580,12 +580,12 @@ por silêncio do contrato.
   fases, escopo e portões): um esqueleto troca a boa pela ruim e reprova a regra
   "todo domínio do catálogo é documentado". Descoberto rodando o par de ponta a
   ponta — o passo 7 do `plugar-fluxo` pegou.
-- O `--desfazer` restaura `config/fluxos.json` e **nêo** remove o que foi
-  materializado no repo de domínio: seria a única operaçêo irreversível do
-  script, num repo que nêo é nosso.
+- O `--desfazer` restaura `config/fluxos.json` e **não** remove o que foi
+  materializado no repo de domínio: seria a única operação irreversível do
+  script, num repo que não é nosso.
 - O gerador extrai o catálogo de tarefas DO CÓDIGO (`TAREFAS_DE_FASE` +
   `config/skills.json`). `alvos` (canal e gatilho) sai sempre marcado como chute:
-  é conhecimento de negócio e nêo está em código-fonte nenhum.
+  é conhecimento de negócio e não está em código-fonte nenhum.
 
 ## 0.5.0 — 2026-08-20
 
@@ -593,36 +593,36 @@ por silêncio do contrato.
 
 - **Motores `codex` e `opencode` como alternativa ao `claude`.** O worker já
   escolhia o motor pelo NOME (`RUNNERS[perfil.motor]`) e `RUNNERS` já era
-  dicionário aberto — faltava quem atendesse por outro nome. Ligar nêo muda nada
+  dicionário aberto — faltava quem atendesse por outro nome. Ligar não muda nada
   no caminho de quem pede `claude`: liga-se por job (`| motor=codex`), por skill
   (`config/skills.json`) ou pelo `.env` (`MOTOR_PADRAO`).
   Os dois runners herdam do `ClaudeRunner` toda a maquinaria de processo (process
   group próprio, timeout de parede, teto de 4 MB, matar a ÁRVORE no
-  cancelamento); o que cada um define é a funçêo PURA que traduz o perfil em
+  cancelamento); o que cada um define é a função PURA que traduz o perfil em
   flags. Docs: [`docs/motor-codex.md`](docs/motor-codex.md) e
   [`docs/motor-opencode.md`](docs/motor-opencode.md).
-- **`CODEX_BIN` / `OPENCODE_BIN`** — binário por CAMINHO, nêo pelo PATH, pelo
+- **`CODEX_BIN` / `OPENCODE_BIN`** — binário por CAMINHO, não pelo PATH, pelo
   mesmo motivo do `CLAUDE_BIN` (PATH do systemd é mínimo; C#77/C#78).
-  Ausente **nêo** derruba o boot: motor alternativo é opcional por desenho, o
-  serviço avisa no log e só falha quem pedir por ele. A exceçêo é `MOTOR_PADRAO`
+  Ausente **não** derruba o boot: motor alternativo é opcional por desenho, o
+  serviço avisa no log e só falha quem pedir por ele. A exceção é `MOTOR_PADRAO`
   apontando para binário inexistente — aí é erro de boot, com o caminho na
   mensagem.
-- **`CODEX_MODELOS` / `OPENCODE_MODELOS`** — traduçêo alias → id do motor, no
-  runner. Vazio por padrêo: chutar um id para cada alias faria todo job quebrar
+- **`CODEX_MODELOS` / `OPENCODE_MODELOS`** — tradução alias → id do motor, no
+  runner. Vazio por padrão: chutar um id para cada alias faria todo job quebrar
   no dia em que o fornecedor renomeasse um modelo. Sem mapa, vale o modelo
-  configurado na própria CLI. `MODELOS_RANK` do domínio nêo muda — o alias
+  configurado na própria CLI. `MODELOS_RANK` do domínio não muda — o alias
   continua sendo o vocabulário do bot.
 
 ### Notas
 
 - O `codex` foi verificado com `codex exec` real: o contrato `RESULT:` é extraído
-  mesmo com o ruído do CLI — num run real ele **nêo** foi a última linha do
+  mesmo com o ruído do CLI — num run real ele **não** foi a última linha do
   stdout, e `ultimaLinhaCasando` fica com a última linha que CASA.
-- O `opencode` **nêo** foi verificado contra a CLI real (nêo instalada na
-  máquina). O doc traz o roteiro de verificaçêo e a tabela sintoma → conserto.
+- O `opencode` **não** foi verificado contra a CLI real (não instalada na
+  máquina). O doc traz o roteiro de verificação e a tabela sintoma → conserto.
 - As skills que começam com "Use a skill X" (`explicativo`, `curso`, `demo`,
-  `reel`, `reellinnoff88-dev`, `reelpromo`) sêo conceito de Claude Code e **falham em
-  silêncio** em qualquer outro motor: elas improvisam em vez de dizer que nêo
+  `reel`, `reellinnoff88-dev`, `reelpromo`) são conceito de Claude Code e **falham em
+  silêncio** em qualquer outro motor: elas improvisam em vez de dizer que não
   acharam a skill. Mantenha `"perfil": { "motor": "claude" }` nelas antes de
   mexer no `MOTOR_PADRAO`.
 
@@ -637,12 +637,12 @@ por silêncio do contrato.
   As contagens ganharam dois algarismos (`01/36`, `07/36`) para os números
   começarem na mesma coluna, e a palavra de cada estado virou uma legenda única
   no rodapé. `pendente` ganhou ícone próprio no painel (⏳): o dele era `·`, o
-  mesmo separador da linha, e sem a palavra ao lado `29 ·` nêo significava nada.
-- **Ajuda de domínio em duas camadas.** `/<fluxo> help` responde o cartêo mais o
-  menu de seções; `/<fluxo> help <seçêo>` responde só ela. As seções sêo os
+  mesmo separador da linha, e sem a palavra ao lado `29 ·` não significava nada.
+- **Ajuda de domínio em duas camadas.** `/<fluxo> help` responde o cartão mais o
+  menu de seções; `/<fluxo> help <seção>` responde só ela. As seções são os
   `## ` do próprio `HELP.md` — casam sem acento e por prefixo. `HELP.md` sem
   `## ` nenhum volta inteiro, como antes (é o caso do promoavatar).
-  Vale para `/ajuda <fluxo> <seçêo>` também.
+  Vale para `/ajuda <fluxo> <seção>` também.
 
 ## 0.3.0 — 2026-08-14
 
@@ -651,35 +651,35 @@ por silêncio do contrato.
 - **Clipe de encerramento por variante.** O domínio declara
   `cta: {padrao: …, viral: …}` no `flow.json`; o bot resolve pela variante do
   fluxo e passa `--cta` ao `montar-reel.py`. Sem `cta` declarado nada é
-  passado, e vale o default do motor — comportamento inalterado para quem nêo
+  passado, e vale o default do motor — comportamento inalterado para quem não
   declara.
-  Motivo: o clipe padrêo é um CTA ("saiba mais em ARCKHÉ AI") e a variante
+  Motivo: o clipe padrão é um CTA ("saiba mais em inema.club") e a variante
   viral se organiza inteira em torno de UM pedido de engajamento; um segundo
   pedido três segundos depois compete com ele. O clipe do viral é só a marca.
-- **A variante escolhida fica gravada na definiçêo congelada** (`variante`),
-  e nêo em `opcoes` — `opcoes` é o mapa que filtra fase opcional por nome, e
-  variante nêo é fase. É de lá que a fase de reel lê o clipe, horas depois da
-  criaçêo, sem reler o disco do domínio.
+- **A variante escolhida fica gravada na definição congelada** (`variante`),
+  e não em `opcoes` — `opcoes` é o mapa que filtra fase opcional por nome, e
+  variante não é fase. É de lá que a fase de reel lê o clipe, horas depois da
+  criação, sem reler o disco do domínio.
 
 ## 0.2.0 — 2026-08-13
 
 ### Adicionado
 
 - **Flag `| prompt=<variante>` nos fluxos.** Troca o prompt de uma fase por
-  outro, escrito com estratégia diferente, escolhido na criaçêo do fluxo.
+  outro, escrito com estratégia diferente, escolhido na criação do fluxo.
   Quem declara quais existem é o DOMÍNIO, em `variantes: {nome: caminho}` na
-  fase do `flow.json` — o bot nêo conhece nome de arquivo por convençêo. Disso
-  decorre: o `/help` derivado lista as variantes sozinho, um domínio que nêo
+  fase do `flow.json` — o bot não conhece nome de arquivo por convenção. Disso
+  decorre: o `/help` derivado lista as variantes sozinho, um domínio que não
   declara nenhuma recusa a flag explicando isso, e renomear uma variante é uma
   linha no domínio.
-  A troca roda ANTES de `hashDefinicao` e `congelar`, entêo o `prompt_texto`
-  congelado e o hash do fluxo já sêo os da variante. (`aplicarVariante` em
+  A troca roda ANTES de `hashDefinicao` e `congelar`, então o `prompt_texto`
+  congelado e o hash do fluxo já são os da variante. (`aplicarVariante` em
   `src/dominio/flow.ts`.)
-- **Versêo no log de boot** — `serviço no ar v0.2.0 (filas: …)`.
+- **Versão no log de boot** — `serviço no ar v0.2.0 (filas: …)`.
 
 ### Corrigido
 
-- A linha de ajuda das variantes separa os nomes por `" ou "`, nêo por `"|"`:
+- A linha de ajuda das variantes separa os nomes por `" ou "`, não por `"|"`:
   o `|` é o separador de CAMPOS do comando, e quem copiasse
   `prompt=promocao|viral` do help mandaria um campo inexistente.
 - A mensagem de "campo desconhecido" listava as flags aceitas sem `estudio`.

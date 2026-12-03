@@ -1,5 +1,5 @@
 // src/fila/idempotencia.test.ts
-// Lease garante claim único; NêO garante efeito único. O cenário real: o worker
+// Lease garante claim único; NÃO garante efeito único. O cenário real: o worker
 // cria o vídeo no HeyGen, morre antes do ack, o lease vence, outro worker roda a
 // mesma fase — e criaria um SEGUNDO vídeo. A defesa é a chave de idempotência
 // (spec §2.5): a tarefa procura antes de criar.
@@ -17,7 +17,7 @@ let fila: FilaSqlite;
 let t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
   t = 1_000;
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
@@ -35,14 +35,14 @@ describe('enfileirarSeNovo', () => {
     expect(r.novo).toBe(true);
   });
 
-  it('nêo duplica job pendente com a mesma chave', () => {
+  it('não duplica job pendente com a mesma chave', () => {
     fila.enfileirarSeNovo({ fila: 'navegador', kind: 'agent', tarefa: 'x', input: '', idem_key: CHAVE });
     const r = fila.enfileirarSeNovo({ fila: 'navegador', kind: 'agent', tarefa: 'x', input: '', idem_key: CHAVE });
     expect(r.novo).toBe(false);
     expect(fila.listar()).toHaveLength(1);
   });
 
-  it('nêo reenfileira o que já está done', () => {
+  it('não reenfileira o que já está done', () => {
     const p = fila.enfileirarSeNovo({ fila: 'io', kind: 'function', tarefa: 'x', input: '', idem_key: CHAVE });
     fila.pegar('io', 60, 'w1');
     fila.concluir(p.job.id, 'ok', 'w1');
@@ -69,7 +69,7 @@ describe('enfileirarSeNovo', () => {
 });
 
 describe('jaConcluido', () => {
-  it('permite a tarefa ADOTAR o efeito de uma execuçêo anterior', () => {
+  it('permite a tarefa ADOTAR o efeito de uma execução anterior', () => {
     // simula: worker criou o render, gravou o resultado, e MORREU antes do ack final
     const p = fila.enfileirarSeNovo({ fila: 'io', kind: 'function', tarefa: 'x', input: '', idem_key: CHAVE });
     fila.pegar('io', 60, 'w1');

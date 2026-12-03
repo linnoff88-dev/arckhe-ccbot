@@ -13,7 +13,7 @@ describe('migrations', () => {
   let caminho: string;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
+    dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
     caminho = join(dir, 'teste.db');
   });
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
@@ -27,7 +27,7 @@ describe('migrations', () => {
     db.close();
   });
 
-  it('aplica uma migration e registra versêo + checksum', () => {
+  it('aplica uma migration e registra versão + checksum', () => {
     const db = abrirDb(caminho);
     expect(aplicarMigrations(db, agora, [M1])).toBe(1);
     const linha = db.prepare('SELECT version, checksum FROM schema_migrations').get() as {
@@ -38,7 +38,7 @@ describe('migrations', () => {
     db.close();
   });
 
-  it('é idempotente — segunda chamada nêo aplica nada', () => {
+  it('é idempotente — segunda chamada não aplica nada', () => {
     const db = abrirDb(caminho);
     aplicarMigrations(db, agora, [M1]);
     expect(aplicarMigrations(db, agora, [M1])).toBe(0);
@@ -100,7 +100,7 @@ describe('migrations', () => {
 
 describe('migration 3 (notificado_em)', () => {
   let dir: string;
-  beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-m3-')); });
+  beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-m3-')); });
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
   // Sem o backfill, todo job terminal que JÁ existe entra na varredura de
@@ -109,7 +109,7 @@ describe('migration 3 (notificado_em)', () => {
   // condenada à API do Telegram a cada 20 segundos, para sempre.
   it('marca como notificado tudo que já estava terminal', () => {
     const db = abrirDb(join(dir, 'f.db'));
-    // Sobe só até a versêo 2 e semeia como um banco de produçêo estaria.
+    // Sobe só até a versão 2 e semeia como um banco de produção estaria.
     aplicarMigrations(db, () => 100, MIGRATIONS.filter((m) => m.version <= 2));
     db.prepare(
       `INSERT INTO jobs (fila, kind, tarefa, input, status, chat_id, criado_em)

@@ -11,7 +11,7 @@ let projetos: string;
 let defs: SkillDef[];
 
 beforeEach(() => {
-  raiz = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-gram-'));
+  raiz = mkdtempSync(join(tmpdir(), 'inemaccbot-gram-'));
   mkdirSync(join(raiz, 'prompts'));
   writeFileSync(join(raiz, 'prompts', 'p.md'), '{{input}} {{saida}}');
   projetos = join(raiz, 'projetos');
@@ -28,7 +28,7 @@ beforeEach(() => {
       ...comum, command: 'explicativo', fila: 'render', artefato_exts: ['mp4'],
       aceita_destino: true, aguarda_artefato: true,
       campos: {
-        vertical: { tipo: 'bandeira', padrao: 'nêo' },
+        vertical: { tipo: 'bandeira', padrao: 'não' },
         curso: { tipo: 'texto', padrao: '' },
       },
     },
@@ -45,14 +45,14 @@ describe('analisar — duas portas (§1.1)', () => {
     });
   });
 
-  it('o verbo é normalizado, a entrada nêo (link diferencia caixa)', () => {
+  it('o verbo é normalizado, a entrada não (link diferencia caixa)', () => {
     const a = an('Transcrever: https://X/Y');
     expect(a).toMatchObject({ tipo: 'skill', pedido: { command: 'transcrever', entrada: 'https://X/Y' } });
   });
 
   // O ":" é comum em conversa. Se a porta fosse por FORMATO, "hoje: choveu"
   // viraria comando; ela é por igualdade contra o catálogo.
-  it('texto com ":" que nêo é skill vira texto livre, nêo comando', () => {
+  it('texto com ":" que não é skill vira texto livre, não comando', () => {
     expect(an('hoje: choveu muito')).toEqual({ tipo: 'livre', texto: 'hoje: choveu muito' });
   });
 
@@ -68,7 +68,7 @@ describe('analisar — duas portas (§1.1)', () => {
 
   // Defeito real do v1: filtrar vazios ANTES de tomar a entrada fazia o
   // primeiro campo virar a entrada.
-  it('entrada vazia com campo depois nêo deixa o campo virar entrada', () => {
+  it('entrada vazia com campo depois não deixa o campo virar entrada', () => {
     expect(an('dublar: | lives3').tipo).toBe('erro');
   });
 });
@@ -87,7 +87,7 @@ describe('analisar — campos', () => {
     expect((a as { mensagem: string }).mensagem).toContain('lives3');
   });
 
-  it('skill que nêo aceita destino recusa em vez de ignorar em silêncio', () => {
+  it('skill que não aceita destino recusa em vez de ignorar em silêncio', () => {
     expect(an('transcrever: http://x | lives3')).toMatchObject({ tipo: 'erro' });
   });
 
@@ -96,7 +96,7 @@ describe('analisar — campos', () => {
     expect((a as { pedido: { perfil: unknown } }).pedido.perfil).toEqual({ modelo: 'opus', esforco: 'high' });
   });
 
-  it('campo desconhecido é erro nomeado, nêo silêncio', () => {
+  it('campo desconhecido é erro nomeado, não silêncio', () => {
     const a = an('transcrever: http://x | vertical');
     expect((a as { mensagem: string }).mensagem).toContain('vertical');
   });
@@ -114,12 +114,12 @@ describe('textoSkills', () => {
 describe('campos declarados pela skill', () => {
   // O v1 conhecia `vertical`, `pesquisa`, `narracao`, `visuais` e `mover` DENTRO
   // do parser, e cada skill nova obrigava a editá-lo. Aqui quem declara é a
-  // skill; o parser só confere contra a declaraçêo.
-  it('bandeira presente liga; ausente cai no padrêo', () => {
+  // skill; o parser só confere contra a declaração.
+  it('bandeira presente liga; ausente cai no padrão', () => {
     const a = an('explicativo: RAG | vertical');
     expect((a as { pedido: { campos: unknown } }).pedido.campos).toEqual({ vertical: 'sim', curso: '' });
     const b = an('explicativo: RAG');
-    expect((b as { pedido: { campos: unknown } }).pedido.campos).toEqual({ vertical: 'nêo', curso: '' });
+    expect((b as { pedido: { campos: unknown } }).pedido.campos).toEqual({ vertical: 'não', curso: '' });
   });
 
   it('texto aceita as duas formas digitadas', () => {
@@ -134,17 +134,17 @@ describe('campos declarados pela skill', () => {
     expect((a as { mensagem: string }).mensagem).toMatch(/espaço/);
   });
 
-  it('campo de OUTRA skill nêo vale nesta, e o erro diz o que vale', () => {
-    // `dublar` nêo declara `vertical` — quem declara é `explicativo`.
+  it('campo de OUTRA skill não vale nesta, e o erro diz o que vale', () => {
+    // `dublar` não declara `vertical` — quem declara é `explicativo`.
     const a = an('dublar: http://x | vertical');
     expect((a as { mensagem: string }).mensagem).toContain('dublar');
     expect((a as { mensagem: string }).mensagem).toContain('livesN');
-    // Skill sem destino nêo pode sugerir destino na dica.
+    // Skill sem destino não pode sugerir destino na dica.
     const b = an('transcrever: http://x | vertical');
     expect((b as { mensagem: string }).mensagem).not.toContain('livesN');
   });
 
-  it('texto sem valor é erro nomeado, nêo silêncio', () => {
+  it('texto sem valor é erro nomeado, não silêncio', () => {
     expect((an('explicativo: RAG | curso') as { mensagem: string }).mensagem).toMatch(/precisa de um valor/);
   });
 });

@@ -27,7 +27,7 @@ function arquivo(caminho: string, tamanho: number, idadeMs = 60 * 60 * 1000): vo
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-limpeza-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-limpeza-'));
   art = join(dir, 'artefatos');
   pub = join(dir, 'output');
   arquivo(join(art, 'reel', '34.mp4'), 100);      // do A#8
@@ -67,7 +67,7 @@ describe('escopo por FLUXO', () => {
   });
 
   // O recorte tem que ser EXATO: o A#9 estava rodando quando o A#8 foi limpo.
-  it('nêo encosta em outro fluxo', () => {
+  it('não encosta em outro fluxo', () => {
     const caminhos = planejar('A#8').itens.map((i) => i.caminho).join('|');
     expect(caminhos).not.toContain('A9');
     expect(caminhos).not.toContain('P3');
@@ -81,13 +81,13 @@ describe('escopo por FLUXO', () => {
     expect(planejar('a8').itens.length).toBe(planejar('A#8').itens.length);
   });
 
-  it('fluxo inexistente é erro, nêo lista vazia', () => {
-    expect(planejar('A#77').erro).toContain('nêo existe');
+  it('fluxo inexistente é erro, não lista vazia', () => {
+    expect(planejar('A#77').erro).toContain('não existe');
   });
 });
 
 describe('escopo por TIPO', () => {
-  it('promoavatar pega A#8 e A#9, e nêo o promoavatar3', () => {
+  it('promoavatar pega A#8 e A#9, e não o promoavatar3', () => {
     const caminhos = planejar('promoavatar').itens.map((i) => i.caminho).join('|');
     expect(caminhos).toContain('A8');
     expect(caminhos).toContain('A9');
@@ -102,7 +102,7 @@ describe('escopo por TIPO', () => {
 });
 
 describe('escopo por IDADE', () => {
-  it('sem arquivo velho, nêo propõe nada', () => {
+  it('sem arquivo velho, não propõe nada', () => {
     expect(planejar('artefatos', 14).itens).toHaveLength(0);
   });
 
@@ -126,7 +126,7 @@ describe('tudo', () => {
   });
 
   // A regra que protege 159 GB: o bot só toca no que ele publicou.
-  it('NêO toca no que nêo é do bot em output/', () => {
+  it('NÃO toca no que não é do bot em output/', () => {
     expect(planejar('tudo').itens.map((i) => i.caminho).join('|')).not.toContain('criancas');
   });
 });

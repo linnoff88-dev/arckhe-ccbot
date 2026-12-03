@@ -1,7 +1,7 @@
 // Os dois testes que sustentam o desenho da etapa 3. Se um destes cair, o
-// desenho está errado — nêo o teste.
+// desenho está errado — não o teste.
 //
-//  1. ADOÇêO: o serviço cai no meio de um render; na volta, o job NêO dispara um
+//  1. ADOÇÃO: o serviço cai no meio de um render; na volta, o job NÃO dispara um
 //     segundo render sobre o primeiro. É o §2.5 ("procure antes de criar")
 //     aplicado ao trabalho destacado, e o equivalente, aqui, do teste de
 //     idempotência que sustenta a etapa 0.
@@ -28,7 +28,7 @@ let t = 1_000;
 
 beforeEach(() => {
   t = 1_000;
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-render-e2e-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-render-e2e-'));
   mkdirSync(join(dir, 'prompts'));
   writeFileSync(join(dir, 'prompts', 'r.md'), 'renderize {{input}} em {{saida}}');
   const db = abrirDb(join(dir, 'fila.db'));
@@ -51,8 +51,8 @@ function worker(runner: FakeRunner, over: Record<string, unknown> = {}): Worker 
     promptDe: criarPromptDe({
       defs, raizRepo: dir, projetosDir: dir, raizArtefatos: join(dir, 'artefatos'), cwd: dir,
       perfilPadrao: { motor: 'fake', modelo: 'sonnet', esforco: 'low' },
-      // Janelas curtas: o comportamento sob teste é a ADOÇêO e a posse do slot,
-      // nêo a duraçêo das janelas (essas têm teste próprio em render.test.ts).
+      // Janelas curtas: o comportamento sob teste é a ADOÇÃO e a posse do slot,
+      // não a duração das janelas (essas têm teste próprio em render.test.ts).
       espera: { estavelMs: 0, intervaloMs: 1 },
     }),
     ...over,
@@ -89,7 +89,7 @@ describe('render sobrevive a restart', () => {
     writeFileSync(alvo, 'video pronto');
     t += 120; // passa o backoff da retentativa
 
-    // 2ª tentativa: o agente NêO pode ser chamado de novo.
+    // 2ª tentativa: o agente NÃO pode ser chamado de novo.
     const segundo = new FakeRunner({ respostas: [`RENDER: ${alvo}`] });
     await worker(segundo).passo();
 
@@ -135,9 +135,9 @@ describe('render sobrevive a restart', () => {
     expect(fila.obter(id)!.erro).toMatch(/CUDA out of memory/);
     expect(fila.obter(id)!.status).toBe('queued');
 
-    // A 2ª tentativa TEM que disparar de novo. Enquanto a adoçêo olhava só o
+    // A 2ª tentativa TEM que disparar de novo. Enquanto a adoção olhava só o
     // `.log`, ela adotava um trabalho morto, lia o `.err` velho e falhava na
-    // hora — o `max_tentativas` nêo comprava nada exatamente no caso para o
+    // hora — o `max_tentativas` não comprava nada exatamente no caso para o
     // qual existe (CUDA sem memória, yt-dlp instável).
     t += 120;
     const segundo = new FakeRunner({ respostas: [] });
@@ -152,8 +152,8 @@ describe('render sobrevive a restart', () => {
   });
 });
 
-describe('a fila de render nêo deixa dois renders no ar', () => {
-  it('enquanto um render é vigiado, o segundo job NêO é reclamado', async () => {
+describe('a fila de render não deixa dois renders no ar', () => {
+  it('enquanto um render é vigiado, o segundo job NÃO é reclamado', async () => {
     const a = enfileirar();
     const b = enfileirar();
     const alvo = alvoDoJob(a);
@@ -176,7 +176,7 @@ describe('a fila de render nêo deixa dois renders no ar', () => {
     const emVoo = w.passo();
     await new Promise((r) => setTimeout(r, 20));
 
-    // Concorrência 1: com o job A ocupando o slot, `passo()` nêo pega o B.
+    // Concorrência 1: com o job A ocupando o slot, `passo()` não pega o B.
     expect(await w.passo()).toBe(false);
     expect(fila.obter(b)!.status).toBe('queued');
     expect(runner.chamadas).toHaveLength(1);

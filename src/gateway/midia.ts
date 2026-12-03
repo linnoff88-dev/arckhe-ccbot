@@ -1,10 +1,10 @@
 // Anexo recebido no chat → arquivo local.
 //
 // Portado do `media.ts` do v1 (§5.1 "porta igual"), com o downloader como
-// funçêo injetada — nenhum teste deste bot toca a API do Telegram.
+// função injetada — nenhum teste deste bot toca a API do Telegram.
 //
 // Fecha também uma pendência anotada no handoff: `thumb <caminho>` só aceita
-// caminho dentro de `state/midia` e nada na etapa 1 escrevia lá, entêo o comando
+// caminho dentro de `state/midia` e nada na etapa 1 escrevia lá, então o comando
 // era inalcançável na prática. É aqui que passa a existir arquivo naquele
 // diretório.
 import { createWriteStream, mkdirSync } from 'node:fs';
@@ -18,7 +18,7 @@ export type BaixarAnexo = (fileId: string, nomeOriginal: string) => Promise<stri
 /**
  * Nome seguro para gravar em disco. Restrições que vieram de defeito real no
  * v1: o caminho vira parte do `input` de um job e é re-splitado por espaço em
- * argv, entêo nada de espaço; e nada de token começando com `--`, que viraria
+ * argv, então nada de espaço; e nada de token começando com `--`, que viraria
  * flag. `basename` primeiro mata `../../etc/passwd`.
  */
 export function nomeAnexo(original: string): string {
@@ -35,7 +35,7 @@ export function nomeAnexo(original: string): string {
   return `${caule || 'arquivo'}${ext}`;
 }
 
-/** Nome final no diretório de mídia: carimbo + nome seguro (sem colisêo). */
+/** Nome final no diretório de mídia: carimbo + nome seguro (sem colisão). */
 export function caminhoAnexo(raizMidia: string, original: string, agora: number): string {
   return join(raizMidia, `${agora}-${nomeAnexo(original)}`);
 }
@@ -66,17 +66,17 @@ export function comandoDeAnexo(legenda: string, caminho: string): string {
   // Legenda com entrada própria ("transcrever: http://x") manda mais que o
   // anexo: quem escreveu foi explícito.
   const entrada = jaTemEntrada ? cabeca.slice(i + 1).trim() : caminho;
-  // ...com UMA exceçêo, e ela é estreita de propósito: `capa` precisa das duas
+  // ...com UMA exceção, e ela é estreita de propósito: `capa` precisa das duas
   // coisas ao mesmo tempo — a legenda diz ONDE a imagem vai (`capa: A#22
   // jovens`) e o anexo É a imagem. Para os outros verbos o caminho continua
-  // sendo descartado: anexar um campo que eles nêo conhecem faria o parser
+  // sendo descartado: anexar um campo que eles não conhecem faria o parser
   // recusar com "campo desconhecido" (o `transcrever:` quebraria).
   const extra = jaTemEntrada && verbo.toLowerCase() === 'capa'
     ? [`arquivo=${caminho}`] : [];
   return [`${verbo}: ${entrada}`, ...campos, ...extra].join(' | ');
 }
 
-/** Teto do anexo. A API do Telegram já nêo deixa um bot baixar acima de 20 MB;
+/** Teto do anexo. A API do Telegram já não deixa um bot baixar acima de 20 MB;
  * dizer isso é melhor que estourar com um erro cru da API. */
 export const LIMITE_ANEXO_BYTES = 20 * 1024 * 1024;
 
@@ -102,7 +102,7 @@ export function criarBaixadorTelegram(botToken: string, raizMidia: string, agora
     }
     if (!info.ok) throw new Error(`a API do Telegram recusou o arquivo (HTTP ${info.status})`);
     const corpo = (await info.json()) as { ok?: boolean; result?: { file_path?: string; file_size?: number } };
-    if (!corpo.ok || !corpo.result?.file_path) throw new Error('nêo consegui localizar o arquivo no Telegram');
+    if (!corpo.ok || !corpo.result?.file_path) throw new Error('não consegui localizar o arquivo no Telegram');
     if ((corpo.result.file_size ?? 0) > LIMITE_ANEXO_BYTES) {
       throw new Error('arquivo grande demais para o bot baixar (limite de 20 MB da API) — mande o caminho no disco');
     }

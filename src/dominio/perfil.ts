@@ -1,13 +1,13 @@
-// Perfil de execuçêo = { motor, modelo, esforco }.
+// Perfil de execução = { motor, modelo, esforco }.
 //
 // No v1 isso era hardcoded em DOIS lugares (`mkivideos/src/cli-lib.ts:171` com
 // `--model sonnet --effort low` para toda skill de render, e
-// `ARCKHÉccvbot/src/interpret.ts` com opus/low), entêo tarefas de dificuldade
+// `inemaccvbot/src/interpret.ts` com opus/low), então tarefas de dificuldade
 // muito diferente compartilhavam perfil por acidente e mudar exigia recompilar.
 //
-// Aqui é CONFIGURAÇêO, resolvida por precedência, e o perfil efetivo é gravado
+// Aqui é CONFIGURAÇÃO, resolvida por precedência, e o perfil efetivo é gravado
 // no job — quando um render sai ruim, o log diz com que modelo rodou.
-// Documentaçêo de uso e de portabilidade: docs/perfil-de-execucao.md
+// Documentação de uso e de portabilidade: docs/perfil-de-execucao.md
 import type { Perfil } from '../fila/types.js';
 
 /** Ranking de capacidade. Usado só para comparar (piso de `exige`), nunca para escolher sozinho. */
@@ -16,8 +16,8 @@ export const MODELOS_RANK: Record<string, number> = {
   fable: 2,
   sonnet: 3,
   opus: 4,
-  // Níveis do central (~/.config/ARCKHÉ/modelos.env, doc wifi/MODELOS.md): o runner
-  // troca pelo ID completo do motor. Rank = ordem de uso, nêo benchmark.
+  // Níveis do central (~/.config/inema/modelos.env, doc wifi/MODELOS.md): o runner
+  // troca pelo ID completo do motor. Rank = ordem de uso, não benchmark.
   menor: 3,
   executor: 4,
   topo: 5,

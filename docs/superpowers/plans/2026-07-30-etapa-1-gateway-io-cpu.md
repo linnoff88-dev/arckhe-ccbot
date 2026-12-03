@@ -1,30 +1,30 @@
-# Etapa 1 — Gateway mínimo + filas `io`/`cpu` + serviço (plano de implementaçêo)
+# Etapa 1 — Gateway mínimo + filas `io`/`cpu` + serviço (plano de implementação)
 
 > **Para workers agênticos:** SUB-SKILL OBRIGATÓRIA: use `superpowers:subagent-driven-development`
 > (recomendado) ou `superpowers:executing-plans` para implementar tarefa por tarefa. Os passos usam
 > checkbox (`- [ ]`) para rastreio.
 
-**Goal:** o `ARCKHÉccbot` vira um serviço vivo: recebe comando no Telegram, enfileira, executa em
+**Goal:** o `inemaccbot` vira um serviço vivo: recebe comando no Telegram, enfileira, executa em
 worker com lease e posse, responde no chat, e desliga sem perder trabalho. Sem agente Claude ainda —
 só tarefas `function` baratas, para validar claim, lease, drain, cancelamento e prioridade com jobs
 de milissegundos, onde errar custa pouco.
 
 **Architecture:** a etapa 0 entregou o núcleo (`db/`, `fila/`, `dominio/`). Esta etapa acrescenta
 `gateway/` (Telegram), `fila/tarefas/` (catálogo de funções) e `src/index.ts` (boot, laço,
-`SIGTERM`), e corrige os três perigos que a revisêo final nomeou. Nada de skills, fluxos ou
+`SIGTERM`), e corrige os três perigos que a revisão final nomeou. Nada de skills, fluxos ou
 registries em JSON — isso é etapa 2.
 
 **Tech Stack:** Node 22+, TypeScript ESM, `better-sqlite3`, `vitest`, e **uma dependência nova**:
 `grammy` (Telegram), a mesma do v1.
 
 **Base:** `master` em `05f8767` (etapa 0 mergeada, 92 testes verdes).
-**Spec:** `docs/superpowers/specs/2026-07-30-ARCKHÉccbot-design.md` (§1, §2.3, §2.5.1, §7.2, §9).
+**Spec:** `docs/superpowers/specs/2026-07-30-inemaccbot-design.md` (§1, §2.3, §2.5.1, §7.2, §9).
 
 ## Global Constraints
 
-Valem os mesmos da etapa 0, e sêo inegociáveis:
+Valem os mesmos da etapa 0, e são inegociáveis:
 
-- Repo `~/projetos/ARCKHÉccbot`, branch nova `etapa-1` a partir de `master`. Autor
+- Repo `~/projetos/inemaccbot`, branch nova `etapa-1` a partir de `master`. Autor
   `linnoff88-dev <linnoff88-dev@gmail.com>`. Push via SSH.
 - TypeScript `strict: true`; ESM — **todo import relativo termina em `.js`**.
 - **Relógio injetável**: nada chama `Date.now()` fora de um `agora: Agora` recebido por parâmetro.
@@ -36,10 +36,10 @@ Valem os mesmos da etapa 0, e sêo inegociáveis:
   `ALLOWED_CHAT_IDS`, `MOTOR_PADRAO`, `MODELO_PADRAO`, `ESFORCO_PADRAO`.
 - Nomenclatura de domínio em português.
 - **Fronteiras** (`src/arquitetura.test.ts`, que agora passa a valer para `gateway/`):
-  `gateway/` pode importar de `dominio/` e a **interface** de `fila/`; `fila/` e `dominio/` **nêo**
+  `gateway/` pode importar de `dominio/` e a **interface** de `fila/`; `fila/` e `dominio/` **não**
   importam de `gateway/`. Teste que cruza camadas vive em `src/integracao/`. A lista de exceções
   continua com **uma** entrada.
-- Guarda nova só entra com **prova por mutaçêo**: quebre a guarda, veja o teste vermelho, restaure.
+- Guarda nova só entra com **prova por mutação**: quebre a guarda, veja o teste vermelho, restaure.
 
 ## Estrutura de arquivos desta etapa
 
@@ -52,15 +52,15 @@ Valem os mesmos da etapa 0, e sêo inegociáveis:
 | `src/fila/tarefas/ffmpeg.ts` | tarefa `ffmpeg.thumb` |
 | `src/fila/tarefas/index.ts` | catálogo `TAREFAS` |
 | `src/gateway/telegram.ts` | adaptador grammy: allowlist, envio com corte de 4096 |
-| `src/gateway/comandos.ts` | parse e execuçêo dos comandos (puro, sem grammy) |
+| `src/gateway/comandos.ts` | parse e execução dos comandos (puro, sem grammy) |
 | `src/gateway/notificar.ts` | avisa o chat quando um job termina |
 | `src/index.ts` | boot, laço de `passo()`, heartbeat, `SIGTERM` → drain |
-| `deploy/ARCKHÉccbot.service` | unit systemd |
-| `src/integracao/ponta-a-ponta.test.ts` | comando → fila → worker → notificaçêo |
+| `deploy/inemaccbot.service` | unit systemd |
+| `src/integracao/ponta-a-ponta.test.ts` | comando → fila → worker → notificação |
 
 ---
 
-### Task 1: Branch e configuraçêo (`src/config.ts`)
+### Task 1: Branch e configuração (`src/config.ts`)
 
 **Files:**
 - Create: `src/config.ts`, `src/config.test.ts`
@@ -70,12 +70,12 @@ Valem os mesmos da etapa 0, e sêo inegociáveis:
 - Consumes: nada
 - Produces:
   - `interface Config { botToken: string; queueDb: string; stateDir: string; logFile: string; chatsPermitidos: number[]; motorPadrao: string; modeloPadrao: string; esforcoPadrao: string }`
-  - `carregarConfig(env: NodeJS.ProcessEnv): Config` — pura, recebe o ambiente, **nêo** lê arquivo
+  - `carregarConfig(env: NodeJS.ProcessEnv): Config` — pura, recebe o ambiente, **não** lê arquivo
 
 - [ ] **Step 1: Criar a branch**
 
 ```bash
-cd ~/projetos/ARCKHÉccbot && git checkout master && git pull --ff-only && git checkout -b etapa-1
+cd ~/projetos/inemaccbot && git checkout master && git pull --ff-only && git checkout -b etapa-1
 ```
 
 - [ ] **Step 2: Escrever o teste que falha**
@@ -101,7 +101,7 @@ describe('carregarConfig', () => {
     expect(c.chatsPermitidos).toEqual([42, 7]);
   });
 
-  it('aplica os defaults de perfil quando nêo vêm no ambiente', () => {
+  it('aplica os defaults de perfil quando não vêm no ambiente', () => {
     const c = carregarConfig(base);
     expect(c.motorPadrao).toBe('claude');
     expect(c.modeloPadrao).toBe('sonnet');
@@ -119,11 +119,11 @@ describe('carregarConfig', () => {
     expect(() => carregarConfig(semToken)).toThrow(/BOT_TOKEN/);
   });
 
-  it('falha quando a allowlist está vazia — bot aberto é falha de segurança, nêo default', () => {
+  it('falha quando a allowlist está vazia — bot aberto é falha de segurança, não default', () => {
     expect(() => carregarConfig({ ...base, ALLOWED_CHAT_IDS: '' })).toThrow(/ALLOWED_CHAT_IDS/);
   });
 
-  it('falha quando a allowlist tem entrada nêo numérica', () => {
+  it('falha quando a allowlist tem entrada não numérica', () => {
     expect(() => carregarConfig({ ...base, ALLOWED_CHAT_IDS: '42,abc' })).toThrow(/abc/);
   });
 
@@ -144,9 +144,9 @@ Rodar: `npx vitest run src/config.test.ts` · Esperado: FAIL — `Cannot find mo
 - [ ] **Step 4: Implementar `src/config.ts`**
 
 ```ts
-// Configuraçêo do processo. Funçêo PURA sobre o ambiente: quem lê o arquivo é o
-// index.ts. Assim o teste nêo precisa de .env no disco, e o boot falha alto e
-// cedo — variável faltando derruba o serviço na largada, nêo no primeiro job.
+// Configuração do processo. Função PURA sobre o ambiente: quem lê o arquivo é o
+// index.ts. Assim o teste não precisa de .env no disco, e o boot falha alto e
+// cedo — variável faltando derruba o serviço na largada, não no primeiro job.
 export interface Config {
   botToken: string;
   queueDb: string;
@@ -192,9 +192,9 @@ export function carregarConfig(env: NodeJS.ProcessEnv): Config {
 
 ```
 BOT_TOKEN=
-QUEUE_DB=~/projetos/ARCKHÉccbot/ARCKHÉccbot.db
-STATE_DIR=~/projetos/ARCKHÉccbot/state
-LOG_FILE=~/projetos/ARCKHÉccbot/ARCKHÉccbot.log
+QUEUE_DB=~/projetos/inemaccbot/inemaccbot.db
+STATE_DIR=~/projetos/inemaccbot/state
+LOG_FILE=~/projetos/inemaccbot/inemaccbot.log
 ALLOWED_CHAT_IDS=
 MOTOR_PADRAO=claude
 MODELO_PADRAO=sonnet
@@ -206,7 +206,7 @@ ESFORCO_PADRAO=low
 ```bash
 npx vitest run src/config.test.ts && npm run typecheck && npm test
 git add src/config.ts src/config.test.ts .env.example
-git commit -m "feat(config): leitura e validaçêo do ambiente, com allowlist obrigatória"
+git commit -m "feat(config): leitura e validação do ambiente, com allowlist obrigatória"
 ```
 
 ---
@@ -223,8 +223,8 @@ git commit -m "feat(config): leitura e validaçêo do ambiente, com allowlist ob
   - `interface ContextoTarefa { job: Job; fila: FilaSqlite; agora: Agora; log: (m: string) => void }`
   - `type Tarefa = (ctx: ContextoTarefa) => Promise<string>` (era `(job: Job) => Promise<string>`)
 
-**Por que:** a revisêo final da etapa 0 apontou que `Tarefa = (job) => Promise<string>` nêo dá acesso
-ao store, entêo **uma tarefa nêo consegue chamar `jaConcluido`** — a defesa de idempotência é
+**Por que:** a revisão final da etapa 0 apontou que `Tarefa = (job) => Promise<string>` não dá acesso
+ao store, então **uma tarefa não consegue chamar `jaConcluido`** — a defesa de idempotência é
 inalcançável exatamente do lugar onde o spec §2.5 manda ela viver. Corrigir agora custa uma
 assinatura; corrigir depois custa reescrever todas as tarefas.
 
@@ -267,16 +267,16 @@ assinatura; corrigir depois custa reescrever todas as tarefas.
 
 - [ ] **Step 2: Rodar e confirmar que falha**
 
-Rodar: `npx vitest run src/fila/worker.test.ts` · Esperado: FAIL — a tarefa recebe um `Job`, entêo
+Rodar: `npx vitest run src/fila/worker.test.ts` · Esperado: FAIL — a tarefa recebe um `Job`, então
 `ctx.fila` é `undefined` e `ctx.job` também.
 
 - [ ] **Step 3: Alterar `src/fila/types.ts`**
 
 ```ts
 /**
- * O que uma tarefa `kind=function` recebe. Ela precisa do STORE, nêo só do job:
+ * O que uma tarefa `kind=function` recebe. Ela precisa do STORE, não só do job:
  * é por aqui que a regra "procure antes de criar" do §2.5 fica alcançável —
- * sem isto, uma tarefa nêo consegue consultar `jaConcluido` e a garantia de
+ * sem isto, uma tarefa não consegue consultar `jaConcluido` e a garantia de
  * efeito único vira comentário.
  */
 export interface ContextoTarefa {
@@ -289,7 +289,7 @@ export interface ContextoTarefa {
 
 > Nota de fronteira: `types.ts` passa a referenciar `store.js` **como tipo**, via `import(...)`
 > inline. Isso mantém `types.ts` sem import de runtime. Se o teste de arquitetura reclamar, a
-> correçêo é o `import type` no topo — **nêo** alargar a lista de exceções.
+> correção é o `import type` no topo — **não** alargar a lista de exceções.
 
 - [ ] **Step 4: Alterar `src/fila/worker.ts`**
 
@@ -316,7 +316,7 @@ e, em `rodarFuncao`, montar o contexto:
 
 O `Worker` precisa do relógio: acrescente `agora: Agora` ao construtor
 (`constructor(private readonly fila: FilaSqlite, private readonly opts: WorkerOpts, private readonly agora: Agora)`)
-e atualize **todos** os sites de construçêo, inclusive nos testes.
+e atualize **todos** os sites de construção, inclusive nos testes.
 
 - [ ] **Step 5: Rodar, typecheck, commit**
 
@@ -336,8 +336,8 @@ git commit -m "feat(fila): tarefa recebe contexto com store e relógio — idemp
 **Interfaces:**
 - Produces: `promptDe: (job: Job) => Promise<ContextoExecucao>` (era síncrono)
 
-**Por que:** montar o prompt real vai ler registry e arquivo de fluxo — I/O. A revisêo final avisou
-que mudar essa assinatura depois toca todo site de construçêo do `Worker` e todo teste. Fazemos
+**Por que:** montar o prompt real vai ler registry e arquivo de fluxo — I/O. A revisão final avisou
+que mudar essa assinatura depois toca todo site de construção do `Worker` e todo teste. Fazemos
 agora, enquanto há três sites.
 
 - [ ] **Step 1: Ajustar o teste** — no helper `novoWorker`, trocar `promptDe: (job) => ({...})` por
@@ -401,7 +401,7 @@ describe('http.get', () => {
     await expect(tarefa(ctx(JSON.stringify({ url: 'https://exemplo.test/a' })))).resolves.toBe('conteúdo');
   });
 
-  it('falha com o status quando nêo é 2xx', async () => {
+  it('falha com o status quando não é 2xx', async () => {
     const tarefa = criarHttpGet(async () => new Response('nao', { status: 503 }));
     await expect(tarefa(ctx(JSON.stringify({ url: 'https://exemplo.test/a' })))).rejects.toThrow(/503/);
   });
@@ -411,7 +411,7 @@ describe('http.get', () => {
     await expect(tarefa(ctx('{}'))).rejects.toThrow(/url/i);
   });
 
-  it('rejeita esquema que nêo seja http(s) — sem file:// nem data:', async () => {
+  it('rejeita esquema que não seja http(s) — sem file:// nem data:', async () => {
     const tarefa = criarHttpGet(async () => new Response('x'));
     await expect(tarefa(ctx(JSON.stringify({ url: 'file:///etc/passwd' })))).rejects.toThrow(/esquema/i);
   });
@@ -441,10 +441,10 @@ export function criarHttpGet(fetchFn: typeof fetch = fetch): Tarefa {
     const { url } = JSON.parse(ctx.job.input || '{}') as { url?: string };
     if (!url) throw new Error('http.get: input precisa de { url }');
     const u = new URL(url);
-    // Sem file:// nem data:: a URL vem do usuário, e um GET nêo pode virar
+    // Sem file:// nem data:: a URL vem do usuário, e um GET não pode virar
     // leitura de disco do servidor.
     if (u.protocol !== 'http:' && u.protocol !== 'https:') {
-      throw new Error(`http.get: esquema nêo permitido: ${u.protocol}`);
+      throw new Error(`http.get: esquema não permitido: ${u.protocol}`);
     }
     const r = await fetchFn(u);
     if (!r.ok) throw new Error(`http.get: HTTP ${r.status}`);
@@ -488,17 +488,17 @@ import { TAREFAS } from './index.js';
 import type { ContextoTarefa } from '../types.js';
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 const ctx = (input: string): ContextoTarefa =>
   ({ job: { input } as never, fila: {} as never, agora: () => 1_000, log: () => {} });
 
 describe('ffmpeg.thumb', () => {
-  it('rejeita entrada que nêo existe, sem chamar o binário', async () => {
+  it('rejeita entrada que não existe, sem chamar o binário', async () => {
     const tarefa = criarFfmpegThumb('/bin/false');
     await expect(tarefa(ctx(JSON.stringify({ entrada: join(dir, 'nao-existe.mp4') }))))
-      .rejects.toThrow(/nêo encontrado|nao encontrado/i);
+      .rejects.toThrow(/não encontrado|nao encontrado/i);
   });
 
   it('rejeita input sem entrada', async () => {
@@ -509,7 +509,7 @@ describe('ffmpeg.thumb', () => {
     const entrada = join(dir, 'v.mp4');
     writeFileSync(entrada, 'x');
     // /bin/true ignora os argumentos e sai 0; o teste prova o contrato da tarefa
-    // (validaçêo, montagem de argumentos, caminho de saída), nêo o ffmpeg.
+    // (validação, montagem de argumentos, caminho de saída), não o ffmpeg.
     const saida = await criarFfmpegThumb('/bin/true')(ctx(JSON.stringify({ entrada })));
     expect(saida).toBe(`${entrada}.jpg`);
   });
@@ -534,7 +534,7 @@ describe('catálogo', () => {
 - [ ] **Step 3: Implementar `src/fila/tarefas/ffmpeg.ts`**
 
 ```ts
-// Tarefa da fila `cpu`. ffmpeg NêO é trabalho leve — compete por CPU com o
+// Tarefa da fila `cpu`. ffmpeg NÃO é trabalho leve — compete por CPU com o
 // render — por isso vive numa fila de concorrência 1, separada da `io`.
 import { execFile } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -548,7 +548,7 @@ export function criarFfmpegThumb(binario = 'ffmpeg'): Tarefa {
   return async (ctx: ContextoTarefa): Promise<string> => {
     const { entrada } = JSON.parse(ctx.job.input || '{}') as { entrada?: string };
     if (!entrada) throw new Error('ffmpeg.thumb: input precisa de { entrada }');
-    if (!existsSync(entrada)) throw new Error(`ffmpeg.thumb: arquivo nêo encontrado: ${entrada}`);
+    if (!existsSync(entrada)) throw new Error(`ffmpeg.thumb: arquivo não encontrado: ${entrada}`);
     const saida = `${entrada}.jpg`;
     try {
       // Argumentos em array, nunca shell: o caminho vem do usuário.
@@ -602,15 +602,15 @@ git commit -m "feat(tarefas): ffmpeg.thumb e catálogo fechado"
 é a regra herdada do v1 (`nenhum teste deste bot bate na API real do Telegram`).
 
 - [ ] **Step 1: Escrever o teste** — cobrir: cada comando reconhecido; `/status 999` inexistente;
-  **id que nêo é deste bot é recusado com mensagem clara** (o cuidado de cutover do spec §5.1);
-  `/furar` muda a prioridade e o job passa na frente; `/cancelar` num job `done` nêo mente;
+  **id que não é deste bot é recusado com mensagem clara** (o cuidado de cutover do spec §5.1);
+  `/furar` muda a prioridade e o job passa na frente; `/cancelar` num job `done` não mente;
   texto livre cai em `desconhecido` com dica de `/help`.
 
 ```ts
 // src/gateway/comandos.test.ts (trecho essencial — completar os demais casos)
-  it('recusa id que nêo existe neste bot, sem agir em job algum', () => {
+  it('recusa id que não existe neste bot, sem agir em job algum', () => {
     const r = executar(parseComando('/status 999'), { fila, chatId: 42, agora: () => 1_000 });
-    expect(r).toMatch(/nêo é deste bot|nêo existe/i);
+    expect(r).toMatch(/não é deste bot|não existe/i);
   });
 
   it('/furar põe o job na frente da fila', () => {
@@ -623,8 +623,8 @@ git commit -m "feat(tarefas): ffmpeg.thumb e catálogo fechado"
 ```
 
 - [ ] **Step 2: Rodar e confirmar que falha.**
-- [ ] **Step 3: Implementar `parseComando` e `executar`.** `executar` só fala com o store — nêo
-  imprime, nêo envia, nêo conhece grammy. `/fila` resume por fila: rodando, pendentes, job mais
+- [ ] **Step 3: Implementar `parseComando` e `executar`.** `executar` só fala com o store — não
+  imprime, não envia, não conhece grammy. `/fila` resume por fila: rodando, pendentes, job mais
   antigo, taxa de erro em 24h (spec §8).
 - [ ] **Step 4: Rodar, typecheck, commit.**
 
@@ -643,16 +643,16 @@ git commit -m "feat(tarefas): ffmpeg.thumb e catálogo fechado"
   - `cortar(texto: string, limite?: number): string[]` — **portado do `reply.ts` do v1**, com os testes junto
 
 - [ ] **Step 1: Instalar** `npm install grammy` e portar `cortar` com a suíte do v1 (o corte de 4096
-  é conhecimento duro e já testado; nêo reescrever do zero).
+  é conhecimento duro e já testado; não reescrever do zero).
 - [ ] **Step 2: Teste** — `criarBot` com um `Bot` fake: mensagem de chat **fora** da allowlist é
-  descartada e logada, e `aoComando` **nêo** é chamado; mensagem de dentro chama `aoComando` e
+  descartada e logada, e `aoComando` **não** é chamado; mensagem de dentro chama `aoComando` e
   responde com o retorno, cortado em pedaços quando passa de 4096.
 - [ ] **Step 3: Implementar.** Nenhum teste toca a API real.
 - [ ] **Step 4: Rodar, typecheck, commit.**
 
 ---
 
-### Task 8: Notificaçêo de término
+### Task 8: Notificação de término
 
 **Files:**
 - Create: `src/gateway/notificar.ts`, `src/gateway/notificar.test.ts`
@@ -664,15 +664,15 @@ git commit -m "feat(tarefas): ffmpeg.thumb e catálogo fechado"
   - `criarNotificador(transporte: Transporte): (job: Job) => Promise<void>`
 
 **Por que:** no v1 isso era um watcher separado varrendo o banco. Aqui worker e gateway vivem no
-mesmo processo, entêo o worker avisa direto — e o spec §8 exige que **falha sempre notifique** com
+mesmo processo, então o worker avisa direto — e o spec §8 exige que **falha sempre notifique** com
 `job_id` e trecho do erro; silêncio nunca é estado válido.
 
 - [ ] **Step 1: Teste** — job `done` gera mensagem com id e resultado; job `failed` gera mensagem com
-  id e o erro truncado; job **sem `chat_id`** (fase de fluxo, etapa 2) nêo notifica ninguém; uma
-  exceçêo dentro do notificador **nêo** derruba o worker nem impede o próximo `passo()`.
+  id e o erro truncado; job **sem `chat_id`** (fase de fluxo, etapa 2) não notifica ninguém; uma
+  exceção dentro do notificador **não** derruba o worker nem impede o próximo `passo()`.
 - [ ] **Step 2: Rodar e confirmar que falha.**
 - [ ] **Step 3: Implementar.** `aoTerminar` é chamado dentro de um `try/catch` no `passo()` — o envio
-  ao Telegram pode falhar (rede), e isso nêo pode desfazer o ack nem parar a fila.
+  ao Telegram pode falhar (rede), e isso não pode desfazer o ack nem parar a fila.
 - [ ] **Step 4: Rodar, typecheck, commit.**
 
 ---
@@ -687,7 +687,7 @@ mesmo processo, entêo o worker avisa direto — e o spec §8 exige que **falha 
   - `criarServico(cfg: Config, deps): { iniciar(): Promise<void>; parar(): Promise<void> }` — testável sem processo
   - `main()` — só no `import.meta.main`-equivalente, lê `.env` e chama `criarServico`
 
-**Este é o miolo da etapa.** A revisêo final da etapa 0 foi explícita: *"nada disso roda ainda —
+**Este é o miolo da etapa.** A revisão final da etapa 0 foi explícita: *"nada disso roda ainda —
 ninguém chama `recuperarLeasesVencidos()`, `passo()` nem liga `SIGTERM` → `drenar()`; toda a
 durabilidade fica inerte até o `index.ts` existir"*.
 
@@ -695,34 +695,34 @@ durabilidade fica inerte até o `index.ts` existir"*.
 
 1. abrir o DB (`abrirDb`), aplicar migrations (falha alto se checksum divergir);
 2. `recuperarLeasesVencidos()` — devolve à fila o que ficou preso, marca `failed` quem estourou tentativas;
-3. logar o resultado dessa recuperaçêo (`{ requeued, failed }`) — é a evidência de que houve queda;
-4. só entêo iniciar os workers e o bot.
+3. logar o resultado dessa recuperação (`{ requeued, failed }`) — é a evidência de que houve queda;
+4. só então iniciar os workers e o bot.
 
 **Um worker por fila**, com as concorrências do spec §2.3: `render` 1, `navegador` 1, `texto` 2,
 `io` 10, `cpu` 1. Nesta etapa só `io` e `cpu` têm tarefas; os outros já sobem (vazios) para que a
-etapa 2 nêo precise mexer no boot.
+etapa 2 não precise mexer no boot.
 
-**Laço e heartbeat:** o `Worker` é um *stepper* — decisêo do dono registrada na etapa 0. Quem agenda
+**Laço e heartbeat:** o `Worker` é um *stepper* — decisão do dono registrada na etapa 0. Quem agenda
 é aqui: um laço que chama `passo()` enquanto ele devolver `true`, com pausa curta quando devolver
 `false`, e um `setInterval` chamando `bater()` a cada `leaseSegundos / 3`.
 
 **Desligamento:** `SIGTERM` → para o bot de receber, chama `drenar()` em todos os workers com timeout
-de 110 s (o unit dá 120 s), depois `abortar()` no que sobrar, e fecha o DB. **Atençêo à mudança
+de 110 s (o unit dá 120 s), depois `abortar()` no que sobrar, e fecha o DB. **Atenção à mudança
 semântica da etapa 0:** `drenar()` só espera o trabalho que aquele worker ainda **possui** — job
-roubado é abandonado de propósito, entêo o retorno nêo implica que toda promessa de `passo()`
+roubado é abandonado de propósito, então o retorno não implica que toda promessa de `passo()`
 assentou.
 
 - [ ] **Step 1: Teste** (com `Bot` fake, DB temporário e relógio injetado):
   - o boot aplica migrations e chama `recuperarLeasesVencidos` **antes** do primeiro `passo()` —
     prove pela ordem: enfileire um job preso em `running` com lease vencido e assere que ele foi
-    processado depois do boot, nêo ignorado;
+    processado depois do boot, não ignorado;
   - `parar()` durante um job em voo espera ele terminar e o job fica `done`;
-  - `parar()` com um job que nêo termina dentro do timeout resulta em job de volta na fila
+  - `parar()` com um job que não termina dentro do timeout resulta em job de volta na fila
     (ou `failed` se esgotou tentativas), **nunca** preso em `running` com lease vivo;
   - o serviço sobe com o DB vazio sem erro.
 - [ ] **Step 2: Rodar e confirmar que falha.**
-- [ ] **Step 3: Implementar.** Toda a temporizaçêo por parâmetro (`intervaloOciosoMs`,
-  `timeoutDrenoMs`), para os testes nêo dependerem de relógio real.
+- [ ] **Step 3: Implementar.** Toda a temporização por parâmetro (`intervaloOciosoMs`,
+  `timeoutDrenoMs`), para os testes não dependerem de relógio real.
 - [ ] **Step 4: Rodar, typecheck, commit.**
 
 ---
@@ -732,7 +732,7 @@ assentou.
 **Files:**
 - Create: `src/integracao/ponta-a-ponta.test.ts`
 
-Cruza `gateway/` e `fila/` de propósito — por isso vive em `src/integracao/`, a convençêo fixada na
+Cruza `gateway/` e `fila/` de propósito — por isso vive em `src/integracao/`, a convenção fixada na
 etapa 0.
 
 - [ ] **Step 1: Escrever o teste**, com transporte fake e `fetch` injetado:
@@ -747,24 +747,24 @@ etapa 0.
 
 ---
 
-### Task 11: Deploy e documentaçêo
+### Task 11: Deploy e documentação
 
 **Files:**
-- Create: `deploy/ARCKHÉccbot.service`
+- Create: `deploy/inemaccbot.service`
 - Modify: `README.md`, `docs/perfil-de-execucao.md` (só onde algo ficou falso)
 
 - [ ] **Step 1: Unit systemd**
 
 ```ini
 [Unit]
-Description=ARCKHÉccbot — gateway Telegram + fila durável
+Description=inemaccbot — gateway Telegram + fila durável
 After=network-online.target
 
 [Service]
 Type=simple
 User=<seu-usuario>
-WorkingDirectory=~/projetos/ARCKHÉccbot
-EnvironmentFile=~/projetos/ARCKHÉccbot/.env
+WorkingDirectory=~/projetos/inemaccbot
+EnvironmentFile=~/projetos/inemaccbot/.env
 ExecStart=/usr/bin/node dist/index.js
 Restart=on-failure
 RestartSec=5
@@ -782,34 +782,34 @@ WantedBy=multi-user.target
 
 ---
 
-## Aceitaçêo da etapa 1
+## Aceitação da etapa 1
 
 Fecha quando **todos** valerem:
 
 1. `npm test` verde, zero teste skipado sem comentário; `npm run typecheck` limpo; saída pristina
 2. `src/arquitetura.test.ts` verde **com `gateway/` já sob as regras**
 3. **Prova de reinício:** com o serviço rodando um job de `io`, `kill -9` no processo; ao subir, o
-   log mostra a recuperaçêo (`{ requeued: 1, failed: 0 }`) e o job termina — sem duplicar efeito
+   log mostra a recuperação (`{ requeued: 1, failed: 0 }`) e o job termina — sem duplicar efeito
 4. **Prova de drain:** `systemctl stop` (ou `SIGTERM`) com job em voo → o job termina, nada fica
    `running` com lease vivo
-5. **Prova de allowlist:** mensagem de chat nêo permitido é descartada e logada; `aoComando` nêo roda
+5. **Prova de allowlist:** mensagem de chat não permitido é descartada e logada; `aoComando` não roda
 6. **Prova de prioridade:** 20 jobs `io` em paralelo e um `/furar` — o furado sai primeiro
-7. `/cancelar` num `ffmpeg.thumb` em execuçêo nêo deixa processo órfêo
+7. `/cancelar` num `ffmpeg.thumb` em execução não deixa processo órfão
 8. Commit + push no `origin` como `linnoff88-dev`
 
 ## Fora do escopo (etapa 2+)
 
-Skills, agentes (`kind=agent` em produçêo), registries em JSON (`skills.json`/`fluxos.json`/
+Skills, agentes (`kind=agent` em produção), registries em JSON (`skills.json`/`fluxos.json`/
 `destinos.json`), `interpret` com `claude -p`, runtime de fluxos, dashboard, entrega de arquivo,
 anexos, e desligar `mkitexto.service`/`mkivideos.service` — o cutover das filas `texto` e `render`
 é etapa 2 e 3.
 
 ## Perigos herdados que esta etapa fecha
 
-| perigo (revisêo final da etapa 0) | task |
+| perigo (revisão final da etapa 0) | task |
 |---|---|
 | nada chama `recuperarLeasesVencidos`/`passo`/`drenar` | 9 |
 | `Tarefa` sem acesso ao store → idempotência inalcançável | 2 |
 | `promptDe` síncrono | 3 |
 | `reagendar()` sem chamador | fica para a etapa 2 (fases com `espera`) |
-| `resolverPerfil` sem chamador em produçêo | fica para a etapa 2 (`kind=agent`) |
+| `resolverPerfil` sem chamador em produção | fica para a etapa 2 (`kind=agent`) |

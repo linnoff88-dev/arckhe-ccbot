@@ -15,7 +15,7 @@
       "esforco": "low"
     },
     "aceita_destino": false,
-    "descricao": "baixa o áudio do link e devolve o TEXTO do que é falado (Whisper local, via ARCKHÉvox)",
+    "descricao": "baixa o áudio do link e devolve o TEXTO do que é falado (Whisper local, via inemavox)",
     "exemplo": "transcrever: https://vt.tiktok.com/XXXX"
   },
   {
@@ -33,7 +33,7 @@
       "esforco": "low"
     },
     "aceita_destino": true,
-    "descricao": "traduz e dubla o vídeo do link via ARCKHÉvox (sai um .mp4 dublado)",
+    "descricao": "traduz e dubla o vídeo do link via inemavox (sai um .mp4 dublado)",
     "exemplo": "dublar: https://youtube.com/watch?v=XXXX | lives3"
   },
   {
@@ -55,8 +55,8 @@
     "campos": {
       "vertical": {
         "tipo": "bandeira",
-        "padrao": "nêo",
-        "descricao": "9:16 em vez do formato padrêo da skill"
+        "padrao": "não",
+        "descricao": "9:16 em vez do formato padrão da skill"
       }
     },
     "descricao": "vídeo explicativo PT-BR sobre um assunto (skill video-explicativo)",
@@ -81,8 +81,8 @@
     "campos": {
       "vertical": {
         "tipo": "bandeira",
-        "padrao": "nêo",
-        "descricao": "9:16 em vez do formato padrêo da skill"
+        "padrao": "não",
+        "descricao": "9:16 em vez do formato padrão da skill"
       },
       "curso": {
         "tipo": "texto",
@@ -95,8 +95,8 @@
         "descricao": "rótulo do módulo, ex.: t1m1"
       }
     },
-    "descricao": "vídeo de curso ARCKHÉ a partir do link (skill videos-cursos-ARCKHÉ)",
-    "exemplo": "curso: https://linnoff88-dev.github.io/arckhe-arckheccbot/arckhe-/ | curso skillsx | modulo t1m1"
+    "descricao": "vídeo de curso INEMA a partir do link (skill videos-cursos-inema)",
+    "exemplo": "curso: https://linnoff88-dev.github.io/arckhe-skillsx/ | curso skillsx | modulo t1m1"
   },
   {
     "fila": "render",
@@ -117,8 +117,8 @@
     "campos": {
       "vertical": {
         "tipo": "bandeira",
-        "padrao": "nêo",
-        "descricao": "9:16 em vez do formato padrêo da skill"
+        "padrao": "não",
+        "descricao": "9:16 em vez do formato padrão da skill"
       }
     },
     "descricao": "vídeo demonstrativo de um app/site (skill video-demonstrativo)",
@@ -143,17 +143,17 @@
     "campos": {
       "visuais": {
         "tipo": "bandeira",
-        "padrao": "nêo",
+        "padrao": "não",
         "descricao": "modo visuais em vez do explicador narrado"
       },
       "mover": {
         "tipo": "bandeira",
-        "padrao": "nêo",
+        "padrao": "não",
         "descricao": "mover para o destino em vez de copiar",
         "usa": "entrega"
       }
     },
-    "descricao": "reel 9:16 empilhado a partir do MP4 de um avatar HeyGen (skill reel-edita-ARCKHÉ)",
+    "descricao": "reel 9:16 empilhado a partir do MP4 de um avatar HeyGen (skill reel-edita-inema)",
     "exemplo": "reel: /home/user/avatar.mp4 | lives3",
     "timeout_setup_segundos": 5400
   },
@@ -176,7 +176,7 @@
     "campos": {
       "mover": {
         "tipo": "bandeira",
-        "padrao": "nêo",
+        "padrao": "não",
         "descricao": "mover para o destino em vez de copiar",
         "usa": "entrega"
       }
@@ -204,12 +204,12 @@
     "campos": {
       "mover": {
         "tipo": "bandeira",
-        "padrao": "nêo",
+        "padrao": "não",
         "descricao": "mover para o destino em vez de copiar",
         "usa": "entrega"
       }
     },
-    "descricao": "reel pessoal no estilo linnoff88-dev a partir de um bruto vertical (skill reel-edita-linnoff88-dev)",
+    "descricao": "reel pessoal no estilo INEMATDS a partir de um bruto vertical (skill reel-edita-linnoff88-dev)",
     "exemplo": "reellinnoff88-dev: /home/user/bruto.mp4 | lives3",
     "timeout_setup_segundos": 5400
   },
@@ -257,16 +257,16 @@
       "ratio": {
         "tipo": "texto",
         "padrao": "",
-        "descricao": "proporçêo, ex.: 16:9 ou 1:1"
+        "descricao": "proporção, ex.: 16:9 ou 1:1"
       },
       "size": {
         "tipo": "texto",
         "padrao": "",
-        "descricao": "resoluçêo: 1K, 2K ou 4K"
+        "descricao": "resolução: 1K, 2K ou 4K"
       }
     },
     "descricao": "gera uma imagem pela API Agnes (US$ 0 · skill imagens-agnes)",
-    "exemplo": "imagem: uma raposa ruiva numa floresta nevada, cARCKHÉtográfico | ratio=16:9"
+    "exemplo": "imagem: uma raposa ruiva numa floresta nevada, cinematográfico | ratio=16:9"
   },
   {
     "command": "analisevideo",
@@ -280,7 +280,7 @@
     "max_tentativas": 2,
     "timeout_segundos": 1800,
     "aceita_destino": false,
-    "descricao": "Análise visual/cARCKHÉtográfica de vídeo (câmera, luz, montagem, trilha) com Gemini, arquivada num banco pesquisável.",
+    "descricao": "Análise visual/cinematográfica de vídeo (câmera, luz, montagem, trilha) com Gemini, arquivada num banco pesquisável.",
     "exemplo": "analisevideo: https://youtube.com/watch?v=exemplo",
     "comando": "bash {{repo}}/analisevideo.sh analisa {{input}}",
     "aguarda_artefato": true
@@ -303,13 +303,13 @@
         "tipo": "texto",
         "padrao": "A",
         "usa": "prompt",
-        "descricao": "A = fala original (padrêo); B = sem apresentador, narraçêo TTS; C = só demo/gráfico; N = vídeo inteiro com narraçêo"
+        "descricao": "A = fala original (padrão); B = sem apresentador, narração TTS; C = só demo/gráfico; N = vídeo inteiro com narração"
       },
       "alvo": {
         "tipo": "texto",
         "padrao": "120",
         "usa": "prompt",
-        "descricao": "duraçêo alvo do corte, em segundos"
+        "descricao": "duração alvo do corte, em segundos"
       }
     },
     "descricao": "Vídeo longo (aula, podcast, 20–30 min) vira um corte de ~2 min com o melhor conteúdo, cortado por palavra (otv). Anexo só até 20 MB: mande link ou caminho.",
@@ -331,12 +331,12 @@
     "campos": {
       "horizontal": {
         "tipo": "bandeira",
-        "padrao": "nêo",
+        "padrao": "não",
         "usa": "prompt",
-        "descricao": "16:9 (YouTube) em vez do 9:16 padrêo"
+        "descricao": "16:9 (YouTube) em vez do 9:16 padrão"
       }
     },
-    "descricao": "Uma URL (artigo, página) vira um vídeo narrado de ~60 s em HyperFrames, com CTA ARCKHÉ AI no fim; o Codex lê a fonte e escreve o roteiro (OAuth da assinatura, sem API key).",
-    "exemplo": "content2video: https://www.ARCKHÉ AI/ | horizontal"
+    "descricao": "Uma URL (artigo, página) vira um vídeo narrado de ~60 s em HyperFrames, com CTA ARCKHÉ no fim; o Codex lê a fonte e escreve o roteiro (OAuth da assinatura, sem API key).",
+    "exemplo": "content2video: https://www.inema.club/ | horizontal"
   }
 ]

@@ -1,7 +1,7 @@
-// Validador do MANIFESTO DE INTEGRAÇêO — o arquivo que descreve como plugar um
+// Validador do MANIFESTO DE INTEGRAÇÃO — o arquivo que descreve como plugar um
 // repo externo no bot.
 //
-// Existe para separar duas coisas que hoje andam juntas e nêo deveriam:
+// Existe para separar duas coisas que hoje andam juntas e não deveriam:
 //
 //   GERAR o manifesto  exige ler o repo e julgar (fila, timeout, o prompt e as
 //                      armadilhas do script). Precisa de um modelo, roda UMA vez
@@ -11,8 +11,8 @@
 //
 // Este arquivo é o contrato entre os dois: o gerador escreve, o `plugar-repo`
 // lê, e o que estiver fora do esquema é recusado aqui — antes de virar entrada
-// de `config/skills.json`, porque config inválida nêo falha no plugar, falha no
-// BOOT, e o modo de falha "o bot nêo sobe" é pior que "a instalaçêo parou".
+// de `config/skills.json`, porque config inválida não falha no plugar, falha no
+// BOOT, e o modo de falha "o bot não sobe" é pior que "a instalação parou".
 import { isAbsolute } from 'node:path';
 
 import type { Fila } from '../fila/types.js';
@@ -20,16 +20,16 @@ import { NOME_SIMPLES } from './flow.js';
 import { COMANDO_VALIDO, FILAS_VALIDAS } from './registry.js';
 
 /**
- * Versões de ESQUEMA que este bot entende — nêo a versêo do bot.
+ * Versões de ESQUEMA que este bot entende — não a versão do bot.
  *
- * Um manifesto que dissesse `"ARCKHÉccbot": ">=0.5.0"` obrigaria todo repo a
- * saber a versêo de um projeto que ele nêo controla, e envelheceria no primeiro
+ * Um manifesto que dissesse `"inemaccbot": ">=0.5.0"` obrigaria todo repo a
+ * saber a versão de um projeto que ele não controla, e envelheceria no primeiro
  * bump feito por outro motivo. O esquema muda quando o CONTRATO muda, que é bem
  * mais raro.
  */
 export const SCHEMAS_SUPORTADOS = [1];
 
-/** O que o gerador pode marcar como adivinhado. É o que a tela de revisêo
+/** O que o gerador pode marcar como adivinhado. É o que a tela de revisão
  * destaca — e o que, meses depois, diz se um valor foi decidido ou chutado. */
 const CONFIANCAS = new Set(['lido', 'chute']);
 
@@ -53,19 +53,19 @@ export interface ManifestoSkill {
   rota: 'skill';
   command: string;
   /** `url` é OPCIONAL: quando o manifesto viaja DENTRO do repo
-   * (`<repo>/integracao.json`), quem o lê já tem o clone na mêo, e exigir a URL
+   * (`<repo>/integracao.json`), quem o lê já tem o clone na mão, e exigir a URL
    * obrigaria um repo ainda sem `remote` a inventar uma. Sem ela, o
    * `plugar-repo` recusa apenas o caso em que precisaria clonar. */
   repo: {
     url?: string;
     commit?: string;
-    /** Nome da PASTA do clone, quando difere do `command` (o comando do chat nêo
+    /** Nome da PASTA do clone, quando difere do `command` (o comando do chat não
      * precisa ter o nome do repositório: `roda` num repo `repoprep`). Sem isto o
-     * `plugar-repo` procuraria o clone pelo comando e nêo acharia. */
+     * `plugar-repo` procuraria o clone pelo comando e não acharia. */
     pasta?: string;
   };
   /** Linha de comando do domínio. Usa `{{repo}}` e `{{input}}`; caminho absoluto
-   * é recusado (nêo sobrevive a outra máquina). Com `sem_agente`, ela É o
+   * é recusado (não sobrevive a outra máquina). Com `sem_agente`, ela É o
    * comando que o bot roda; sem, ela é o que o prompt manda o agente rodar. */
   invocacao: string;
   /**
@@ -86,43 +86,43 @@ export interface ManifestoSkill {
   aceita_destino: boolean;
   campos: Record<string, CampoManifesto>;
   requer: { bin: string[]; chaves: string[]; fontes: string[] };
-  /** Caminho do prompt, relativo à raiz do BOT (o prompt é do bot, nêo do repo
+  /** Caminho do prompt, relativo à raiz do BOT (o prompt é do bot, não do repo
    * plugado: é ele que carrega o contrato `RESULT:`/`ERRO:`). */
   prompt: string;
-  /** O que o `/ajuda` mostra. Está no manifesto e nêo num default do script
+  /** O que o `/ajuda` mostra. Está no manifesto e não num default do script
    * porque é texto que alguém lê no chat: "analisevideo (plugado por manifesto)"
-   * seria pior que nêo ter ajuda. */
+   * seria pior que não ter ajuda. */
   descricao: string;
   exemplo: string;
   gerado?: { em?: string; por?: string; confianca: Record<string, 'lido' | 'chute'> };
 }
 
 /**
- * A DEFINIÇêO que o manifesto de fluxo carrega para dentro do repo de domínio.
+ * A DEFINIÇÃO que o manifesto de fluxo carrega para dentro do repo de domínio.
  *
- * Existe porque um fluxo nêo cabe do lado do bot: `carregarFlow` lê
+ * Existe porque um fluxo não cabe do lado do bot: `carregarFlow` lê
  * `<repo>/flow.json` do DISCO, e as fases de agente leem os prompts de lá
  * também. Um manifesto que só registrasse o comando serviria apenas para repos
- * que JÁ sêo domínio — e o caso que importa é o contrário: um repo que ainda
- * nêo é.
+ * que JÁ são domínio — e o caso que importa é o contrário: um repo que ainda
+ * não é.
  *
- * Ausente = o repo já traz a definiçêo, e o manifesto é só registro.
+ * Ausente = o repo já traz a definição, e o manifesto é só registro.
  *
- * O que este bloco NêO é: uma segunda fonte de verdade. Quem manda no fluxo é
+ * O que este bloco NÃO é: uma segunda fonte de verdade. Quem manda no fluxo é
  * sempre o `flow.json` NO REPO — o `plugar-fluxo` materializa isto uma vez, sem
  * nunca sobrescrever arquivo divergente, e daí em diante o repo é o dono.
  */
 export interface DefinicaoFluxo {
-  /** O conteúdo do `flow.json`. Nêo validado aqui em profundidade — quem valida
+  /** O conteúdo do `flow.json`. Não validado aqui em profundidade — quem valida
    *  de verdade é `carregarFlow`, depois de materializar, porque só no disco dá
-   *  para conferir que os prompts das fases existem e nêo estêo vazios. */
+   *  para conferir que os prompts das fases existem e não estão vazios. */
   flow: Record<string, unknown>;
   /** Prompt de cada fase `kind=agent`, por caminho relativo ao repo. As chaves
-   *  sêo conferidas contra as fases: prompt declarado e ausente é o erro que o
+   *  são conferidas contra as fases: prompt declarado e ausente é o erro que o
    *  `carregarFlow` só acusaria depois de escrever no repo alheio. */
   prompts: Record<string, string>;
   /** `HELP.md` do domínio. Opcional de verdade: sem ele o `/<fluxo> help` cai
-   *  na ajuda derivada do próprio `flow.json`, que nêo é um texto pior por ser
+   *  na ajuda derivada do próprio `flow.json`, que não é um texto pior por ser
    *  automático. */
   help?: string;
 }
@@ -147,7 +147,7 @@ function erro(campo: string, detalhe: string): never {
 }
 
 function texto(v: unknown, campo: string): string {
-  if (typeof v !== 'string' || !v.trim()) erro(campo, 'precisa ser texto nêo vazio');
+  if (typeof v !== 'string' || !v.trim()) erro(campo, 'precisa ser texto não vazio');
   return v.trim();
 }
 
@@ -179,8 +179,8 @@ function validarCampos(v: unknown): Record<string, CampoManifesto> {
     const tipo = texto(c.tipo, `campos.${nome}.tipo`);
     if (!TIPOS_CAMPO.has(tipo)) erro(`campos.${nome}.tipo`, `"${tipo}" — use bandeira ou texto`);
     const padrao = texto(c.padrao, `campos.${nome}.padrao`);
-    if (tipo === 'bandeira' && padrao !== 'sim' && padrao !== 'nêo') {
-      erro(`campos.${nome}.padrao`, 'bandeira aceita só "sim" ou "nêo"');
+    if (tipo === 'bandeira' && padrao !== 'sim' && padrao !== 'não') {
+      erro(`campos.${nome}.padrao`, 'bandeira aceita só "sim" ou "não"');
     }
     // O valor vira nome de arquivo lá na frente — a mesma barreira do registry.
     if (/\s/.test(padrao)) erro(`campos.${nome}.padrao`, 'sem espaço (o valor vira nome de arquivo)');
@@ -192,10 +192,10 @@ function validarCampos(v: unknown): Record<string, CampoManifesto> {
 }
 
 /**
- * `repo`, `requer` e `gerado` sêo comuns às duas rotas. Extraídos em funçêo
+ * `repo`, `requer` e `gerado` são comuns às duas rotas. Extraídos em função
  * quando a rota de fluxo entrou: duplicá-los seria garantir que divergissem no
  * primeiro campo novo — e o campo novo aqui costuma ser uma regra de segurança
- * (o `=` na chave, o caminho absoluto), nêo um enfeite.
+ * (o `=` na chave, o caminho absoluto), não um enfeite.
  */
 function validarRepo(d: Record<string, unknown>): { url?: string; commit?: string; pasta?: string } {
   if (typeof d.repo !== 'object' || d.repo === null || Array.isArray(d.repo)) {
@@ -208,10 +208,10 @@ function validarRepo(d: Record<string, unknown>): { url?: string; commit?: strin
   }
   const pasta = r.pasta === undefined ? undefined : texto(r.pasta, 'repo.pasta');
   if (pasta !== undefined && !/^[a-z0-9][a-z0-9._-]*$/i.test(pasta)) {
-    erro('repo.pasta', `"${pasta}" — nome de pasta, nêo caminho`);
+    erro('repo.pasta', `"${pasta}" — nome de pasta, não caminho`);
   }
-  // O commit é PROVENIÊNCIA: diz para qual versêo do repo este manifesto foi
-  // escrito, e é o que permite avisar "o repo mudou desde entêo" em vez de
+  // O commit é PROVENIÊNCIA: diz para qual versão do repo este manifesto foi
+  // escrito, e é o que permite avisar "o repo mudou desde então" em vez de
   // aplicar às cegas.
   const commit = r.commit === undefined ? undefined : texto(r.commit, 'repo.commit');
   if (commit !== undefined && !/^[0-9a-f]{7,40}$/.test(commit)) {
@@ -255,12 +255,12 @@ function validarGerado(d: Record<string, unknown>): Manifesto['gerado'] {
       if (!CONFIANCAS.has(marca)) {
         erro(`gerado.confianca.${campo}`, `"${marca}" — use lido ou chute`);
       }
-      // Marcar a confiança de um campo que nêo existe é rastro de manifesto
-      // editado à mêo pela metade: some o campo, fica a marca. Caminho
+      // Marcar a confiança de um campo que não existe é rastro de manifesto
+      // editado à mão pela metade: some o campo, fica a marca. Caminho
       // pontuado (`requer.bin`) é legítimo e comum — a marca costuma ser mais
-      // útil no sub-campo que no bloco inteiro —, entêo confere-se o TOPO.
+      // útil no sub-campo que no bloco inteiro —, então confere-se o TOPO.
       const topo = campo.split('.')[0];
-      if (!(topo in d)) erro(`gerado.confianca.${campo}`, 'campo nêo existe no manifesto');
+      if (!(topo in d)) erro(`gerado.confianca.${campo}`, 'campo não existe no manifesto');
       conf[campo] = marca as 'lido' | 'chute';
     }
   }
@@ -280,11 +280,11 @@ const AJUDA_MINIMA = 60;
 
 /** Nome de fase: vira parte da referência no chat (`M#3/faixa`) e nome de
  *  arquivo de estado. Mesma forma conservadora do resto do sistema. */
-// A regra de id de fase é UMA, e mora no `flow.ts` — este arquivo nêo tem uma
-// segunda opiniêo. A divergência era real e já mordia: aqui era
-// `^[a-z][a-z0-9-]{0,30}$` e lá `^[a-z0-9][a-z0-9_-]{0,40}$`, entêo uma fase
+// A regra de id de fase é UMA, e mora no `flow.ts` — este arquivo não tem uma
+// segunda opinião. A divergência era real e já mordia: aqui era
+// `^[a-z][a-z0-9-]{0,30}$` e lá `^[a-z0-9][a-z0-9_-]{0,40}$`, então uma fase
 // `40mais` ou `a_b` passava no `carregarFlow` e era recusada pelo manifesto —
-// exatamente o "segunda implementaçêo divergiria no primeiro campo novo" que o
+// exatamente o "segunda implementação divergiria no primeiro campo novo" que o
 // comentário do `conferirDefinicao` previa.
 const ID_FASE = NOME_SIMPLES;
 
@@ -292,21 +292,21 @@ const ID_FASE = NOME_SIMPLES;
  * Valida o manifesto de FLUXO.
  *
  * A diferença de fundo para a rota de skill: uma skill cabe inteira do lado do
- * bot (uma entrada em `config/skills.json` e um prompt), e um fluxo NêO — o
+ * bot (uma entrada em `config/skills.json` e um prompt), e um fluxo NÃO — o
  * `carregarFlow` lê `<repo>/flow.json` do disco, e as fases de agente leem os
- * prompts de lá. Por isso este manifesto pode CARREGAR a definiçêo
+ * prompts de lá. Por isso este manifesto pode CARREGAR a definição
  * (`definicao`), que o `plugar-fluxo` materializa no repo de domínio.
  *
- * O que NêO se valida aqui, e é de propósito: a semântica do `flow.json`
- * (fases, alvos, tarefas do catálogo, prompts nêo vazios). Quem faz isso é
+ * O que NÃO se valida aqui, e é de propósito: a semântica do `flow.json`
+ * (fases, alvos, tarefas do catálogo, prompts não vazios). Quem faz isso é
  * `carregarFlow`, o validador REAL, depois de materializar — pelo mesmo motivo
  * que `plugar-repo` valida a entrada com o validador real do registry: uma
- * segunda implementaçêo aqui divergiria da primeira no primeiro campo novo.
+ * segunda implementação aqui divergiria da primeira no primeiro campo novo.
  *
  * O que se valida é a COERÊNCIA INTERNA do pacote, que é o que `carregarFlow`
- * nêo pode ver: toda fase de agente tem que ter o prompt dela DENTRO do
+ * não pode ver: toda fase de agente tem que ter o prompt dela DENTRO do
  * manifesto. Sem isto, o erro só apareceria depois de escrever no repo alheio —
- * exatamente o que nêo se pode desfazer com elegância.
+ * exatamente o que não se pode desfazer com elegância.
  */
 function validarManifestoFluxo(d: Record<string, unknown>, versao: number): ManifestoFluxo {
   const command = texto(d.command, 'command');
@@ -338,23 +338,23 @@ function validarManifestoFluxo(d: Record<string, unknown>, versao: number): Mani
       }
       for (const [caminho, conteudo] of Object.entries(def.prompts as Record<string, unknown>)) {
         // O caminho vira arquivo NO REPO ALHEIO. Absoluto ou com ".." é como um
-        // manifesto de terceiro escreveria fora do repo — recusado aqui, e nêo
+        // manifesto de terceiro escreveria fora do repo — recusado aqui, e não
         // no momento de escrever, porque lá já seria tarde.
         if (isAbsolute(caminho) || caminho.split('/').includes('..')) {
           erro(`definicao.prompts["${caminho}"]`, 'caminho relativo ao repo, sem ".."');
         }
         const corpo = texto(conteudo, `definicao.prompts["${caminho}"]`);
         // Prompt vazio é recusado pelo `carregarFlow` DEPOIS de materializado.
-        // Pegar aqui evita escrever no repo dos outros para só entêo falhar.
+        // Pegar aqui evita escrever no repo dos outros para só então falhar.
         prompts[caminho] = corpo;
       }
     }
 
     // Coerência: toda fase `kind=agent` declara `prompt`, e ele tem que vir no
     // pacote. É a única checagem de `flow` que este arquivo faz, e existe porque
-    // é a que `carregarFlow` nêo consegue fazer antes da escrita.
+    // é a que `carregarFlow` não consegue fazer antes da escrita.
     if (!Array.isArray(flow.fases) || flow.fases.length === 0) {
-      erro('definicao.flow.fases', 'array nêo vazio — um fluxo sem fase nêo faz nada');
+      erro('definicao.flow.fases', 'array não vazio — um fluxo sem fase não faz nada');
     }
     (flow.fases as unknown[]).forEach((f, i) => {
       if (typeof f !== 'object' || f === null || Array.isArray(f)) {
@@ -370,7 +370,7 @@ function validarManifestoFluxo(d: Record<string, unknown>, versao: number): Mani
       if (!(p in prompts)) {
         erro(
           `definicao.prompts`,
-          `a fase "${id}" é kind=agent e aponta "${p}", que nêo vem no manifesto`
+          `a fase "${id}" é kind=agent e aponta "${p}", que não vem no manifesto`
           + ' — sem o texto, o fluxo seria materializado quebrado',
         );
       }
@@ -379,13 +379,13 @@ function validarManifestoFluxo(d: Record<string, unknown>, versao: number): Mani
     let help: string | undefined;
     if (def.help !== undefined) {
       help = texto(def.help, 'definicao.help');
-      // HELP.md CURTO é pior que nenhum, e isso é mecânico, nêo gosto: quando o
+      // HELP.md CURTO é pior que nenhum, e isso é mecânico, não gosto: quando o
       // arquivo existe, `ajudaDoFluxo` o usa NO LUGAR da ajuda derivada do
-      // `flow.json` — que lista fases, escopo e onde estêo os portões. Um
+      // `flow.json` — que lista fases, escopo e onde estão os portões. Um
       // esqueleto de três linhas troca uma ajuda boa e automática por uma ruim
       // e manual, e a regra `todo domínio do catálogo é documentado`
       // (`gateway/ajuda-dominio.test.ts`) reprova o repo inteiro por causa dela.
-      // Pegar aqui é o único momento em que ainda nêo escrevemos no repo alheio.
+      // Pegar aqui é o único momento em que ainda não escrevemos no repo alheio.
       if (help.trim().length < AJUDA_MINIMA) {
         erro(
           'definicao.help',
@@ -417,7 +417,7 @@ function validarManifestoFluxo(d: Record<string, unknown>, versao: number): Mani
 
 /**
  * Porta de entrada das DUAS rotas. Despacha por `rota` depois de conferir o
- * esquema — a versêo primeiro, porque sem ela nenhuma outra checagem significa
+ * esquema — a versão primeiro, porque sem ela nenhuma outra checagem significa
  * coisa alguma.
  */
 export function validarManifesto(dados: unknown): Manifesto {
@@ -426,24 +426,24 @@ export function validarManifesto(dados: unknown): Manifesto {
   }
   const d = dados as Record<string, unknown>;
 
-  // O esquema PRIMEIRO: sem saber a versêo, nenhuma outra checagem significa
-  // coisa alguma — e a mensagem tem que dizer o que fazer, nêo só recusar.
+  // O esquema PRIMEIRO: sem saber a versão, nenhuma outra checagem significa
+  // coisa alguma — e a mensagem tem que dizer o que fazer, não só recusar.
   const versao = d.manifesto;
   if (typeof versao !== 'number' || !Number.isInteger(versao)) {
-    erro('manifesto', 'faltando ou nêo é inteiro — o campo declara a versêo do ESQUEMA (ex.: 1)');
+    erro('manifesto', 'faltando ou não é inteiro — o campo declara a versão do ESQUEMA (ex.: 1)');
   }
   if (!SCHEMAS_SUPORTADOS.includes(versao)) {
     erro(
       'manifesto',
       `esquema ${versao} desconhecido — este bot entende ${SCHEMAS_SUPORTADOS.join(', ')}. `
-      + 'Atualize o ARCKHÉccbot, ou gere o manifesto no esquema suportado',
+      + 'Atualize o inemaccbot, ou gere o manifesto no esquema suportado',
     );
   }
 
   const rota = texto(d.rota, 'rota');
   if (rota === 'fluxo') return validarManifestoFluxo(d, versao);
   if (rota !== 'skill') {
-    erro('rota', `"${rota}" — use "skill" (um comando, um artefato) ou "fluxo" (fases com estado e portêo)`);
+    erro('rota', `"${rota}" — use "skill" (um comando, um artefato) ou "fluxo" (fases com estado e portão)`);
   }
 
   const command = texto(d.command, 'command');
@@ -457,10 +457,10 @@ export function validarManifesto(dados: unknown): Manifesto {
   // `{{repo}}` obrigatório: sem ele a linha traz caminho da máquina de quem
   // gerou, que é exatamente o defeito que o SKILL.md do analisevideo tem.
   if (!invocacao.includes('{{repo}}')) {
-    erro('invocacao', 'precisa citar {{repo}} — caminho fixo nêo sobrevive a outra máquina');
+    erro('invocacao', 'precisa citar {{repo}} — caminho fixo não sobrevive a outra máquina');
   }
   if (d.sem_agente !== undefined && typeof d.sem_agente !== 'boolean') {
-    erro('sem_agente', 'true ou false — com true, o BOT roda a invocaçêo e nêo há prompt');
+    erro('sem_agente', 'true ou false — com true, o BOT roda a invocação e não há prompt');
   }
   if (!invocacao.includes('{{input}}')) {
     erro('invocacao', 'precisa citar {{input}} — sem isso o comando ignora o que o usuário pediu');
@@ -471,15 +471,15 @@ export function validarManifesto(dados: unknown): Manifesto {
 
   const fila = texto(d.fila, 'fila') as Fila;
   if (!FILAS_VALIDAS.has(fila)) {
-    erro('fila', `"${fila}" nêo existe (válidas: ${[...FILAS_VALIDAS].join(', ')})`);
+    erro('fila', `"${fila}" não existe (válidas: ${[...FILAS_VALIDAS].join(', ')})`);
   }
 
   if (!Array.isArray(d.artefato_exts) || d.artefato_exts.length === 0) {
-    erro('artefato_exts', 'array nêo vazio (ex.: ["md"]) — a PRIMEIRA nomeia o arquivo esperado');
+    erro('artefato_exts', 'array não vazio (ex.: ["md"]) — a PRIMEIRA nomeia o arquivo esperado');
   }
   const artefato_exts = (d.artefato_exts as unknown[]).map((e, i) => {
     const ext = texto(e, `artefato_exts[${i}]`).replace(/^\./, '').toLowerCase();
-    if (!/^[a-z0-9]{1,5}$/.test(ext)) erro(`artefato_exts[${i}]`, `extensêo inválida: "${ext}"`);
+    if (!/^[a-z0-9]{1,5}$/.test(ext)) erro(`artefato_exts[${i}]`, `extensão inválida: "${ext}"`);
     return ext;
   });
 
@@ -491,7 +491,7 @@ export function validarManifesto(dados: unknown): Manifesto {
   // porque parece vigente.
   const semAgente = d.sem_agente === true;
   if (semAgente && d.prompt !== undefined) {
-    erro('prompt', 'com sem_agente nêo há prompt: quem roda a invocaçêo é o bot');
+    erro('prompt', 'com sem_agente não há prompt: quem roda a invocação é o bot');
   }
   const prompt = semAgente ? '' : texto(d.prompt, 'prompt');
   if (prompt && (isAbsolute(prompt) || prompt.split('/').includes('..'))) {
@@ -526,7 +526,7 @@ export function validarManifesto(dados: unknown): Manifesto {
 /**
  * A entrada de `config/skills.json` que este manifesto produz.
  *
- * Funçêo pura e separada da escrita de propósito: é ela que o `plugar-repo`
+ * Função pura e separada da escrita de propósito: é ela que o `plugar-repo`
  * valida com o validador REAL do registry antes de tocar no arquivo — a única
  * defesa contra um manifesto que passa aqui e derruba o boot lá.
  */
@@ -535,7 +535,7 @@ export function paraEntradaSkill(m: ManifestoSkill): Record<string, unknown> {
   // que já é validada (cita `{{repo}}` e `{{input}}`), vira o `comando` da
   // skill e quem executa é o bot.
   //
-  // A invocaçêo SEMPRE existiu neste manifesto — ela só era usada para escrever
+  // A invocação SEMPRE existiu neste manifesto — ela só era usada para escrever
   // o prompt que um modelo depois leria para digitar o mesmo comando. O
   // analisevideo mostrou o preço disso em 2026-08-21: o agente destacou o
   // processo (proibido no prompt), encerrou o turno e o job morreu sem
@@ -562,7 +562,7 @@ export function paraEntradaSkill(m: ManifestoSkill): Record<string, unknown> {
     fila: m.fila,
     kind: 'agent',
     prompt: m.prompt,
-    // A pasta do clone: é o que a execuçêo resolve contra o `PROJETOS_DIR` para
+    // A pasta do clone: é o que a execução resolve contra o `PROJETOS_DIR` para
     // dar valor ao `{{repo}}` que o prompt gerado usa no lugar de um caminho de
     // máquina. Sem isto o primeiro job morre em "placeholder sem valor: repo".
     repo: m.repo.pasta ?? m.command,
@@ -579,12 +579,12 @@ export function paraEntradaSkill(m: ManifestoSkill): Record<string, unknown> {
 /**
  * A entrada de `config/fluxos.json` que um manifesto de fluxo produz.
  *
- * Repare no que NêO está aqui: fase, alvo, prompt. O bot só registra o COMANDO
+ * Repare no que NÃO está aqui: fase, alvo, prompt. O bot só registra o COMANDO
  * e onde o repo está; a máquina de estados mora no `flow.json`, dentro do repo
- * de domínio. É essa divisêo que faz um fluxo ser do domínio e nêo do bot.
+ * de domínio. É essa divisão que faz um fluxo ser do domínio e não do bot.
  *
  * `repo` sai como NOME DE PASTA, nunca caminho absoluto: quem resolve contra o
- * `PROJETOS_DIR` é o registry, e um caminho absoluto aqui nêo sobreviveria a
+ * `PROJETOS_DIR` é o registry, e um caminho absoluto aqui não sobreviveria a
  * outra máquina — que é o ponto inteiro de o manifesto ser versionado.
  */
 export function paraEntradaFluxo(m: ManifestoFluxo): Record<string, unknown> {
@@ -596,7 +596,7 @@ export function paraEntradaFluxo(m: ManifestoFluxo): Record<string, unknown> {
   };
 }
 
-/** Os campos que o gerador marcou como chute — o que a tela de revisêo destaca.
+/** Os campos que o gerador marcou como chute — o que a tela de revisão destaca.
  * Sem isso, revisar dez linhas iguais vira "ok" automático. */
 export function camposChutados(m: Manifesto): string[] {
   return Object.entries(m.gerado?.confianca ?? {})

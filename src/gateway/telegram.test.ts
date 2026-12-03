@@ -3,7 +3,7 @@ import type { Bot } from 'grammy';
 import { cortar, rotear, criarBot, enviarPedacos } from './telegram.js';
 import type { Config } from '../config.js';
 
-// --- cortar: portado de ARCKHÉccvbot/src/reply.ts (splitForTelegram), mesma suíte ---
+// --- cortar: portado de inemaccvbot/src/reply.ts (splitForTelegram), mesma suíte ---
 
 describe('cortar', () => {
   it('texto curto vira um único chunk, sem alterar o conteúdo', () => {
@@ -11,7 +11,7 @@ describe('cortar', () => {
     expect(cortar(text)).toEqual([text]);
   });
 
-  it('texto vazio nêo gera chunk nenhum', () => {
+  it('texto vazio não gera chunk nenhum', () => {
     expect(cortar('')).toEqual([]);
   });
 
@@ -47,7 +47,7 @@ describe('cortar', () => {
 // --- rotear: a política, sem grammy ---
 
 describe('rotear', () => {
-  it('chat fora da allowlist: retorna [], aoComando nunca é chamado, e loga a rejeiçêo com o chatId', async () => {
+  it('chat fora da allowlist: retorna [], aoComando nunca é chamado, e loga a rejeição com o chatId', async () => {
     const aoComando = vi.fn(async () => 'nunca deveria rodar');
     const logs: string[] = [];
     const resultado = await rotear(
@@ -93,7 +93,7 @@ describe('rotear', () => {
     expect(logs.some((l) => l.includes(erroReal))).toBe(true);
   });
 
-  // --- pareamento: a exceçêo à rejeiçêo, só enquanto o bot nêo tem dono ---
+  // --- pareamento: a exceção à rejeição, só enquanto o bot não tem dono ---
 
   it('em pareamento, /ping de chat desconhecido pareia e responde', async () => {
     const log = vi.fn();
@@ -107,11 +107,11 @@ describe('rotear', () => {
 
     expect(r).toEqual(['Pareado. id 4242']);
     expect(parear).toHaveBeenCalledWith(4242);
-    // O comando NêO roda nesta mensagem: parear é o efeito, e só.
+    // O comando NÃO roda nesta mensagem: parear é o efeito, e só.
     expect(aoComando).not.toHaveBeenCalled();
   });
 
-  it('em pareamento, mensagem que nêo é /ping continua rejeitada em silêncio', async () => {
+  it('em pareamento, mensagem que não é /ping continua rejeitada em silêncio', async () => {
     const log = vi.fn();
     const parear = vi.fn(() => 'nunca');
 
@@ -125,7 +125,7 @@ describe('rotear', () => {
     expect(log).toHaveBeenCalledWith('gateway: mensagem rejeitada — chat 4242 fora da allowlist');
   });
 
-  it('`parear` devolvendo null (bot já tem dono) cai na rejeiçêo normal', async () => {
+  it('`parear` devolvendo null (bot já tem dono) cai na rejeição normal', async () => {
     const log = vi.fn();
 
     const r = await rotear(
@@ -167,20 +167,20 @@ describe('enviarPedacos', () => {
     expect(enviar).toHaveBeenCalledTimes(1);
   });
 
-  it('zero pedaços: nenhuma chamada (caminho nêo autorizado nêo deve gerar mensagem vazia)', async () => {
+  it('zero pedaços: nenhuma chamada (caminho não autorizado não deve gerar mensagem vazia)', async () => {
     const enviar = vi.fn(async () => {});
     await enviarPedacos(enviar, []);
     expect(enviar).not.toHaveBeenCalled();
   });
 
-  it('ordem de CONCLUSêO respeita a ordem de entrada mesmo sob latência assíncrona variável — ' +
-    'uma implementaçêo paralela (map sem await) terminaria fora de ordem e faria este teste falhar',
+  it('ordem de CONCLUSÃO respeita a ordem de entrada mesmo sob latência assíncrona variável — ' +
+    'uma implementação paralela (map sem await) terminaria fora de ordem e faria este teste falhar',
   async () => {
     // Cada `enviar` só resolve quando o teste manda (`resolvers`), com atrasos deliberadamente
     // invertidos: o pedaço 'a' (primeiro) resolve por ÚLTIMO, 'c' (último) resolve PRIMEIRO. Uma
-    // implementaçêo sequencial (await dentro do for) nunca chega a chamar `enviar('b')` antes de
-    // `enviar('a')` ter resolvido — entêo a ordem de CONCLUSêO fica 'a','b','c' de qualquer jeito.
-    // Uma implementaçêo paralela chamaria as três de uma vez e completaria 'c','b','a'.
+    // implementação sequencial (await dentro do for) nunca chega a chamar `enviar('b')` antes de
+    // `enviar('a')` ter resolvido — então a ordem de CONCLUSÃO fica 'a','b','c' de qualquer jeito.
+    // Uma implementação paralela chamaria as três de uma vez e completaria 'c','b','a'.
     const resolvers: Array<() => void> = [];
     const concluidos: string[] = [];
     const enviar = vi.fn((t: string) => new Promise<void>((resolve) => {
@@ -189,7 +189,7 @@ describe('enviarPedacos', () => {
 
     const promessa = enviarPedacos(enviar, ['a', 'b', 'c']);
 
-    // Só o primeiro `enviar` foi chamado até aqui — prova que a implementaçêo é sequencial
+    // Só o primeiro `enviar` foi chamado até aqui — prova que a implementação é sequencial
     // (se fosse `map`, as três já teriam sido chamadas nesta linha).
     expect(enviar).toHaveBeenCalledTimes(1);
     resolvers[0]();
@@ -213,8 +213,8 @@ describe('enviarPedacos', () => {
 
 describe('criarBot', () => {
   it('constrói o Bot e expõe um Transporte, sem I/O de rede', () => {
-    // Token obviamente falso mas bem-formado (grammy só valida a FORMA na construçêo,
-    // nêo faz chamada de rede — getMe só ocorre em bot.start()/bot.init(), que nêo chamamos aqui).
+    // Token obviamente falso mas bem-formado (grammy só valida a FORMA na construção,
+    // não faz chamada de rede — getMe só ocorre em bot.start()/bot.init(), que não chamamos aqui).
     const cfg: Config = {
       botToken: '123456:AAAA-fake-token-nao-real-1234567890AB',
       queueDb: ':memory:',
@@ -236,7 +236,7 @@ describe('criarBot', () => {
     expect(typeof transporte.responder).toBe('function');
   });
 
-  it('usa o logger injetado (nunca console) para logar a rejeiçêo de chat fora da allowlist', async () => {
+  it('usa o logger injetado (nunca console) para logar a rejeição de chat fora da allowlist', async () => {
     // `botInfo` pré-preenchido evita a chamada de rede getMe() que o grammy faria
     // em bot.init(); `handleUpdate` despacha o update sintético direto pros
     // handlers, sem polling nem rede — é a fronteira mais funda alcançável sem tocar Telegram.
@@ -283,9 +283,9 @@ describe('criarBot', () => {
     expect(linhas).toEqual(['gateway: mensagem rejeitada — chat 999 fora da allowlist']);
   });
 
-  // --- pareamento pela fiaçêo real: cfg vivo + persistência injetada ---
+  // --- pareamento pela fiação real: cfg vivo + persistência injetada ---
 
-  /** Config mínima com a allowlist que o teste quiser. Os demais campos nêo
+  /** Config mínima com a allowlist que o teste quiser. Os demais campos não
    *  participam do pareamento — só precisam existir. */
   function cfgCom(chatsPermitidos: number[]): Config {
     return {
@@ -334,7 +334,7 @@ describe('criarBot', () => {
     return enviados;
   }
 
-  it('pareia: muta a allowlist em memória e persiste, e o comando nêo roda nessa mensagem', async () => {
+  it('pareia: muta a allowlist em memória e persiste, e o comando não roda nessa mensagem', async () => {
     const cfg = cfgCom([0]);
     const persistirAllowlist = vi.fn();
     const aoComando = vi.fn(async () => 'pong');
@@ -363,7 +363,7 @@ describe('criarBot', () => {
 
   it('drena o que o COMANDO empilhou — DEPOIS de responder', async () => {
     // O buraco que ficou aberto: `index.ts` passava o dreno, mas o adaptador
-    // real nêo o repassava ao `criarBot`, e `/dados` seguia mudo. O teste
+    // real não o repassava ao `criarBot`, e `/dados` seguia mudo. O teste
     // antigo passava porque o transporte FALSO chamava o hook direto — testava
     // o lado errado da fronteira. Este bate no handler de verdade.
     const cfg = cfgCom([4242]);
@@ -380,7 +380,7 @@ describe('criarBot', () => {
       has_topics_enabled: false, allows_users_to_create_topics: false,
       can_manage_bots: false, supports_join_request_queries: false,
     };
-    // A ordem é registrada NO MOMENTO do envio, nêo depois do handler: é a
+    // A ordem é registrada NO MOMENTO do envio, não depois do handler: é a
     // única forma de provar que o resumo sai na frente do material.
     bot.api.config.use(async (_prev, metodo, carga) => {
       if (metodo === 'sendMessage') ordem.push(`resposta:${(carga as { text: string }).text}`);
@@ -400,7 +400,7 @@ describe('criarBot', () => {
     expect(ordem).toEqual(['resposta:reentregando 2 fase(s)', 'dreno']);
   });
 
-  it('depois de pareado, um segundo chat NêO entra', async () => {
+  it('depois de pareado, um segundo chat NÃO entra', async () => {
     const cfg = cfgCom([0]);
     const { bot } = criarBot(cfg, { aoComando: vi.fn(async () => 'pong'), log: vi.fn(), persistirAllowlist: vi.fn(), aposResponder: async () => {} });
 
@@ -411,7 +411,7 @@ describe('criarBot', () => {
     expect(enviados).toEqual([]);
   });
 
-  it('falha ao persistir NêO derruba o pareamento em memória, e loga o valor a pôr na mêo', async () => {
+  it('falha ao persistir NÃO derruba o pareamento em memória, e loga o valor a pôr na mão', async () => {
     const linhas: string[] = [];
     const cfg = cfgCom([0]);
     const persistirAllowlist = vi.fn(() => { throw new Error('EROFS'); });
@@ -428,7 +428,7 @@ describe('criarBot', () => {
     expect(linhas.some((l) => l.includes('EROFS') && l.includes('ALLOWED_CHAT_IDS=4242'))).toBe(true);
   });
 
-  it('allowlist real nêo abre pareamento: chat desconhecido continua no silêncio', async () => {
+  it('allowlist real não abre pareamento: chat desconhecido continua no silêncio', async () => {
     const cfg = cfgCom([123]);
     const persistirAllowlist = vi.fn();
 

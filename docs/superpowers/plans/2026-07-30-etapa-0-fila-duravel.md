@@ -1,39 +1,39 @@
-# Etapa 0 — Fila durável + perfil de execuçêo (plano de implementaçêo)
+# Etapa 0 — Fila durável + perfil de execução (plano de implementação)
 
 > **Para workers agênticos:** SUB-SKILL OBRIGATÓRIA: use `superpowers:subagent-driven-development`
 > (recomendado) ou `superpowers:executing-plans` para implementar tarefa por tarefa. Os passos usam
 > checkbox (`- [ ]`) para rastreio.
 
-**Goal:** entregar o núcleo do `ARCKHÉccbot` — fila SQLite durável com claim atômico, lease com
+**Goal:** entregar o núcleo do `inemaccbot` — fila SQLite durável com claim atômico, lease com
 heartbeat, retry com backoff, idempotência, drain no `SIGTERM`, migrations com checksum, backup
-consistente — e a camada de **perfil de execuçêo** (motor/modelo/esforço) plugável e documentada.
+consistente — e a camada de **perfil de execução** (motor/modelo/esforço) plugável e documentada.
 
 **Architecture:** monólito modular. Nesta etapa só existem `src/db/` (migrations, backup),
-`src/fila/` (tipos, store, claim, runner, worker) e `src/dominio/perfil.ts` (resoluçêo do perfil de
-execuçêo). **Nenhum comando de Telegram** — o gateway é a etapa 1. O motor de fila é portado
+`src/fila/` (tipos, store, claim, runner, worker) e `src/dominio/perfil.ts` (resolução do perfil de
+execução). **Nenhum comando de Telegram** — o gateway é a etapa 1. O motor de fila é portado
 conceitualmente do `mkivideos` (que é `ports & adapters`), com o claim reescrito para ser atômico.
 
 **Tech Stack:** Node 22+, TypeScript ESM (`module: NodeNext`), `better-sqlite3`, `vitest`. Testes
-colocados ao lado do código (`src/**/*.test.ts`), padrêo do `ARCKHÉccvbot`.
+colocados ao lado do código (`src/**/*.test.ts`), padrão do `inemaccvbot`.
 
-**Spec:** `docs/superpowers/specs/2026-07-30-ARCKHÉccbot-design.md` (revisêo 2 + §1.4/§1.5).
+**Spec:** `docs/superpowers/specs/2026-07-30-inemaccbot-design.md` (revisão 2 + §1.4/§1.5).
 
 ## Global Constraints
 
-- Repo: `~/projetos/ARCKHÉccbot`, remoto `git@github.com:linnoff88-dev/ARCKHÉccbot.git`, branch `master`.
+- Repo: `~/projetos/inemaccbot`, remoto `git@github.com:linnoff88-dev/inemaccbot.git`, branch `master`.
 - Autor de todo commit: `linnoff88-dev <linnoff88-dev@gmail.com>` (já configurado localmente). Push via SSH.
 - TypeScript `strict: true`. ESM: **todo import relativo termina em `.js`** (`./types.js`).
 - `better-sqlite3` é a única dependência de runtime nesta etapa.
 - **Relógio injetável**: nada chama `Date.now()` fora de um `agora: Agora` recebido por parâmetro.
-  Sem exceçêo — lease, backoff e `disponivel_em` sêo tempo, e teste com `sleep` é proibido.
+  Sem exceção — lease, backoff e `disponivel_em` são tempo, e teste com `sleep` é proibido.
 - **SQLite**: `journal_mode = WAL` e `busy_timeout = 5000` em toda abertura.
-- **Testes usam arquivo temporário, nunca `:memory:`** (claim atômico e WAL nêo existem em memória).
+- **Testes usam arquivo temporário, nunca `:memory:`** (claim atômico e WAL não existem em memória).
 - **`spawn`/`execFile` sempre sem `shell: true`**, argumentos como array.
 - Segredos nunca aparecem em log nem em mensagem de erro.
 - Nomes de env sem nome de produto: `QUEUE_DB`, `BOT_TOKEN`, `MODELO_PADRAO`, `ESFORCO_PADRAO`,
   `MOTOR_PADRAO`.
 - Nomenclatura de domínio em português (`fila`, `tarefa`, `tentativas`, `disponivel_em`), como no v1.
-- Nenhum arquivo do `ARCKHÉccvbot` ou do `mkivideos` é modificado. Este repo é independente.
+- Nenhum arquivo do `inemaccvbot` ou do `mkivideos` é modificado. Este repo é independente.
 
 ## Estrutura de arquivos desta etapa
 
@@ -41,26 +41,26 @@ colocados ao lado do código (`src/**/*.test.ts`), padrêo do `ARCKHÉccvbot`.
 |---|---|
 | `package.json`, `tsconfig.json`, `vitest.config.ts` | scaffold |
 | `src/db/abrir.ts` | abre o SQLite com WAL + busy_timeout |
-| `src/db/migrations.ts` | lista de migrations + aplicaçêo com checksum |
+| `src/db/migrations.ts` | lista de migrations + aplicação com checksum |
 | `src/db/backup.ts` | backup via API do SQLite |
 | `src/fila/types.ts` | `Job`, `NovoJob`, `Fila`, `Kind`, `StatusJob`, `Perfil`, `FilaStore`, `Agora` |
-| `src/fila/store.ts` | implementaçêo `FilaStore` sobre better-sqlite3 (enqueue, claim, lease, ack) |
+| `src/fila/store.ts` | implementação `FilaStore` sobre better-sqlite3 (enqueue, claim, lease, ack) |
 | `src/fila/runner.ts` | `AgentRunner`/`Runner` (interface) + `FakeRunner` |
 | `src/fila/runner-claude.ts` | `ClaudeRunner` — `child_process`, kill de árvore |
 | `src/fila/worker.ts` | loop `claim → executa → ack`, concorrência por fila, drain |
-| `src/dominio/perfil.ts` | resoluçêo de motor/modelo/esforço por precedência |
+| `src/dominio/perfil.ts` | resolução de motor/modelo/esforço por precedência |
 | `src/arquitetura.test.ts` | teste que verifica as fronteiras de import |
-| `src/integracao/` | testes que cruzam camadas de propósito, sem restriçêo de fronteira |
+| `src/integracao/` | testes que cruzam camadas de propósito, sem restrição de fronteira |
 
-> **Correçêo da revisêo 2 do plano (decidida pelo dono em 2026-07-30):** o teste de fronteiras
-> encontrou uma violaçêo real já no primeiro run — o teste da Task 12 (`src/db/backup.test.ts`)
-> importa `FilaSqlite` de `../fila/store.js`, e `db/` nêo pode importar de `fila/`. As regras valem
+> **Correção da revisão 2 do plano (decidida pelo dono em 2026-07-30):** o teste de fronteiras
+> encontrou uma violação real já no primeiro run — o teste da Task 12 (`src/db/backup.test.ts`)
+> importa `FilaSqlite` de `../fila/store.js`, e `db/` não pode importar de `fila/`. As regras valem
 > para **todo** `.ts`, testes incluídos, e a lista de exceções continua com **uma** entrada
-> (`dominio/` → `fila/types.js`, tipo e nêo implementaçêo). Teste que precisa cruzar camadas muda de
+> (`dominio/` → `fila/types.js`, tipo e não implementação). Teste que precisa cruzar camadas muda de
 > lugar: o cenário de restore vive em `src/integracao/backup-restore.test.ts`. Assim "este teste
-> cruza camadas" é decisêo explícita e visível, em vez de isençêo geral para testes — e a etapa 1,
+> cruza camadas" é decisão explícita e visível, em vez de isenção geral para testes — e a etapa 1,
 > que terá testes de gateway + fila juntos, já tem o lugar certo definido.
-| `docs/perfil-de-execucao.md` | documentaçêo da portabilidade de motor/modelo/esforço |
+| `docs/perfil-de-execucao.md` | documentação da portabilidade de motor/modelo/esforço |
 
 ---
 
@@ -78,7 +78,7 @@ colocados ao lado do código (`src/**/*.test.ts`), padrêo do `ARCKHÉccvbot`.
 
 ```json
 {
-  "name": "ARCKHÉccbot",
+  "name": "inemaccbot",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -133,7 +133,7 @@ export default defineConfig({
 - [ ] **Step 4: Instalar e verificar**
 
 ```bash
-cd ~/projetos/ARCKHÉccbot && touch src/.gitkeep && npm install && npm run typecheck && npm test
+cd ~/projetos/inemaccbot && touch src/.gitkeep && npm install && npm run typecheck && npm test
 ```
 
 Esperado: `typecheck` sem erro; `vitest` termina com "No test files found" e código 0
@@ -183,7 +183,7 @@ describe('migrations', () => {
   let caminho: string;
 
   beforeEach(() => {
-    dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
+    dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
     caminho = join(dir, 'teste.db');
   });
   afterEach(() => rmSync(dir, { recursive: true, force: true }));
@@ -197,7 +197,7 @@ describe('migrations', () => {
     db.close();
   });
 
-  it('aplica uma migration e registra versêo + checksum', () => {
+  it('aplica uma migration e registra versão + checksum', () => {
     const db = abrirDb(caminho);
     expect(aplicarMigrations(db, agora, [M1])).toBe(1);
     const linha = db.prepare('SELECT version, checksum FROM schema_migrations').get() as {
@@ -208,7 +208,7 @@ describe('migrations', () => {
     db.close();
   });
 
-  it('é idempotente — segunda chamada nêo aplica nada', () => {
+  it('é idempotente — segunda chamada não aplica nada', () => {
     const db = abrirDb(caminho);
     aplicarMigrations(db, agora, [M1]);
     expect(aplicarMigrations(db, agora, [M1])).toBe(0);
@@ -233,7 +233,7 @@ Esperado: FAIL — `Cannot find module './abrir.js'`.
 - [ ] **Step 3: Implementar `src/db/abrir.ts`**
 
 ```ts
-// Abre o SQLite operacional. WAL e busy_timeout sêo obrigatórios: a fila tem
+// Abre o SQLite operacional. WAL e busy_timeout são obrigatórios: a fila tem
 // concorrência > 1 (fila `io`), e sem WAL um leitor bloquearia o escritor.
 import Database from 'better-sqlite3';
 
@@ -359,7 +359,7 @@ import { abrirDb } from './abrir.js';
 import { MIGRATIONS, aplicarMigrations } from './migrations.js';
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 it('migration 001 cria jobs com todas as colunas do spec', () => {
@@ -389,7 +389,7 @@ it('migration 001 cria jobs com todas as colunas do spec', () => {
 - [ ] **Step 2: Rodar e confirmar que falha**
 
 Rodar: `npx vitest run src/db/schema-001.test.ts`
-Esperado: FAIL — `PRAGMA table_info(jobs)` devolve lista vazia, entêo `toContain('id')` falha.
+Esperado: FAIL — `PRAGMA table_info(jobs)` devolve lista vazia, então `toContain('id')` falha.
 
 - [ ] **Step 3: Criar `src/fila/types.ts`**
 
@@ -403,7 +403,7 @@ export type StatusJob = 'queued' | 'running' | 'done' | 'failed' | 'canceled';
 /** Relógio injetável (segundos epoch). Nada no sistema chama Date.now() direto. */
 export type Agora = () => number;
 
-/** Perfil de execuçêo efetivo de um job — ver src/dominio/perfil.ts e docs/perfil-de-execucao.md. */
+/** Perfil de execução efetivo de um job — ver src/dominio/perfil.ts e docs/perfil-de-execucao.md. */
 export interface Perfil {
   motor: string;
   modelo: string;
@@ -422,7 +422,7 @@ export interface Job {
   max_tentativas: number;
   lease_ate: number | null;
   disponivel_em: number;
-  /** Chave de idempotência: identifica o EFEITO, nêo a tentativa. Ver spec §2.5. */
+  /** Chave de idempotência: identifica o EFEITO, não a tentativa. Ver spec §2.5. */
   idem_key: string | null;
   /** "P#16/mulheres/render" quando o job é fase de fluxo; null em job solto. */
   flow_ref: string | null;
@@ -522,7 +522,7 @@ git commit -m "feat(fila): tipos da fila e migration 001 (tabela jobs)"
   - `obter(id: number): Job | undefined`
   - `listar(filtro?: { fila?: Fila; status?: StatusJob }): Job[]`
   - `criarFilaEmMemoriaDeTeste(dir: string): { fila: FilaSqlite; db: Database.Database; setAgora(t: number): void }`
-    em `src/fila/store.test.ts` — helper local, nêo exportado do módulo de produçêo
+    em `src/fila/store.test.ts` — helper local, não exportado do módulo de produção
 
 - [ ] **Step 1: Escrever o teste que falha**
 
@@ -548,7 +548,7 @@ function novaFila(): FilaSqlite {
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
   t = 1_000;
   fila = novaFila();
 });
@@ -567,7 +567,7 @@ describe('enfileirar', () => {
     expect(job.lease_ate).toBeNull();
   });
 
-  it('grava campos opcionais, inclusive o perfil de execuçêo', () => {
+  it('grava campos opcionais, inclusive o perfil de execução', () => {
     const job = fila.enfileirar({
       fila: 'render', kind: 'agent', tarefa: 'explicativo', input: 'RAG',
       prioridade: 5, max_tentativas: 3, disponivel_em: 1_500,
@@ -610,7 +610,7 @@ Esperado: FAIL — `Cannot find module './store.js'`.
 
 ```ts
 // Store da fila sobre better-sqlite3. Nenhum conhecimento de Telegram, fluxo ou
-// skill: recebe NovoJob, devolve Job. O relógio vem por injeçêo (`agora`).
+// skill: recebe NovoJob, devolve Job. O relógio vem por injeção (`agora`).
 import type Database from 'better-sqlite3';
 
 import type { Agora, Fila, Job, NovoJob, StatusJob } from './types.js';
@@ -647,7 +647,7 @@ export class FilaSqlite {
         agora,
       );
     const job = this.obter(Number(info.lastInsertRowid));
-    if (!job) throw new Error('enfileirar: job nêo encontrado após INSERT');
+    if (!job) throw new Error('enfileirar: job não encontrado após INSERT');
     return job;
   }
 
@@ -718,7 +718,7 @@ function conectar(): FilaSqlite {
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
   caminho = join(dir, 'fila.db');
   t = 1_000;
 });
@@ -752,7 +752,7 @@ describe('pegar', () => {
     expect(fila.pegar('io', 60)?.tarefa).toBe('segundo');
   });
 
-  it('nêo pega job agendado para o futuro', () => {
+  it('não pega job agendado para o futuro', () => {
     const fila = conectar();
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'depois', input: '', disponivel_em: 2_000 });
     expect(fila.pegar('io', 60)).toBeUndefined();
@@ -823,7 +823,7 @@ git commit -m "feat(fila): claim atômico com prioridade e disponivel_em"
 
 ---
 
-### Task 6: Lease — heartbeat, expiraçêo e recuperaçêo no boot
+### Task 6: Lease — heartbeat, expiração e recuperação no boot
 
 **Files:**
 - Modify: `src/fila/store.ts`
@@ -854,7 +854,7 @@ let fila: FilaSqlite;
 let t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
   t = 1_000;
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
@@ -863,7 +863,7 @@ beforeEach(() => {
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 describe('renovar', () => {
-  it('empurra o lease_ate de um job em execuçêo', () => {
+  it('empurra o lease_ate de um job em execução', () => {
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '' });
     const job = fila.pegar('io', 60)!;
     t = 1_050;
@@ -871,7 +871,7 @@ describe('renovar', () => {
     expect(fila.obter(job.id)!.lease_ate).toBe(1_110);
   });
 
-  it('nêo renova job que nêo está running', () => {
+  it('não renova job que não está running', () => {
     const job = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '' });
     expect(fila.renovar(job.id, 60)).toBe(false);
   });
@@ -893,14 +893,14 @@ describe('recuperarLeasesVencidos', () => {
     expect(fila.pegar('render', 60)!.tentativas).toBe(2);
   });
 
-  it('nêo mexe em job com lease vivo', () => {
+  it('não mexe em job com lease vivo', () => {
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '' });
     fila.pegar('io', 60);
     t = 1_030;
     expect(fila.recuperarLeasesVencidos()).toBe(0);
   });
 
-  it('nêo mexe em job terminal', () => {
+  it('não mexe em job terminal', () => {
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '' });
     fila.pegar('io', 60);
     t = 5_000;
@@ -921,7 +921,7 @@ Esperado: FAIL — `fila.renovar is not a function`.
   /**
    * Heartbeat: empurra o lease enquanto o trabalho está vivo. Obrigatório em job
    * longo (render de ~15 min) e durante o drain — soltar lease com o processo
-   * vivo é exatamente o que permitiria dupla execuçêo (spec §1.3).
+   * vivo é exatamente o que permitiria dupla execução (spec §1.3).
    */
   renovar(id: number, leaseSegundos: number): boolean {
     const r = this.db
@@ -932,7 +932,7 @@ Esperado: FAIL — `fila.renovar is not a function`.
 
   /**
    * Devolve à fila todo job `running` com lease vencido (worker morto, kill -9,
-   * queda de energia). `tentativas` NêO é zerado: o job já consumiu uma.
+   * queda de energia). `tentativas` NÃO é zerado: o job já consumiu uma.
    */
   recuperarLeasesVencidos(): number {
     const r = this.db
@@ -954,7 +954,7 @@ Esperado: 5 testes PASS.
 
 ```bash
 git add src/fila/store.ts src/fila/lease.test.ts
-git commit -m "feat(fila): lease com heartbeat e recuperaçêo de lease vencido"
+git commit -m "feat(fila): lease com heartbeat e recuperação de lease vencido"
 ```
 
 ---
@@ -992,7 +992,7 @@ let fila: FilaSqlite;
 let t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
   t = 1_000;
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
@@ -1060,7 +1060,7 @@ describe('cancelar e reagendar', () => {
     expect(fila.obter(job.id)!.status).toBe('canceled');
   });
 
-  it('nêo cancela job terminal', () => {
+  it('não cancela job terminal', () => {
     fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'a', input: '' });
     const job = fila.pegar('io', 60)!;
     fila.concluir(job.id, 'ok');
@@ -1088,7 +1088,7 @@ Esperado: FAIL — `fila.concluir is not a function`.
 
 ```ts
   /**
-   * Fecha o job como done. O `AND status = 'running'` é a proteçêo contra a
+   * Fecha o job como done. O `AND status = 'running'` é a proteção contra a
    * corrida "cancelei, mas o worker terminou depois": job cancelado NUNCA vira
    * done (spec §3.7).
    */
@@ -1106,7 +1106,7 @@ Esperado: FAIL — `fila.concluir is not a function`.
 
   /**
    * Falha o job. Se ainda há tentativa, volta pra fila com backoff exponencial
-   * (base * 2^(tentativas-1)); senêo vira `failed`. Nunca reabre job cancelado.
+   * (base * 2^(tentativas-1)); senão vira `failed`. Nunca reabre job cancelado.
    */
   falhar(id: number, erro: string, backoffBase = 30): 'requeued' | 'failed' {
     const agora = this.agora();
@@ -1136,7 +1136,7 @@ Esperado: FAIL — `fila.concluir is not a function`.
     })();
   }
 
-  /** Cancela job pendente ou em execuçêo. Job terminal nêo é cancelável. */
+  /** Cancela job pendente ou em execução. Job terminal não é cancelável. */
   cancelar(id: number): boolean {
     const r = this.db
       .prepare(
@@ -1176,7 +1176,7 @@ git commit -m "feat(fila): ack com backoff, cancelamento que bloqueia done e rea
 
 ---
 
-### Task 8: Idempotência — nêo repetir efeito externo
+### Task 8: Idempotência — não repetir efeito externo
 
 **Files:**
 - Modify: `src/fila/store.ts`
@@ -1186,14 +1186,14 @@ git commit -m "feat(fila): ack com backoff, cancelamento que bloqueia done e rea
 - Consumes: `FilaSqlite` (Tasks 4-7)
 - Produces:
   - `FilaSqlite.jaConcluido(idemKey: string): Job | undefined` — job `done` com essa chave
-  - `FilaSqlite.enfileirarSeNovo(n: NovoJob): { job: Job; novo: boolean }` — nêo duplica quando já
-    existe job com o mesmo `idem_key` em estado nêo terminal ou `done`
+  - `FilaSqlite.enfileirarSeNovo(n: NovoJob): { job: Job; novo: boolean }` — não duplica quando já
+    existe job com o mesmo `idem_key` em estado não terminal ou `done`
 
 - [ ] **Step 1: Escrever o teste que falha**
 
 ```ts
 // src/fila/idempotencia.test.ts
-// Lease garante claim único; NêO garante efeito único. O cenário real: o worker
+// Lease garante claim único; NÃO garante efeito único. O cenário real: o worker
 // cria o vídeo no HeyGen, morre antes do ack, o lease vence, outro worker roda a
 // mesma fase — e criaria um SEGUNDO vídeo. A defesa é a chave de idempotência
 // (spec §2.5): a tarefa procura antes de criar.
@@ -1211,7 +1211,7 @@ let fila: FilaSqlite;
 let t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
   t = 1_000;
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
@@ -1229,14 +1229,14 @@ describe('enfileirarSeNovo', () => {
     expect(r.novo).toBe(true);
   });
 
-  it('nêo duplica job pendente com a mesma chave', () => {
+  it('não duplica job pendente com a mesma chave', () => {
     fila.enfileirarSeNovo({ fila: 'navegador', kind: 'agent', tarefa: 'x', input: '', idem_key: CHAVE });
     const r = fila.enfileirarSeNovo({ fila: 'navegador', kind: 'agent', tarefa: 'x', input: '', idem_key: CHAVE });
     expect(r.novo).toBe(false);
     expect(fila.listar()).toHaveLength(1);
   });
 
-  it('nêo reenfileira o que já está done', () => {
+  it('não reenfileira o que já está done', () => {
     const p = fila.enfileirarSeNovo({ fila: 'io', kind: 'function', tarefa: 'x', input: '', idem_key: CHAVE });
     fila.pegar('io', 60);
     fila.concluir(p.job.id, 'ok');
@@ -1263,7 +1263,7 @@ describe('enfileirarSeNovo', () => {
 });
 
 describe('jaConcluido', () => {
-  it('permite a tarefa ADOTAR o efeito de uma execuçêo anterior', () => {
+  it('permite a tarefa ADOTAR o efeito de uma execução anterior', () => {
     // simula: worker criou o render, gravou o resultado, e MORREU antes do ack final
     const p = fila.enfileirarSeNovo({ fila: 'io', kind: 'function', tarefa: 'x', input: '', idem_key: CHAVE });
     fila.pegar('io', 60);
@@ -1293,8 +1293,8 @@ Esperado: FAIL — `fila.enfileirarSeNovo is not a function`.
   }
 
   /**
-   * Enfileira só se nêo houver job com a mesma `idem_key` já concluído ou em voo.
-   * `failed`/`canceled` NêO bloqueiam: retentar é legítimo (é o que /refazer faz).
+   * Enfileira só se não houver job com a mesma `idem_key` já concluído ou em voo.
+   * `failed`/`canceled` NÃO bloqueiam: retentar é legítimo (é o que /refazer faz).
    */
   enfileirarSeNovo(n: NovoJob): { job: Job; novo: boolean } {
     if (!n.idem_key) return { job: this.enfileirar(n), novo: true };
@@ -1321,12 +1321,12 @@ Esperado: 6 testes PASS.
 
 ```bash
 git add src/fila/store.ts src/fila/idempotencia.test.ts
-git commit -m "feat(fila): idempotência por idem_key (nêo repete efeito externo)"
+git commit -m "feat(fila): idempotência por idem_key (não repete efeito externo)"
 ```
 
 ---
 
-### Task 9: Perfil de execuçêo — motor, modelo e esforço em config
+### Task 9: Perfil de execução — motor, modelo e esforço em config
 
 **Files:**
 - Create: `src/dominio/perfil.ts`, `src/dominio/perfil.test.ts`
@@ -1353,16 +1353,16 @@ const padrao = { motor: 'claude', modelo: 'sonnet', esforco: 'low' };
 const base: FontesPerfil = { padrao };
 
 describe('precedência', () => {
-  it('sem nenhuma fonte, usa o padrêo', () => {
+  it('sem nenhuma fonte, usa o padrão', () => {
     expect(resolverPerfil(base).perfil).toEqual(padrao);
   });
 
-  it('sugestêo da skill vence o padrêo', () => {
+  it('sugestão da skill vence o padrão', () => {
     const { perfil } = resolverPerfil({ ...base, skill: { sugere: { modelo: 'opus' } } });
     expect(perfil.modelo).toBe('opus');
   });
 
-  it('registry vence a sugestêo da skill', () => {
+  it('registry vence a sugestão da skill', () => {
     const { perfil } = resolverPerfil({
       ...base, skill: { sugere: { modelo: 'opus' } }, registry: { modelo: 'haiku' },
     });
@@ -1407,7 +1407,7 @@ describe('piso declarado pela skill (exige)', () => {
     expect(perfil.esforco).toBe('high');
   });
 
-  it('nêo rebaixa quando o resolvido é mais forte que o piso', () => {
+  it('não rebaixa quando o resolvido é mais forte que o piso', () => {
     const { perfil } = resolverPerfil({
       ...base, skill: { exige: { modelo: 'sonnet' } }, registry: { modelo: 'opus' },
     });
@@ -1422,7 +1422,7 @@ describe('piso declarado pela skill (exige)', () => {
     expect(avisos.join(' ')).toMatch(/abaixo do exigido/i);
   });
 
-  it('motor exigido é obrigatório e nêo é rebaixável por registry', () => {
+  it('motor exigido é obrigatório e não é rebaixável por registry', () => {
     const { perfil } = resolverPerfil({
       ...base, skill: { exige: { motor: 'claude' } }, registry: { motor: 'codex' },
     });
@@ -1430,7 +1430,7 @@ describe('piso declarado pela skill (exige)', () => {
   });
 });
 
-describe('validaçêo', () => {
+describe('validação', () => {
   it('rejeita modelo desconhecido', () => {
     expect(() => resolverPerfil({ ...base, override: { modelo: 'gpt-inventado' } }))
       .toThrow(/modelo desconhecido/i);
@@ -1451,16 +1451,16 @@ Esperado: FAIL — `Cannot find module './perfil.js'`.
 - [ ] **Step 3: Implementar `src/dominio/perfil.ts`**
 
 ```ts
-// Perfil de execuçêo = { motor, modelo, esforco }.
+// Perfil de execução = { motor, modelo, esforco }.
 //
 // No v1 isso era hardcoded em DOIS lugares (`mkivideos/src/cli-lib.ts:171` com
 // `--model sonnet --effort low` para toda skill de render, e
-// `ARCKHÉccvbot/src/interpret.ts` com opus/low), entêo tarefas de dificuldade
+// `inemaccvbot/src/interpret.ts` com opus/low), então tarefas de dificuldade
 // muito diferente compartilhavam perfil por acidente e mudar exigia recompilar.
 //
-// Aqui é CONFIGURAÇêO, resolvida por precedência, e o perfil efetivo é gravado
+// Aqui é CONFIGURAÇÃO, resolvida por precedência, e o perfil efetivo é gravado
 // no job — quando um render sai ruim, o log diz com que modelo rodou.
-// Documentaçêo de uso e de portabilidade: docs/perfil-de-execucao.md
+// Documentação de uso e de portabilidade: docs/perfil-de-execucao.md
 import type { Perfil } from '../fila/types.js';
 
 /** Ranking de capacidade. Usado só para comparar (piso de `exige`), nunca para escolher sozinho. */
@@ -1579,7 +1579,7 @@ Esperado: 13 testes PASS.
 
 ```bash
 git add src/dominio/perfil.ts src/dominio/perfil.test.ts
-git commit -m "feat(dominio): resoluçêo de perfil de execuçêo (motor/modelo/esforço) por precedência"
+git commit -m "feat(dominio): resolução de perfil de execução (motor/modelo/esforço) por precedência"
 ```
 
 ---
@@ -1656,7 +1656,7 @@ Esperado: FAIL — `Cannot find module './runner.js'`.
 - [ ] **Step 3: Implementar `src/fila/runner.ts`**
 
 ```ts
-// Contrato de execuçêo de UM job. O motor (Claude, Codex, …) é plugável: nada
+// Contrato de execução de UM job. O motor (Claude, Codex, …) é plugável: nada
 // fora deste arquivo e dos runner-*.ts sabe qual agente está por baixo.
 // Ver docs/perfil-de-execucao.md.
 import type { Perfil } from './types.js';
@@ -1668,7 +1668,7 @@ export interface ContextoExecucao {
   vars: Record<string, string>;
 }
 
-/** Uma execuçêo em curso. `cancelar` encerra a ÁRVORE de processos (spec §3.7). */
+/** Uma execução em curso. `cancelar` encerra a ÁRVORE de processos (spec §3.7). */
 export interface Execucao {
   aguardar(): Promise<string>;
   cancelar(): Promise<void>;
@@ -1688,8 +1688,8 @@ export interface FakeRunnerOpts {
 }
 
 /**
- * Runner de teste. É a SEGUNDA implementaçêo da interface — por isso a costura
- * de motor plugável nêo custa nada: ela já é exigida pelos testes.
+ * Runner de teste. É a SEGUNDA implementação da interface — por isso a costura
+ * de motor plugável não custa nada: ela já é exigida pelos testes.
  */
 export class FakeRunner implements Runner {
   nome = 'fake';
@@ -1753,7 +1753,7 @@ describe('argumentosClaude', () => {
       .toEqual(['--model', 'opus', '--effort', 'high', '-p', 'faça X']);
   });
 
-  it('nunca usa shell: os argumentos sêo um array, sem interpolaçêo', () => {
+  it('nunca usa shell: os argumentos são um array, sem interpolação', () => {
     const args = argumentosClaude({ ...ctx('sonnet', 'low'), prompt: 'rm -rf / ; echo oi' });
     expect(args[args.length - 1]).toBe('rm -rf / ; echo oi');
     expect(args.join(' ')).not.toContain('&&');
@@ -1767,7 +1767,7 @@ describe('registro de motores', () => {
   });
 });
 
-describe('execuçêo real de subprocesso (usa /bin/echo como binário)', () => {
+describe('execução real de subprocesso (usa /bin/echo como binário)', () => {
   it('devolve o stdout', async () => {
     const r = new ClaudeRunner('/bin/echo');
     const saida = await r.iniciar(ctx('sonnet', 'low')).aguardar();
@@ -1799,8 +1799,8 @@ import { spawn } from 'node:child_process';
 import { RUNNERS, type ContextoExecucao, type Execucao, type Runner } from './runner.js';
 
 /**
- * Traduz o perfil de execuçêo nas flags da CLI. Funçêo pura de propósito: é o
- * ponto de comparaçêo quando se escreve o runner de outro motor.
+ * Traduz o perfil de execução nas flags da CLI. Função pura de propósito: é o
+ * ponto de comparação quando se escreve o runner de outro motor.
  */
 export function argumentosClaude(ctx: ContextoExecucao): string[] {
   return ['--model', ctx.perfil.modelo, '--effort', ctx.perfil.esforco, '-p', ctx.prompt];
@@ -1813,7 +1813,7 @@ export class ClaudeRunner implements Runner {
 
   iniciar(ctx: ContextoExecucao): Execucao {
     // `detached: true` cria um process group próprio: cancelar mata a ÁRVORE
-    // (o agente abre subprocessos), nêo só o pai. Nunca `shell: true`.
+    // (o agente abre subprocessos), não só o pai. Nunca `shell: true`.
     const filho = spawn(this.binario, argumentosClaude(ctx), {
       cwd: ctx.cwd,
       detached: true,
@@ -1830,7 +1830,7 @@ export class ClaudeRunner implements Runner {
     const promessa = new Promise<string>((resolve, reject) => {
       filho.on('error', reject);
       filho.on('close', (code) => {
-        if (cancelado) return reject(new Error('execuçêo cancelada'));
+        if (cancelado) return reject(new Error('execução cancelada'));
         if (code === 0) return resolve(stdout.trim());
         reject(new Error(`${this.binario} saiu com código ${code}: ${stderr.trim().slice(0, 500)}`));
       });
@@ -1849,7 +1849,7 @@ export class ClaudeRunner implements Runner {
         await new Promise((r) => setTimeout(r, 2_000));
         matarArvore('SIGKILL');
       },
-      limpar: async () => { /* o runner do Claude nêo deixa parciais próprios */ },
+      limpar: async () => { /* o runner do Claude não deixa parciais próprios */ },
     };
   }
 }
@@ -1860,7 +1860,7 @@ RUNNERS.claude = new ClaudeRunner();
 - [ ] **Step 8: Rodar e confirmar que passa**
 
 Rodar: `npx vitest run src/fila/runner-claude.test.ts`
-Esperado: 5 testes PASS. (O teste de `cancelar` usa `/bin/sleep 30`; se o ambiente nêo tiver
+Esperado: 5 testes PASS. (O teste de `cancelar` usa `/bin/sleep 30`; se o ambiente não tiver
 `/bin/sleep`, ajustar para `/usr/bin/sleep` — verificar com `command -v sleep`.)
 
 - [ ] **Step 9: Commit**
@@ -1886,7 +1886,7 @@ git commit -m "feat(fila): interface Runner + FakeRunner + ClaudeRunner com kill
     `bater(): Promise<void>`, `drenar(): Promise<void>`, `abortar(): Promise<void>`,
     `get emVoo(): number`
 
-> **Correçêo da revisêo 2 do plano (decidida pelo dono em 2026-07-30):** a versêo anterior listava
+> **Correção da revisão 2 do plano (decidida pelo dono em 2026-07-30):** a versão anterior listava
 > `iniciar()` e um campo `heartbeatSegundos` que o código do Step 3 nunca usava — config morta. O
 > `Worker` fica um *stepper* puro, sem nenhum timer: quem agenda o laço de `passo()`, o `bater()`
 > periódico e o `SIGTERM` → `drenar()` é o `src/index.ts`, na etapa 1. Isso mantém a etapa 0 sem um
@@ -1928,7 +1928,7 @@ function novoWorker(over: Partial<ConstructorParameters<typeof Worker>[1]> = {})
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
   t = 1_000;
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
@@ -1961,13 +1961,13 @@ describe('passo', () => {
     expect(fila.obter(job.id)!.erro).toContain('boom');
   });
 
-  it('falha o job quando a tarefa nêo existe no catálogo', async () => {
+  it('falha o job quando a tarefa não existe no catálogo', async () => {
     const job = fila.enfileirar({ fila: 'io', kind: 'function', tarefa: 'inexistente', input: '' });
     await novoWorker().passo();
     expect(fila.obter(job.id)!.erro).toMatch(/tarefa desconhecida/i);
   });
 
-  it('falha o job quando o motor nêo está registrado', async () => {
+  it('falha o job quando o motor não está registrado', async () => {
     const job = fila.enfileirar({
       fila: 'io', kind: 'agent', tarefa: 'x', input: '',
       perfil: { motor: 'motor-que-nao-existe', modelo: 'sonnet', esforco: 'low' },
@@ -1976,7 +1976,7 @@ describe('passo', () => {
     expect(fila.obter(job.id)!.erro).toMatch(/motor desconhecido/i);
   });
 
-  it('devolve false quando nêo há nada na fila', async () => {
+  it('devolve false quando não há nada na fila', async () => {
     expect(await novoWorker().passo()).toBe(false);
   });
 });
@@ -1992,7 +1992,7 @@ describe('drain', () => {
 
     const emCurso = w.passo();
     const drenando = w.drenar();
-    expect(await w.passo()).toBe(false);            // drain: nêo pega mais
+    expect(await w.passo()).toBe(false);            // drain: não pega mais
 
     liberar!();
     await emCurso;
@@ -2002,7 +2002,7 @@ describe('drain', () => {
     expect(fila.obter(j2.id)!.status).toBe('queued'); // nunca foi pego
   });
 
-  it('abortar cancela a execuçêo em voo e devolve/falha o job', async () => {
+  it('abortar cancela a execução em voo e devolve/falha o job', async () => {
     const runner = new FakeRunner({ respostas: ['nunca'], travar: true });
     const w = novoWorker({ runners: { fake: runner }, tarefas: {} });
     const job = fila.enfileirar({
@@ -2018,7 +2018,7 @@ describe('drain', () => {
     expect(fila.obter(job.id)!.erro).toMatch(/encerramento do serviço/);
   });
 
-  it('renova o lease durante o drain (nêo solta o job em voo)', async () => {
+  it('renova o lease durante o drain (não solta o job em voo)', async () => {
     let liberar: (() => void) | undefined;
     const w = novoWorker({
       leaseSegundos: 60,
@@ -2048,9 +2048,9 @@ Esperado: FAIL — `Cannot find module './worker.js'`.
 - [ ] **Step 3: Implementar `src/fila/worker.ts`**
 
 ```ts
-// Loop de trabalho de UMA fila. Nêo sabe o que é Telegram nem fluxo — só
+// Loop de trabalho de UMA fila. Não sabe o que é Telegram nem fluxo — só
 // claim → executa → ack. A disciplina que faltava no v1: lease com heartbeat,
-// falha registrada, e drain que NêO solta o lease do que está em voo (spec §1.3).
+// falha registrada, e drain que NÃO solta o lease do que está em voo (spec §1.3).
 import type { Execucao, ContextoExecucao, Runner } from './runner.js';
 import type { FilaSqlite } from './store.js';
 import type { Fila, Job } from './types.js';
@@ -2106,7 +2106,7 @@ export class Worker {
         ? await this.rodarFuncao(job)
         : await this.rodarAgente(job);
       if (!this.fila.concluir(job.id, saida)) {
-        log(`[job ${job.id}] terminou mas nêo estava running (cancelado?) — done rejeitado`);
+        log(`[job ${job.id}] terminou mas não estava running (cancelado?) — done rejeitado`);
       }
     } catch (e) {
       const erro = (e as Error).message.slice(0, 1_000);
@@ -2204,7 +2204,7 @@ import { FilaSqlite } from '../fila/store.js';
 let dir: string;
 const t = 1_000;
 
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 it('backup carrega os jobs e o arquivo restaurado é operacional', async () => {
@@ -2266,18 +2266,18 @@ git commit -m "feat(db): backup consistente pela API do SQLite + teste de restor
 
 **Interfaces:**
 - Consumes: a árvore de arquivos criada até aqui
-- Produces: teste que falha se uma camada importar de outra que nêo deve
+- Produces: teste que falha se uma camada importar de outra que não deve
 
 - [ ] **Step 1: Escrever o teste (deve passar de primeira se as tarefas anteriores respeitaram as fronteiras)**
 
 ```ts
 // src/arquitetura.test.ts
-// As fronteiras do monólito modular sêo verificadas por teste, nêo por revisêo
+// As fronteiras do monólito modular são verificadas por teste, não por revisão
 // humana. Regras do spec §4:
-//   fila/    nêo importa de gateway/ nem de fluxos/
-//   fluxos/  nêo importa de gateway/
-//   dominio/ nêo importa de gateway/, fila/ nem fluxos/ (exceto TIPOS de fila/)
-//   db/      nêo importa de nenhuma das outras
+//   fila/    não importa de gateway/ nem de fluxos/
+//   fluxos/  não importa de gateway/
+//   dominio/ não importa de gateway/, fila/ nem fluxos/ (exceto TIPOS de fila/)
+//   db/      não importa de nenhuma das outras
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -2301,18 +2301,18 @@ function arquivosTs(dir: string): string[] {
   return saida;
 }
 
-/** `../fila/types.js` importado por dominio/ é a ÚNICA exceçêo: tipo, nêo implementaçêo. */
+/** `../fila/types.js` importado por dominio/ é a ÚNICA exceção: tipo, não implementação. */
 const EXCECOES = [{ de: 'dominio', para: 'fila', arquivo: 'types.js' }];
 
 describe('fronteiras entre camadas', () => {
   for (const [camada, vetados] of Object.entries(PROIBIDO)) {
-    it(`${camada}/ nêo importa de ${vetados.join(', ')}`, () => {
+    it(`${camada}/ não importa de ${vetados.join(', ')}`, () => {
       let dir: string;
       try {
         dir = join(RAIZ, camada);
         statSync(dir);
       } catch {
-        return; // camada ainda nêo existe nesta etapa
+        return; // camada ainda não existe nesta etapa
       }
       const violacoes: string[] = [];
       for (const arquivo of arquivosTs(dir)) {
@@ -2336,7 +2336,7 @@ describe('fronteiras entre camadas', () => {
 - [ ] **Step 2: Rodar e confirmar que passa**
 
 Rodar: `npx vitest run src/arquitetura.test.ts`
-Esperado: 4 testes PASS. Se algum falhar, **a correçêo é mover o código**, nunca afrouxar a regra.
+Esperado: 4 testes PASS. Se algum falhar, **a correção é mover o código**, nunca afrouxar a regra.
 
 - [ ] **Step 3: Rodar a suíte inteira e o typecheck**
 
@@ -2355,7 +2355,7 @@ git commit -m "test: fronteiras entre camadas verificadas automaticamente"
 
 ---
 
-### Task 14: Documentaçêo — `docs/perfil-de-execucao.md`
+### Task 14: Documentação — `docs/perfil-de-execucao.md`
 
 **Files:**
 - Create: `docs/perfil-de-execucao.md`
@@ -2363,16 +2363,16 @@ git commit -m "test: fronteiras entre camadas verificadas automaticamente"
 
 **Interfaces:**
 - Consumes: `resolverPerfil` (Task 9), `Runner`/`ClaudeRunner` (Task 10)
-- Produces: documentaçêo de referência para portar motor, modelo e esforço
+- Produces: documentação de referência para portar motor, modelo e esforço
 
 - [ ] **Step 1: Escrever `docs/perfil-de-execucao.md`**
 
 ````markdown
-# Perfil de execuçêo — motor, modelo e esforço
+# Perfil de execução — motor, modelo e esforço
 
-Todo job `kind=agent` roda com um **perfil de execuçêo**: `{ motor, modelo, esforco }`.
+Todo job `kind=agent` roda com um **perfil de execução**: `{ motor, modelo, esforco }`.
 
-- **motor** — qual agente executa (`claude` hoje; `codex` ou outro amanhê)
+- **motor** — qual agente executa (`claude` hoje; `codex` ou outro amanhã)
 - **modelo** — qual modelo daquele motor (`haiku`, `fable`, `sonnet`, `opus`)
 - **esforço** — quanto raciocínio (`low`, `medium`, `high`, `xhigh`, `max`)
 
@@ -2391,10 +2391,10 @@ No sistema anterior o perfil era **hardcoded em dois lugares**:
 | onde (v1) | valor | consequência |
 |---|---|---|
 | `mkivideos/src/cli-lib.ts:171` | `--model sonnet --effort low` | valia para TODA skill de render |
-| `ARCKHÉccvbot/src/interpret.ts` | `--model claude-opus-5 --effort low` | só para interpretar texto livre |
+| `inemaccvbot/src/interpret.ts` | `--model claude-opus-5 --effort low` | só para interpretar texto livre |
 
 Um `explicativo` e um `reellinnoff88-dev` (que tem revisor independente) rodavam igual, e mudar exigia
-editar TypeScript, recompilar e reiniciar o serviço. Aqui é configuraçêo.
+editar TypeScript, recompilar e reiniciar o serviço. Aqui é configuração.
 
 ## Precedência (`src/dominio/perfil.ts`)
 
@@ -2405,7 +2405,7 @@ Da mais forte para a mais fraca, resolvida **campo a campo**:
 | 1 | override do comando | `/explicativo X \| modelo=opus` | teste pontual |
 | 2 | fase do fluxo | `fases[].modelo` no `flow.json` | uma fase específica precisa de mais |
 | 3 | registry | `config/skills.json` / `config/fluxos.json` | **o lugar normal**, por tarefa |
-| 4 | sugestêo da skill | `sugere` na declaraçêo da skill | a skill indica o que costuma funcionar |
+| 4 | sugestão da skill | `sugere` na declaração da skill | a skill indica o que costuma funcionar |
 | 5 | default do ambiente | `MOTOR_PADRAO`, `MODELO_PADRAO`, `ESFORCO_PADRAO` no `.env` | fallback global |
 
 ## O que a própria skill declara
@@ -2420,16 +2420,16 @@ A skill conhece a própria dificuldade. Ela pode declarar duas coisas:
 ```
 
 - **`sugere`** entra na precedência como nível 4: qualquer registry ou fase vence.
-- **`exige`** é um **piso**: se a resoluçêo chegou num modelo/esforço mais fraco que o exigido, o
-  valor é **elevado** e um aviso é registrado. Serve para o caso legítimo "esta skill nêo funciona
+- **`exige`** é um **piso**: se a resolução chegou num modelo/esforço mais fraco que o exigido, o
+  valor é **elevado** e um aviso é registrado. Serve para o caso legítimo "esta skill não funciona
   abaixo de X" — por exemplo uma skill com revisor independente, ou uma que só roda no motor com
   navegador pareado (`exige.motor = "claude"`).
-- Um **override explícito do operador** fura o piso, porque a decisêo final é sua — mas gera aviso
+- Um **override explícito do operador** fura o piso, porque a decisão final é sua — mas gera aviso
   (`override usa modelo haiku, abaixo do exigido pela skill (opus)`). Nada é rebaixado em silêncio.
 
-A comparaçêo usa `MODELOS_RANK` (`haiku 1 < fable 2 < sonnet 3 < opus 4`) e `ESFORCOS_RANK`
+A comparação usa `MODELOS_RANK` (`haiku 1 < fable 2 < sonnet 3 < opus 4`) e `ESFORCOS_RANK`
 (`low 1 < medium 2 < high 3 < xhigh 4 < max 5`). Um modelo/esforço fora dessas tabelas é **erro**,
-nêo default silencioso — inclui-se um novo modelo adicionando-o à tabela.
+não default silencioso — inclui-se um novo modelo adicionando-o à tabela.
 
 ## Portar para outro motor
 
@@ -2441,7 +2441,7 @@ Só dois arquivos conhecem o motor: `src/fila/runner.ts` (interface) e `src/fila
 import { RUNNERS, type ContextoExecucao, type Execucao, type Runner } from './runner.js';
 
 export function argumentosCodex(ctx: ContextoExecucao): string[] {
-  // traduza o perfil para as flags DESTE motor — é o único ponto de traduçêo
+  // traduza o perfil para as flags DESTE motor — é o único ponto de tradução
   return ['--model', ctx.perfil.modelo, 'exec', ctx.prompt];
 }
 
@@ -2453,47 +2453,47 @@ export class CodexRunner implements Runner {
 RUNNERS.codex = new CodexRunner();
 ```
 
-Depois é só usar `motor: "codex"` numa entrada do registry. **O motor é escolhido por tarefa**, nêo
+Depois é só usar `motor: "codex"` numa entrada do registry. **O motor é escolhido por tarefa**, não
 globalmente: você avalia um motor novo numa skill só, na mesma fila, comparando custo e qualidade,
 em vez de fazer uma troca tudo-ou-nada.
 
 Checklist de um runner novo:
 
-1. `argumentos*()` como funçêo pura (testável sem subprocesso)
+1. `argumentos*()` como função pura (testável sem subprocesso)
 2. `spawn` com `detached: true` e **sem `shell: true`**
-3. `cancelar()` mata o **process group** (`process.kill(-pid, …)`), nêo só o pai
+3. `cancelar()` mata o **process group** (`process.kill(-pid, …)`), não só o pai
 4. `limpar()` remove parciais
 5. stdout é o resultado; stderr entra na mensagem de erro (truncado)
 6. registrar em `RUNNERS`
 
-## O que trocar de motor NêO resolve
+## O que trocar de motor NÃO resolve
 
 | item | portável? |
 |---|---|
-| fila, worker, store, perfil | sim — nêo conhecem o motor |
+| fila, worker, store, perfil | sim — não conhecem o motor |
 | `prompts/*.md` dos repos de domínio | sim — markdown agnóstico |
-| as ~118 skills em `~/.claude/skills/` | **nêo** — formato Claude Code; outro motor exige adaptar cada uma |
-| fase de navegador (`claude --chrome -p`) | **nêo** — depende da extensêo pareada com o Chromium logado |
+| as ~118 skills em `~/.claude/skills/` | **não** — formato Claude Code; outro motor exige adaptar cada uma |
+| fase de navegador (`claude --chrome -p`) | **não** — depende da extensão pareada com o Chromium logado |
 
-Portar o `ARCKHÉccbot` é barato; portar o catálogo de skills é o trabalho real. A interface existe
-para manter a porta aberta, nêo porque a troca esteja planejada.
+Portar o `inemaccbot` é barato; portar o catálogo de skills é o trabalho real. A interface existe
+para manter a porta aberta, não porque a troca esteja planejada.
 ````
 
 - [ ] **Step 2: Escrever `README.md`**
 
 ```markdown
-# ARCKHÉccbot
+# inemaccbot
 
-Gateway Telegram + fila durável + runtime de fluxos. Sucessor do `ARCKHÉccvbot`.
+Gateway Telegram + fila durável + runtime de fluxos. Sucessor do `inemaccvbot`.
 
 **Estado:** etapa 0 — núcleo da fila. Ainda sem comandos de Telegram (etapa 1).
 
 ## Documentos
 
-- Arquitetura: `docs/superpowers/specs/2026-07-30-ARCKHÉccbot-design.md`
-- Perfil de execuçêo (motor/modelo/esforço): `docs/perfil-de-execucao.md`
+- Arquitetura: `docs/superpowers/specs/2026-07-30-inemaccbot-design.md`
+- Perfil de execução (motor/modelo/esforço): `docs/perfil-de-execucao.md`
 - Plano da etapa 0: `docs/superpowers/plans/2026-07-30-etapa-0-fila-duravel.md`
-- Crítica externa ao design (respondida na §13 do spec): `docs/analise_critica_ARCKHÉccbot_design.md`
+- Crítica externa ao design (respondida na §13 do spec): `docs/analise_critica_inemaccbot_design.md`
 
 ## Desenvolvimento
 
@@ -2527,13 +2527,13 @@ Esperado: tudo verde.
 
 ```bash
 git add docs/perfil-de-execucao.md README.md
-git commit -m "docs: perfil de execuçêo (motor/modelo/esforço) e README da etapa 0"
+git commit -m "docs: perfil de execução (motor/modelo/esforço) e README da etapa 0"
 git push origin master
 ```
 
 ---
 
-## Aceitaçêo da etapa 0
+## Aceitação da etapa 0
 
 A etapa fecha quando **todos** valem:
 
@@ -2542,7 +2542,7 @@ A etapa fecha quando **todos** valem:
 3. `src/arquitetura.test.ts` verde
 4. **Prova de concorrência** (Task 5): duas conexões, um job → só uma pega
 5. **Prova de lease** (Task 6): lease vencido devolve o job com `tentativas` preservado
-6. **Prova de idempotência** (Task 8): efeito já concluído é adotado, nêo repetido
+6. **Prova de idempotência** (Task 8): efeito já concluído é adotado, não repetido
 7. **Prova de drain** (Task 11): durante o drain o lease é renovado e nenhum job novo é pego
 8. **Prova de restore** (Task 12): fila operacional no arquivo restaurado do backup
 9. Nenhum `TODO`/`FIXME` novo sem issue
@@ -2552,20 +2552,20 @@ Fora do escopo desta etapa (etapa 1+): qualquer coisa de Telegram, `interpret`, 
 `config/*.json`, runtime de fluxos, dashboard, systemd unit, tarefas `function` reais
 (`heygen.baixar`, `http.get`, `ffmpeg.*`).
 
-Duas peças ficam **implementadas e testadas aqui, mas só sêo ligadas na etapa 1**, quando existir
+Duas peças ficam **implementadas e testadas aqui, mas só são ligadas na etapa 1**, quando existir
 `src/index.ts`: `recuperarLeasesVencidos()` (chamada no boot) e `Worker.drenar()/abortar()`
 (ligadas ao `SIGTERM` do systemd). A etapa 0 prova que funcionam; a etapa 1 as conecta ao processo.
 
 ## Sobre o nome `mkivideos`
 
-Este plano **nêo depende** do repo `mkivideos` nem em código nem em runtime: o motor de fila é
+Este plano **não depende** do repo `mkivideos` nem em código nem em runtime: o motor de fila é
 reimplementado aqui em `src/fila/` (o `mkivideos` serviu de referência de desenho — ports &
-adapters — e como fonte do erro a corrigir: claim nêo atômico). O `mkivideos.service` continua
+adapters — e como fonte do erro a corrigir: claim não atômico). O `mkivideos.service` continua
 rodando intacto até a etapa 3 do cutover e depois é desligado.
 
-Por isso **nêo se renomeia o `mkivideos`**: o `ARCKHÉccvbot` em produçêo referencia o binário e os
+Por isso **não se renomeia o `mkivideos`**: o `inemaccvbot` em produção referencia o binário e os
 paths (`MKIVIDEOS_DIR`, `MKIVIDEOS_DB`, `mkivideos add …`), e renomear quebraria o v1 durante a
-coexistência — que é justamente o que a decisêo "nêo mexer no v1" protege. O nome genérico já vive
+coexistência — que é justamente o que a decisão "não mexer no v1" protege. O nome genérico já vive
 no repo novo (`src/fila/`, sem produto no nome). Se um dia a fila precisar ser reusada por outro
 projeto, o caminho é **extrair um pacote a partir de `src/fila/`** (aí sim com nome genérico, ex.
-`mkiservico`), nêo renomear um repo que está sendo aposentado.
+`mkiservico`), não renomear um repo que está sendo aposentado.

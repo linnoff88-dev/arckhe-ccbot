@@ -1,8 +1,8 @@
 // O fluxo `promoavatar` INTEIRO, contra o `flow.json` REAL do repo de domínio —
-// com fila de verdade, portêo humano, poll e a skill `reel` no fim.
+// com fila de verdade, portão humano, poll e a skill `reel` no fim.
 //
 // Usa o arquivo real de propósito: um teste com `flow.json` de brinquedo prova o
-// motor, nêo o pipeline. Se alguém editar o domínio e quebrar o encaixe (nome de
+// motor, não o pipeline. Se alguém editar o domínio e quebrar o encaixe (nome de
 // público, fase fora de ordem, skill inexistente), é aqui que aparece.
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -31,7 +31,7 @@ const eventos: { chatId: number; texto: string; anexo?: string }[] = [];
 const t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-promoavatar-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-promoavatar-'));
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
   fila = new FilaSqlite(db, () => t);
@@ -42,14 +42,14 @@ beforeEach(() => {
     raizArtefatos: join(dir, 'artefatos'),
     projetosDir: join(dir, 'projetos'),
     aoEvento: (e) => eventos.push(e),
-    // Repo de domínio de mentira, mas caminho de verdade: o portêo lê os
+    // Repo de domínio de mentira, mas caminho de verdade: o portão lê os
     // arquivos do DISCO, e é esse encaixe que precisa de prova.
     repoDe: () => join(dir, 'dominio'),
   });
   const skills = carregarSkills(join(REPO_BOT, 'config', 'skills.json'), REPO_BOT).map((s) => s.command);
   def = congelar(carregarFlow(REPO_DOMINIO, skills), REPO_DOMINIO);
-  // Destino do público `mulheres`, como em produçêo — o canal vem do flow.json
-  // REAL, entêo este caminho segue o remapeamento de 2026-07-31 (lives24 →
+  // Destino do público `mulheres`, como em produção — o canal vem do flow.json
+  // REAL, então este caminho segue o remapeamento de 2026-07-31 (lives24 →
   // lives4). Se divergir, o `destino` do job de reel vem `undefined` e este
   // teste é o que avisa.
   mkdirSync(join(dir, 'projetos', 'yt-pub-lives4', 'imports', 'videos'), { recursive: true });
@@ -59,32 +59,32 @@ afterEach(() => rmSync(dir, { recursive: true, force: true }));
 function criar(alvos = ['mulheres']): number {
   return fluxos.criar({
     tipo: 'promoavatar', definicao: def, hash: hashDefinicao(def, REPO_DOMINIO),
-    assunto: 'Nêo comece aprendendo ferramentas', alvos, chatId: 55,
+    assunto: 'Não comece aprendendo ferramentas', alvos, chatId: 55,
   }).id;
 }
 
 function ackar(flowRef: string, resultado: string): void {
   const job = fila.listar().find((j) => j.flow_ref === flowRef);
-  if (!job) throw new Error(`nêo achei job ${flowRef}`);
+  if (!job) throw new Error(`não achei job ${flowRef}`);
   if (job.status !== 'running') fila.pegar(job.fila, 600, 'W');
   fila.concluir(job.id, resultado, 'W', (j) => fluxos.avancar(j));
 }
 
 describe('flow.json real do promoavatar', () => {
   // A fase `gerar` está declarada no arquivo mas é OPCIONAL (`opcional: "api"`):
-  // ela só entra num fluxo criado com `| api`. Sem a opçêo, o fluxo continua
+  // ela só entra num fluxo criado com `| api`. Sem a opção, o fluxo continua
   // sendo texto → baixar → reel, que é o que os testes abaixo exercitam.
-  it('tem as três fases na ordem certa, com o portêo depois do texto', () => {
+  it('tem as três fases na ordem certa, com o portão depois do texto', () => {
     expect(def.fases.filter((f) => !f.opcional).map((f) => f.id))
       .toEqual(['texto', 'baixar', 'reel']);
     expect(def.fases.find((f) => f.id === 'gerar')?.opcional).toBe('api');
     const porId = (id: string) => def.fases.find((f) => f.id === id)!;
     expect(porId('texto').pausa_apos).toBe(true);
-    // 40h, nêo 90 min: a fila de renderizaçêo do HeyGen chega a 36h, e ESPERAR
-    // NêO É ERRO — o teto existe só para o vídeo que nunca foi gerado. Dois
+    // 40h, não 90 min: a fila de renderização do HeyGen chega a 36h, e ESPERAR
+    // NÃO É ERRO — o teto existe só para o vídeo que nunca foi gerado. Dois
     // públicos do A#33 morreram no prazo antigo com o vídeo pronto lá.
     expect(porId('baixar').espera).toEqual({ intervalo: 300, timeout: 144_000 });
-    // A fase de reel é FUNÇêO desde 2026-08-06: o agente só re-derivava nomes
+    // A fase de reel é FUNÇÃO desde 2026-08-06: o agente só re-derivava nomes
     // que o bot já tinha e disparava um comando. Ver `fila/tarefas/reel.ts` e
     // `docs/custo-por-fase-a19-a29.md`.
     expect(porId('reel').kind).toBe('function');
@@ -103,13 +103,13 @@ describe('flow.json real do promoavatar', () => {
 });
 
 /**
- * A OUTRA metade do contrato de caminho: o portêo lê `<pasta>/<alvo>.md`, mas
+ * A OUTRA metade do contrato de caminho: o portão lê `<pasta>/<alvo>.md`, mas
  * quem GRAVA ali é o agente, obedecendo ao `{{pasta}}` do prompt. Se a variável
- * nêo chegar ao template, `renderizarPrompt` derruba o job — e sem este teste
+ * não chegar ao template, `renderizarPrompt` derruba o job — e sem este teste
  * isso só apareceria no primeiro `/promoavatar` real.
  *
  * É a armadilha que o HANDOFF diz ter aparecido TRÊS vezes: código alcançável
- * com os testes ackando job à mêo, sem passar pelo caminho que o agente usa.
+ * com os testes ackando job à mão, sem passar pelo caminho que o agente usa.
  */
 describe('a fase de texto recebe a pasta ditada pelo bot', () => {
   async function ctxDaFase1(): Promise<{ prompt: string; cwd: string }> {
@@ -127,18 +127,18 @@ describe('a fase de texto recebe a pasta ditada pelo bot', () => {
   const promptDaFase1 = async (): Promise<string> => (await ctxDaFase1()).prompt;
 
   /**
-   * O A#5 falhou DUAS vezes com "skill ARCKHÉclub-textos nêo encontrada": ela é
+   * O A#5 falhou DUAS vezes com "skill inemaclub-textos não encontrada": ela é
    * skill de PROJETO (`<repo>/.claude/skills/`) e o job rodava em `homedir()`.
    * É também o diretório onde o prompt manda commitar.
    */
-  it('roda DENTRO do repo de domínio, nêo no home', async () => {
+  it('roda DENTRO do repo de domínio, não no home', async () => {
     mkdirSync(join(dir, 'dominio'), { recursive: true });
     expect((await ctxDaFase1()).cwd).toBe(join(dir, 'dominio'));
   });
 
-  it('cai no cwd padrêo quando a fase nêo declarou repo (fluxo antigo)', async () => {
-    // Sem o diretório no disco, o repo declarado nêo vale — §9 nêo aceita
-    // `cwd` que nêo existe.
+  it('cai no cwd padrão quando a fase não declarou repo (fluxo antigo)', async () => {
+    // Sem o diretório no disco, o repo declarado não vale — §9 não aceita
+    // `cwd` que não existe.
     expect((await ctxDaFase1()).cwd).toBe(dir);
   });
 
@@ -148,24 +148,24 @@ describe('a fase de texto recebe a pasta ditada pelo bot', () => {
   });
 
   // Placeholder literal chegando ao agente é o modo de falha que o §9 chama de
-  // pior: ele inventaria uma pasta, e o portêo reportaria 12 faltas.
-  it('nêo deixa nenhum placeholder por preencher', async () => {
+  // pior: ele inventaria uma pasta, e o portão reportaria 12 faltas.
+  it('não deixa nenhum placeholder por preencher', async () => {
     expect(await promptDaFase1()).not.toContain('{{');
   });
 
   /**
-   * O filtro de alvos nêo chegava ao prompt: o A#4 nasceu com 1 público e o
+   * O filtro de alvos não chegava ao prompt: o A#4 nasceu com 1 público e o
    * agente escreveu 12 arquivos, porque o texto dizia "para TODOS os públicos
-   * do pipeline". O fluxo sabia; o prompt nêo.
+   * do pipeline". O fluxo sabia; o prompt não.
    */
-  it('renderiza {{publicos}} com os alvos REAIS do fluxo, nêo com os 12', async () => {
+  it('renderiza {{publicos}} com os alvos REAIS do fluxo, não com os 12', async () => {
     const prompt = await promptDaFase1();
     expect(prompt).toContain('mulheres');
     expect(prompt).not.toContain('empreendedores');
     expect(prompt).not.toContain('educadores');
   });
 
-  it('a pasta que o prompt manda gravar é a MESMA que o portêo vai ler', async () => {
+  it('a pasta que o prompt manda gravar é a MESMA que o portão vai ler', async () => {
     const prompt = await promptDaFase1();
     const fluxo = estado.obter(1)!;
     expect(prompt).toContain(pastaTextos(join(dir, 'dominio'), fluxo));
@@ -173,11 +173,11 @@ describe('a fase de texto recebe a pasta ditada pelo bot', () => {
 });
 
 /**
- * O portêo é o handoff para uma PESSOA: ela precisa do título exato do vídeo e
+ * O portão é o handoff para uma PESSOA: ela precisa do título exato do vídeo e
  * do texto para colar no HeyGen. Antes disto a mensagem dizia só "fase
  * concluída", e os 12 textos ficavam num arquivo em disco que ninguém via.
  */
-describe('portêo entrega os roteiros no chat', () => {
+describe('portão entrega os roteiros no chat', () => {
   function escreverRoteiro(id: number, alvo: string, fala: string): void {
     const pasta = join(dir, 'dominio', 'textos', `A${id}`);
     mkdirSync(pasta, { recursive: true });
@@ -188,8 +188,8 @@ describe('portêo entrega os roteiros no chat', () => {
   }
 
   function roteiros(): string[] {
-    // Filtra pelo TÍTULO e nêo por emoji: a mensagem do portêo perdeu o `🎬`
-    // (atrapalhava copiar), e um filtro por emoji passaria a nêo casar com
+    // Filtra pelo TÍTULO e não por emoji: a mensagem do portão perdeu o `🎬`
+    // (atrapalhava copiar), e um filtro por emoji passaria a não casar com
     // nada — deixando as asserções de contagem verdes por vazio.
     return eventos.filter((e) => /^A\d+-/.test(e.texto)).map((e) => e.texto);
   }
@@ -197,67 +197,67 @@ describe('portêo entrega os roteiros no chat', () => {
   it('manda uma mensagem por público, com o título do estúdio e a fala', () => {
     const id = criar(['mulheres', 'jovens']);
     escreverRoteiro(id, 'mulheres', 'Autonomia de verdade com IA.');
-    escreverRoteiro(id, 'jovens', 'Tem uma profissêo nascendo agora.');
+    escreverRoteiro(id, 'jovens', 'Tem uma profissão nascendo agora.');
     ackar('A#1//texto', 'ok');
 
     expect(roteiros()).toHaveLength(2);
-    // A ordem é a do `flow.json` (jovens antes de mulheres), nêo a do pedido:
+    // A ordem é a do `flow.json` (jovens antes de mulheres), não a do pedido:
     // quem vai gravar 12 vídeos segue a lista do domínio.
     expect(roteiros()[0]).toContain('A1-jovens-v1');
-    expect(roteiros()[0]).toContain('Tem uma profissêo nascendo agora.');
+    expect(roteiros()[0]).toContain('Tem uma profissão nascendo agora.');
     expect(roteiros()[1]).toContain('A1-mulheres-v1');
     expect(roteiros()[1]).toContain('Autonomia de verdade com IA.');
   });
 
   /**
-   * Sêo dois portões e eles pedem coisas diferentes.
+   * São dois portões e eles pedem coisas diferentes.
    *
-   * O da fase de TEXTO existe para você LER e revisar antes de aprovar, entêo
-   * as falas vêo inteiras — inclusive quando o avatar é gerado sozinho
-   * (`| navega`), porque revisar é o motivo de o portêo existir.
+   * O da fase de TEXTO existe para você LER e revisar antes de aprovar, então
+   * as falas vão inteiras — inclusive quando o avatar é gerado sozinho
+   * (`| navega`), porque revisar é o motivo de o portão existir.
    *
-   * Este teste existe porque a primeira versêo condicionou pela ROTA e tirou a
-   * fala do portêo errado (2026-08-05).
+   * Este teste existe porque a primeira versão condicionou pela ROTA e tirou a
+   * fala do portão errado (2026-08-05).
    */
-  it('o portêo do TEXTO manda as falas mesmo com rota automática', () => {
+  it('o portão do TEXTO manda as falas mesmo com rota automática', () => {
     const id = fluxos.criar({
       tipo: 'promoavatar', definicao: def, hash: hashDefinicao(def, REPO_DOMINIO),
-      assunto: 'Nêo comece aprendendo ferramentas', alvos: ['mulheres', 'jovens'],
+      assunto: 'Não comece aprendendo ferramentas', alvos: ['mulheres', 'jovens'],
       chatId: 55, opcoes: { navega: true },
     }).id;
     escreverRoteiro(id, 'mulheres', 'Autonomia de verdade com IA.');
-    escreverRoteiro(id, 'jovens', 'Tem uma profissêo nascendo agora.');
+    escreverRoteiro(id, 'jovens', 'Tem uma profissão nascendo agora.');
     ackar(`A#${id}//texto`, 'ok');
 
     expect(roteiros()).toHaveLength(2);
-    expect(roteiros()[0]).toContain('Tem uma profissêo nascendo agora.');
+    expect(roteiros()[0]).toContain('Tem uma profissão nascendo agora.');
     expect(roteiros()[1]).toContain('Autonomia de verdade com IA.');
-    // E nada de lista resumida aqui: ela é do portêo dos avatares.
+    // E nada de lista resumida aqui: ela é do portão dos avatares.
     expect(eventos.map((e) => e.texto).some((t) => t.includes('avatar(es) a gerar'))).toBe(false);
   });
 
   /**
-   * O portêo dos AVATARES (depois do download) é o outro caso: aqui nêo há o
-   * que ler — as falas já foram revisadas no portêo anterior — e repetir 12
+   * O portão dos AVATARES (depois do download) é o outro caso: aqui não há o
+   * que ler — as falas já foram revisadas no portão anterior — e repetir 12
    * blocos empurraria para cima a única coisa que se olha, que é QUAIS públicos
    * entraram. Vai só a lista, com os títulos do estúdio.
    */
   /**
-   * O PORTêO QUE O DOMÍNIO DECLARA (`portao.mostrar` no flow.json).
+   * O PORTÃO QUE O DOMÍNIO DECLARA (`portao.mostrar` no flow.json).
    *
    * Antes disto o bot tinha duas convenções chumbadas: os roteiros do
    * promoavatar e, como rede, o artefato. Duas heurísticas do BOT sobre o que
    * um domínio quer mostrar — quando quem sabe isso é o domínio.
    *
    * `{{artefato:campo}}` é a peça que faz funcionar: o slug do musicavideo é
-   * derivado do texto e desambiguado com `-2`, entêo o bot nunca conhece o
+   * derivado do texto e desambiguado com `-2`, então o bot nunca conhece o
    * caminho do PLANO.md. O domínio escreve `plano: <caminho>` no recibo, e o
-   * portêo vai buscar ali.
+   * portão vai buscar ali.
    */
-  it('domínio que DECLARA o portêo manda o arquivo que ele apontou', () => {
+  it('domínio que DECLARA o portão manda o arquivo que ele apontou', () => {
     const recibo = join(dir, 'recibo.txt');
     const plano = join(dir, 'PLANO-do-dominio.md');
-    writeFileSync(plano, '# Além da Terra\n\nEstrutura: intro · verso · refrêo');
+    writeFileSync(plano, '# Além da Terra\n\nEstrutura: intro · verso · refrão');
     writeFileSync(recibo, `slug: para-a-musica-2\nplano: ${plano}\n`);
     const comPortao = {
       ...def,
@@ -272,17 +272,17 @@ describe('portêo entrega os roteiros no chat', () => {
 
     const texto = eventos.map((e) => e.texto).find((t) => t.includes('Além da Terra'));
     expect(texto).toBeDefined();
-    expect(texto).toContain('intro · verso · refrêo');
+    expect(texto).toContain('intro · verso · refrão');
     // Declarou: nenhuma das duas heurísticas antigas entra.
     expect(eventos.some((e) => e.texto.includes('Sem roteiro em'))).toBe(false);
     expect(eventos.some((e) => e.texto.includes('produziu'))).toBe(false);
   });
 
-  // SEM PORTêO, MAS NêO MUDO. `| sem-portao` tira a pausa — e levava junto tudo
+  // SEM PORTÃO, MAS NÃO MUDO. `| sem-portao` tira a pausa — e levava junto tudo
   // o que a fase mandaria no chat: o fluxo corria inteiro em silêncio e o
-  // material só aparecia no disco. Nêo é o que se pede quando se pede "nêo me
+  // material só aparecia no disco. Não é o que se pede quando se pede "não me
   // faça aprovar".
-  it('com | sem-portao, a fase ainda ENTREGA o que declarou — só nêo para', () => {
+  it('com | sem-portao, a fase ainda ENTREGA o que declarou — só não para', () => {
     const recibo = join(dir, 'recibo-sem-portao.txt');
     const plano = join(dir, 'PLANO-corrido.md');
     writeFileSync(plano, 'o plano que eu quero ver mesmo sem aprovar');
@@ -303,17 +303,17 @@ describe('portêo entrega os roteiros no chat', () => {
 
     // Entregou...
     expect(eventos.some((e) => e.texto.includes('o plano que eu quero ver'))).toBe(true);
-    // ...e NêO parou: a fase seguinte já está na fila.
+    // ...e NÃO parou: a fase seguinte já está na fila.
     expect(fila.listar().some((j) => (j.flow_ref ?? "").startsWith(`A#${id}/`) && (j.flow_ref ?? "").endsWith("/baixar")))
       .toBe(true);
     // E nenhuma mensagem pedindo /aprovar.
     expect(eventos.some((e) => e.texto.includes('AGUARDANDO você'))).toBe(false);
   });
 
-  // MÍDIA VAI COMO ARQUIVO. Até 2026-08-21 o portêo só empurrava texto: a
-  // faixa, a capa e o clipe ficavam no disco e, do chat, "nêo acontecia nada"
+  // MÍDIA VAI COMO ARQUIVO. Até 2026-08-21 o portão só empurrava texto: a
+  // faixa, a capa e o clipe ficavam no disco e, do chat, "não acontecia nada"
   // quando o fluxo terminava. Um `.mp3` lido como UTF-8 seria lixo na tela.
-  it('portêo que aponta mídia manda o ARQUIVO, nêo o conteúdo', () => {
+  it('portão que aponta mídia manda o ARQUIVO, não o conteúdo', () => {
     const recibo = join(dir, 'recibo-midia.txt');
     const faixa = join(dir, 'faixa-1.mp3');
     writeFileSync(faixa, 'nao-e-texto');
@@ -331,15 +331,15 @@ describe('portêo entrega os roteiros no chat', () => {
 
     const evento = eventos.find((e) => e.anexo);
     expect(evento?.anexo).toBe(faixa);
-    // O texto que acompanha diz o NOME, nêo o conteúdo do arquivo.
+    // O texto que acompanha diz o NOME, não o conteúdo do arquivo.
     expect(evento?.texto).toContain('faixa-1.mp3');
     expect(evento?.texto).not.toContain('nao-e-texto');
   });
 
-  // VÍDEO VAI POR LINK, nêo anexado — o clipe de uma música de 3 minutos passa
+  // VÍDEO VAI POR LINK, não anexado — o clipe de uma música de 3 minutos passa
   // de 200 MB e o Telegram recusa documento acima de 50. É o mesmo caminho que
   // o promoavatar já usa para os reels (`entregarVideos`).
-  it('portêo que aponta VÍDEO manda o link publicado, nêo o arquivo', () => {
+  it('portão que aponta VÍDEO manda o link publicado, não o arquivo', () => {
     const recibo = join(dir, 'recibo-video.txt');
     const clipe = join(dir, 'clipe.mp4');
     writeFileSync(clipe, 'video');
@@ -370,7 +370,7 @@ describe('portêo entrega os roteiros no chat', () => {
 
     const evento = eventos.find((e) => e.texto.includes('http://casa:8080'));
     expect(evento).toBeDefined();
-    expect(evento?.anexo).toBeUndefined();          // link, nêo anexo
+    expect(evento?.anexo).toBeUndefined();          // link, não anexo
     expect(publicados[0]).toContain(`A${id}-texto`); // nome carrega REF e fase
   });
 
@@ -394,9 +394,9 @@ describe('portêo entrega os roteiros no chat', () => {
     expect(eventos.some((e) => e.texto.includes('conteúdo para ler no chat'))).toBe(true);
   });
 
-  // Valor de recibo com quebra de linha nêo vira caminho: o portêo avisa em vez
+  // Valor de recibo com quebra de linha não vira caminho: o portão avisa em vez
   // de tentar ler um arquivo cujo nome tem `\n` no meio.
-  it('valor de recibo multilinha nêo vira caminho', () => {
+  it('valor de recibo multilinha não vira caminho', () => {
     const recibo = join(dir, 'recibo-sujo.txt');
     writeFileSync(recibo, 'plano: /out/PLANO.md\nmalicioso\n');
     const bom = join(dir, 'PLANO-ok.md');
@@ -411,15 +411,15 @@ describe('portêo entrega os roteiros no chat', () => {
       assunto: 'assunto', alvos: ['jovens'], chatId: 55,
     }).id;
     ackar(`A#${id}//texto`, recibo);
-    // A primeira linha é o valor; o resto do recibo nêo entra no caminho.
-    const aviso = eventos.map((e) => e.texto).find((t) => t.includes('nêo consegui ler'));
+    // A primeira linha é o valor; o resto do recibo não entra no caminho.
+    const aviso = eventos.map((e) => e.texto).find((t) => t.includes('não consegui ler'));
     expect(aviso).toContain('/out/PLANO.md');
     expect(aviso).not.toContain('malicioso');
   });
 
-  // Marcador que nêo resolve vira AVISO, nunca portêo mudo — que é o defeito
+  // Marcador que não resolve vira AVISO, nunca portão mudo — que é o defeito
   // que este mecanismo existe para consertar.
-  it('molde que nêo resolve avisa, em vez de abrir o portêo calado', () => {
+  it('molde que não resolve avisa, em vez de abrir o portão calado', () => {
     const recibo = join(dir, 'recibo-sem-campo.txt');
     writeFileSync(recibo, 'slug: x\n');
     const comPortao = {
@@ -433,20 +433,20 @@ describe('portêo entrega os roteiros no chat', () => {
     }).id;
     ackar(`A#${id}//texto`, recibo);
 
-    expect(eventos.some((e) => e.texto.includes('nêo consegui resolver'))).toBe(true);
+    expect(eventos.some((e) => e.texto.includes('não consegui resolver'))).toBe(true);
   });
 
   /**
-   * DOMÍNIO QUE NêO ESCREVE ROTEIRO — o portêo ainda tem que dar o que ler.
+   * DOMÍNIO QUE NÃO ESCREVE ROTEIRO — o portão ainda tem que dar o que ler.
    *
-   * `textos/<REF>/<alvo>.md` é a forma do promoavatar, e o portêo nasceu com
+   * `textos/<REF>/<alvo>.md` é a forma do promoavatar, e o portão nasceu com
    * ela. O musicavideo produz um `PLANO.md` na pasta de saída dele, e no MVD#89
-   * (2026-08-21) o portêo abriu dizendo só "sem roteiro": nada para ler, nada
+   * (2026-08-21) o portão abriu dizendo só "sem roteiro": nada para ler, nada
    * para decidir — e a fase seguinte é a única paga do fluxo. Agora, sem
    * roteiro, vai o ARTEFATO que a fase declarou no `RESULT:`, que todo domínio
    * tem por contrato.
    */
-  it('sem roteiro no domínio, o portêo manda o artefato que a fase produziu', () => {
+  it('sem roteiro no domínio, o portão manda o artefato que a fase produziu', () => {
     const recibo = join(dir, 'recibo.txt');
     writeFileSync(recibo, 'slug: para-a-musica-2\ntitulo: Além da Terra\nplano: /out/PLANO.md');
     const id = criar(['jovens']);
@@ -456,13 +456,13 @@ describe('portêo entrega os roteiros no chat', () => {
     expect(texto).toBeDefined();
     expect(texto).toContain('Além da Terra');
     expect(texto).toContain('/out/PLANO.md');
-    // E a reclamaçêo de roteiro faltando NêO aparece: havia o que mostrar.
+    // E a reclamação de roteiro faltando NÃO aparece: havia o que mostrar.
     expect(eventos.some((e) => e.texto.includes('Sem roteiro em'))).toBe(false);
   });
 
-  // Artefato ilegível (sumiu, é binário) nêo vira silêncio nem stack trace: vai
+  // Artefato ilegível (sumiu, é binário) não vira silêncio nem stack trace: vai
   // o caminho, que é o que permite ir olhar.
-  it('artefato que nêo dá para ler vira o caminho no chat', () => {
+  it('artefato que não dá para ler vira o caminho no chat', () => {
     const id = criar(['jovens']);
     ackar(`A#${id}//texto`, join(dir, 'nao-existe.txt'));
 
@@ -470,10 +470,10 @@ describe('portêo entrega os roteiros no chat', () => {
     expect(texto).toContain('nao-existe.txt');
   });
 
-  it('o portêo dos AVATARES manda só a lista, nêo as falas de novo', () => {
+  it('o portão dos AVATARES manda só a lista, não as falas de novo', () => {
     const id = criar(['mulheres', 'jovens']);
     escreverRoteiro(id, 'mulheres', 'Autonomia de verdade com IA.');
-    escreverRoteiro(id, 'jovens', 'Tem uma profissêo nascendo agora.');
+    escreverRoteiro(id, 'jovens', 'Tem uma profissão nascendo agora.');
     ackar(`A#${id}//texto`, 'ok');
     fluxos.aprovar(id);
     const antes = eventos.length;
@@ -485,7 +485,7 @@ describe('portêo entrega os roteiros no chat', () => {
     expect(lista).toBeDefined();
     expect(lista).toContain(`A${id}-jovens-v1`);
     expect(lista).not.toContain('Autonomia de verdade');
-    // Nenhuma mensagem no formato "título + fala" neste portêo.
+    // Nenhuma mensagem no formato "título + fala" neste portão.
     expect(novos.filter((t) => /^A\d+-/.test(t))).toHaveLength(0);
   });
 
@@ -515,7 +515,7 @@ describe('portêo entrega os roteiros no chat', () => {
     expect(roteiros()[0]).not.toContain('🎬');
   });
 
-  it('só manda a FALA — sobreposições sêo instruçêo do reel, nêo do estúdio', () => {
+  it('só manda a FALA — sobreposições são instrução do reel, não do estúdio', () => {
     const id = criar(['mulheres']);
     escreverRoteiro(id, 'mulheres', 'só isto se fala.');
     ackar('A#1//texto', 'ok');
@@ -524,7 +524,7 @@ describe('portêo entrega os roteiros no chat', () => {
     expect(roteiros()[0]).not.toContain('SOBREPOSIÇÕES');
   });
 
-  it('público sem arquivo vira FALTA visível, nêo lista curta silenciosa', () => {
+  it('público sem arquivo vira FALTA visível, não lista curta silenciosa', () => {
     const id = criar(['mulheres', 'jovens']);
     escreverRoteiro(id, 'mulheres', 'fala.');
     ackar('A#1//texto', 'ok');
@@ -535,7 +535,7 @@ describe('portêo entrega os roteiros no chat', () => {
     expect(falta.texto).not.toContain('mulheres,');
   });
 
-  it('avisa em vez de silenciar quando nêo sabe o repo do domínio', () => {
+  it('avisa em vez de silenciar quando não sabe o repo do domínio', () => {
     const semRepo = new Fluxos({
       fila, estado, agora: () => t,
       raizArtefatos: join(dir, 'artefatos'), projetosDir: join(dir, 'projetos'),
@@ -550,12 +550,12 @@ describe('portêo entrega os roteiros no chat', () => {
     fila.pegar(job.fila, 600, 'W');
     fila.concluir(job.id, 'ok', 'W', (j) => semRepo.avancar(j));
 
-    expect(eventos.some((e) => e.texto.includes('Nêo sei o repo'))).toBe(true);
+    expect(eventos.some((e) => e.texto.includes('Não sei o repo'))).toBe(true);
   });
 
-  // O fluxo com `chat_id` nulo (criado fora do chat) nêo pode virar erro de
+  // O fluxo com `chat_id` nulo (criado fora do chat) não pode virar erro de
   // envio nem vazar roteiro para lugar nenhum.
-  it('sem chat, nêo manda nada', () => {
+  it('sem chat, não manda nada', () => {
     const id = fluxos.criar({
       tipo: 'promoavatar', definicao: def, hash: hashDefinicao(def, REPO_DOMINIO),
       assunto: 'x', alvos: ['mulheres'], chatId: null,
@@ -571,8 +571,8 @@ describe('portêo entrega os roteiros no chat', () => {
 
 /**
  * O que a pessoa recebe quando o fluxo fecha. O reel do A#4 tinha 38 MB e o
- * artefato do bot chama `9.mp4` — o id do job nêo diz nada a quem recebe, e o
- * arquivo nêo cabe bem em anexo. O que serve é link + nome do título.
+ * artefato do bot chama `9.mp4` — o id do job não diz nada a quem recebe, e o
+ * arquivo não cabe bem em anexo. O que serve é link + nome do título.
  */
 describe('vídeo final: link e nome do título', () => {
   function fluxosComPublicacao(): { f: Fluxos; publicados: string[] } {
@@ -599,7 +599,7 @@ describe('vídeo final: link e nome do título', () => {
     acabar(`A#${id}//texto`, join(dir, 'artefatos', 'fluxos', '1.txt'));
     f.aprovar(id);
     acabar(`A#${id}/mulheres/baixar`, join(dir, 'avatar.mp4'));
-    // Segundo portêo: os avatares baixaram e esperam você assistir antes de
+    // Segundo portão: os avatares baixaram e esperam você assistir antes de
     // queimar ~19 min de render por público.
     f.aprovar(id);
     acabar(`A#${id}/mulheres/reel`, join(dir, 'reel-9.mp4'));
@@ -613,7 +613,7 @@ describe('vídeo final: link e nome do título', () => {
     }).id;
     rodarAteOFim(f, id);
 
-    // Publicou o artefato da ÚLTIMA fase (o reel), nêo o avatar do meio.
+    // Publicou o artefato da ÚLTIMA fase (o reel), não o avatar do meio.
     expect(publicados).toEqual([`A1-mulheres-v1<-${join(dir, 'reel-9.mp4')}`]);
 
     const msg = eventos.filter((e) => e.texto.startsWith('🎬')).at(-1)!.texto;
@@ -656,7 +656,7 @@ describe('vídeo final: link e nome do título', () => {
     expect(msg).not.toContain('rede2.club');
   });
 
-  it('sem publicaçêo configurada, diz o caminho em vez de omitir o alvo', () => {
+  it('sem publicação configurada, diz o caminho em vez de omitir o alvo', () => {
     const id = criar(['mulheres']);
     rodarAteOFim(fluxos, id);
     const msg = eventos.filter((e) => e.texto.includes('sem link')).at(-1)!.texto;
@@ -665,17 +665,17 @@ describe('vídeo final: link e nome do título', () => {
   });
 });
 
-describe('do assunto ao reel, com o portêo no meio', () => {
+describe('do assunto ao reel, com o portão no meio', () => {
   it('para depois do texto e só segue com /aprovar', () => {
     const id = criar();
     // Fase 1: um job só, para todos os alvos.
     expect(fila.listar()).toHaveLength(1);
     ackar('A#1//texto', '/tmp/resumo-dos-textos.txt');
 
-    // PAROU. Nada de download enquanto a pessoa nêo gerar os avatares.
+    // PAROU. Nada de download enquanto a pessoa não gerar os avatares.
     expect(estado.fase(id, 'texto', '')!.estado).toBe('aguardando-ok');
     expect(fila.listar()).toHaveLength(1);
-    // `some` e nêo `at(-1)`: depois do aviso do portêo vêm os roteiros, um por
+    // `some` e não `at(-1)`: depois do aviso do portão vêm os roteiros, um por
     // público — a mensagem do `/aprovar` deixou de ser a última.
     expect(eventos.some((e) => e.texto.includes('/aprovar A#1'))).toBe(true);
 
@@ -706,7 +706,7 @@ describe('do assunto ao reel, com o portêo no meio', () => {
     mkdirSync(join(dir, 'artefatos', 'fluxos', 'A1'), { recursive: true });
     writeFileSync(avatar, 'video');
     ackar('A#1/mulheres/baixar', avatar);
-    fluxos.aprovar(id);   // portêo novo: os avatares baixaram e esperam revisêo
+    fluxos.aprovar(id);   // portão novo: os avatares baixaram e esperam revisão
 
     const reel = fila.listar().find((j) => j.flow_ref === 'A#1/mulheres/reel')!;
     expect(reel.fila).toBe('render');
@@ -728,14 +728,14 @@ describe('do assunto ao reel, com o portêo no meio', () => {
     ackar('A#1//texto', 'ok');
     fluxos.aprovar(id);
     ackar('A#1/mulheres/baixar', '/tmp/a.mp4');
-    fluxos.aprovar(id);   // portêo novo depois do download
+    fluxos.aprovar(id);   // portão novo depois do download
     ackar('A#1/mulheres/reel', '/tmp/reel.mp4');
     expect(estado.obter(id)!.status).toBe('feito');
-    // `some` e nêo `at(-1)`: depois do aviso de fim vem o link do vídeo final.
+    // `some` e não `at(-1)`: depois do aviso de fim vem o link do vídeo final.
     expect(eventos.some((e) => e.texto.includes('terminou: feito'))).toBe(true);
   });
 
-  it('aprovar duas vezes nêo duplica job', () => {
+  it('aprovar duas vezes não duplica job', () => {
     const id = criar();
     ackar('A#1//texto', 'ok');
     expect(fluxos.aprovar(id).liberados).toBe(1);
@@ -743,16 +743,16 @@ describe('do assunto ao reel, com o portêo no meio', () => {
     expect(fila.listar().filter((j) => j.tarefa === 'heygen.baixar')).toHaveLength(1);
   });
 
-  it('aprovar um fluxo que nêo está esperando nêo faz nada', () => {
+  it('aprovar um fluxo que não está esperando não faz nada', () => {
     const id = criar();
     expect(fluxos.aprovar(id).liberados).toBe(0);
   });
 
-  it('12 públicos: 1 job de texto, depois 12 de download — e UMA mensagem de portêo', () => {
+  it('12 públicos: 1 job de texto, depois 12 de download — e UMA mensagem de portão', () => {
     const id = criar(Object.keys(def.alvos));
     expect(fila.listar()).toHaveLength(1);
     ackar('A#1//texto', 'ok');
-    // Um aviso só, nêo doze.
+    // Um aviso só, não doze.
     expect(eventos.filter((e) => e.texto.includes('/aprovar'))).toHaveLength(1);
     fluxos.aprovar(id);
     expect(fila.listar().filter((j) => j.tarefa === 'heygen.baixar')).toHaveLength(12);
@@ -765,7 +765,7 @@ describe('| de=<fase> — começar no meio', () => {
   function criarDe(de: string, alvos = ['mulheres']): number {
     return fluxos.criar({
       tipo: 'promoavatar', definicao: def, hash: 'h',
-      assunto: 'Assunto escrito à mêo', alvos, de, chatId: 55,
+      assunto: 'Assunto escrito à mão', alvos, de, chatId: 55,
     }).id;
   }
 
@@ -777,9 +777,9 @@ describe('| de=<fase> — começar no meio', () => {
     expect(estado.fase(id, 'baixar', 'mulheres')!.estado).toBe('rodando');
   });
 
-  // Marcar como `feito` seria mentir sobre quem fez o trabalho: o bot nêo
+  // Marcar como `feito` seria mentir sobre quem fez o trabalho: o bot não
   // escreveu esses textos.
-  it('as fases anteriores ficam PULADO, nêo feito', () => {
+  it('as fases anteriores ficam PULADO, não feito', () => {
     const id = criarDe('baixar');
     expect(estado.fase(id, 'texto', '')!.estado).toBe('pulado');
   });
@@ -787,7 +787,7 @@ describe('| de=<fase> — começar no meio', () => {
   it('o fluxo ainda fecha normalmente no fim', () => {
     const id = criarDe('baixar');
     ackar('A#1/mulheres/baixar', '/tmp/a.mp4');
-    fluxos.aprovar(id);   // portêo novo depois do download
+    fluxos.aprovar(id);   // portão novo depois do download
     ackar('A#1/mulheres/reel', '/tmp/reel.mp4');
     expect(estado.obter(id)!.status).toBe('feito');
   });
@@ -810,7 +810,7 @@ describe('| de=<fase> — começar no meio', () => {
   });
 });
 
-describe('a janela de poll vem do flow.json, nêo de um default', () => {
+describe('a janela de poll vem do flow.json, não de um default', () => {
   it('o job de download carrega intervalo e timeout da fase', () => {
     const id = criar();
     ackar('A#1//texto', 'ok');
@@ -821,13 +821,13 @@ describe('a janela de poll vem do flow.json, nêo de um default', () => {
   });
 
   // Sem o prazo, um vídeo que a pessoa nunca gera é pollado PARA SEMPRE:
-  // `reagendar` nêo gasta tentativa, entêo a fase nunca falharia e o /status
+  // `reagendar` não gasta tentativa, então a fase nunca falharia e o /status
   // diria "rodando" indefinidamente.
   it('estourado o timeout, a fase FALHA de verdade', async () => {
     const { criarHeygenBaixar } = await import('../fila/tarefas/heygen.js');
     const tarefa = criarHeygenBaixar({
       porTitulo: async () => new Map(), urlDe: async () => null, baixar: async () => {},
-      gerar: async () => { throw new Error('nêo deve gerar'); },
+      gerar: async () => { throw new Error('não deve gerar'); },
       saldo: async () => null,
     });
     const ctx = {
@@ -844,7 +844,7 @@ describe('a janela de poll vem do flow.json, nêo de um default', () => {
       sinal: new AbortController().signal,
       aindaNao: (m: string) => { throw new Error(`ainda-nao: ${m}`); },
     };
-    await expect(tarefa(ctx)).rejects.toThrow(/nêo apareceu no HeyGen/);
+    await expect(tarefa(ctx)).rejects.toThrow(/não apareceu no HeyGen/);
   });
 });
 
@@ -855,7 +855,7 @@ describe('o título é a chave de idempotência (§2.5)', () => {
     expect(tituloEstudio(fluxo, 'mulheres')).toBe(tituloEstudio(fluxo, 'mulheres'));
   });
 
-  it('o destino do download nêo colide entre alvos', () => {
+  it('o destino do download não colide entre alvos', () => {
     const id = criar(['mulheres', 'jovens']);
     ackar('A#1//texto', 'ok');
     fluxos.aprovar(id);
@@ -868,15 +868,15 @@ describe('o título é a chave de idempotência (§2.5)', () => {
 });
 
 /**
- * Legenda e CTA sêo decisões de quem PUBLICA, nêo do agente. Ficam resolvidas
- * na definiçêo CONGELADA: o fluxo nasce com a regra e nêo muda no meio.
+ * Legenda e CTA são decisões de quem PUBLICA, não do agente. Ficam resolvidas
+ * na definição CONGELADA: o fluxo nasce com a regra e não muda no meio.
  */
 describe('opções do fluxo: legenda e clipe de CTA', () => {
-  it('a fase de reel nêo carrega mais instruçêo de agente', () => {
+  it('a fase de reel não carrega mais instrução de agente', () => {
     const reel = def.fases.find((f) => f.id === 'reel')!;
-    // `entrega` era prosa para o modelo — CTA e legenda agora sêo decisêo do
-    // `montar-reel.py` (CTA: clipe padrêo do repo; legenda: nêo existe, ver
-    // decisêo 2 de promoavatar/docs/decisoes-reel.md).
+    // `entrega` era prosa para o modelo — CTA e legenda agora são decisão do
+    // `montar-reel.py` (CTA: clipe padrão do repo; legenda: não existe, ver
+    // decisão 2 de promoavatar/docs/decisoes-reel.md).
     expect(reel.entrega).toBeUndefined();
     expect(reel.perfil).toBeUndefined();
   });
@@ -888,12 +888,12 @@ describe('opções do fluxo: legenda e clipe de CTA', () => {
 
 /**
  * Perfil por FASE. O slot existia em `resolverPerfil` (precedência 2) e nunca
- * tinha sido ligado — toda fase de todo fluxo rodava no padrêo do `.env`.
+ * tinha sido ligado — toda fase de todo fluxo rodava no padrão do `.env`.
  * A fase de texto escreve o roteiro dos 12 públicos uma vez; a de reel
- * multiplica por público e só lê o mosaico. Sêo trabalhos diferentes.
+ * multiplica por público e só lê o mosaico. São trabalhos diferentes.
  */
 describe('perfil por fase', () => {
-  it('grava no job o perfil que a fase declarou, resolvido sobre o padrêo', () => {
+  it('grava no job o perfil que a fase declarou, resolvido sobre o padrão', () => {
     const comPerfil = {
       ...def,
       fases: def.fases.map((f) => (f.id === 'texto'
@@ -908,15 +908,15 @@ describe('perfil por fase', () => {
     const texto = fila.listar().find((j) => j.flow_ref === `A#${id}//texto`)!;
     expect(texto.modelo).toBe('opus');
     expect(texto.esforco).toBe('high');
-    // O que a fase NêO declarou vem do padrêo — nêo fica nulo, senêo o worker
+    // O que a fase NÃO declarou vem do padrão — não fica nulo, senão o worker
     // ignora o job inteiro (`skills.ts` exige os três campos).
     expect(texto.motor).toBeTruthy();
   });
 
-  it('fase sem `perfil` continua caindo no padrêo — nada muda para fluxo antigo', () => {
+  it('fase sem `perfil` continua caindo no padrão — nada muda para fluxo antigo', () => {
     // Construído SEM perfil de propósito: o flow.json real passou a declarar um
     // na fase de texto (2026-08-05), e um fluxo criado antes disso — ou de outro
-    // domínio — nêo pode mudar de modelo por o campo existir.
+    // domínio — não pode mudar de modelo por o campo existir.
     const semPerfil = {
       ...def,
       fases: def.fases.map(({ perfil, ...resto }) => resto),
@@ -929,7 +929,7 @@ describe('perfil por fase', () => {
     expect(texto.modelo).toBeNull();
   });
 
-  it('modelo inexistente derruba o flow.json no parse, nêo na hora de rodar', () => {
+  it('modelo inexistente derruba o flow.json no parse, não na hora de rodar', () => {
     expect(() => validarFlow({
       ...def,
       fases: def.fases.map((f) => (f.id === 'texto' ? { ...f, perfil: { modelo: 'opus5' } } : f)),
@@ -938,7 +938,7 @@ describe('perfil por fase', () => {
 
   // `cli.rodar` — o comando é do domínio, e é CONFERIDO na carga. A alternativa
   // (prosa dentro de um prompt) foi o que deixou um modelo inventar o binário
-  // `musicavideo`, que nêo existe no PATH, e só falhar no primeiro job real.
+  // `musicavideo`, que não existe no PATH, e só falhar no primeiro job real.
   describe('cli.rodar: o comando é declarado e validado', () => {
     const comCli = (extra: Record<string, unknown>): FlowDef => ({
       ...def,
@@ -953,7 +953,7 @@ describe('perfil por fase', () => {
       expect(() => validarFlow(comCli({}), REPO_DOMINIO, tarefas)).toThrow(/comando/);
     });
 
-    it('comando com caminho FIXO é recusado — nêo sobrevive a outra máquina', () => {
+    it('comando com caminho FIXO é recusado — não sobrevive a outra máquina', () => {
       expect(() => validarFlow(comCli({ comando: 'bash /home/alguem/x.sh {{input}}' }),
         REPO_DOMINIO, tarefas)).toThrow(/\{\{repo\}\}/);
     });
@@ -968,7 +968,7 @@ describe('perfil por fase', () => {
       )).toThrow(/function/);
     });
 
-    it('`comando` em fase que nêo é cli.rodar é recusado', () => {
+    it('`comando` em fase que não é cli.rodar é recusado', () => {
       expect(() => validarFlow({
         ...def,
         fases: def.fases.map((f) => (f.id === 'texto' ? { ...f, comando: 'bash {{repo}}/x.sh' } : f)),
@@ -977,10 +977,10 @@ describe('perfil por fase', () => {
 
     // Um typo (`{{anteriro:slug}}`) passava a carga e virava argumento VAZIO no
     // primeiro job: o comando roda, faz outra coisa, e ninguém liga o efeito ao
-    // erro de digitaçêo. Vocabulário fechado, como `TAREFAS_DE_FASE`.
-    it('marcador que nêo existe é recusado, com a lista do que existe', () => {
+    // erro de digitação. Vocabulário fechado, como `TAREFAS_DE_FASE`.
+    it('marcador que não existe é recusado, com a lista do que existe', () => {
       expect(() => validarFlow(comCli({ comando: 'bash {{repo}}/x.sh {{anteriro:slug}}' }),
-        REPO_DOMINIO, tarefas)).toThrow(/anteriro.*nêo existe/s);
+        REPO_DOMINIO, tarefas)).toThrow(/anteriro.*não existe/s);
       expect(() => validarFlow(comCli({ comando: 'bash {{repo}}/x.sh {{publico}}' }),
         REPO_DOMINIO, tarefas)).toThrow(/\{\{publico\}\}/);
     });
@@ -1001,10 +1001,10 @@ describe('perfil por fase', () => {
     });
   });
 
-  // A GARANTIA DE NêO-REGRESSêO: o promoavatar é anterior a tudo isso e nêo
-  // declara `comando` em fase nenhuma. Campo novo é opcional — quem nêo usa
+  // A GARANTIA DE NÃO-REGRESSÃO: o promoavatar é anterior a tudo isso e não
+  // declara `comando` em fase nenhuma. Campo novo é opcional — quem não usa
   // continua idêntico.
-  it('o flow.json REAL do promoavatar nêo muda com o campo novo', () => {
+  it('o flow.json REAL do promoavatar não muda com o campo novo', () => {
     expect(def.fases.some((f) => f.comando !== undefined)).toBe(false);
     expect(def.fases.map((f) => f.tarefa)).not.toContain('cli.rodar');
   });

@@ -39,7 +39,7 @@ export interface DepsMensagem {
   agora: Agora;
   defs: SkillDef[];
   projetosDir: string;
-  /** Motor dos dois agentes de interaçêo (interpretar e responder). */
+  /** Motor dos dois agentes de interação (interpretar e responder). */
   runner: Runner;
   perfil: Perfil;
   cwd: string;
@@ -47,16 +47,16 @@ export interface DepsMensagem {
   /** Motor de fluxos e o catálogo de repos de domínio. Ausentes = etapa 4. */
   fluxos?: Fluxos;
   fluxosRegistrados?: FluxoRegistrado[];
-  /** Áreas de disco que o `/espaco` mede. Vazio = o comando diz que nêo sabe. */
+  /** Áreas de disco que o `/espaco` mede. Vazio = o comando diz que não sabe. */
   areas?: { rotulo: string; caminho: string; doBot: boolean }[];
-  /** Raízes que o `/limpar` pode tocar. Sem elas o comando nêo apaga nada. */
+  /** Raízes que o `/limpar` pode tocar. Sem elas o comando não apaga nada. */
   raizArtefatos?: string;
   publicoDir?: string;
   /**
    * Saneia o que entra no CONTEXTO da resposta. O log do serviço é lido do
    * disco e vai inteiro para o prompt; ele carrega caminhos, mensagens de erro
-   * de job e, no pior caso, um segredo que escapou. O prompt manda nêo repetir
-   * isso, mas instruçêo a um modelo nêo é controle — a redaçêo é (§9).
+   * de job e, no pior caso, um segredo que escapou. O prompt manda não repetir
+   * isso, mas instrução a um modelo não é controle — a redação é (§9).
    */
   redigir?: (texto: string) => string;
 }
@@ -65,7 +65,7 @@ export interface DepsMensagem {
 const RAIZ_REPO = new URL('../..', import.meta.url).pathname;
 
 /**
- * Devolve a resposta quando o texto é comando de FLUXO; `undefined` quando nêo
+ * Devolve a resposta quando o texto é comando de FLUXO; `undefined` quando não
  * é — aí o roteamento normal segue.
  */
 function tratarComandoDeFluxo(
@@ -76,12 +76,12 @@ function tratarComandoDeFluxo(
   const depsFluxo = {
     fluxos: deps.fluxos, registrados, chatId,
     skills: deps.defs.map((d) => d.command),
-    // Jobs de skill vivos: sem fluxo, eles nêo apareciam em lugar nenhum do
+    // Jobs de skill vivos: sem fluxo, eles não apareciam em lugar nenhum do
     // painel — e quem digita `/status` está perguntando o que o bot está
-    // fazendo, nêo "quais fluxos existem".
+    // fazendo, não "quais fluxos existem".
     // O progresso que o DOMÍNIO declara no log da fase (`progresso: 23/47
     // shots`). O caminho do log é o mesmo que o `cli.rodar` monta; sem arquivo
-    // ou sem a linha, nêo mostra nada.
+    // ou sem a linha, não mostra nada.
     progressoDe: (fluxo: { prefixo: string; id: number }, fase: { fase: string; alvo: string }) => {
       const base = join(
         deps.raizArtefatos ?? '', 'fluxos', `${fluxo.prefixo}${fluxo.id}`,
@@ -92,12 +92,12 @@ function tratarComandoDeFluxo(
     // Vivos E os que FALHARAM há pouco.
     //
     // Job de skill que falha só existia no instante da mensagem: o `/status`
-    // listava `running` e `queued`, entêo dez minutos depois a análise que
-    // morreu nêo estava em lugar nenhum do painel — nem em `/status`, nem em
+    // listava `running` e `queued`, então dez minutos depois a análise que
+    // morreu não estava em lugar nenhum do painel — nem em `/status`, nem em
     // `/completos` (que é de fluxo). O dono perguntou "e os que falharam, por
-    // que nêo aparecem?" em 2026-08-25, e a resposta era essa.
+    // que não aparecem?" em 2026-08-25, e a resposta era essa.
     //
-    // TETO DE TEMPO, nêo contagem: falha de ontem nêo é o que se está olhando
+    // TETO DE TEMPO, não contagem: falha de ontem não é o que se está olhando
     // agora, e o painel morre de parede. As 12h cobrem "o que aconteceu desde
     // que eu vi isto pela última vez".
     jobsSoltos: () => {
@@ -125,21 +125,21 @@ function tratarComandoDeFluxo(
   // O anexo já vinha sendo baixado (`gateway/midia.ts` monta
   // `capa: <ref> <alvo> | arquivo=<caminho>`) e o núcleo que escreve no `.md` já
   // existia com testes; faltava exatamente isto, e por isso mandar a foto no
-  // chat nêo fazia nada. O momento natural de usar é o PORTêO da fase de texto:
-  // ali nenhum avatar foi gerado e nenhuma imagem foi paga, entêo trocar a capa
+  // chat não fazia nada. O momento natural de usar é o PORTÃO da fase de texto:
+  // ali nenhum avatar foi gerado e nenhuma imagem foi paga, então trocar a capa
   // ainda é de graça.
-  // RESPONDER a um portêo: `clipe: MVD#97 reprova 4,17,23`.
+  // RESPONDER a um portão: `clipe: MVD#97 reprova 4,17,23`.
   //
   // Vem ANTES do `capa:` do promoavatar de propósito, e sem atropelá-lo: só
   // pega quando a fase daquele fluxo DECLARA a palavra em `portao.respostas` e
-  // está parada no portêo. `capa: A#25 jovens` continua caindo no tratador de
-  // baixo, que é o do roteiro por público — ali nêo há resposta declarada
-  // nenhuma, entêo este `if` nem se interessa.
+  // está parada no portão. `capa: A#25 jovens` continua caindo no tratador de
+  // baixo, que é o do roteiro por público — ali não há resposta declarada
+  // nenhuma, então este `if` nem se interessa.
   {
     const p = parseResposta(t);
     if (p.fase && p.ref && p.palavra && aceitaResposta(p.ref, p.fase, p.palavra, depsFluxo)) {
       return responderPortao(p.ref, p.fase, p.palavra, p.resto, depsFluxo)
-        ?? `nêo entendi "${p.ref}".`;
+        ?? `não entendi "${p.ref}".`;
     }
   }
 
@@ -147,18 +147,18 @@ function tratarComandoDeFluxo(
     const { ref, alvo, n, arquivo, modo } = parseCapa(t);
     if (!ref) return 'use: `capa: A#25 <publico>` COM a imagem anexada (ou `*` para todos).';
     if (!arquivo) {
-      return 'nêo veio imagem. Mande a FOTO com a legenda `capa: '
+      return 'não veio imagem. Mande a FOTO com a legenda `capa: '
         + `${ref}${alvo ? ` ${alvo}` : ' <publico>'}\` — ou passe \`| arquivo=/caminho\`.`;
     }
     return definirCapaFluxo(ref, alvo, { n, arquivo, ...(modo ? { modo } : {}) }, depsFluxo)
-      ?? `nêo entendi "${ref}" — use \`capa: A#25 <publico>\`.`;
+      ?? `não entendi "${ref}" — use \`capa: A#25 <publico>\`.`;
   }
 
   // `/ajuda <nome>` — a ajuda de UM domínio, skill ou fluxo. Sem nome, cai no
   // `/ajuda` geral (a lista de comandos), tratado adiante.
   if ((verbo === '/ajuda' || verbo === '/help') && argumento.trim()
       && !AJUDA_COMPLETA.has(argumento.trim().toLowerCase())) {
-    // `/ajuda <fluxo> [seçêo]`: o que vem depois do nome é a seçêo, para as duas
+    // `/ajuda <fluxo> [seção]`: o que vem depois do nome é a seção, para as duas
     // formas responderem igual (`/ajuda promoavatar3 variantes`).
     const [primeiro = '', ...resto] = argumento.trim().split(/\s+/);
     const nome = primeiro.toLowerCase().replace(/^\//, '');
@@ -166,12 +166,12 @@ function tratarComandoDeFluxo(
     if (fluxo) return ajudaDoFluxo(fluxo, depsFluxo.skills, resto.join(' ') || undefined);
     const skill = deps.defs.find((d) => d.command === nome);
     if (skill) return ajudaDaSkill(skill, RAIZ_REPO);
-    return `nêo conheço "${nome}". Veja /skills e /fluxos.`;
+    return `não conheço "${nome}". Veja /skills e /fluxos.`;
   }
 
   // Quatro nomes para o mesmo ato, porque quatro foram digitados de verdade:
   // quem acabou de gravar os avatares alcança "/pronto" antes de "/aprovar" —
-  // o verbo certo é o de quem TERMINOU a própria parte, nêo o de quem julga o
+  // o verbo certo é o de quem TERMINOU a própria parte, não o de quem julga o
   // trabalho de outro.
   if (verbo === '/aprovar' || verbo === '/aprovado' || verbo === '/pronto' || verbo === '/ok') {
     // `nota=4 | motivo` sai antes de ler a referência (LOOP-R, "medir").
@@ -179,9 +179,9 @@ function tratarComandoDeFluxo(
     if (erro) return erro;
     const opiniao = { ...(nota !== undefined ? { nota } : {}), ...(motivo ? { motivo } : {}) };
     const [ref] = args;
-    // Sem referência, o bot ADIVINHA quando nêo há ambiguidade. Aconteceu de
+    // Sem referência, o bot ADIVINHA quando não há ambiguidade. Aconteceu de
     // verdade: `/aprovar` sem argumento respondia "diga qual: /aprovar P#16"
-    // com UM único fluxo esperando no portêo — o bot sabia a resposta e mandava
+    // com UM único fluxo esperando no portão — o bot sabia a resposta e mandava
     // a pessoa procurar o número.
     if (!ref) {
       const esperando = depsFluxo.fluxos.aguardandoAprovacao();
@@ -189,11 +189,11 @@ function tratarComandoDeFluxo(
         const f = esperando[0]!;
         return aprovarFluxo(`${f.prefixo}#${f.id}`, depsFluxo, opiniao) ?? '';
       }
-      if (!esperando.length) return 'nenhum fluxo esperando aprovaçêo agora.';
+      if (!esperando.length) return 'nenhum fluxo esperando aprovação agora.';
       const quais = esperando.map((f) => `${f.prefixo}#${f.id}`).join(' · ');
       return `mais de um fluxo esperando — diga qual: ${quais}`;
     }
-    return aprovarFluxo(ref, depsFluxo, opiniao) ?? `nêo entendi "${ref}" — use /aprovar A#9`;
+    return aprovarFluxo(ref, depsFluxo, opiniao) ?? `não entendi "${ref}" — use /aprovar A#9`;
   }
 
   if (verbo === '/limpar') {
@@ -206,14 +206,14 @@ function tratarComandoDeFluxo(
 
   // Pausa, retomada e prioridade. A fila `render` tem UMA vaga: sem estes três,
   // escolher qual fluxo termina antes era impossível pelo chat, e a única saída
-  // era `/cancelar`, que nêo tem volta.
+  // era `/cancelar`, que não tem volta.
   if (verbo === '/pausar' || verbo === '/retomar' || verbo === '/prioridade') {
     const [ref] = resto;
     if (!ref) return `qual fluxo? ex.: ${verbo} A#9`;
     const r = verbo === '/pausar' ? pausarFluxo(ref, depsFluxo)
       : verbo === '/retomar' ? retomarFluxo(ref, depsFluxo)
         : priorizarFluxo(ref, depsFluxo);
-    return r ?? `nêo entendi "${ref}" — use ${verbo} A#9`;
+    return r ?? `não entendi "${ref}" — use ${verbo} A#9`;
   }
 
   // `/dados <ref>` — o material que o fluxo já produziu, de volta no chat. O
@@ -221,11 +221,11 @@ function tratarComandoDeFluxo(
   if (verbo === '/dados' || verbo === '/entregar') {
     const [ref] = resto;
     if (!ref) return `qual fluxo? ex.: ${verbo} A#9`;
-    return dadosDoFluxo(ref, depsFluxo) ?? `nêo entendi "${ref}" — use ${verbo} A#9`;
+    return dadosDoFluxo(ref, depsFluxo) ?? `não entendi "${ref}" — use ${verbo} A#9`;
   }
 
   if (verbo === '/status' || verbo === '/refazer' || verbo === '/cancelar') {
-    // Só o `/refazer` leva opiniêo; nos outros o `|` nêo tem sentido e segue como antes.
+    // Só o `/refazer` leva opinião; nos outros o `|` não tem sentido e segue como antes.
     const op = verbo === '/refazer' ? separarOpiniao(argumento) : { args: resto };
     if ('erro' in op && op.erro) return op.erro;
     const [ref, alvo] = op.args;
@@ -234,38 +234,38 @@ function tratarComandoDeFluxo(
       ...('motivo' in op && op.motivo ? { motivo: op.motivo } : {}),
     };
     // `/status` sozinho é o painel dos FLUXOS. Era a lista de jobs, e mudou de
-    // dono porque a pergunta que se faz no chat é "quais assuntos estêo em pé e
+    // dono porque a pergunta que se faz no chat é "quais assuntos estão em pé e
     // o que cada um espera de mim" — job solto é detalhe de máquina. A lista de
-    // jobs nêo sumiu: `/jobs` é o mesmo comando de antes, e o rodapé do painel
+    // jobs não sumiu: `/jobs` é o mesmo comando de antes, e o rodapé do painel
     // aponta para ela.
     if (!ref) return verbo === '/status' ? painelFluxos(depsFluxo) : undefined;
     const resposta = verbo === '/status' ? statusFluxo(ref, depsFluxo)
       : verbo === '/refazer' ? refazerFluxo(ref, alvo, depsFluxo, opiniao)
         : cancelarFluxo(ref, alvo, depsFluxo);
     if (resposta !== undefined) return resposta;
-    // `undefined` = nêo era referência de fluxo. Número É legítimo (`/status 13`
+    // `undefined` = não era referência de fluxo. Número É legítimo (`/status 13`
     // é job) e segue adiante. Qualquer outra coisa é referência ERRADA, e dizer
     // isso importa: `/refazer A6 jovens` (sem o `#`) caía calado no tratador de
     // job e morria como comando desconhecido — o `/aprovar` já avisava, estes
-    // dois nêo.
+    // dois não.
     if (!/^\d+$/.test(ref)) {
-      return `nêo entendi "${ref}" — para fluxo use ${verbo} A#6 [público]; para job, ${verbo} 13.`;
+      return `não entendi "${ref}" — para fluxo use ${verbo} A#6 [público]; para job, ${verbo} 13.`;
     }
     return undefined;
   }
 
   const registrado = registrados.find((f) => `/${f.command}` === verbo);
   if (registrado) {
-    // `/<fluxo> help` (ou `ajuda`) — antes de tratar como assunto, senêo alguém
+    // `/<fluxo> help` (ou `ajuda`) — antes de tratar como assunto, senão alguém
     // que quer a ajuda dispara um fluxo com o assunto "help".
-    // `/<fluxo> help [seçêo]` — a seçêo é opcional e vem depois da palavra.
+    // `/<fluxo> help [seção]` — a seção é opcional e vem depois da palavra.
     const pedido = /^(?:help|ajuda|\?)(?:\s+(.+))?$/i.exec(argumento.trim());
     if (pedido) {
       return ajudaDoFluxo(registrado, depsFluxo.skills, pedido[1]?.trim());
     }
     // `/<fluxo> status` — a mesma armadilha da ajuda, e ela mordeu: quem digitou
     // `/musicavideo status` criou um fluxo com o assunto "status" (MVD#88).
-    if (/^(?:status|situa[cç][aê]o|andamento)$/i.test(argumento.trim())) {
+    if (/^(?:status|situa[cç][aã]o|andamento)$/i.test(argumento.trim())) {
       return statusDoDominio(registrado, depsFluxo);
     }
     return criarFluxo(registrado, argumento, depsFluxo);
@@ -276,8 +276,8 @@ function tratarComandoDeFluxo(
 /**
  * `/limpar <escopo> [dias] [confirmar]`.
  *
- * DRY-RUN por padrêo, e isso nêo é zelo: os escopos chegam a mais de 1 GB, e
- * apagar nêo tem volta. Sem a palavra `confirmar`, só mostra.
+ * DRY-RUN por padrão, e isso não é zelo: os escopos chegam a mais de 1 GB, e
+ * apagar não tem volta. Sem a palavra `confirmar`, só mostra.
  */
 function limpar(
   resto: string[], deps: DepsMensagem, fluxos: Fluxos,
@@ -331,15 +331,15 @@ function limpar(
   }
   return [
     `${escopo}: ${apagados} item(ns) apagado(s), ${humano(libertos)} liberados.`,
-    ...(falhas.length ? ['', `nêo consegui apagar ${falhas.length}:`, ...falhas.slice(0, 3)] : []),
+    ...(falhas.length ? ['', `não consegui apagar ${falhas.length}:`, ...falhas.slice(0, 3)] : []),
   ].join('\n');
 }
 
 /** Jobs deste chat, do mais recente para o mais antigo, com teto — o contexto
- * da resposta nêo pode crescer com o histórico. Escopado ao chat de propósito:
+ * da resposta não pode crescer com o histórico. Escopado ao chat de propósito:
  * job de outro chat nunca entra na resposta. */
 function jobsDoChat(fila: FilaSqlite, chatId: number, limite = 15): Job[] {
-  // Teto na CONSULTA, nêo só no slice: `jobs` nunca é purgado, e sem isto o
+  // Teto na CONSULTA, não só no slice: `jobs` nunca é purgado, e sem isto o
   // custo de responder uma pergunta cresce com todo o histórico do bot.
   return fila.listar({ limite: 200 }).filter((j) => j.chat_id === chatId).reverse().slice(0, limite);
 }
@@ -348,7 +348,7 @@ export async function tratarMensagem(
   chatId: number, texto: string, deps: DepsMensagem,
 ): Promise<string> {
   // Fluxos entram ANTES do parser de comandos de job: `/status P#16` e
-  // `/status 12` sêo o mesmo verbo com argumentos de tipos diferentes, e quem
+  // `/status 12` são o mesmo verbo com argumentos de tipos diferentes, e quem
   // decide é o formato do argumento.
   // CONSULTA de domínio (`/musicavideo lista`) roda um comando: precisa de
   // await, e por isso vem antes do roteador síncrono de fluxo.
@@ -389,13 +389,13 @@ export async function tratarMensagem(
     );
   }
 
-  // Enfileira pelo MESMO caminho do comando digitado (`executar`), e nêo por um
+  // Enfileira pelo MESMO caminho do comando digitado (`executar`), e não por um
   // `enfileirar` próprio: assim existe um lugar só onde um job de skill nasce —
   // com as mesmas checagens de catálogo e o mesmo formato de `input`.
   const respostas = interpretacao.pedidos.map((pedido) =>
     executar({ tipo: 'skill', pedido }, depsCmd),
   );
-  if (interpretacao.ignorado) respostas.push(`nêo vou fazer: ${interpretacao.ignorado}`);
+  if (interpretacao.ignorado) respostas.push(`não vou fazer: ${interpretacao.ignorado}`);
   return respostas.join('\n');
 }
 
@@ -412,7 +412,7 @@ function ultimoProgresso(caminho: string): string | undefined {
   try {
     texto = readFileSync(caminho, 'utf8');
   } catch {
-    // A tentativa em curso ainda nêo escreveu (ou a anterior falhou e este log
+    // A tentativa em curso ainda não escreveu (ou a anterior falhou e este log
     // já foi guardado). `\`.log.anterior\`` é onde está o número da última vez —
     // e numa fase FALHADA é o único que existe.
     try {
@@ -433,9 +433,9 @@ function ultimoProgresso(caminho: string): string | undefined {
 /**
  * `/musicavideo lista` — a consulta que o DOMÍNIO declarou no `flow.json`.
  *
- * Lida do disco a cada pergunta, como a ajuda: consulta nêo afeta execuçêo
+ * Lida do disco a cada pergunta, como a ajuda: consulta não afeta execução
  * nenhuma, e uma lista desatualizada é pior que uma lista que muda. Nome que o
- * domínio nêo declara nêo é consulta — segue para o roteamento normal e vira
+ * domínio não declara não é consulta — segue para o roteamento normal e vira
  * assunto de fluxo, como sempre foi.
  */
 function acharConsulta(
@@ -451,7 +451,7 @@ function acharConsulta(
   try {
     consultas = carregarFlow(registrado.repo, deps.defs.map((d) => d.command)).consultas;
   } catch {
-    return undefined;   // flow inválido é problema de outro comando, nêo deste
+    return undefined;   // flow inválido é problema de outro comando, não deste
   }
   const molde = consultas?.[nome];
   if (!molde) return undefined;

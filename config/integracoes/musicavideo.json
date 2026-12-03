@@ -3,7 +3,7 @@
   "rota": "fluxo",
   "command": "musicavideo",
   "repo": {
-    "url": "https://github.com/linnoff88-dev/musicavideo",
+    "url": "https://github.com/linnoff88-dev/arckhe-musicavideo",
     "commit": "24e46d8",
     "pasta": "musicavideo"
   },
@@ -18,7 +18,7 @@
     ],
     "fontes": []
   },
-  "descricao": "Uma frase vira música + capa + clipe, planejados juntos e executados em fases com portêo de aprovaçêo.",
+  "descricao": "Uma frase vira música + capa + clipe, planejados juntos e executados em fases com portão de aprovação.",
   "exemplo": "/musicavideo balada pop sobre recomeço",
   "definicao": {
     "flow": {

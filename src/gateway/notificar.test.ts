@@ -70,7 +70,7 @@ function transporteComAnexo(): {
 }
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-notif-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-notif-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 describe('criarNotificador', () => {
@@ -95,21 +95,21 @@ describe('criarNotificador', () => {
     expect(chamadas[0]!.texto.length).toBeLessThan(erroLongo.length);
   });
 
-  it('chat_id null: nêo notifica ninguém', async () => {
+  it('chat_id null: não notifica ninguém', async () => {
     const { transporte, chamadas } = fakeTransporte();
     const notificar = criarNotificador(transporte);
     await notificar(job({ status: 'done', chat_id: null, resultado: 'x' }));
     expect(chamadas).toHaveLength(0);
   });
 
-  it('status canceled: nêo notifica ninguém', async () => {
+  it('status canceled: não notifica ninguém', async () => {
     const { transporte, chamadas } = fakeTransporte();
     const notificar = criarNotificador(transporte);
     await notificar(job({ status: 'canceled', chat_id: 42 }));
     expect(chamadas).toHaveLength(0);
   });
 
-  it('status queued (requeue): nêo notifica ninguém', async () => {
+  it('status queued (requeue): não notifica ninguém', async () => {
     const { transporte, chamadas } = fakeTransporte();
     const notificar = criarNotificador(transporte);
     await notificar(job({ status: 'queued', chat_id: 42 }));
@@ -119,7 +119,7 @@ describe('criarNotificador', () => {
   describe('entrega de artefato (job de skill)', () => {
     const skill = { temArtefato: () => true };
 
-    it('transcriçêo curta chega como TEXTO no chat', async () => {
+    it('transcrição curta chega como TEXTO no chat', async () => {
       const { transporte, textos, anexos } = transporteComAnexo();
       const arq = join(dir, 'a.txt');
       writeFileSync(arq, 'o que foi falado');
@@ -138,13 +138,13 @@ describe('criarNotificador', () => {
 
     // Sem `temArtefato`, o resultado de um `http.get` (corpo da resposta) seria
     // tratado como caminho de arquivo.
-    it('job que NêO é skill continua com o resultado cru na mensagem', async () => {
+    it('job que NÃO é skill continua com o resultado cru na mensagem', async () => {
       const { transporte, textos } = transporteComAnexo();
       await criarNotificador(transporte)(job({ status: 'done', resultado: 'corpo http' }));
       expect(textos.join('')).toContain('corpo http');
     });
 
-    it('falha ao enviar o anexo nêo derruba nada — o caminho já foi no texto', async () => {
+    it('falha ao enviar o anexo não derruba nada — o caminho já foi no texto', async () => {
       const arq = join(dir, 'v.mp4');
       writeFileSync(arq, 'bytes');
       const transporte: Transporte = {
@@ -189,7 +189,7 @@ describe('job de fluxo (sem chat) ainda ENTREGA', () => {
     expect(chamadas).toHaveLength(0);
   });
 
-  it('destino ausente nêo vira erro nem mensagem', async () => {
+  it('destino ausente não vira erro nem mensagem', async () => {
     const origem = join(dir, 'solto.mp4');
     writeFileSync(origem, 'video');
     const { transporte, chamadas } = fakeTransporte();

@@ -11,7 +11,7 @@ import { criarCliRodar } from './cli.js';
 import type { ContextoTarefa } from '../types.js';
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-cli-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-cli-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 function ctx(
@@ -20,8 +20,8 @@ function ctx(
 ): ContextoTarefa {
   return {
     // `iniciado_em` e `agora` importam no modo destacado: deles sai o prazo do
-    // "nêo ficou pronto em N min", que é o ORÇAMENTO do job inteiro
-    // (`espera.timeout × max_tentativas`), nêo o prazo de uma tentativa.
+    // "não ficou pronto em N min", que é o ORÇAMENTO do job inteiro
+    // (`espera.timeout × max_tentativas`), não o prazo de uma tentativa.
     job: {
       id: 7,
       input: JSON.stringify(entrada),
@@ -42,13 +42,13 @@ describe('cli.rodar', () => {
       comando: 'echo "plano: /out/PLANO.md"', cwd: dir, saida,
     }));
     // O contrato do artefato é do bot: a tarefa devolve o caminho que o bot
-    // escolheu, nêo um que o domínio imprimiu. Era exatamente aqui que o agente
+    // escolheu, não um que o domínio imprimiu. Era exatamente aqui que o agente
     // errava, respondendo `RESULT: <PLANO.md>` e falhando com o trabalho pronto.
     expect(r).toBe(saida);
     expect(readFileSync(saida, 'utf8')).toContain('plano: /out/PLANO.md');
   });
 
-  // A CAUSA, nêo a última linha. O yt-dlp e o ffmpeg despejam centenas de
+  // A CAUSA, não a última linha. O yt-dlp e o ffmpeg despejam centenas de
   // linhas de barra de progresso, e a cauda crua pegava justamente elas: no job
   // 4775 o chat disse "falhou: comprimindo pra analise..." quando a causa era um
   // HTTP 503 do Gemini (2026-08-22).
@@ -68,7 +68,7 @@ describe('cli.rodar', () => {
 
   // Se só havia ruído, ainda assim diz alguma coisa: mensagem ruim é melhor que
   // silêncio.
-  it('saída só com progresso nêo vira mensagem vazia', async () => {
+  it('saída só com progresso não vira mensagem vazia', async () => {
     writeFileSync(join(dir, 'so-ruido.sh'),
       '#!/bin/bash\necho "[download] 50% of 10MiB ETA 00:10"\nexit 2\n');
     await expect(criarCliRodar()(ctx({
@@ -97,7 +97,7 @@ describe('cli.rodar', () => {
   });
 
   // §9: tarefa function repassa o sinal. E a mensagem tem que dizer ABORT —
-  // senêo o `/status` mostra encerramento de serviço como falha do domínio.
+  // senão o `/status` mostra encerramento de serviço como falha do domínio.
   it('abortado antes de começar: nem gasta um spawn', async () => {
     await expect(criarCliRodar()(ctx(
       { comando: 'echo nao-deveria', cwd: dir, saida: join(dir, 'r.txt') },
@@ -130,7 +130,7 @@ describe('cli.rodar', () => {
       }, opts);
     }
 
-    it('recibo JÁ pronto é a resposta — nêo dispara de novo', async () => {
+    it('recibo JÁ pronto é a resposta — não dispara de novo', async () => {
       const saida = join(dir, 'recibo.txt');
       writeFileSync(saida, 'slug: x\n');
       let disparos = 0;
@@ -145,16 +145,16 @@ describe('cli.rodar', () => {
       writeFileSync(`${saida}.log`, 'shot 9: agnes recusou\n');
       await expect(criarCliRodar({ disparar: () => {} })(ctxEspera()))
         .rejects.toThrow(/agnes recusou/);
-      // E limpa: a retentativa começa do zero, nêo lê o marcador velho.
+      // E limpa: a retentativa começa do zero, não lê o marcador velho.
       expect(existsSync(`${saida}.err`)).toBe(false);
     });
 
-    // `código 143` já tem seçêo própria no README ("nêo é erro do agente — é
+    // `código 143` já tem seção própria no README ("não é erro do agente — é
     // restart") e chegava aqui disfarçado: o `|| touch .err` dispara igual
     // quando o SIGTERM mata o comando, e a tentativa seguinte falhava citando a
     // última linha do log — que era uma mensagem de PROGRESSO. Foi assim que a
-    // análise do job 4774 morreu (2026-08-21): interrompida, nêo recusada.
-    it('interrompido por SINAL é REFEITO, nêo falha', async () => {
+    // análise do job 4774 morreu (2026-08-21): interrompida, não recusada.
+    it('interrompido por SINAL é REFEITO, não falha', async () => {
       const saida = join(dir, 'recibo.txt');
       writeFileSync(`${saida}.err`, '');
       writeFileSync(`${saida}.rc`, '143\n');
@@ -200,7 +200,7 @@ describe('cli.rodar', () => {
 
     // As três falhas do 2026-08-22 (jobs 5121/5122), uma por teste.
     //
-    // 1. O PRAZO é do job, nêo da tentativa. A vigília da tentativa 1 gasta o
+    // 1. O PRAZO é do job, não da tentativa. A vigília da tentativa 1 gasta o
     //    `espera.timeout` inteiro; se o guard medir contra esse mesmo número, a
     //    tentativa 2 nasce vencida e falha em segundos sem disparar nada.
     it('tentativa 2 ainda DISPARA: o prazo é o orçamento do job', async () => {
@@ -218,13 +218,13 @@ describe('cli.rodar', () => {
     it('gasto o orçamento INTEIRO (2× o prazo), aí sim falha', async () => {
       await expect(criarCliRodar({ disparar: () => {} })(
         ctxEspera({}, { agora: 1_121, max_tentativas: 2 }),
-      )).rejects.toThrow(/nêo ficou pronto em 2 min/);
+      )).rejects.toThrow(/não ficou pronto em 2 min/);
     });
 
-    // 2. Sem `.pid` nêo há prova de vida: `trabalhoEmCurso` cai no log parado e
+    // 2. Sem `.pid` não há prova de vida: `trabalhoEmCurso` cai no log parado e
     //    declara morto um trabalho que só está calado. Foi o que matou o 5121,
     //    que terminou BEM 50 min depois de o bot desistir dele.
-    it('o comando destacado grava o `.pid` — prova de vida da adoçêo', async () => {
+    it('o comando destacado grava o `.pid` — prova de vida da adoção', async () => {
       const saida = join(dir, 'recibo.txt');
       let comando = '';
       const p = criarCliRodar({
@@ -239,7 +239,7 @@ describe('cli.rodar', () => {
       expect(comando.startsWith(`echo $$ > '${saida}.pid'`)).toBe(true);
     });
 
-    it('processo VIVO é adotado, nêo re-disparado', async () => {
+    it('processo VIVO é adotado, não re-disparado', async () => {
       const saida = join(dir, 'recibo.txt');
       // Log velho (parado há muito) + `.pid` de um processo vivo: quem manda é
       // o processo. Este teste é o 5121 ao contrário.

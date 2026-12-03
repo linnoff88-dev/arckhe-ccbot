@@ -10,7 +10,7 @@ import { RUNNERS } from './runner.js';
 const binarioSleep = (): string =>
   existsSync('/bin/sleep') ? '/bin/sleep' : '/usr/bin/sleep';
 
-/** Arquivos que o payload NêO deveria criar — apagados de qualquer jeito. */
+/** Arquivos que o payload NÃO deveria criar — apagados de qualquer jeito. */
 const criados: string[] = [];
 afterEach(() => {
   for (const f of criados.splice(0)) rmSync(f, { force: true });
@@ -27,7 +27,7 @@ describe('argumentosClaude', () => {
       .toEqual(['--model', 'opus', '--effort', 'high', '-p', 'faça X']);
   });
 
-  it('nunca usa shell: os argumentos sêo um array, sem interpolaçêo', () => {
+  it('nunca usa shell: os argumentos são um array, sem interpolação', () => {
     const args = argumentosClaude({ ...ctx('sonnet', 'low'), prompt: 'rm -rf / ; echo oi' });
     expect(args[args.length - 1]).toBe('rm -rf / ; echo oi');
     expect(args.join(' ')).not.toContain('&&');
@@ -41,14 +41,14 @@ describe('registro de motores', () => {
   });
 });
 
-describe('execuçêo real de subprocesso (usa /bin/echo como binário)', () => {
+describe('execução real de subprocesso (usa /bin/echo como binário)', () => {
   it('devolve o stdout', async () => {
     const r = new ClaudeRunner('/bin/echo');
     const saida = await r.iniciar(ctx('sonnet', 'low')).aguardar();
     expect(saida).toContain('--model sonnet');
   });
 
-  // O prazo de escalada pra SIGKILL é 2s. Se `cancelar` nêo corresse contra a
+  // O prazo de escalada pra SIGKILL é 2s. Se `cancelar` não corresse contra a
   // saída do filho, TODO cancelamento pagaria esses 2s — por job, no /cancelar
   // e no timeout do drain. O limite de 1_500ms é folgado de propósito.
   it('cancelar volta assim que o filho morre, sem pagar o prazo do SIGKILL', async () => {
@@ -67,7 +67,7 @@ describe('execuçêo real de subprocesso (usa /bin/echo como binário)', () => {
   // termina e nada notifica (§8). O binário aqui é o próprio node, com um
   // programa que só espera — é a forma de ter um processo realmente travado sem
   // depender do `claude` existir no ambiente de teste.
-  it('mata a execuçêo que passa do timeoutMs e falha com a causa explícita', async () => {
+  it('mata a execução que passa do timeoutMs e falha com a causa explícita', async () => {
     const r = new ClaudeRunner({
       binario: process.execPath,
       montarArgs: () => ['-e', 'setTimeout(() => {}, 60_000)'],
@@ -78,7 +78,7 @@ describe('execuçêo real de subprocesso (usa /bin/echo como binário)', () => {
     expect(Date.now() - t0).toBeLessThan(5_000);
   });
 
-  it('sem timeoutMs nêo há prazo — o processo curto termina normalmente', async () => {
+  it('sem timeoutMs não há prazo — o processo curto termina normalmente', async () => {
     const r = new ClaudeRunner('/bin/echo');
     await expect(r.iniciar(ctx('sonnet', 'low')).aguardar()).resolves.toContain('--model');
   });
@@ -95,11 +95,11 @@ describe('execuçêo real de subprocesso (usa /bin/echo como binário)', () => {
     expect(saida.length).toBeLessThanOrEqual(1_000);
   });
 
-  // O teste de "sem shell" acima olha só o ARRAY de argumentos — funçêo pura que
+  // O teste de "sem shell" acima olha só o ARRAY de argumentos — função pura que
   // nunca faz spawn. Aqui o payload atravessa o spawn de verdade: tem que chegar
-  // como STRING LITERAL e nêo pode executar nada.
+  // como STRING LITERAL e não pode executar nada.
   it('o payload de shell atravessa o spawn como literal, sem efeito colateral', async () => {
-    const alvo = join(tmpdir(), `ARCKHÉccbot-pwned-${process.pid}-${Date.now()}`);
+    const alvo = join(tmpdir(), `inemaccbot-pwned-${process.pid}-${Date.now()}`);
     criados.push(alvo);
     const payload = `\`$(touch ${alvo}); rm -rf naoexiste\``;
 

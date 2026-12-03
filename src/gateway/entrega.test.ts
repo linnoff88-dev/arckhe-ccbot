@@ -11,7 +11,7 @@ let dir: string;
 let destino: string;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ARCKHÉccbot-entrega-'));
+  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-entrega-'));
   destino = join(dir, 'destino');
   mkdirSync(destino);
 });
@@ -76,13 +76,13 @@ describe('nomeDeEntrega', () => {
 });
 
 describe('planejarEntrega', () => {
-  it('texto curto vai como CONTEÚDO — caminho no disco nêo serve no celular', () => {
-    const e = planejarEntrega(arquivo('t.txt', 'a transcriçêo inteira'));
-    expect(e.mensagem).toBe('a transcriçêo inteira');
+  it('texto curto vai como CONTEÚDO — caminho no disco não serve no celular', () => {
+    const e = planejarEntrega(arquivo('t.txt', 'a transcrição inteira'));
+    expect(e.mensagem).toBe('a transcrição inteira');
     expect(e.anexo).toBeUndefined();
   });
 
-  it('texto grande vai como anexo, nêo como parede de texto', () => {
+  it('texto grande vai como anexo, não como parede de texto', () => {
     const e = planejarEntrega(arquivo('t.txt', 'x'.repeat(LIMITE_TEXTO_BYTES + 1)));
     expect(e.anexo).toBeDefined();
   });
@@ -91,7 +91,7 @@ describe('planejarEntrega', () => {
   // Com o limite antigo (100 KB) isto virava ~5 mensagens seguidas — e uma de
   // 40 min, ~25, o que o Telegram corta no meio. O teste fixa o limiar na
   // fronteira certa: uma mensagem.
-  it('transcriçêo de tamanho real (20 KB) vai como ANEXO, nêo em N mensagens', () => {
+  it('transcrição de tamanho real (20 KB) vai como ANEXO, não em N mensagens', () => {
     const e = planejarEntrega(arquivo('real.txt', 'a fala '.repeat(3_000)));
     expect(e.anexo).toBeDefined();
   });
@@ -114,13 +114,13 @@ describe('planejarEntrega', () => {
     expect(existsSync(join(destino, 'v.mp4'))).toBe(true);
   });
 
-  // Acontece de verdade: o agente declara `RESULT:` e o arquivo nêo está lá.
+  // Acontece de verdade: o agente declara `RESULT:` e o arquivo não está lá.
   // Mandar um caminho quebrado seria pior que dizer o que houve.
   it('artefato ausente é dito com todas as letras', () => {
-    expect(planejarEntrega(join(dir, 'fantasma.txt')).mensagem).toMatch(/nêo está lá/);
+    expect(planejarEntrega(join(dir, 'fantasma.txt')).mensagem).toMatch(/não está lá/);
   });
 
-  it('entrega com o nome ordenável pedido, nêo com o nome do arquivo de trabalho', () => {
+  it('entrega com o nome ordenável pedido, não com o nome do arquivo de trabalho', () => {
     const e = planejarEntrega(arquivo('7.mp4', 'bytes'), {
       destinoDir: destino, nome: 'skillsx-t1m1-16.mp4',
     });
@@ -128,7 +128,7 @@ describe('planejarEntrega', () => {
     expect(e.mensagem).toContain('skillsx-t1m1-16.mp4');
   });
 
-  // Default é COPIAR: a skill de reel grava na convençêo dela e o original tem
+  // Default é COPIAR: a skill de reel grava na convenção dela e o original tem
   // que ficar lá (o v1 nunca passava --pasta nessas skills por isso).
   it('copia por default, deixando o original', () => {
     const src = arquivo('r.mp4', 'bytes');
@@ -144,7 +144,7 @@ describe('planejarEntrega', () => {
     expect(e.mensagem).toContain('movido');
   });
 
-  it('resultado vazio nêo explode', () => {
+  it('resultado vazio não explode', () => {
     expect(planejarEntrega('').mensagem).toMatch(/sem artefato/);
   });
 });

@@ -10,12 +10,12 @@ export function criarHttpGet(fetchFn: typeof fetch = fetch): Tarefa {
     const { url } = JSON.parse(ctx.job.input || '{}') as { url?: string };
     if (!url) throw new Error('http.get: input precisa de { url }');
     const u = new URL(url);
-    // Sem file:// nem data:: a URL vem do usuário, e um GET nêo pode virar
+    // Sem file:// nem data:: a URL vem do usuário, e um GET não pode virar
     // leitura de disco do servidor.
     if (u.protocol !== 'http:' && u.protocol !== 'https:') {
-      throw new Error(`http.get: esquema nêo permitido: ${u.protocol}`);
+      throw new Error(`http.get: esquema não permitido: ${u.protocol}`);
     }
-    // Requisiçêo em voo também para no encerramento: ver ContextoTarefa.sinal.
+    // Requisição em voo também para no encerramento: ver ContextoTarefa.sinal.
     const r = await fetchFn(u, { signal: ctx.sinal });
     if (!r.ok) throw new Error(`http.get: HTTP ${r.status}`);
     const corpo = await r.text();

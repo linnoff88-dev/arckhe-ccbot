@@ -1,6 +1,6 @@
 // O manifesto é o contrato entre o gerador (com modelo, uma vez) e o
 // `plugar-repo` (determinístico, na VPS). Estes testes fixam o que o validador
-// tem que RECUSAR: cada recusa aqui é um boot que nêo cai lá.
+// tem que RECUSAR: cada recusa aqui é um boot que não cai lá.
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -16,7 +16,7 @@ const BASE = {
   manifesto: 1,
   rota: 'skill',
   command: 'analisevideo',
-  repo: { url: 'https://github.com/linnoff88-dev/analisevideo', commit: 'abc1234' },
+  repo: { url: 'https://github.com/linnoff88-dev/arckhe-analisevideo', commit: 'abc1234' },
   invocacao: 'bash {{repo}}/analisevideo.sh analisa "{{input}}" {{slug}}',
   fila: 'texto',
   artefato_exts: ['md'],
@@ -30,46 +30,46 @@ const BASE = {
   gerado: { em: '2026-08-20', por: 'claude', confianca: { fila: 'chute', timeout_segundos: 'chute' } },
 };
 
-/** Estreita a uniêo para o ramo de skill. O teste sabe qual rota está exercendo;
+/** Estreita a união para o ramo de skill. O teste sabe qual rota está exercendo;
  *  o `throw` existe para o dia em que alguém trocar a BASE sem perceber. */
 function comoSkill(m: Manifesto): ManifestoSkill {
   if (m.rota !== 'skill') throw new Error(`esperava rota skill, veio ${m.rota}`);
   return m;
 }
 
-describe('esquema (a versêo é do MANIFESTO, nêo do bot)', () => {
+describe('esquema (a versão é do MANIFESTO, não do bot)', () => {
   it('aceita o esquema 1 e devolve o manifesto normalizado', () => {
     const m = comoSkill(validarManifesto(BASE));
     expect(m.command).toBe('analisevideo');
     expect(m.artefato_exts).toEqual(['md']);
   });
 
-  // Recusar dizendo o que fazer: "esquema desconhecido" sem instruçêo vira
+  // Recusar dizendo o que fazer: "esquema desconhecido" sem instrução vira
   // chamado de suporte.
   it('recusa esquema desconhecido dizendo para atualizar o bot', () => {
     expect(() => validarManifesto({ ...BASE, manifesto: 2 }))
-      .toThrow(/esquema 2 desconhecido.*Atualize o ARCKHÉccbot/s);
+      .toThrow(/esquema 2 desconhecido.*Atualize o inemaccbot/s);
   });
 
-  it('recusa manifesto sem o campo de versêo', () => {
+  it('recusa manifesto sem o campo de versão', () => {
     const { manifesto: _, ...sem } = BASE;
-    expect(() => validarManifesto(sem)).toThrow(/versêo do ESQUEMA/);
+    expect(() => validarManifesto(sem)).toThrow(/versão do ESQUEMA/);
   });
 
-  it('recusa rota que nêo é skill nem fluxo, dizendo a diferença entre as duas', () => {
+  it('recusa rota que não é skill nem fluxo, dizendo a diferença entre as duas', () => {
     expect(() => validarManifesto({ ...BASE, rota: 'coisa' })).toThrow(/skill.*fluxo|fluxo.*skill/s);
   });
 });
 
-// A rota de fluxo carrega a DEFINIÇêO porque um fluxo nêo cabe do lado do bot:
+// A rota de fluxo carrega a DEFINIÇÃO porque um fluxo não cabe do lado do bot:
 // `carregarFlow` lê `<repo>/flow.json` do disco. O manifesto é o que permite
-// plugar um repo que ainda NêO é domínio.
+// plugar um repo que ainda NÃO é domínio.
 describe('rota fluxo', () => {
   const FLUXO = {
     manifesto: 1,
     rota: 'fluxo',
     command: 'musicaclone',
-    repo: { url: 'https://github.com/linnoff88-dev/musicaclone', commit: 'abc1234', pasta: 'musicaclone' },
+    repo: { url: 'https://github.com/linnoff88-dev/arckhe-musicaclone', commit: 'abc1234', pasta: 'musicaclone' },
     descricao: 'faixa, capa e clipes a partir de um tema',
     exemplo: '/musicaclone saudade de domingo',
     definicao: {
@@ -106,9 +106,9 @@ describe('rota fluxo', () => {
   });
 
   // ESTA é a checagem que justifica validar `flow` aqui: `carregarFlow` só
-  // acusaria isso DEPOIS de escrever no repo alheio, que é o que nêo dá para
+  // acusaria isso DEPOIS de escrever no repo alheio, que é o que não dá para
   // desfazer com elegância.
-  it('recusa fase kind=agent cujo prompt nêo vem no pacote, nomeando a fase', () => {
+  it('recusa fase kind=agent cujo prompt não vem no pacote, nomeando a fase', () => {
     const quebrado = {
       ...FLUXO,
       definicao: { ...FLUXO.definicao, prompts: {} },
@@ -120,7 +120,7 @@ describe('rota fluxo', () => {
     expect(() => validarManifesto({
       ...FLUXO,
       definicao: { ...FLUXO.definicao, flow: { ...FLUXO.definicao.flow, fases: [] } },
-    })).toThrow(/fases.*nêo faz nada/s);
+    })).toThrow(/fases.*não faz nada/s);
   });
 
   // O caminho do prompt vira ARQUIVO NO REPO ALHEIO. Um manifesto de terceiro
@@ -130,7 +130,7 @@ describe('rota fluxo', () => {
       expect(() => validarManifesto({
         ...FLUXO,
         definicao: { ...FLUXO.definicao, prompts: { [mau]: 'x' } },
-      })).toThrow(/relativo ao repo|nêo vem no manifesto/);
+      })).toThrow(/relativo ao repo|não vem no manifesto/);
     }
   });
 
@@ -144,7 +144,7 @@ describe('rota fluxo', () => {
     })).toThrow(/SUBSTITUI a ajuda|Escreva um de verdade ou omita/);
   });
 
-  it('aceita omitir o help: a ajuda derivada do flow.json nêo mente', () => {
+  it('aceita omitir o help: a ajuda derivada do flow.json não mente', () => {
     const { help: _, ...semHelp } = FLUXO.definicao;
     const m = validarManifesto({ ...FLUXO, definicao: semHelp });
     if (m.rota !== 'fluxo') throw new Error('rota errada');
@@ -162,7 +162,7 @@ describe('rota fluxo', () => {
   });
 
   // Segredo NUNCA entra no manifesto: ele é versionado e o `origin` é público.
-  // A regra vale nas DUAS rotas — é o que a extraçêo de `validarRequer` garante.
+  // A regra vale nas DUAS rotas — é o que a extração de `validarRequer` garante.
   // (Quem barra `CHAVE=valor` é o formato do NOME, antes da guarda do `=`.)
   it('recusa valor de chave também na rota fluxo', () => {
     expect(() => validarManifesto({
@@ -173,21 +173,21 @@ describe('rota fluxo', () => {
 });
 
 describe('repo.url', () => {
-  // Manifesto que viaja DENTRO do repo nêo precisa da URL: quem o lê já tem o
+  // Manifesto que viaja DENTRO do repo não precisa da URL: quem o lê já tem o
   // clone. Exigi-la obrigaria um repo ainda sem `remote` a inventar uma.
   it('é opcional', () => {
     const m = validarManifesto({ ...BASE, repo: { commit: 'abc1234' } });
     expect(m.repo.url).toBeUndefined();
   });
 
-  // O comando do chat nêo precisa ter o nome do repositório: sem `pasta`, o
+  // O comando do chat não precisa ter o nome do repositório: sem `pasta`, o
   // plugar procuraria o clone por "roda" quando ele está em "repoprep".
   it('repo.pasta guarda o nome do clone quando difere do command', () => {
     const m = validarManifesto({ ...BASE, repo: { pasta: 'repoprep' } });
     expect(m.repo.pasta).toBe('repoprep');
   });
 
-  it('repo.pasta é nome, nêo caminho', () => {
+  it('repo.pasta é nome, não caminho', () => {
     expect(() => validarManifesto({ ...BASE, repo: { pasta: '/opt/x' } }))
       .toThrow(/nome de pasta/);
   });
@@ -198,9 +198,9 @@ describe('repo.url', () => {
   });
 });
 
-describe('invocaçêo (é ela que vira comando na máquina)', () => {
+describe('invocação (é ela que vira comando na máquina)', () => {
   // O defeito real do SKILL.md do analisevideo: caminho absoluto da máquina de
-  // quem escreveu, que nêo existe na VPS.
+  // quem escreveu, que não existe na VPS.
   it('exige {{repo}} em vez de caminho fixo', () => {
     expect(() => validarManifesto({ ...BASE, invocacao: 'bash /root/x/a.sh "{{input}}"' }))
       .toThrow(/\{\{repo\}\}/);
@@ -224,25 +224,25 @@ describe('requer (é o que o plugar confere ANTES do primeiro job)', () => {
       .toThrow(/NOME da variável/);
   });
 
-  it('recusa nome de chave minúsculo (nêo é variável de ambiente)', () => {
+  it('recusa nome de chave minúsculo (não é variável de ambiente)', () => {
     expect(() => validarManifesto({ ...BASE, requer: { chaves: ['google_api_key'] } }))
       .toThrow(/NOME da variável/);
   });
 
-  it('requer ausente vira listas vazias, nêo erro', () => {
+  it('requer ausente vira listas vazias, não erro', () => {
     const { requer: _, ...sem } = BASE;
     expect(validarManifesto(sem).requer).toEqual({ bin: [], chaves: [], fontes: [] });
   });
 });
 
 describe('proveniência e confiança', () => {
-  it('lista os campos chutados, em ordem — é o que a revisêo destaca', () => {
+  it('lista os campos chutados, em ordem — é o que a revisão destaca', () => {
     expect(camposChutados(validarManifesto(BASE))).toEqual(['fila', 'timeout_segundos']);
   });
 
-  it('recusa marca de confiança em campo que nêo existe (manifesto editado pela metade)', () => {
+  it('recusa marca de confiança em campo que não existe (manifesto editado pela metade)', () => {
     const m = { ...BASE, gerado: { confianca: { inventado: 'chute' } } };
-    expect(() => validarManifesto(m)).toThrow(/inventado.*nêo existe/);
+    expect(() => validarManifesto(m)).toThrow(/inventado.*não existe/);
   });
 
   // O gerador marca `requer.bin` com frequência — a confiança costuma diferir
@@ -252,9 +252,9 @@ describe('proveniência e confiança', () => {
     expect(camposChutados(validarManifesto(m))).toEqual(['requer.chaves']);
   });
 
-  it('recusa caminho pontuado cujo topo nêo existe', () => {
+  it('recusa caminho pontuado cujo topo não existe', () => {
     const m = { ...BASE, gerado: { confianca: { 'inventado.x': 'chute' } } };
-    expect(() => validarManifesto(m)).toThrow(/nêo existe/);
+    expect(() => validarManifesto(m)).toThrow(/não existe/);
   });
 
   it('recusa marca fora de lido|chute', () => {
@@ -269,7 +269,7 @@ describe('proveniência e confiança', () => {
 });
 
 describe('ajuda (o que o usuário lê no chat)', () => {
-  it('descricao e exemplo sêo obrigatórios — default genérico é pior que nada', () => {
+  it('descricao e exemplo são obrigatórios — default genérico é pior que nada', () => {
     const { descricao: _d, ...semDescricao } = BASE;
     expect(() => validarManifesto(semDescricao)).toThrow(/descricao/);
     const { exemplo: _e, ...semExemplo } = BASE;
@@ -278,17 +278,17 @@ describe('ajuda (o que o usuário lê no chat)', () => {
 });
 
 describe('campos declarados', () => {
-  it('aceita bandeira com padrêo sim/nêo', () => {
-    const m = comoSkill(validarManifesto({ ...BASE, campos: { vertical: { tipo: 'bandeira', padrao: 'nêo' } } }));
-    expect(m.campos.vertical).toEqual({ tipo: 'bandeira', padrao: 'nêo', usa: 'prompt' });
+  it('aceita bandeira com padrão sim/não', () => {
+    const m = comoSkill(validarManifesto({ ...BASE, campos: { vertical: { tipo: 'bandeira', padrao: 'não' } } }));
+    expect(m.campos.vertical).toEqual({ tipo: 'bandeira', padrao: 'não', usa: 'prompt' });
   });
 
-  it('recusa bandeira com padrêo que nêo é sim/nêo', () => {
+  it('recusa bandeira com padrão que não é sim/não', () => {
     expect(() => validarManifesto({ ...BASE, campos: { v: { tipo: 'bandeira', padrao: 'talvez' } } }))
-      .toThrow(/sim.*nêo/);
+      .toThrow(/sim.*não/);
   });
 
-  it('recusa padrêo com espaço (o valor vira nome de arquivo)', () => {
+  it('recusa padrão com espaço (o valor vira nome de arquivo)', () => {
     expect(() => validarManifesto({ ...BASE, campos: { v: { tipo: 'texto', padrao: 'a b' } } }))
       .toThrow(/sem espaço/);
   });
