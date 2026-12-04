@@ -1,10 +1,10 @@
 # inemaccbot
 
-**ðŸ‡§ðŸ‡· [PortuguÃªs](README.md) Â· ðŸ‡ºðŸ‡¸ [English](README.en.md) Â· ðŸ‡ªðŸ‡¸ [EspaÃ±ol](README.es.md)**
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 Telegram gateway + durable queue. Successor to `inemaccvbot`.
 
-## ðŸ“– User guide
+## 📖 User guide
 
 Complete guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/en/**
 
@@ -12,7 +12,7 @@ Architecture map (diagrams of the bot, `promoavatar`, and `promoavatar3`, the co
 
 **Status: steps 0 to 5 complete, plus the domain workflows.** The queue is durable (SQLite in WAL mode, lease with heartbeat, drain, atomic claim), the gateway talks to Telegram, the skills run as agents (`transcrever`, `dublar`, `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`), and the workflow engine runs pipelines with state by phase and target, a frozen definition, a human gate, and resumption. v1 (`inemaccvbot`, `mkivideos`, `mkitexto`) is turned off.
 
-What **intentionally does not exist**: a barrier between phases, job preemption, a global agent limit, multi-user support. See Â§11 of the spec â€” each item includes the trigger for reconsidering it.
+What **intentionally does not exist**: a barrier between phases, job preemption, a global agent limit, multi-user support. See §11 of the spec â€” each item includes the trigger for reconsidering it.
 
 **Plugging a new domain/skill into the bot?** Start with the **why** â€”
 [`docs/integrar-um-repo.md`](docs/integrar-um-repo.md): why the bot knows the repoâ€™s
@@ -21,14 +21,14 @@ model, one cheap and deterministic), how input, output, and gates work, and the
 failure-mode table documenting what has already gone wrong. Then, each route has
 its own pair of scripts, and both include a manual step-by-step guide for background:
 
-- **Skill** (one command, one artifact) â†’ [`docs/plugar-por-manifesto.md`](docs/plugar-por-manifesto.md)
+- **Skill** (one command, one artifact) → [`docs/plugar-por-manifesto.md`](docs/plugar-por-manifesto.md)
   â€” run `gerar-manifesto` once, `plugar-repo` on each machine.
-- **Workflow** (phases with state and a gate) â†’ [`docs/plugar-fluxo.md`](docs/plugar-fluxo.md)
+- **Workflow** (phases with state and a gate) → [`docs/plugar-fluxo.md`](docs/plugar-fluxo.md)
   â€” run `gerar-manifesto-fluxo` once, `plugar-fluxo` on each machine. The manifest
   carries the definition and materializes it in the domain repo, **without overwriting**
   what is already there. Includes the VPS test procedure, known limits, and
   verification status. **New in 0.6.x, not yet used in production.**
-- **Manual setup, with a real example** â†’ [`docs/instalar-analisevideo.md`](docs/instalar-analisevideo.md)
+- **Manual setup, with a real example** → [`docs/instalar-analisevideo.md`](docs/instalar-analisevideo.md)
   â€” both routes, step by step. Explains what the scripts automate.
 
 ## Installation (step by step)
@@ -47,7 +47,7 @@ or do it manually.
 | what | why | without it |
 |---|---|---|
 | **Node 22+** (`node -v`) | the process | wonâ€™t start. Ubuntu 24.04 ships with 18 â€” use the NodeSource 22.x repository |
-| **`claude` on PATH, and LOGGED IN** | default engine for agent jobs (`src/fila/runner-claude.ts`) | the bot starts, but every agent job fails. Installed â‰  authenticated: check with `claude auth status` (expect `"loggedIn":true`) |
+| **`claude` on PATH, and LOGGED IN** | default engine for agent jobs (`src/fila/runner-claude.ts`) | the bot starts, but every agent job fails. Installed ≠ authenticated: check with `claude auth status` (expect `"loggedIn":true`) |
 | **`ffmpeg`** | `ffmpeg.thumb` task and the audio/video for the skills | thumbnails and renders fail |
 | **`python3` + `bash`** | the reel phase launches the standalone `montar-reel.py` | the `reel.montar` phase fails |
 | **Playwright Chromium** | `scripts/heygen-estudio.mjs` (`chromium.launchPersistentContext`) | the `\| estudio` route fails. Run `npx playwright install chromium` â€” the Playwright version is pinned in `package.json` |
@@ -141,9 +141,9 @@ npm run build      # generates dist/index.js â€” the systemd unit runs from
 
 ### 5. Create the bot on Telegram
 
-Talk to [@BotFather](https://t.me/BotFather) â†’ `/newbot` â†’ it returns the token.
+Talk to [@BotFather](https://t.me/BotFather) → `/newbot` → it returns the token.
 That value is `BOT_TOKEN` in step 6 â€” **never commit the file that contains it**
-(see Â§`.env`).
+(see §`.env`).
 
 ### 6. Write `.env`
 
@@ -187,7 +187,7 @@ invalid configuration should stop the service immediately, not leave the door op
 Start it manually first, so you can see a loud startup failure if anything is wrong:
 
 ```bash
-./start.sh       # logs to the screen; Ctrl-C shuts down normally (SIGINT â†’ drain)
+./start.sh       # logs to the screen; Ctrl-C shuts down normally (SIGINT → drain)
 ```
 
 `start.sh` rebuilds if `dist/` is older than `src/`, and **refuses to start if the
@@ -196,7 +196,7 @@ compete for `getUpdates`, causing the bot to miss messages intermittently â€�
 expensive symptom to diagnose. To bypass the refusal: `./start.sh --forcar`.
 
 A healthy startup prints the lease recovery line
-(`boot: recuperaÃ§Ã£o de leases â€” requeued=N failed=M`). A configuration or migration
+(`boot: recuperação de leases â€” requeued=N failed=M`). A configuration or migration
 error stops the process right there, by design â€” read the message before changing
 anything else.
 
@@ -249,7 +249,7 @@ the unit is a user or system service instead of assuming.
 
 **Checking for an in-flight job is mandatory, which is why the script refuses to
 proceed.** Restarting while a render is running kills the process with SIGTERM and
-uses up one job attempt â€” see [`code 143`](#cÃ³digo-143-nÃ£o-Ã©-erro-do-agente--Ã©-restart).
+uses up one job attempt â€” see [`code 143`](#código-143-não-é-erro-do-agente--é-restart).
 When this happens, the new code **is already built**: only the restart remains
 pending.
 
@@ -288,7 +288,7 @@ artifact goâ€; a source answers â€œwhere does the material come fromâ�
 video, track, b-roll). The domain requests by NAME (`trilhas`), and the bot knows
 the path â€” today, the reel CTA is a path inside the domain, which is the kind of
 thing that goes stale when changing machines. Two rules: **a source is a FOLDER**
-and **file selection is EXPLICIT** (`lofi` â†’ `trilhas/lofi.mp3`); ambiguous names
+and **file selection is EXPLICIT** (`lofi` → `trilhas/lofi.mp3`); ambiguous names
 are rejected, never randomized â€” random selection would break â€œsame request, same
 result.â€ The file is **optional**: if absent, the registry stays empty.
 `src/dominio/fontes.ts` is ready and tested, but **nothing consumes it yet** â€”
@@ -382,7 +382,7 @@ is missing, so you do not discover it in the middle of a render.
 |---|---|---|
 | **Telegram token** | `BOT_TOKEN` in `.env` (BotFather) | startup fails immediately: `config: falta BOT_TOKEN` |
 | **Chat allowlist** | `ALLOWED_CHAT_IDS` in `.env` â€” or `0` to pair on the first `/ping` (step 6) | empty stops startup. With the wrong ID, the bot is silent: every message appears as `rejeitada â€” fora da allowlist` in the log |
-| **Claude login** | `claude auth status` â†’ `loggedIn: true` | the bot starts and accepts commands, but **every agent job fails** â€” the most confusing failure to diagnose because everything *looks* right |
+| **Claude login** | `claude auth status` → `loggedIn: true` | the bot starts and accepts commands, but **every agent job fails** â€” the most confusing failure to diagnose because everything *looks* right |
 | **Claude binary** | `CLAUDE_BIN` (default `~/.local/bin/claude`) â€” **a path, never PATH**: systemd runs with a minimal PATH, and `claude` would resolve to the system `/usr/bin/claude`, which may be much older | startup refuses to proceed if the path does not exist. With an old CLI, the symptom is worse and silent: the agent asks permission for every `Write`, nobody responds, and the phase ends without writing any files (C#77 and C#78) |
 | **CTA `cta-9x16.mp4`** | versioned in both domain repos, in `cta/` (step 3) | 2 tests fail, and no reel completes: the last phase concatenates the CTA at the end |
 | **HeyGen Chromium profile logged in** | `HEYGEN_PERFIL_CHROME` (default `~/.cache/inemaccbot/perfil-heygen`) â€” you log in **once, manually**, in that profile | the `\| estudio` route fails. This is a path, not a secret: cookies are inside the folder, outside the repo |
@@ -412,15 +412,15 @@ of mixing secrets with config. `.env.example` includes both approaches.
 | `/ajuda` (`/help`) | **the summary** â€” the basics and how to get to the rest |
 | `/ajuda tudo` | the COMPLETE command list (synonyms: `comandos`, `completa`, `all`) |
 | `/ajuda <nome>` | help for ONE skill or workflow (`/ajuda promoavatar`) |
-| `/skills` Â· `/fluxos` | the two catalogs |
+| `/skills` · `/fluxos` | the two catalogs |
 | `/fila` | per queue: running, pending, age, errors in 24h, retried |
-| `/espaco` | disk space used by each area (bot Ã— skills), shown separately |
-| `/status` | OPEN workflows: a one-line list (number Â· status Â· subject), followed by phase Ã— target details for each |
+| `/espaco` | disk space used by each area (bot × skills), shown separately |
+| `/status` | OPEN workflows: a one-line list (number · status · subject), followed by phase × target details for each |
 | `/completos` | completed workflows, newest to oldest |
 | `/jobs` | the job queue: what is running and what has finished |
-| `/status j13` Â· `/status A#9` | details for a JOB or a WORKFLOW |
-| `/cancelar j13` Â· `/cancelar A#9 [pÃºblico]` | same |
-| `/refazer j13` Â· `/refazer A#9 [pÃºblico]` | same â€” for workflows, resumes from the failed phase |
+| `/status j13` · `/status A#9` | details for a JOB or a WORKFLOW |
+| `/cancelar j13` · `/cancelar A#9 [público]` | same |
+| `/refazer j13` · `/refazer A#9 [público]` | same â€” for workflows, resumes from the failed phase |
 | `/furar j13` | moves a pending job to the front |
 | `/pronto [ref]` | â€œIâ€™m done with my partâ€ â€” releases the gate. Synonyms: `/aprovar`, `/aprovado`, `/ok` |
 | `/limpar <escopo>` | see below |
@@ -432,7 +432,7 @@ details; `/ajuda tudo` still returns everything.
 
 **Workflow reference:** `A#9`, `a#9`, `A9`, and `a9` all mean the same thing. A
 number by itself (`13`) is always a JOB. In the list, a job appears as
-`j13 Â· A#9/jovens` â€” the `j` distinguishes it from a workflow ID, and the suffix
+`j13 · A#9/jovens` â€” the `j` distinguishes it from a workflow ID, and the suffix
 shows who the job belongs to.
 
 **`/pronto` without a reference** releases the workflow when only one is waiting.
@@ -477,7 +477,7 @@ sqlite3 inemaccbot.db \
   "select id,fila,tarefa,status,flow_ref from jobs where status in ('queued','running');"
 ```
 
-Empty â†’ restart freely. With a render in progress â†’ wait, or accept using up one
+Empty → restart freely. With a render in progress → wait, or accept using up one
 of its attempts. Then just run `/refazer A#9 <alvo>`: SIGTERM does not corrupt
 anything; the work simply did not finish.
 
@@ -489,32 +489,32 @@ anything; the work simply did not finish.
 
 | example | |
 |---|---|
-| `transcrever: https://â€¦` | audio â†’ text |
+| `transcrever: https://â€¦` | audio → text |
 | `dublar: https://â€¦ \| lives3` | and delivers it to the channel |
 | `explicativo: <assunto> \| vertical` | 9:16 explainer video |
 | `reel: /caminho/avatar.mp4 \| lives3` | stacked reel |
-| `historia: Era uma vezâ€¦ \| nome=baloes` | story â†’ narrated film (Agnes, US$ 0) |
+| `historia: Era uma vezâ€¦ \| nome=baloes` | story → narrated film (Agnes, US$ 0) |
 | `imagem: uma raposa ruiva na neve \| ratio=16:9` | standalone image (Agnes, US$ 0) |
 
-Generic fields: `livesN` (destination) Â· `modelo=haiku` Â· `esforco=high`. Skill-specific
+Generic fields: `livesN` (destination) · `modelo=haiku` · `esforco=high`. Skill-specific
 fields are listed in `/ajuda <skill>`.
 
 ### Workflows (multiple phases, with state)
 
 **`/r7ex <tema>`** (0.24.11): 7-step viral r7ex reel with no human gate. Brief +
-automatic gates â†’ r7ex production (avatar, editing, reviewer) â†’ channel queue.
+automatic gates → r7ex production (avatar, editing, reviewer) → channel queue.
 The channel and "now" are taken from the text; the command counts as avatar approval. `/r7ex help` explains.
 
 **`/rtex <tema>`** (0.26.12; previously an alias for `/r7ex`): rtex reel (N pieces + opinion
-question, Neiâ€™s real avatar) via the `rtex` repo. Script + check + critic â†’ rtex production
-(avatar on HeyGen, editing, QA, reviewer) â†’ channel queue. The command counts as avatar approval.
+question, Neiâ€™s real avatar) via the `rtex` repo. Script + check + critic → rtex production
+(avatar on HeyGen, editing, QA, reviewer) → channel queue. The command counts as avatar approval.
 
 **`/rtexjp <tema>`** (0.26.12): navy-blue illustrated reel via the `rtexjp` repo, all local
-(Neiâ€™s voice in chatterbox, illustrated avatar, no HeyGen). Script + proof screenshot + check â†’
-rtexjp production (voice, render, visual QA, reviewer) â†’ channel queue.
+(Neiâ€™s voice in chatterbox, illustrated avatar, no HeyGen). Script + proof screenshot + check →
+rtexjp production (voice, render, visual QA, reviewer) → channel queue.
 
 **`/explicavideo <subject>`** (0.25.11): explainer video with Nei's avatar, 16:9, 9:16
-or both, no human gate. Sheet â†’ avatar on HeyGen â†’ v2 visual â†’ render and
+or both, no human gate. Sheet → avatar on HeyGen → v2 visual → render and
 publication to the channel (link in inemaytbot, file in v3). Format and channel come from the
 text. `| portao` (also valid on `/r7ex`) stops to ask for approval. `/explicavideo help` explains.
 
@@ -528,7 +528,7 @@ All catalog flows, with prefix, phases and gate: [`docs/fluxos.md`](docs/fluxos.
 |---|---|---|
 | `--alvo=x` (repeatable) or `\| alvos=a,b` | all | only those audiences |
 | `\| legenda=nao` | **on** | turns off reel captions (one word at a time, uppercase, accent on the keyword) â€” see `promoavatar/docs/legenda.md` |
-| `\| api` Â· `\| creditos` Â· `\| estudio` Â· `\| navega` | none | who generates the avatar, and whose funds pay for it. **Only one per workflow.** With none, you record in the studio. See [`docs/rotas-de-avatar.md`](docs/rotas-de-avatar.md) |
+| `\| api` · `\| creditos` · `\| estudio` · `\| navega` | none | who generates the avatar, and whose funds pay for it. **Only one per workflow.** With none, you record in the studio. See [`docs/rotas-de-avatar.md`](docs/rotas-de-avatar.md) |
 | `\| versao=N` | 1 | changes the studio titleâ€™s `-vN` |
 | `\| de=<fase>` | â€” | starts partway through (you already did the text and/or avatar) |
 | `\| sombra` | â€” | shows the plan; does not enqueue anything |
@@ -576,14 +576,14 @@ And `./scripts/preparar-repo.sh ~/projetos/<repo>` does the same for one of **yo
 repos, writing the manifest **inside it** (`integracao.json`): then any bot
 installation can plug it in by name alone, without a local adapter.
 
-â†’ **How all three work, field by field:**
+→ **How all three work, field by field:**
 [`docs/plugar-por-manifesto.md`](docs/plugar-por-manifesto.md).
 
 > ðŸ“˜ **Complete example, from clone to first job:**
 > [**`docs/instalar-analisevideo.md`**](docs/instalar-analisevideo.md) â€” plug an
 > external repo ([`analisevideo`](https://github.com/linnoff88-dev/arckhe-analisevideo)) using
 > BOTH routes, with the fields each validator requires, the vault key, and the
-> symptom â†’ cause table for when startup refuses. The two sections below are the
+> symptom → cause table for when startup refuses. The two sections below are the
 > summary; the document is the step-by-step procedure to follow manually on a VPS.
 
 ### A SKILL (one step, no state)
@@ -626,7 +626,7 @@ and has no `/status` of its own.
      "prompt": "prompts/minhaskill.md", "artefato_exts": ["txt"],
      "max_tentativas": 2, "timeout_segundos": 3600,
      "aceita_destino": false,
-     "campos": { "vertical": { "tipo": "bandeira", "padrao": "nÃ£o" } },
+     "campos": { "vertical": { "tipo": "bandeira", "padrao": "não" } },
      "descricao": "o que ela faz", "exemplo": "minhaskill: assunto" }
    ```
 
@@ -651,7 +651,7 @@ selective `/refazer`, resumption, and a frozen definition.
    Each phase: `id`, `escopo` (`fluxo` = one job for all, `alvo` = one per target), `fila`,
    `kind`, `tarefa`, `max_tentativas`, and optionally `prompt`, `comando`, `espera`
    (poll: `{intervalo, timeout}`), `entrega`, `portao`, and `pausa_apos` (human gate
-   â†’ `/aprovar`).
+   → `/aprovar`).
 3. `tarefa` can only be: `cli.rodar`, `fluxo-agente`, `fluxo-navegador`,
    `heygen.baixar`, `heygen.gerar`, `heygen.gerar-creditos`, `heygen.estudio`,
    `reel.montar`, or the `command` of a catalog skill. Other names are rejected when
@@ -720,12 +720,12 @@ selective `/refazer`, resumption, and a frozen definition.
 5. Add to `config/fluxos.json`: `{ "command", "repo", "descricao", "exemplo" }`.
 6. **Help (optional):** `HELP.md` in the domain repo root.
 7. Check in SHADOW mode before spending anything:
-   `/<fluxo> <assunto> | sombra` prints phase Ã— target Ã— queue Ã— task and **does not enqueue anything**.
+   `/<fluxo> <assunto> | sombra` prints phase × target × queue × task and **does not enqueue anything**.
 
 The domain says WHO it is for (channel by name, `lives21`); the bot knows WHERE it
 is (the path on disk). Never put paths in `flow.json`.
 
-#### The six avatar routes â†’ [`docs/rotas-de-avatar.md`](docs/rotas-de-avatar.md)
+#### The six avatar routes → [`docs/rotas-de-avatar.md`](docs/rotas-de-avatar.md)
 
 Choosing who generates the avatar video and whose funds pay for it is a
 per-workflow choice: `| api`, `| creditos`, `| estudio`, `| navega` â€” or none, in
@@ -784,8 +784,8 @@ detail buried in this file, that is an organization bug â€” open an issue o
 - [`docs/plugar-fluxo.md`](docs/plugar-fluxo.md) â€” same for route B (workflow): the
   `gerar-manifesto-fluxo` + `plugar-fluxo` pair, why the workflow manifest CARRIES
   the definition (a workflow does not fit on the bot side), the conflict rule that
-  prevents overwriting the domain repo, and why the materialize â†’ register order is
-  non-negotiable. Also: **VPS test procedure**, symptom â†’ fix table, what has and
+  prevents overwriting the domain repo, and why the materialize → register order is
+  non-negotiable. Also: **VPS test procedure**, symptom → fix table, what has and
   has not been verified, and limits of automatic design (the model collapses gates;
   `alvos` is always a guess).
 
@@ -799,14 +799,14 @@ detail buried in this file, that is an organization bug â€” open an issue o
 - [`docs/motor-opencode.md`](docs/motor-opencode.md) â€” same through the open
   `opencode` CLI, which works with Anthropic, OpenAI, Groq, DeepSeek, or a local model.
   **Runner has not yet been verified against the real CLI** â€” the document has the
-  verification procedure and symptom â†’ fix table.
+  verification procedure and symptom → fix table.
 
 **Domains** (audience, trigger, channel, prompt, template â€” none of that belongs to the bot):
 
 - [`promoavatar3`](https://github.com/linnoff88-dev/arckhe-promoavatar3) â€” the **active** domain.
 - [`promoavatar`](https://github.com/linnoff88-dev/arckhe-promoavatar) â€” **frozen** since
   2026-08-06; kept running, with no behavior changes.
-- [`musicavideo`](https://github.com/linnoff88-dev/arckhe-musicavideo) â€” `/musicavideo`: phrase â†’ music, cover and clip, with a gate at each phase.
+- [`musicavideo`](https://github.com/linnoff88-dev/arckhe-musicavideo) â€” `/musicavideo`: phrase → music, cover and clip, with a gate at each phase.
 - [`r7ex`](https://github.com/linnoff88-dev/arckhe-r7ex) â€” `/r7ex`: 9:16, 7-step viral reel with no human gate.
 - [`rtex`](https://github.com/linnoff88-dev/arckhe-rtex) â€” `/rtex`: 9:16 reel with N pieces, an opinion question, and a real avatar, with no human gate.
 - [`rtexjp`](https://github.com/linnoff88-dev/arckhe-rtexjp) â€” `/rtexjp`: navy-blue illustrated 9:16 reel, all local, with no human gate.
@@ -824,7 +824,7 @@ detail buried in this file, that is an organization bug â€” open an issue o
 - Execution profile (engine/model/effort): `docs/perfil-de-execucao.md`
 - Plans: `docs/superpowers/plans/` (one step per file, 0 to 5 + promoclub, retired)
 - Tests inherited from v1 and where each ended up: `docs/herdado-do-v1.md`
-- External critique of the design (answered in Â§13 of the spec): `docs/analise_critica_inemaccbot_design.md`
+- External critique of the design (answered in §13 of the spec): `docs/analise_critica_inemaccbot_design.md`
 
 Open analyses (what has not yet been decided):
 
@@ -906,7 +906,7 @@ These variables are **not** read by `carregarConfig` â€” they are only pass
 | `GROQ_ENV_PATH` | `~/projetos/wifi/.env` | `transcribe-groq.sh`. Alternative: `GROQ_API_KEY` directly in the environment, which takes precedence |
 | `HEYGEN_API_KEY` | â€” | only if `HEYGEN_ENV_PATH` points to `.env` itself (see `.env.example`) |
 
-## Architecture in operation â†’ [`docs/arquitetura.md`](docs/arquitetura.md)
+## Architecture in operation → [`docs/arquitetura.md`](docs/arquitetura.md)
 
 Startup (the order matters and is not arbitrary), what `drenar()` guarantees during
 shutdown and what it does not, queues and concurrency, `function` tasks, code
