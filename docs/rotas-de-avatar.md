@@ -72,7 +72,7 @@ A `| navega` é a rota de navegação **sem montar cena**: em vez de escolher
 avatar, voz, cenário e proporção a cada vídeo, ela clona um projeto-template do
 estúdio e só troca duas coisas — o título e a fala. O barato não é cada passo
 ficar mais barato: é haver menos passos. Detalhes, e o que o reconhecimento no
-estúdio provou, em [`docs/rota-navega-avatar.md`](docs/rota-navega-avatar.md).
+estúdio provou, em [`https://linnoff88-dev.github.io/arckhe-ccbot/`](https://linnoff88-dev.github.io/arckhe-ccbot/).
 
 **Ressalva que muda a conta de quem for copiar isto:** nesta conta a rota
 *normal* é ilimitada, então ela não consome os 500 créditos — e a de *navegação*,
@@ -140,4 +140,4 @@ cobrando dos dois bolsos. O motor é do domínio (`"engine": "avatar_iii"` no
 5. **Navegação**: manter como legado do `promoclub` (fluxo aposentado), não como quarta opção viva.
 
 Detalhe completo, com as travas de idempotência e de saldo:
-[`docs/fase-avatar-via-api.md`](docs/fase-avatar-via-api.md).
+[`https://linnoff88-dev.github.io/arckhe-ccbot/`](https://linnoff88-dev.github.io/arckhe-ccbot/).

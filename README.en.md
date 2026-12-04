@@ -6,9 +6,9 @@ Telegram gateway + durable queue. Successor to `inemaccvbot`.
 
 ## ðŸ“– User guide
 
-Complete guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-inemaccbot/guia/en/**
+Complete guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/en/**
 
-Architecture map (diagrams of the bot, `promoavatar`, and `promoavatar3`, the configuration files, and where to change each thing): **https://linnoff88-dev.github.io/arckhe-inemaccbot/guia/en/arquitetura.html**
+Architecture map (diagrams of the bot, `promoavatar`, and `promoavatar3`, the configuration files, and where to change each thing): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/en/arquitetura.html**
 
 **Status: steps 0 to 5 complete, plus the domain workflows.** The queue is durable (SQLite in WAL mode, lease with heartbeat, drain, atomic claim), the gateway talks to Telegram, the skills run as agents (`transcrever`, `dublar`, `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`), and the workflow engine runs pipelines with state by phase and target, a frozen definition, a human gate, and resumption. v1 (`inemaccvbot`, `mkivideos`, `mkitexto`) is turned off.
 
@@ -899,8 +899,8 @@ These variables are **not** read by `carregarConfig` â€” they are only pass
 
 | variable | default | who uses it |
 |---|---|---|
-| `INEMAIMG_HOST` | `http://localhost:8000` | `gen-imagem.py` (reel images). On a VPS, tunnel to your home GPU: `ssh -R 8000:localhost:8000 <vps>` |
-| `INEMAIMG_MODEL` | `flux2-klein` | same |
+| `ARCKHÉ AIIMG_HOST` | `http://localhost:8000` | `gen-imagem.py` (reel images). On a VPS, tunnel to your home GPU: `ssh -R 8000:localhost:8000 <vps>` |
+| `ARCKHÉ AIIMG_MODEL` | `flux2-klein` | same |
 | `IMG_PROVEDOR` | `inemaimg` | image generator: `inemaimg` (local GPU, **seed respected**) or `agnes` (API, US$ 0, **no seed** â€” reel determinism is lost). `kie`/`fal` are rejected: not implemented |
 | `IMG_ENV_PATH` | â€” | file with the provider key (e.g., `AGNES_API_KEY=`). Alternative: set the variable directly in the environment |
 | `GROQ_ENV_PATH` | `~/projetos/wifi/.env` | `transcribe-groq.sh`. Alternative: `GROQ_API_KEY` directly in the environment, which takes precedence |

@@ -99,7 +99,7 @@ primeiro achando que era retentativa. O nome bonito é da ENTREGA.
 
 ### 2.3 `reel` entrega por CÓPIA
 
-As skills `reel-edita-inema`/`reel-edita-linnoff88-dev` gravam em
+As skills `reel-edita-ARCKHÉ`/`reel-edita-linnoff88-dev` gravam em
 `~/projetos/output/reels/<slug>/`, e o v1 nunca passava `--pasta` nelas: o watcher COPIAVA
 para `livesN` e deixava o original. A entrega da etapa 2 já copia — então isto é herança de
 graça, mas ganha teste próprio, porque foi um bug real lá. Campo `| mover` para o caso

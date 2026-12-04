@@ -46,7 +46,7 @@ em teste. 616 testes verdes ao fim.
 
 - `.env`: `PUBLICO_DIR=~/projetos/output`, `PUBLICO_URLS=http://rede.club:8202,…`,
   `HYPERFRAMES_BROWSER_PATH=/snap/chromium/current/usr/lib/chromium-browser/chrome`
-- `~/.config/systemd/user/inema-reels.service` repontado para `~/projetos/output`
+- `~/.config/systemd/user/ARCKHÉ-reels.service` repontado para `~/projetos/output`
 - 18 serviços `yt-scheduler`/`yt-dashboard` (21,24..31) parados e desabilitados
 - `~/.cache/puppeteer/chrome-headless-shell` RENOMEADO (`.desativado-2026-07-31`)
 - canais remapeados nos DOIS domínios: 21→2, 24→4, 25→1, 26→6, 27→7, 28→8,

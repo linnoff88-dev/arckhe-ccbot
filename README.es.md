@@ -6,10 +6,10 @@ Gateway de Telegram + cola duradera. Sucesor de `inemaccvbot`.
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-inemaccbot/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/es/**
 
 Mapa de la arquitectura (diagramas del bot, de `promoavatar` y de `promoavatar3`, los archivos de
-configuración y dónde cambiar cada cosa): **https://linnoff88-dev.github.io/arckhe-inemaccbot/guia/es/arquitetura.html**
+configuración y dónde cambiar cada cosa): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/es/arquitetura.html**
 
 **Estado: etapas 0 a 5 concluidas, además de los flujos de dominio.** La cola es duradera (SQLite en
 WAL, lease con heartbeat, drain, claim atómico), el gateway se comunica con Telegram, las skills
@@ -858,8 +858,8 @@ los procesos secundarios no veían nada. Estas variables **no** las lee `carrega
 
 | variable | predeterminado | quién la usa |
 |---|---|---|
-| `INEMAIMG_HOST` | `http://localhost:8000` | `gen-imagem.py` (imágenes del reel). En una VPS, túnel a la GPU de casa: `ssh -R 8000:localhost:8000 <vps>` |
-| `INEMAIMG_MODEL` | `flux2-klein` | lo mismo |
+| `ARCKHÉ AIIMG_HOST` | `http://localhost:8000` | `gen-imagem.py` (imágenes del reel). En una VPS, túnel a la GPU de casa: `ssh -R 8000:localhost:8000 <vps>` |
+| `ARCKHÉ AIIMG_MODEL` | `flux2-klein` | lo mismo |
 | `IMG_PROVEDOR` | `inemaimg` | quién genera la imagen: `inemaimg` (GPU local, **se respeta la seed**) o `agnes` (API, US$ 0, **sin seed**; disminuye el determinismo del reel). `kie`/`fal` se rechazan: no están implementados |
 | `IMG_ENV_PATH` | — | archivo con la clave del proveedor (p. ej., `AGNES_API_KEY=`). Alternativa: poner la variable directamente en el entorno |
 | `GROQ_ENV_PATH` | `~/projetos/wifi/.env` | `transcribe-groq.sh`. Alternativa: `GROQ_API_KEY` directamente en el entorno, que tiene prioridad |

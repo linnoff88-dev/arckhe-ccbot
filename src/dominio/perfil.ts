@@ -16,7 +16,7 @@ export const MODELOS_RANK: Record<string, number> = {
   fable: 2,
   sonnet: 3,
   opus: 4,
-  // Níveis do central (~/.config/inema/modelos.env, doc wifi/MODELOS.md): o runner
+  // Níveis do central (~/.config/ARCKHÉ/modelos.env, doc wifi/MODELOS.md): o runner
   // troca pelo ID completo do motor. Rank = ordem de uso, não benchmark.
   menor: 3,
   executor: 4,

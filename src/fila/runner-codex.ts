@@ -71,7 +71,7 @@ export function argumentosCodex(
   ctx: ContextoExecucao,
   mapa: Record<string, string> = mapaModelos(),
 ): string[] {
-  // Mapa CODEX_MODELOS primeiro; senão, nível central (`INEMA_CODEX_<NIVEL>`).
+  // Mapa CODEX_MODELOS primeiro; senão, nível central (`ARCKHÉ AI_CODEX_<NIVEL>`).
   const alias = ctx.perfil.modelo;
   const modelo = mapa[alias] ?? (ehNivel(alias) ? nivel('codex', alias).modelo : undefined);
   return [

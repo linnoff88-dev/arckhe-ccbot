@@ -11,7 +11,7 @@ Duas discussões que ficaram em pé no fim do dia 02/08. Nada aqui foi decidido;
 
 | camada | onde | manda em | alcance |
 |---|---|---|---|
-| **skill** | `~/.claude/skills/reel-edita-inema/` | esqueleto de 3 faixas (topo/meio/base), 1080×1920, paleta (`estilo.md`: base `#0E1116`, âmbar `#F5A623`), legenda na altura do peito, beat ≤4s, CTA fixo, catálogo de receitas R1–R5 | **global** — muda TODO reel, inclusive os disparados no chat |
+| **skill** | `~/.claude/skills/reel-edita-ARCKHÉ/` | esqueleto de 3 faixas (topo/meio/base), 1080×1920, paleta (`estilo.md`: base `#0E1116`, âmbar `#F5A623`), legenda na altura do peito, beat ≤4s, CTA fixo, catálogo de receitas R1–R5 | **global** — muda TODO reel, inclusive os disparados no chat |
 | **domínio** | `flow.json` → fase `reel` → campo `entrega` | o que ESTE pipeline pede: os quatro gatilhos, headline a partir do `{gatilho}` do público, `{fecho}` por tipo, marcadores `{legenda}`/`{cta}` | só este fluxo, **congelado na criação** |
 | **agente** | na hora do render | escolhe/combina a receita, decide o gancho do topo, o ritmo | por vídeo |
 
@@ -161,7 +161,7 @@ o transcript word-level, não julgamento), gerar as imagens, e um QC mínimo.
 determinístico, e comparar contra a linha de base medida — 98 mensagens · 113
 mil tokens/mensagem · 11 milhões no total. Se as mensagens caírem para 40–50, a
 conta se resolve sozinha. Nenhuma dessas mudanças toca o bot: todas são a skill
-`reel-edita-inema`.
+`reel-edita-ARCKHÉ`.
 
 **Modelo:** assunto encerrado por ora. Fica só o dado, porque muda a intuição —
 o reel já roda em **`sonnet`/esforço `low`** (a skill não declara modelo, cai no
@@ -201,7 +201,7 @@ Cuidados para a revisão, aprendidos no `promoavatar`:
 1. **`definicao_json` é snapshot por fluxo** — nada disso alcança fluxo já
    criado. Testar exige fluxo novo.
 2. **A skill é lida ao vivo**; o `entrega` não. Mudança em
-   `~/.claude/skills/reel-edita-inema/` vale para TODOS os domínios na hora —
+   `~/.claude/skills/reel-edita-ARCKHÉ/` vale para TODOS os domínios na hora —
    inclusive o promoavatar3 — enquanto o `flow.json` só vale para fluxo novo.
    Isso já aconteceu: os reels do A#21 usaram o `preparar.py` sem que o
    `entrega` deles pedisse.

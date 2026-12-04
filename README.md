@@ -1,4 +1,4 @@
-[![arckhe-inemaccbot — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-inemaccbot/)
+[![arckhe-ccbot — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ccbot/)
 
 # inemaccbot
 
@@ -8,10 +8,10 @@ Gateway Telegram + fila durÃ¡vel. Sucessor do `inemaccvbot`.
 
 ## ðŸ“– Guia de uso
 
-Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-inemaccbot/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/**
 
 Mapa da arquitetura (diagramas do bot, do `promoavatar` e do `promoavatar3`, os arquivos de
-configuraÃ§Ã£o e onde alterar cada coisa): **https://linnoff88-dev.github.io/arckhe-inemaccbot/guia/arquitetura.html**
+configuraÃ§Ã£o e onde alterar cada coisa): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/arquitetura.html**
 
 **Estado: etapas 0 a 5 concluÃ­das, mais os fluxos de domÃ­nio.** A fila Ã© durÃ¡vel (SQLite em
 WAL, lease com heartbeat, drain, claim atÃ´mico), o gateway fala com o Telegram, as skills
@@ -886,8 +886,8 @@ os filhos nÃ£o viam nada. Estas **nÃ£o** sÃ£o lidas por `carregarConfig` �
 
 | variÃ¡vel | default | quem usa |
 |---|---|---|
-| `INEMAIMG_HOST` | `http://localhost:8000` | `gen-imagem.py` (imagens do reel). Numa VPS, tÃºnel para a GPU de casa: `ssh -R 8000:localhost:8000 <vps>` |
-| `INEMAIMG_MODEL` | `flux2-klein` | idem |
+| `ARCKHÉ AIIMG_HOST` | `http://localhost:8000` | `gen-imagem.py` (imagens do reel). Numa VPS, tÃºnel para a GPU de casa: `ssh -R 8000:localhost:8000 <vps>` |
+| `ARCKHÉ AIIMG_MODEL` | `flux2-klein` | idem |
 | `IMG_PROVEDOR` | `inemaimg` | quem gera a imagem: `inemaimg` (GPU local, **seed respeitado**) ou `agnes` (API, US$ 0, **sem seed** â€” o determinismo do reel cai). `kie`/`fal` recusam: nÃ£o implementados |
 | `IMG_ENV_PATH` | â€” | arquivo com a chave do provedor (ex.: `AGNES_API_KEY=`). Alternativa: a variÃ¡vel direto no ambiente |
 | `GROQ_ENV_PATH` | `~/projetos/wifi/.env` | `transcribe-groq.sh`. Alternativa: `GROQ_API_KEY` direto no ambiente, que tem precedÃªncia |
