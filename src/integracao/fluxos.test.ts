@@ -52,7 +52,7 @@ function escreverDominio(): void {
 
 beforeEach(() => {
   t = 1_000;
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-fluxos-'));
+  dir = mkdtempSync(join(tmpdir(), 'arckheccbot-fluxos-'));
   escreverDominio();
   db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);

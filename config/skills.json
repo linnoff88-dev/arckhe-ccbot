@@ -15,7 +15,7 @@
       "esforco": "low"
     },
     "aceita_destino": false,
-    "descricao": "baixa o áudio do link e devolve o TEXTO do que é falado (Whisper local, via inemavox)",
+    "descricao": "baixa o áudio do link e devolve o TEXTO do que é falado (Whisper local, via arckhevox)",
     "exemplo": "transcrever: https://vt.tiktok.com/XXXX"
   },
   {
@@ -33,7 +33,7 @@
       "esforco": "low"
     },
     "aceita_destino": true,
-    "descricao": "traduz e dubla o vídeo do link via inemavox (sai um .mp4 dublado)",
+    "descricao": "traduz e dubla o vídeo do link via arckhevox (sai um .mp4 dublado)",
     "exemplo": "dublar: https://youtube.com/watch?v=XXXX | lives3"
   },
   {

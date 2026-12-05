@@ -11,7 +11,7 @@ import { criarCliRodar } from './cli.js';
 import type { ContextoTarefa } from '../types.js';
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-cli-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'arckheccbot-cli-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 function ctx(

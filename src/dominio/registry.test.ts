@@ -31,7 +31,7 @@ function escreverPrompt(rel: string, conteudo = 'oi {{input}}'): void {
 }
 
 beforeEach(() => {
-  raiz = mkdtempSync(join(tmpdir(), 'inemaccbot-registry-'));
+  raiz = mkdtempSync(join(tmpdir(), 'arckheccbot-registry-'));
   escreverPrompt('prompts/t.md');
 });
 afterEach(() => rmSync(raiz, { recursive: true, force: true }));

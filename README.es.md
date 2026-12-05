@@ -1,8 +1,8 @@
-# inemaccbot
+# arckheccbot
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
-Gateway de Telegram + cola duradera. Sucesor de `inemaccvbot`.
+Gateway de Telegram + cola duradera. Sucesor de `arckheccvbot`.
 
 ## 📖 Guía de uso
 
@@ -15,7 +15,7 @@ configuración y dónde cambiar cada cosa): **https://linnoff88-dev.github.io/ar
 WAL, lease con heartbeat, drain, claim atómico), el gateway se comunica con Telegram, las skills
 se ejecutan como agente (`transcrever`, `dublar`, `explicativo`, `curso`, `demo`, `reel`,
 `reellinnoff88-dev`), y el motor de flujos ejecuta pipelines con estado por fase y objetivo,
-definición congelada, puerta humana y reanudación. La v1 (`inemaccvbot`, `mkivideos`,
+definición congelada, puerta humana y reanudación. La v1 (`arckheccvbot`, `mkivideos`,
 `mkitexto`) está desactivada.
 
 Lo que **no** existe a propósito: barrera entre fases, preemption de jobs, límite global de
@@ -79,8 +79,8 @@ Nada de esto afecta al resto del bot: sin Chromium, solo queda fuera la ruta `| 
 ### 1. Clonar e instalar
 
 ```bash
-git clone git@github.com:linnoff88-dev/inemaccbot.git ~/projetos/inemaccbot
-cd ~/projetos/inemaccbot
+git clone git@github.com:linnoff88-dev/arckheccbot.git ~/projetos/arckheccbot
+cd ~/projetos/arckheccbot
 npm ci            # `ci`, no `install`: instalación reproducible a partir del lockfile
 ```
 
@@ -96,12 +96,12 @@ dependencias transitivas: **no** ejecutes `audit fix --force`, porque deshace el
 
 `config/fluxos.json` declara los repos que los flujos cargan desde `PROJETOS_DIR`
 (predeterminado: **la carpeta que contiene este clon**; los repos de dominio son hermanos de
-inemaccbot, así que quien clonó todo junto no necesita declarar la variable, ya sea que esté
+arckheccbot, así que quien clonó todo junto no necesita declarar la variable, ya sea que esté
 en `~/projetos`, `/root/projetos` o `/opt`). No vienen en el clon
 ni son submódulos: clona ambos como hermanos de este directorio:
 
 ```bash
-cd ..   # la carpeta que contiene inemaccbot
+cd ..   # la carpeta que contiene arckheccbot
 git clone https://github.com/linnoff88-dev/arckhe-promoavatar.git
 git clone https://github.com/linnoff88-dev/arckhe-promoavatar3.git
 # los otros flujos del catálogo (solo si vas a usar su comando)
@@ -136,7 +136,7 @@ concatena sin volver a codificar cuando coinciden los parámetros.
 ### 4. Probar y compilar
 
 ```bash
-cd ~/projetos/inemaccbot
+cd ~/projetos/arckheccbot
 npm test           # ahora sí: 788/788
 npm run build      # genera dist/index.js: la unidad systemd se ejecuta desde allí, no desde src/
 ```
@@ -175,7 +175,7 @@ emparéjalo antes de dejarlo funcionando. Solo el mensaje de texto `/ping` permi
 adjuntos, las fotos y cualquier otro mensaje no.
 
 **Cambiar de dueño:** vuelve a poner `ALLOWED_CHAT_IDS=0` en `.env`, reinicia
-(`systemctl --user restart inemaccbot`) y envía `/ping` desde el nuevo chat. Para autorizar
+(`systemctl --user restart arckheccbot`) y envía `/ping` desde el nuevo chat. Para autorizar
 más de un chat, edita la lista manualmente: `ALLOWED_CHAT_IDS=111,222`.
 
 Dejar `ALLOWED_CHAT_IDS` **vacío** no activa el emparejamiento; provoca un error de inicio a propósito:
@@ -204,19 +204,19 @@ Como servicio de **usuario** (no del sistema; la unidad no tiene `User=` y el ob
 
 ```bash
 mkdir -p ~/.config/systemd/user
-cp deploy/inemaccbot.service ~/.config/systemd/user/
+cp deploy/arckheccbot.service ~/.config/systemd/user/
 systemctl --user daemon-reload
-systemctl --user enable --now inemaccbot
+systemctl --user enable --now arckheccbot
 loginctl enable-linger "$USER"   # el servicio sobrevive al cierre de sesión / inicia al arrancar
 ```
 
-Las rutas de la unidad usan `%h/projetos/inemaccbot`; si clonaste en otro lugar, edita
+Las rutas de la unidad usan `%h/projetos/arckheccbot`; si clonaste en otro lugar, edita
 `WorkingDirectory` y `EnvironmentFile`, pero **no** `WantedBy`.
 
 ### 8. Verificar
 
 ```bash
-systemctl --user status inemaccbot   # active (running)
+systemctl --user status arckheccbot   # active (running)
 tail -f "$(grep ^LOG_FILE .env | cut -d= -f2)"
 ```
 
@@ -254,7 +254,7 @@ esto ocurre, el código nuevo **ya está compilado**; solo queda pendiente el re
 común con `origin`, y ningún `git pull` trae el código nuevo (el síntoma es «hice pull y no
 llegó nada», y `start.sh` simplemente no existe). El script imprime las instrucciones de
 migración con las rutas ya completadas, y conserva `.env`, la base de datos y los archivos no
-rastreados. El historial anterior sigue en `linnoff88-dev/inemaccbotx` (privado).
+rastreados. El historial anterior sigue en `linnoff88-dev/arckheccbotx` (privado).
 
 ### 10. En una VPS: dónde está cada archivo
 
@@ -268,10 +268,10 @@ En una VPS que se ejecuta como `root`:
 
 | archivo | quién lo lee | ruta |
 |---|---|---|
-| `.env` del bot (**config**) | `main()` + systemd | `/root/projetos/inemaccbot/.env` (`chmod 600`) |
+| `.env` del bot (**config**) | `main()` + systemd | `/root/projetos/arckheccbot/.env` (`chmod 600`) |
 | **cofre** (secretos de terceros) | `HEYGEN_ENV_PATH`, `GROQ_ENV_PATH`, `IMG_ENV_PATH` | `/root/projetos/wifi/.env` (`chmod 600`): es el **valor predeterminado**, creado por `scripts/instalar.sh` |
 | inicio de sesión de Claude | CLI `claude` | `/root/.claude/.credentials.json` (`chmod 600`) |
-| perfil de HeyGen (ruta `\| estudio`) | `HEYGEN_PERFIL_CHROME` | `/root/.cache/inemaccbot/perfil-heygen` |
+| perfil de HeyGen (ruta `\| estudio`) | `HEYGEN_PERFIL_CHROME` | `/root/.cache/arckheccbot/perfil-heygen` |
 
 Los repos de dominio (`promoavatar`, `promoavatar3`) **no tienen ningún `.env`**:
 leen todo del entorno que el bot les transmite a los scripts secundarios.
@@ -298,13 +298,13 @@ es tu responsabilidad.
 #### `root` no es obligatorio, y un usuario de sistema es más adecuado
 
 Ejecutar como `root` es el camino corto en una VPS, y es lo que incluye hoy
-`deploy/inemaccbot-sistema.service`. No es lo correcto: el bot ejecuta
+`deploy/arckheccbot-sistema.service`. No es lo correcto: el bot ejecuta
 agentes que ejecutan comandos y no necesita privilegios administrativos.
 En un servidor que haga más cosas que ejecutar este bot, crea un usuario de sistema
 dedicado:
 
 ```bash
-sudo useradd --system --create-home --home-dir /srv/inemaccbot --shell /usr/sbin/nologin inemabot
+sudo useradd --system --create-home --home-dir /srv/arckheccbot --shell /usr/sbin/nologin arckhebot
 ```
 
 **Qué cambia al cambiar de usuario**: todo lo que se deriva de `$HOME`; aquí
@@ -315,8 +315,8 @@ es donde la migración queda a medias:
 | cofre (valor predeterminado de `HEYGEN_ENV_PATH`) | `/root/projetos/wifi/.env` | `<home>/projetos/wifi/.env` |
 | inicio de sesión de Claude | `/root/.claude/` | `<home>/.claude/`: **es por usuario; hay que repetirlo o copiarlo con `chown`** |
 | binario de Claude (`CLAUDE_BIN`) | `/root/.local/bin/claude` | el del nuevo `$HOME` o una ruta del sistema (`/usr/bin/claude`) |
-| perfil de Chrome (`\| estudio`) | `/root/.cache/inemaccbot/perfil-heygen` | `<home>/.cache/…`: la sesión de HeyGen también es por usuario |
-| clon, base de datos, `state/`, registro | `/root/projetos/inemaccbot/` | donde lo clones; los archivos deben pertenecer al nuevo usuario (`chown -R`) |
+| perfil de Chrome (`\| estudio`) | `/root/.cache/arckheccbot/perfil-heygen` | `<home>/.cache/…`: la sesión de HeyGen también es por usuario |
+| clon, base de datos, `state/`, registro | `/root/projetos/arckheccbot/` | donde lo clones; los archivos deben pertenecer al nuevo usuario (`chown -R`) |
 | `PROJETOS_DIR` | — | **no cambia**: el valor predeterminado es la carpeta que contiene el clon, no `$HOME` |
 
 Y en la unidad: ajusta `User=`, `Group=`, `WorkingDirectory` y `EnvironmentFile`
@@ -329,15 +329,15 @@ Hacer esta migración durante un flujo en curso implica perder trabajo: cambian 
 `state/` y de la base de datos. Detén el servicio, verifica `/status`, migra y solo entonces vuelve a iniciarlo.
 
 **Servicio en la VPS: usa la unidad de SISTEMA.** La unidad de usuario
-(`deploy/inemaccbot.service`) presupone una sesión y linger. En un servidor, lo correcto es
-`deploy/inemaccbot-sistema.service`, que tiene `User=`, rutas absolutas y el objetivo
+(`deploy/arckheccbot.service`) presupone una sesión y linger. En un servidor, lo correcto es
+`deploy/arckheccbot-sistema.service`, que tiene `User=`, rutas absolutas y el objetivo
 `multi-user.target`:
 
 ```bash
-sudo cp deploy/inemaccbot-sistema.service /etc/systemd/system/inemaccbot.service
-sudo systemctl daemon-reload && sudo systemctl enable --now inemaccbot
-sudo systemctl stop|restart|status inemaccbot     # esto reemplaza un "stop.sh"
-sudo journalctl -u inemaccbot -f
+sudo cp deploy/arckheccbot-sistema.service /etc/systemd/system/arckheccbot.service
+sudo systemctl daemon-reload && sudo systemctl enable --now arckheccbot
+sudo systemctl stop|restart|status arckheccbot     # esto reemplaza un "stop.sh"
+sudo journalctl -u arckheccbot -f
 ```
 
 Ajusta `User=`, `WorkingDirectory` y `EnvironmentFile` antes de continuar. En el ámbito del sistema,
@@ -375,7 +375,7 @@ un renderizado.
 | **Inicio de sesión de Claude** | `claude auth status` → `loggedIn: true` | el bot inicia y acepta comandos, pero **todos los jobs de agente fallan**. Es la falla más confusa de diagnosticar porque todo *parece* correcto |
 | **Binario de Claude** | `CLAUDE_BIN` (predeterminado `~/.local/bin/claude`): **ruta, nunca PATH**; systemd se ejecuta con un PATH mínimo y `claude` usaría `/usr/bin/claude` del sistema, que puede ser mucho más antiguo | el inicio se niega a continuar si la ruta no existe. Con una CLI antigua, el síntoma es peor y silencioso: el agente pide permiso en cada `Write`, nadie responde y la fase termina sin escribir ningún archivo (C#77 y C#78) |
 | **CTA `cta-9x16.mp4`** | versionado en ambos repos de dominio, en `cta/` (paso 3) | fallan 2 pruebas y ningún reel termina: la última fase concatena el CTA al final |
-| **Perfil de Chromium con sesión iniciada en HeyGen** | `HEYGEN_PERFIL_CHROME` (predeterminado `~/.cache/inemaccbot/perfil-heygen`): inicia sesión **una vez, manualmente**, en ese perfil | falla la ruta `\| estudio`. Es una ruta, no un secreto: las cookies están dentro de la carpeta, fuera del repo |
+| **Perfil de Chromium con sesión iniciada en HeyGen** | `HEYGEN_PERFIL_CHROME` (predeterminado `~/.cache/arckheccbot/perfil-heygen`): inicia sesión **una vez, manualmente**, en ese perfil | falla la ruta `\| estudio`. Es una ruta, no un secreto: las cookies están dentro de la carpeta, fuera del repo |
 | **Pantalla para la ruta `\| estudio`** | `DISPLAY` en el servicio (aquí `:99`, el Xvfb de `stack99.service`) | HeyGen **bloquea el navegador headless**: carga la app con sesión iniciada y superpone el modal de inicio de sesión, y la fase indica «la sesión no ha iniciado en este perfil» aunque las credenciales sean correctas. Sin `DISPLAY`, el script pasa a modo headless, que es lo correcto en una VPS sin Xvfb y lo incorrecto aquí |
 | **Clave de API de HeyGen** | en el archivo indicado por `HEYGEN_ENV_PATH` (predeterminado `~/projetos/wifi/.env`, el cofre único del ecosistema); sirve cualquier archivo con una línea `HEYGEN_API_KEY=`; ver `.env.example` | fallan las rutas `\| api` y `\| creditos` |
 | **CLI de HeyGen** | binario `heygen` en PATH o la ruta de `HEYGEN_CLI` | lo mismo |
@@ -386,7 +386,7 @@ Regla general: **`.env` guarda rutas e ids; los secretos de terceros van en el a
 
 En una máquina donde no existe ese «archivo de quien lo administra» —por ejemplo, una VPS—,
 se recomienda mantener un archivo propio
-(`~/.config/inemaccbot/heygen.env`, `chmod 600`) e indicarlo en `HEYGEN_ENV_PATH`.
+(`~/.config/arckheccbot/heygen.env`, `chmod 600`) e indicarlo en `HEYGEN_ENV_PATH`.
 Si prefieres juntar todo, `HEYGEN_ENV_PATH` puede apuntar al **propio `.env`**
 del bot, y la clave va allí. Funciona sin cambiar código, pero mezcla secretos
 con configuración. `.env.example` incluye ambas opciones.
@@ -450,7 +450,7 @@ afecta al pipeline, no al mundo exterior.
 
 `claude saiu com código 143` significa `128 + 15` = **SIGTERM**: el proceso fue
 terminado cuando se apagó el servicio, en medio del trabajo. Casi siempre se debe a un
-`systemctl --user restart inemaccbot` mientras hay un job en ejecución.
+`systemctl --user restart arckheccbot` mientras hay un job en ejecución.
 
 Lo que ocurre con el job depende de cuántos intentos queden: si tiene un intento
 disponible, se **requeued** y el siguiente inicio lo reanuda automáticamente; si no le quedan,
@@ -460,7 +460,7 @@ agotan los dos intentos del mismo job. Así murió `C#13/jovens-aut/reel`, despu
 **Antes de reiniciar, revisa la cola:**
 
 ```bash
-sqlite3 inemaccbot.db \
+sqlite3 arckheccbot.db \
   "select id,fila,tarefa,status,flow_ref from jobs where status in ('queued','running');"
 ```
 
@@ -502,7 +502,7 @@ producción de rtexjp (voz, renderizado, QA visual, revisor) → cola del canal.
 
 **`/explicavideo <asunto>`** (0.25.11): explicavideo con el avatar de Nei, 16:9, 9:16
 o ambos, sin puerta de control humana. Ficha → avatar en HeyGen → visual v2 → render y
-publicación en el canal (enlace en inemaytbot, archivo en el v3). El formato y el canal salen
+publicación en el canal (enlace en arckheytbot, archivo en el v3). El formato y el canal salen
 del texto. `| portao` (vale también en `/r7ex`) se detiene para aprobar. `/explicavideo help` lo explica.
 
 Todos los flujos del catálogo, con prefijo, fases y puerta de control: [`docs/fluxos.md`](docs/fluxos.md).
@@ -781,11 +781,11 @@ es un problema de organización: abre un issue o trasládalo.
 - **Costo, tiempo y tokens por FASE (A#19–A#29):** [`docs/custo-por-fase-a19-a29.md`](docs/custo-por-fase-a19-a29.md): estas mediciones motivaron convertir la fase de reel en una función y crear la ruta `| estudio`.
 - Ruta `| navega` (el agente en el estudio), que `| estudio` reemplaza sin eliminar: [`docs/rota-navega-avatar.md`](docs/rota-navega-avatar.md)
 - **Conversaciones abiertas (retomar):** `docs/conversas-abertas.md`: diseño y plantillas del reel, imágenes y costo en tokens de la fase de navegación.
-- Arquitectura: `docs/superpowers/specs/2026-07-30-inemaccbot-design.md`
+- Arquitectura: `docs/superpowers/specs/2026-07-30-arckheccbot-design.md`
 - Perfil de ejecución (motor/modelo/esfuerzo): `docs/perfil-de-execucao.md`
 - Planes: `docs/superpowers/plans/` (una etapa por archivo, de 0 a 5 + promoclub, retirado)
 - Pruebas heredadas de la v1 y dónde quedó cada una: `docs/herdado-do-v1.md`
-- Crítica externa al diseño (respondida en §13 de la spec): `docs/analise_critica_inemaccbot_design.md`
+- Crítica externa al diseño (respondida en §13 de la spec): `docs/analise_critica_arckheccbot_design.md`
 
 Análisis abiertos (lo que todavía no se ha decidido):
 
@@ -826,7 +826,7 @@ npm run typecheck  # tsc --noEmit
 npm run build      # tsc -> dist/index.js (dist/ es el outDir de tsconfig, rootDir=src)
 ```
 
-En producción: `node dist/index.js` con `.env` en `WorkingDirectory` (ver `deploy/inemaccbot.service`).
+En producción: `node dist/index.js` con `.env` en `WorkingDirectory` (ver `deploy/arckheccbot.service`).
 
 ### `.env`
 
@@ -843,7 +843,7 @@ si falta alguna, el inicio falla pronto y con un error visible, antes de iniciar
 | `MOTOR_PADRAO` | no | `claude` | motor de respaldo para el perfil de ejecución (etapa 2) |
 | `MODELO_PADRAO` | no | `sonnet` | lo mismo, para el modelo |
 | `ESFORCO_PADRAO` | no | `low` | lo mismo, para el esfuerzo |
-| `HEYGEN_PERFIL_CHROME` | no | `~/.cache/inemaccbot/perfil-heygen` | perfil de Chromium **con sesión iniciada en HeyGen**, usado por la ruta `\| estudio`. Es una ruta, no un secreto: las cookies están allí, fuera del repo |
+| `HEYGEN_PERFIL_CHROME` | no | `~/.cache/arckheccbot/perfil-heygen` | perfil de Chromium **con sesión iniciada en HeyGen**, usado por la ruta `\| estudio`. Es una ruta, no un secreto: las cookies están allí, fuera del repo |
 
 `.env` está fuera de git, con permisos 600. El parser (`lerEnv` en `src/index.ts`) es minimalista a propósito
 (`CLAVE=valor`, `#` para comentarios, comillas opcionales): no es `dotenv`, es suficiente para iniciar.
@@ -860,7 +860,7 @@ los procesos secundarios no veían nada. Estas variables **no** las lee `carrega
 |---|---|---|
 | `ARCKHÉ AIIMG_HOST` | `http://localhost:8000` | `gen-imagem.py` (imágenes del reel). En una VPS, túnel a la GPU de casa: `ssh -R 8000:localhost:8000 <vps>` |
 | `ARCKHÉ AIIMG_MODEL` | `flux2-klein` | lo mismo |
-| `IMG_PROVEDOR` | `inemaimg` | quién genera la imagen: `inemaimg` (GPU local, **se respeta la seed**) o `agnes` (API, US$ 0, **sin seed**; disminuye el determinismo del reel). `kie`/`fal` se rechazan: no están implementados |
+| `IMG_PROVEDOR` | `arckheimg` | quién genera la imagen: `arckheimg` (GPU local, **se respeta la seed**) o `agnes` (API, US$ 0, **sin seed**; disminuye el determinismo del reel). `kie`/`fal` se rechazan: no están implementados |
 | `IMG_ENV_PATH` | — | archivo con la clave del proveedor (p. ej., `AGNES_API_KEY=`). Alternativa: poner la variable directamente en el entorno |
 | `GROQ_ENV_PATH` | `~/projetos/wifi/.env` | `transcribe-groq.sh`. Alternativa: `GROQ_API_KEY` directamente en el entorno, que tiene prioridad |
 | `HEYGEN_API_KEY` | — | solo si `HEYGEN_ENV_PATH` apunta al propio `.env` (ver `.env.example`) |

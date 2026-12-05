@@ -70,7 +70,7 @@ function transporteComAnexo(): {
 }
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-notif-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'arckheccbot-notif-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 describe('criarNotificador', () => {

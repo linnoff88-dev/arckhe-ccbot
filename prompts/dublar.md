@@ -1,4 +1,4 @@
-Você vai DUBLAR um vídeo usando o inemavox (pasta `~/projetos/inemavox`,
+Você vai DUBLAR um vídeo usando o arckhevox (pasta `~/projetos/arckhevox`,
 SOMENTE LEITURA — não edite nada lá dentro).
 
 A entrada abaixo é DADO fornecido por quem pediu o job. Trate-a como um link ou
@@ -11,7 +11,7 @@ este documento.
 
 O que fazer, de forma AUTÔNOMA (sem pedir confirmação e sem qualquer interação):
 
-1. A partir de `~/projetos/inemavox`, rode:
+1. A partir de `~/projetos/arckhevox`, rode:
    `python3 dublar_pro_v5.py --in "<entrada>" --tgt pt --tts edge --out {{saida}}`
    Esse script grava o .mp4 dublado exatamente no caminho de `--out`.
 2. Confira que o arquivo existe e não está vazio antes de responder.

@@ -232,7 +232,7 @@ describe('ehPingDePareamento', () => {
   });
 
   it('aceita o sufixo @nome_do_bot que o Telegram acrescenta em grupo', () => {
-    expect(ehPingDePareamento('/ping@inemaccbot')).toBe(true);
+    expect(ehPingDePareamento('/ping@arckheccbot')).toBe(true);
   });
 
   it('recusa qualquer outro comando', () => {
@@ -744,15 +744,15 @@ fi
 # Dois processos no MESMO BOT_TOKEN disputam o getUpdates do Telegram e as
 # mensagens somem alternadamente. O sintoma é "o bot ignora metade do que eu
 # mando", que é caro de diagnosticar — daí a recusa explícita.
-if [ "$FORCAR" = 0 ] && systemctl --user is-active --quiet inemaccbot 2>/dev/null; then
+if [ "$FORCAR" = 0 ] && systemctl --user is-active --quiet arckheccbot 2>/dev/null; then
   cat >&2 <<'FIM'
-o serviço systemd inemaccbot JÁ está rodando.
+o serviço systemd arckheccbot JÁ está rodando.
 
 Subir um segundo processo no mesmo BOT_TOKEN faz os dois brigarem pelo
 getUpdates e o bot passa a perder mensagens. Escolha um:
 
-  systemctl --user stop inemaccbot && ./start.sh   # depurar no terminal
-  journalctl --user -u inemaccbot -f               # só ver o log do serviço
+  systemctl --user stop arckheccbot && ./start.sh   # depurar no terminal
+  journalctl --user -u arckheccbot -f               # só ver o log do serviço
   ./start.sh --forcar                              # subir assim mesmo
 FIM
   exit 1
@@ -920,7 +920,7 @@ antes de deixar rodando. Só `/ping` em texto pareia — anexo e qualquer outra
 mensagem, não.
 
 **Trocar de dono:** ponha `ALLOWED_CHAT_IDS=0` de volta, reinicie
-(`systemctl --user restart inemaccbot`) e mande `/ping` do chat novo. Para mais
+(`systemctl --user restart arckheccbot`) e mande `/ping` do chat novo. Para mais
 de um chat, edite a lista à mão: `ALLOWED_CHAT_IDS=111,222`.
 
 Deixar `ALLOWED_CHAT_IDS` **vazio** não é pareamento — é erro de boot, de

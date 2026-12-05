@@ -7,7 +7,7 @@ import { abrirDb } from './abrir.js';
 import { MIGRATIONS, aplicarMigrations } from './migrations.js';
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'arckheccbot-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 it('migration 001 cria jobs com todas as colunas do spec', () => {

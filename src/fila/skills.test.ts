@@ -36,7 +36,7 @@ function opts(over: Record<string, unknown> = {}): Parameters<typeof criarPrompt
 }
 
 beforeEach(() => {
-  raiz = mkdtempSync(join(tmpdir(), 'inemaccbot-skills-'));
+  raiz = mkdtempSync(join(tmpdir(), 'arckheccbot-skills-'));
   mkdirSync(join(raiz, 'prompts'));
   writeFileSync(join(raiz, 'prompts', 't.md'), 'transcreva <e>{{input}}</e> e grave em {{saida}}');
   defs = validarSkills([{

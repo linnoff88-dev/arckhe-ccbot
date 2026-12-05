@@ -48,7 +48,7 @@ describe('esquema (a versão é do MANIFESTO, não do bot)', () => {
   // chamado de suporte.
   it('recusa esquema desconhecido dizendo para atualizar o bot', () => {
     expect(() => validarManifesto({ ...BASE, manifesto: 2 }))
-      .toThrow(/esquema 2 desconhecido.*Atualize o inemaccbot/s);
+      .toThrow(/esquema 2 desconhecido.*Atualize o arckheccbot/s);
   });
 
   it('recusa manifesto sem o campo de versão', () => {

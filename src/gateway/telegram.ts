@@ -10,7 +10,7 @@ import { ehPingDePareamento, emPareamento, mensagemDePareamento } from './paream
  * "400: Bad Request: message is too long". `limit` fica um pouco abaixo disso de propósito —
  * Telegram conta entidades/formatação além do texto puro, e isso dá margem sem complicar a conta.
  *
- * Portado do v1 (inemaccvbot/src/reply.ts, splitForTelegram) — o corte de 4096 é conhecimento
+ * Portado do v1 (arckheccvbot/src/reply.ts, splitForTelegram) — o corte de 4096 é conhecimento
  * duro já pago em produção; não reescrever do zero.
  *
  * Estratégia de corte, em ordem de preferência (nunca perde caracteres, nunca gera chunk vazio):

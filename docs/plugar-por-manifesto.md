@@ -71,7 +71,7 @@ Os campos que carregam decisão de projeto:
 
 - **`manifesto`** é a versão do **esquema**, não do bot. O bot declara o que
   entende (`SCHEMAS_SUPORTADOS`) e recusa o resto dizendo o que fazer. Um
-  `"inemaccbot": ">=0.5"` obrigaria cada repo a saber a versão de um projeto que
+  `"arckheccbot": ">=0.5"` obrigaria cada repo a saber a versão de um projeto que
   ele não controla, e envelheceria no primeiro bump feito por outro motivo.
 - **`invocacao`** exige `{{repo}}` e `{{input}}`, e recusa caminho absoluto. É o
   defeito real do `SKILL.md` do `analisevideo`, que aponta para a máquina de
@@ -106,7 +106,7 @@ Os campos que carregam decisão de projeto:
 
 Mesmo motor do `gerar-manifesto`, outro destino: grava **dentro do repo**
 (`integracao.json` na raiz + `prompts/<nome>.md`) em vez de dentro do bot. O
-repo passa a declarar como ser plugado, e qualquer instalação do inemaccbot o
+repo passa a declarar como ser plugado, e qualquer instalação do arckheccbot o
 pluga só com o nome — sem adaptador do lado do bot.
 
 Quando usar cada um:

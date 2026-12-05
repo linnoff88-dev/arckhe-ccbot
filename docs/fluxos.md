@@ -1,11 +1,11 @@
 # Os fluxos no catálogo
 
-Cada fluxo mora no próprio repo, irmão do inemaccbot (`PROJETOS_DIR`). O bot só guarda o
+Cada fluxo mora no próprio repo, irmão do arckheccbot (`PROJETOS_DIR`). O bot só guarda o
 comando, o repo e a descrição (`config/fluxos.json`); fases, prompts e scripts são do
 domínio, no `flow.json` dele. `/<fluxo> help` (ou `/ajuda <fluxo>`) mostra a ajuda que o
 domínio escreveu no `HELP.md`.
 
-Estado em 05/11/2026 (inemaccbot 0.26.12).
+Estado em 05/11/2026 (arckheccbot 0.26.12).
 
 | comando | prefixo | repo | fases | portão humano |
 |---|---|---|---|---|
@@ -98,7 +98,7 @@ Assunto vira explicavideo v2 com o avatar do Nei, em 16:9, 9:16 ou os dois.
 3. **visual** (agente, `prompts/bot-visual.md`): imagens pelo Codex e o visual v2 no tempo da
    fala.
 4. **entrega** (função, `bot/entrega.sh`): render, som, QA e publicação no canal (yt-pubx);
-   link no inemaytbot, arquivo no v3. QA reprovado = nada publicado.
+   link no arckheytbot, arquivo no v3. QA reprovado = nada publicado.
 
 O texto decide formato (16:9 padrão; "9x16", "vertical", "reel", "os dois"), canal (o lives
 citado ou o do tema) e estilo (viral, ou aula com "tutorial"/"passo a passo"). Fica pelo

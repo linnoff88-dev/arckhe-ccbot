@@ -1,9 +1,9 @@
-# inemaccbot — design (spec)
+# arckheccbot — design (spec)
 
-Data: 2026-07-30 · **revisão 2** (incorpora `docs/analise_critica_inemaccbot_design.md`).
+Data: 2026-07-30 · **revisão 2** (incorpora `docs/analise_critica_arckheccbot_design.md`).
 Aprovado seção a seção pelo usuário.
 
-Sistema novo, repo novo. **Nada é alterado no `inemaccvbot`**, que segue em produção até o cutover e
+Sistema novo, repo novo. **Nada é alterado no `arckheccvbot`**, que segue em produção até o cutover e
 depois é desligado. Este documento é a arquitetura fina; cada subsistema pode ganhar spec próprio.
 
 ## 0. Sumário da decisão
@@ -11,8 +11,8 @@ depois é desligado. Este documento é a arquitetura fina; cada subsistema pode 
 | item | decisão |
 |---|---|
 | forma | **monólito modular**: um serviço supervisor com processos de trabalho filhos (Claude, Chromium, ffmpeg) |
-| repos | **1 repo de plataforma** (`inemaccbot`) + **N repos de domínio** (um por fluxo) · 1 serviço · 1 banco operacional |
-| nome | pasta/repo/serviço `inemaccbot` (sem o `v` de vídeo — o escopo deixou de ser só vídeo) |
+| repos | **1 repo de plataforma** (`arckheccbot`) + **N repos de domínio** (um por fluxo) · 1 serviço · 1 banco operacional |
+| nome | pasta/repo/serviço `arckheccbot` (sem o `v` de vídeo — o escopo deixou de ser só vídeo) |
 | fila | **interna ao processo** — não há serviço separado, logo o nome `mkiservico` não é usado; env sem nome de produto (`QUEUE_DB`, `BOT_TOKEN`) |
 | Telegram | token novo (bot novo); token antigo revogado na etapa 6 |
 | motor de fila | **portado do `mkivideos`** (escrito host-agnóstico), corrigido para claim atômico + lease |
@@ -28,7 +28,7 @@ depois é desligado. Este documento é a arquitetura fina; cada subsistema pode 
 Telegram
    │
 ┌──┴──────────────────────────────────────────────┐
-│ inemaccbot — serviço supervisor                 │
+│ arckheccbot — serviço supervisor                 │
 │   gateway/   recebe, interpreta, notifica       │
 │   fluxos/    estado + decide a próxima fase     │
 │   fila/      claim atômico + workers por fila   │
@@ -108,7 +108,7 @@ Onde o lock-in **de fato** mora, e que trocar de motor não resolve:
 | as ~118 skills em `~/.claude/skills/` | **não** — formato Claude Code (SKILL.md, progressive disclosure); outro motor exige adaptar cada uma |
 | `claude --chrome -p` (fase de navegador) | **não** — depende da extensão pareada com o Chromium logado; substituto seria Playwright/`agent-browser`, frágil justamente onde a tarefa é frágil (layout do estúdio HeyGen) |
 
-Conclusão: portar o `inemaccbot` é barato; portar o *catálogo de skills* é o trabalho real. A
+Conclusão: portar o `arckheccbot` é barato; portar o *catálogo de skills* é o trabalho real. A
 interface existe para manter essa porta aberta, não porque a troca esteja planejada.
 
 ### 1.5 Perfil de execução: motor, modelo e esforço
@@ -118,7 +118,7 @@ Hoje isso é **hardcoded no código**, em dois lugares, e nunca decidido pelo op
 | onde (v1) | valor | efeito |
 |---|---|---|
 | `mkivideos/src/cli-lib.ts:171` | `--model sonnet --effort low` | vale para **toda** skill de render, do `explicativo` ao `reellinnoff88-dev` |
-| `inemaccvbot/src/interpret.ts` | `--model claude-opus-5 --effort low` | só para interpretar texto livre |
+| `arckheccvbot/src/interpret.ts` | `--model claude-opus-5 --effort low` | só para interpretar texto livre |
 
 Mudar exige editar TS, recompilar e reiniciar o serviço — e o job não registra com que perfil rodou.
 
@@ -306,7 +306,7 @@ contado do primeiro enfileiramento da fase — então o alvo vai para `falhou`. 
 busy-loop.
 
 **Domínio diz para quem, o bot sabe onde:** o `flow.json` referencia canal por nome (`lives21`),
-nunca por ID. O mapa de destinos é registry único no `inemaccbot` (`dominio/`), evitando N cópias
+nunca por ID. O mapa de destinos é registry único no `arckheccbot` (`dominio/`), evitando N cópias
 divergentes da lista de canais.
 
 ### 3.3 Estado em tabelas, no MESMO DB da fila
@@ -438,13 +438,13 @@ Testável com fila fake e `flow.json` de brinquedo — sem Telegram, sem Claude,
 |---|---|
 | mesmo pipeline, assunto diferente | um **alvo** — nada novo |
 | mesmo pipeline, públicos diferentes | edita `flow.json` — nada novo |
-| fases diferentes, prompts e artefatos próprios | **fluxo novo → repo de domínio novo** (ex.: `inemaavatarclub`) |
+| fases diferentes, prompts e artefatos próprios | **fluxo novo → repo de domínio novo** (ex.: `arckheavatarclub`) |
 | uma etapa só, sem estado | **skill** — entra no `skills.json` |
 
 ## 4. Estrutura do repo
 
 ```
-inemaccbot/
+arckheccbot/
 ├── src/
 │   ├── gateway/    bot, parser, interpret, help, reply, media, answer
 │   ├── fila/       types, store, claim, worker, runner, dashboard, tarefas/
@@ -453,7 +453,7 @@ inemaccbot/
 │   ├── db/         migrations/ (versionadas, com checksum), backup
 │   └── index.ts    boot, drain
 ├── config/         skills.json, fluxos.json, destinos.json
-├── deploy/         inemaccbot.service
+├── deploy/         arckheccbot.service
 └── docs/
 ```
 
@@ -463,7 +463,7 @@ dos três. **Verificado por teste** (§6.4), não por revisão humana.
 
 ## 5. Migração — módulo por módulo
 
-### 5.1 De `inemaccvbot` (2.963L código + 2.797L teste)
+### 5.1 De `arckheccvbot` (2.963L código + 2.797L teste)
 
 | módulo | L | destino | por quê |
 |---|---|---|---|
@@ -496,7 +496,7 @@ Porta direto ou quase: ~800L (27%). Reescreve/dilui: ~1.700L. Descarta: ~400L.
 
 O `types.ts` do `mkivideos` abre com *"Contratos do motor de fila — host-agnósticos (ports &
 adapters). Um host … implementa QueueStore + QueueDeps"*: o motor **já foi escrito para ser
-portado**. O `inemaccbot` entra como novo host.
+portado**. O `arckheccbot` entra como novo host.
 
 | módulo | destino |
 |---|---|
@@ -522,11 +522,11 @@ Achado registrado: o `mkivideos` já tem `kind: 'plan'` — job cujo trabalho é
 ### 5.4 Domínio que sai do bot
 
 `PUBLICO_LIVES` e `PUBLICO_GATILHO` (`promoclub.ts:11-33`) e os prompts das fases 1 e 2 vão para
-`inemaclubpromover/flow.json` + `inemaclubpromover/prompts/`. Trocar um público deixa de exigir
+`arckheclubpromover/flow.json` + `arckheclubpromover/prompts/`. Trocar um público deixa de exigir
 recompilar e reiniciar o bot.
 
 Nota: **não existe** `~/.claude/skills/ARCKHÉ AI-textos` — a "skill" citada no v1 é instrução dentro
-do `inemaclubpromover/CLAUDE.md`, executada pelo `claude -p` com cwd lá. No v2 isso passa a ser
+do `arckheclubpromover/CLAUDE.md`, executada pelo `claude -p` com cwd lá. No v2 isso passa a ser
 `flow.json` + `prompts/`, sem fingir ser skill.
 
 ## 6. Testes e qualidade
@@ -580,7 +580,7 @@ impede o monólito modular de virar monólito — verificável em CI, não em re
 
 ### 7.1 Desligar por fila, não tudo de uma vez
 
-Se `mkivideos.service` e o `inemaccbot` estiverem ambos com fila de render viva, **dois renders
+Se `mkivideos.service` e o `arckheccbot` estiverem ambos com fila de render viva, **dois renders
 competem pela mesma GPU sem saber um do outro**. Logo: quando a fila nova de uma classe passa a
 validação, o serviço velho equivalente desliga na hora.
 
@@ -590,7 +590,7 @@ validação, o serviço velho equivalente desliga na hora.
 | 2 | `texto` | `mkitexto.service` |
 | 3 | `render` | `mkivideos.service` |
 | 5 | `navegador` | `/promoclub` do bot velho |
-| 6 | — | `inemaccvbot.service` |
+| 6 | — | `arckheccvbot.service` |
 
 ### 7.2 Etapas
 
@@ -608,10 +608,10 @@ validação, o serviço velho equivalente desliga na hora.
 - **4 · paridade operacional** — `help` gerado, `/furar`, `/cancelar`, `/refazer`, dashboard com
   métricas, e os casos do `watcher.test.ts` como regressão. Sem isso, desligar o velho deixa o
   sistema cego.
-- **5 · fluxos** — `fluxos/` + fila `navegador` + `flow.json`/`prompts/` no `inemaclubpromover`,
+- **5 · fluxos** — `fluxos/` + fila `navegador` + `flow.json`/`prompts/` no `arckheclubpromover`,
   com definição congelada e export/import. **Pré-condições:** nenhum `P#N` em voo no velho, e
   **validação em sombra** aprovada (§7.5).
-- **6 · desligar** — `systemctl disable --now inemaccvbot`, repo v1 em modo arquivo com README
+- **6 · desligar** — `systemctl disable --now arckheccvbot`, repo v1 em modo arquivo com README
   apontando para o novo, token antigo revogado no BotFather.
 
 ### 7.3 Deploy
@@ -711,9 +711,9 @@ fila render: 1 executando · 7 aguardando · mais antigo 42 min · erro 24h 8%
 
 | coisa | nome | custo de renomear depois |
 |---|---|---|
-| username no Telegram | `@inemaccbot` (se livre) | ~zero — BotFather, token não muda; só quebra `t.me/<user>` antigo |
-| pasta + repo | `inemaccbot` | baixo — GitHub redireciona git; **mas a URL do GitHub Pages não redireciona**, e o card no portal precisa ser atualizado à mão |
-| serviço, DB, logs, env | `inemaccbot.service`, `QUEUE_DB`… | o mais caro depois — varredura + reinstalar unit + editar `.env` em produção |
+| username no Telegram | `@arckheccbot` (se livre) | ~zero — BotFather, token não muda; só quebra `t.me/<user>` antigo |
+| pasta + repo | `arckheccbot` | baixo — GitHub redireciona git; **mas a URL do GitHub Pages não redireciona**, e o card no portal precisa ser atualizado à mão |
+| serviço, DB, logs, env | `arckheccbot.service`, `QUEUE_DB`… | o mais caro depois — varredura + reinstalar unit + editar `.env` em produção |
 
 Por isso o nome é decidido no dia 1, e **nenhuma variável de ambiente carrega nome de produto**.
 
@@ -744,7 +744,7 @@ Este documento é a arquitetura. Cada item ganha spec próprio se e quando for i
 
 ## 13. Registro da revisão 2
 
-Resposta ponto a ponto à `docs/analise_critica_inemaccbot_design.md`:
+Resposta ponto a ponto à `docs/analise_critica_arckheccbot_design.md`:
 
 | ponto da crítica | decisão | onde |
 |---|---|---|

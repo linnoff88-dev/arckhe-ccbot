@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Atualiza o inemaccbot nesta máquina: traz o código novo, reconstrói e reinicia
+# Atualiza o arckheccbot nesta máquina: traz o código novo, reconstrói e reinicia
 # o serviço — parando ANTES se houver job em voo, que é o erro caro daqui.
 #
 # Uso:
@@ -37,23 +37,23 @@ amarelo(){ printf '\033[33m%s\033[0m\n' "$1"; }
 verde()  { printf '\033[32m%s\033[0m\n' "$1"; }
 erro()   { printf '\033[31m%s\033[0m\n' "$1" >&2; }
 
-echo; amarelo "=== inemaccbot — atualização ==="; echo
+echo; amarelo "=== arckheccbot — atualização ==="; echo
 
-[ -d .git ] || { erro "isto não parece um clone do inemaccbot (sem .git)"; exit 1; }
+[ -d .git ] || { erro "isto não parece um clone do arckheccbot (sem .git)"; exit 1; }
 
 # --- como este serviço roda aqui? -------------------------------------------
 # Sem isto o script serviria a uma máquina só. `systemctl --user` não existe
 # numa VPS rodando como root, e `sudo systemctl` não é o certo no desktop.
 CTL=""
-if systemctl --user list-unit-files inemaccbot.service >/dev/null 2>&1 \
-   && systemctl --user list-unit-files inemaccbot.service | grep -q inemaccbot; then
+if systemctl --user list-unit-files arckheccbot.service >/dev/null 2>&1 \
+   && systemctl --user list-unit-files arckheccbot.service | grep -q arckheccbot; then
   CTL="systemctl --user"
-elif systemctl list-unit-files inemaccbot.service >/dev/null 2>&1 \
-     && systemctl list-unit-files inemaccbot.service | grep -q inemaccbot; then
+elif systemctl list-unit-files arckheccbot.service >/dev/null 2>&1 \
+     && systemctl list-unit-files arckheccbot.service | grep -q arckheccbot; then
   CTL="sudo systemctl"
 fi
 if [ -z "$CTL" ]; then
-  amarelo "nenhuma unidade systemd 'inemaccbot' instalada — vou atualizar sem reiniciar nada."
+  amarelo "nenhuma unidade systemd 'arckheccbot' instalada — vou atualizar sem reiniciar nada."
   RESTART=0
 fi
 
@@ -84,18 +84,18 @@ if ! git merge-base HEAD "origin/$RAMO" >/dev/null 2>&1; then
 O histórico daqui e o do origin não têm ancestral comum, então nenhum \`git pull\`
 vai trazer o código novo — não é falha sua nem do comando.
 
-Migração (o histórico velho NÃO se perde: está em linnoff88-dev/inemaccbotx, privado):
+Migração (o histórico velho NÃO se perde: está em linnoff88-dev/arckheccbotx, privado):
 
   cd "$(dirname "$PWD")"
-  mkdir -p ~/salvos-inemaccbot
-  cp "$PWD/.env" ~/salvos-inemaccbot/ 2>/dev/null
-  cp "$PWD"/inemaccbot.db* ~/salvos-inemaccbot/ 2>/dev/null
+  mkdir -p ~/salvos-arckheccbot
+  cp "$PWD/.env" ~/salvos-arckheccbot/ 2>/dev/null
+  cp "$PWD"/arckheccbot.db* ~/salvos-arckheccbot/ 2>/dev/null
   git -C "$PWD" ls-files --others --exclude-standard   # veja o que só existe aqui
 
   mv "$PWD" "$PWD.historia-velha"
-  git clone https://github.com/linnoff88-dev/arckhe-inemaccbot.git "$PWD"
-  cp ~/salvos-inemaccbot/.env "$PWD/.env" && chmod 600 "$PWD/.env"
-  cp ~/salvos-inemaccbot/inemaccbot.db* "$PWD/" 2>/dev/null
+  git clone https://github.com/linnoff88-dev/arckhe-arckheccbot.git "$PWD"
+  cp ~/salvos-arckheccbot/.env "$PWD/.env" && chmod 600 "$PWD/.env"
+  cp ~/salvos-arckheccbot/arckheccbot.db* "$PWD/" 2>/dev/null
   cd "$PWD" && ./atualizar.sh --sem-restart
 
 Só apague a pasta .historia-velha depois de confirmar que o bot novo sobe.
@@ -166,8 +166,8 @@ verde "build ok"
 # tentativa do job. A consulta não é opcional — é a razão de este script existir
 # em vez de um `git pull && systemctl restart` na mão.
 EMVOO=""
-if command -v sqlite3 >/dev/null && [ -f inemaccbot.db ]; then
-  EMVOO="$(sqlite3 inemaccbot.db \
+if command -v sqlite3 >/dev/null && [ -f arckheccbot.db ]; then
+  EMVOO="$(sqlite3 arckheccbot.db \
     "select id||' '||fila||' '||tarefa from jobs where status='running';" 2>/dev/null || true)"
 fi
 
@@ -190,13 +190,13 @@ fi
 
 [ -n "$EMVOO" ] && amarelo "reiniciando com job em voo (--agora)."
 
-$CTL restart inemaccbot
+$CTL restart arckheccbot
 sleep 2
-if $CTL is-active --quiet inemaccbot; then
+if $CTL is-active --quiet arckheccbot; then
   verde "serviço reiniciado e ativo."
 else
   erro "o serviço NÃO subiu. Veja o log:"
-  [ "$CTL" = "sudo systemctl" ] && echo "  sudo journalctl -u inemaccbot -n 50" >&2 \
-                                || echo "  journalctl --user -u inemaccbot -n 50" >&2
+  [ "$CTL" = "sudo systemctl" ] && echo "  sudo journalctl -u arckheccbot -n 50" >&2 \
+                                || echo "  journalctl --user -u arckheccbot -n 50" >&2
   exit 1
 fi

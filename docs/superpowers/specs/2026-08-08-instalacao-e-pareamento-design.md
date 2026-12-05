@@ -107,7 +107,7 @@ Contrato:
 ### Trocar de dono
 
 Voltar `ALLOWED_CHAT_IDS=0` no `.env` e reiniciar. Sob systemd o
-`EnvironmentFile=` (`deploy/inemaccbot.service`) só é lido no start, e o
+`EnvironmentFile=` (`deploy/arckheccbot.service`) só é lido no start, e o
 ambiente do processo vence o arquivo — então "editar e reiniciar" é o único
 caminho, e ele é consistente com o que a unidade já faz.
 
@@ -122,7 +122,7 @@ Na **raiz** do repo. Primeiro plano, log na tela. Faz, nesta ordem:
 
 1. `.env` ausente → erro apontando o `instalar.sh`;
 2. `dist/index.js` ausente ou mais velho que `src/` → `npm run build`;
-3. `systemctl --user is-active inemaccbot` = `active` → avisa e sai, com
+3. `systemctl --user is-active arckheccbot` = `active` → avisa e sai, com
    `--forcar` para ignorar. Dois processos no mesmo `BOT_TOKEN` disputam o
    `getUpdates` e as mensagens se perdem de forma difícil de diagnosticar;
 4. `exec node dist/index.js`.

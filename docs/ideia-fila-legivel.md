@@ -7,7 +7,7 @@ Anotação para revisar depois. **Nada aqui está implementado.**
 O `/fila` mostrou:
 
 ```
-13 reel — ~/projetos/inemaccbot/stat… (18m)
+13 reel — ~/projetos/arckheccbot/stat… (18m)
 ```
 
 E a pergunta foi: **"o que é 13 reel?"**

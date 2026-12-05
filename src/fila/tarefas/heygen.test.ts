@@ -8,7 +8,7 @@ import { criarClienteHeygen, criarHeygenBaixar, criarHeygenGerar, escolherUrl, l
 import type { ContextoTarefa } from '../types.js';
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-heygen-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'arckheccbot-heygen-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 function ctx(input: string): ContextoTarefa {

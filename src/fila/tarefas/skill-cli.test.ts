@@ -15,7 +15,7 @@ import type { ContextoTarefa } from '../types.js';
 
 let dir: string;
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-skillcli-'));
+  dir = mkdtempSync(join(tmpdir(), 'arckheccbot-skillcli-'));
   // O cwd do comando é o repo do domínio: ele tem que existir, e o teste do cwd
   // ausente vive por si mais abaixo.
   mkdirSync(join(dir, 'analisevideo'), { recursive: true });

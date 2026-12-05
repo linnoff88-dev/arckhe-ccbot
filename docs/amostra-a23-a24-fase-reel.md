@@ -51,7 +51,7 @@ O tempo mede execução do job, **não** espera na fila (`render` = 1 por vez).
 
 **O A#24 não serve como medida limpa e o motivo é meu:** enquanto ele rodava, eu
 executei três renders de teste do Hyperframes na mesma máquina (6 workers de
-Chrome cada) mais geração de imagens no inemaimg. A máquina estava disputada. O
+Chrome cada) mais geração de imagens no arckheimg. A máquina estava disputada. O
 máximo de 262 min e duas das três falhas (uma por *"render não terminou em 120
 min"*) são consistentes com contenção, não com defeito do pipeline. Registrado
 como aviso de método: **não medir tempo de fluxo enquanto se trabalha na

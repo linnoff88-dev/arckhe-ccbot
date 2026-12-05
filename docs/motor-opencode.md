@@ -143,7 +143,7 @@ Se o passo 2 falhar, olhe **o quê** falhou antes de mexer no bot:
 #    no Telegram:  transcrever: <link> | motor=opencode
 
 # 4. confira no log qual motor rodou
-grep 'motor=opencode' inemaccbot.log
+grep 'motor=opencode' arckheccbot.log
 ```
 
 ## Ruído no stdout

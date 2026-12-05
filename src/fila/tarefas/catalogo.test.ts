@@ -61,7 +61,7 @@ function contexto(nome: string, sinal: AbortSignal): ContextoTarefa {
   };
 }
 
-beforeEach(() => { raizMidia = mkdtempSync(join(tmpdir(), 'inemaccbot-catalogo-')); });
+beforeEach(() => { raizMidia = mkdtempSync(join(tmpdir(), 'arckheccbot-catalogo-')); });
 afterEach(() => rmSync(raizMidia, { recursive: true, force: true }));
 
 describe('catálogo de tarefas function', () => {

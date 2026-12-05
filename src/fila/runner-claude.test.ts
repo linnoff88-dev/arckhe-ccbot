@@ -99,7 +99,7 @@ describe('execução real de subprocesso (usa /bin/echo como binário)', () => {
   // nunca faz spawn. Aqui o payload atravessa o spawn de verdade: tem que chegar
   // como STRING LITERAL e não pode executar nada.
   it('o payload de shell atravessa o spawn como literal, sem efeito colateral', async () => {
-    const alvo = join(tmpdir(), `inemaccbot-pwned-${process.pid}-${Date.now()}`);
+    const alvo = join(tmpdir(), `arckheccbot-pwned-${process.pid}-${Date.now()}`);
     criados.push(alvo);
     const payload = `\`$(touch ${alvo}); rm -rf naoexiste\``;
 

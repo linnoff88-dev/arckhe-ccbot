@@ -22,7 +22,7 @@ import { COMANDO_VALIDO, FILAS_VALIDAS } from './registry.js';
 /**
  * Versões de ESQUEMA que este bot entende — não a versão do bot.
  *
- * Um manifesto que dissesse `"inemaccbot": ">=0.5.0"` obrigaria todo repo a
+ * Um manifesto que dissesse `"arckheccbot": ">=0.5.0"` obrigaria todo repo a
  * saber a versão de um projeto que ele não controla, e envelheceria no primeiro
  * bump feito por outro motivo. O esquema muda quando o CONTRATO muda, que é bem
  * mais raro.
@@ -436,7 +436,7 @@ export function validarManifesto(dados: unknown): Manifesto {
     erro(
       'manifesto',
       `esquema ${versao} desconhecido — este bot entende ${SCHEMAS_SUPORTADOS.join(', ')}. `
-      + 'Atualize o inemaccbot, ou gere o manifesto no esquema suportado',
+      + 'Atualize o arckheccbot, ou gere o manifesto no esquema suportado',
     );
   }
 

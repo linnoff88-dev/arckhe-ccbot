@@ -1,6 +1,6 @@
 # Etapa 2 — fila `texto` (`transcrever`, `dublar`) + gateway de skills
 
-Data: 2026-07-30. Spec: `docs/superpowers/specs/2026-07-30-inemaccbot-design.md` §7.2 (etapa 2),
+Data: 2026-07-30. Spec: `docs/superpowers/specs/2026-07-30-arckheccbot-design.md` §7.2 (etapa 2),
 §1.4/§1.5 (motor e perfil), §2.5 (idempotência), §9 (segurança).
 Estado de partida: `master` em `ec0b1db`, 202 testes verdes, etapas 0 e 1 no ar.
 

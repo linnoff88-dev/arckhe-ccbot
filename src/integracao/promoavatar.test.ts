@@ -31,7 +31,7 @@ const eventos: { chatId: number; texto: string; anexo?: string }[] = [];
 const t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-promoavatar-'));
+  dir = mkdtempSync(join(tmpdir(), 'arckheccbot-promoavatar-'));
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);
   fila = new FilaSqlite(db, () => t);

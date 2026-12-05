@@ -2,7 +2,7 @@
 //
 // No v1 isso era hardcoded em DOIS lugares (`mkivideos/src/cli-lib.ts:171` com
 // `--model sonnet --effort low` para toda skill de render, e
-// `inemaccvbot/src/interpret.ts` com opus/low), então tarefas de dificuldade
+// `arckheccvbot/src/interpret.ts` com opus/low), então tarefas de dificuldade
 // muito diferente compartilhavam perfil por acidente e mudar exigia recompilar.
 //
 // Aqui é CONFIGURAÇÃO, resolvida por precedência, e o perfil efetivo é gravado

@@ -30,7 +30,7 @@ describe('ehPingDePareamento', () => {
   });
 
   it('aceita o sufixo @nome_do_bot que o Telegram acrescenta em grupo', () => {
-    expect(ehPingDePareamento('/ping@inemaccbot')).toBe(true);
+    expect(ehPingDePareamento('/ping@arckheccbot')).toBe(true);
   });
 
   it('recusa qualquer outro comando', () => {

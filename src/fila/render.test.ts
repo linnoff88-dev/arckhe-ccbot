@@ -21,7 +21,7 @@ function relogio(): { agoraMs: () => number; dormir: (ms: number) => Promise<voi
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-render-'));
+  dir = mkdtempSync(join(tmpdir(), 'arckheccbot-render-'));
   alvo = join(dir, 'video.mp4');
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));

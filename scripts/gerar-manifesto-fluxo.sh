@@ -117,7 +117,7 @@ titulo "2. Desenho pelo modelo"
 # desenha a máquina de estados; a segunda escreve os prompts das fases.
 PROMPT_FLOW="$(cat <<FIM
 Você está lendo o repositório em $FONTE para transformá-lo num FLUXO (repo de
-domínio) do inemaccbot. Leia o README e o CÓDIGO dos scripts executáveis.
+domínio) do arckheccbot. Leia o README e o CÓDIGO dos scripts executáveis.
 
 Um FLUXO é uma máquina de estados com fases; o bot fornece fila, portão humano,
 retomada e notificação. O repo fornece a DEFINIÇÃO.

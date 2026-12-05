@@ -77,7 +77,7 @@ limpeza é do usuário.
 ## O setup do navegador é herdado inteiro
 
 Nada aqui reinventa o navegador. Vale tudo que está em
-`inemaclubpromover/docs/setup-linux-navegador.md`, que custou caro para
+`arckheclubpromover/docs/setup-linux-navegador.md`, que custou caro para
 estabilizar:
 
 - `claude --chrome` (sem a flag a extensão não é reconhecida nesta máquina

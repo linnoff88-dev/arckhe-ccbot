@@ -27,7 +27,7 @@ function arquivo(caminho: string, tamanho: number, idadeMs = 60 * 60 * 1000): vo
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-limpeza-'));
+  dir = mkdtempSync(join(tmpdir(), 'arckheccbot-limpeza-'));
   art = join(dir, 'artefatos');
   pub = join(dir, 'output');
   arquivo(join(art, 'reel', '34.mp4'), 100);      // do A#8

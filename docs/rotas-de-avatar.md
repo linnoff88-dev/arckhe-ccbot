@@ -64,7 +64,7 @@ enviou e já cobrou.
 
 **O ponto frágil da rota `| estudio` é a sessão.** Ela usa um perfil de Chromium
 já logado no HeyGen (`HEYGEN_PERFIL_CHROME`, default
-`~/.cache/inemaccbot/perfil-heygen`) — uma cópia dos cookies do Chromium do
+`~/.cache/arckheccbot/perfil-heygen`) — uma cópia dos cookies do Chromium do
 `:99`. Quando a sessão expirar, a fase falha com *"a sessão do HeyGen não está
 logada neste perfil"* e o conserto é recopiar o perfil.
 

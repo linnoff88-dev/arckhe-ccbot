@@ -21,7 +21,7 @@ let t = 1_000;
 const agora = (): number => t;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-ponta-a-ponta-'));
+  dir = mkdtempSync(join(tmpdir(), 'arckheccbot-ponta-a-ponta-'));
   t = 1_000;
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));

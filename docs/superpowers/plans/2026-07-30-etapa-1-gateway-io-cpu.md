@@ -4,7 +4,7 @@
 > (recomendado) ou `superpowers:executing-plans` para implementar tarefa por tarefa. Os passos usam
 > checkbox (`- [ ]`) para rastreio.
 
-**Goal:** o `inemaccbot` vira um serviço vivo: recebe comando no Telegram, enfileira, executa em
+**Goal:** o `arckheccbot` vira um serviço vivo: recebe comando no Telegram, enfileira, executa em
 worker com lease e posse, responde no chat, e desliga sem perder trabalho. Sem agente Claude ainda —
 só tarefas `function` baratas, para validar claim, lease, drain, cancelamento e prioridade com jobs
 de milissegundos, onde errar custa pouco.
@@ -18,13 +18,13 @@ registries em JSON — isso é etapa 2.
 `grammy` (Telegram), a mesma do v1.
 
 **Base:** `master` em `05f8767` (etapa 0 mergeada, 92 testes verdes).
-**Spec:** `docs/superpowers/specs/2026-07-30-inemaccbot-design.md` (§1, §2.3, §2.5.1, §7.2, §9).
+**Spec:** `docs/superpowers/specs/2026-07-30-arckheccbot-design.md` (§1, §2.3, §2.5.1, §7.2, §9).
 
 ## Global Constraints
 
 Valem os mesmos da etapa 0, e são inegociáveis:
 
-- Repo `~/projetos/inemaccbot`, branch nova `etapa-1` a partir de `master`. Autor
+- Repo `~/projetos/arckheccbot`, branch nova `etapa-1` a partir de `master`. Autor
   `linnoff88-dev <linnoff88-dev@gmail.com>`. Push via SSH.
 - TypeScript `strict: true`; ESM — **todo import relativo termina em `.js`**.
 - **Relógio injetável**: nada chama `Date.now()` fora de um `agora: Agora` recebido por parâmetro.
@@ -55,7 +55,7 @@ Valem os mesmos da etapa 0, e são inegociáveis:
 | `src/gateway/comandos.ts` | parse e execução dos comandos (puro, sem grammy) |
 | `src/gateway/notificar.ts` | avisa o chat quando um job termina |
 | `src/index.ts` | boot, laço de `passo()`, heartbeat, `SIGTERM` → drain |
-| `deploy/inemaccbot.service` | unit systemd |
+| `deploy/arckheccbot.service` | unit systemd |
 | `src/integracao/ponta-a-ponta.test.ts` | comando → fila → worker → notificação |
 
 ---
@@ -75,7 +75,7 @@ Valem os mesmos da etapa 0, e são inegociáveis:
 - [ ] **Step 1: Criar a branch**
 
 ```bash
-cd ~/projetos/inemaccbot && git checkout master && git pull --ff-only && git checkout -b etapa-1
+cd ~/projetos/arckheccbot && git checkout master && git pull --ff-only && git checkout -b etapa-1
 ```
 
 - [ ] **Step 2: Escrever o teste que falha**
@@ -192,9 +192,9 @@ export function carregarConfig(env: NodeJS.ProcessEnv): Config {
 
 ```
 BOT_TOKEN=
-QUEUE_DB=~/projetos/inemaccbot/inemaccbot.db
-STATE_DIR=~/projetos/inemaccbot/state
-LOG_FILE=~/projetos/inemaccbot/inemaccbot.log
+QUEUE_DB=~/projetos/arckheccbot/arckheccbot.db
+STATE_DIR=~/projetos/arckheccbot/state
+LOG_FILE=~/projetos/arckheccbot/arckheccbot.log
 ALLOWED_CHAT_IDS=
 MOTOR_PADRAO=claude
 MODELO_PADRAO=sonnet
@@ -488,7 +488,7 @@ import { TAREFAS } from './index.js';
 import type { ContextoTarefa } from '../types.js';
 
 let dir: string;
-beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'inemaccbot-')); });
+beforeEach(() => { dir = mkdtempSync(join(tmpdir(), 'arckheccbot-')); });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 const ctx = (input: string): ContextoTarefa =>
@@ -750,21 +750,21 @@ etapa 0.
 ### Task 11: Deploy e documentação
 
 **Files:**
-- Create: `deploy/inemaccbot.service`
+- Create: `deploy/arckheccbot.service`
 - Modify: `README.md`, `docs/perfil-de-execucao.md` (só onde algo ficou falso)
 
 - [ ] **Step 1: Unit systemd**
 
 ```ini
 [Unit]
-Description=inemaccbot — gateway Telegram + fila durável
+Description=arckheccbot — gateway Telegram + fila durável
 After=network-online.target
 
 [Service]
 Type=simple
 User=<seu-usuario>
-WorkingDirectory=~/projetos/inemaccbot
-EnvironmentFile=~/projetos/inemaccbot/.env
+WorkingDirectory=~/projetos/arckheccbot
+EnvironmentFile=~/projetos/arckheccbot/.env
 ExecStart=/usr/bin/node dist/index.js
 Restart=on-failure
 RestartSec=5

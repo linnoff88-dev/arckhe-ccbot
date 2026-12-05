@@ -22,7 +22,7 @@ let registrados: FluxoRegistrado[];
 const t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-av-'));
+  dir = mkdtempSync(join(tmpdir(), 'arckheccbot-av-'));
   const repo = join(dir, 'meudominio');
   mkdirSync(join(repo, 'prompts'), { recursive: true });
   writeFileSync(join(repo, 'prompts', 'a.md'), 'faça {{input}} em {{saida}}');

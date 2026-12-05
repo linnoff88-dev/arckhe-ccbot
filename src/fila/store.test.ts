@@ -18,7 +18,7 @@ function novaFila(): FilaSqlite {
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'arckheccbot-'));
   t = 1_000;
   fila = novaFila();
 });

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Prepara um repo SEU para ser plugado no inemaccbot — grava dentro DELE.
+# Prepara um repo SEU para ser plugado no arckheccbot — grava dentro DELE.
 #
 #   ./scripts/preparar-repo.sh ~/projetos/<repo>
 #

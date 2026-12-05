@@ -20,25 +20,25 @@ case "${1:-}" in
   *) echo "opção desconhecida: $1 (só existe --forcar)" >&2; exit 2 ;;
 esac
 
-if [ "$FORCAR" = 0 ] && [ -f inemaccbot.db ] && command -v sqlite3 >/dev/null 2>&1; then
-  EM_VOO="$(sqlite3 inemaccbot.db "select count(*) from jobs where status='running';" 2>/dev/null || echo 0)"
+if [ "$FORCAR" = 0 ] && [ -f arckheccbot.db ] && command -v sqlite3 >/dev/null 2>&1; then
+  EM_VOO="$(sqlite3 arckheccbot.db "select count(*) from jobs where status='running';" 2>/dev/null || echo 0)"
   if [ "${EM_VOO:-0}" != "0" ]; then
-    sqlite3 inemaccbot.db "select '  job '||id||' '||fila||' '||tarefa from jobs where status='running';" 2>/dev/null || true
+    sqlite3 arckheccbot.db "select '  job '||id||' '||fila||' '||tarefa from jobs where status='running';" 2>/dev/null || true
     cat >&2 <<FIM
 há $EM_VOO job(s) em voo. Parar agora mata o render no meio.
 
-  journalctl --user -u inemaccbot -f   # acompanhar até terminar
+  journalctl --user -u arckheccbot -f   # acompanhar até terminar
   ./stop.sh --forcar                   # parar assim mesmo
 FIM
     exit 1
   fi
 fi
 
-if systemctl --user is-active --quiet inemaccbot 2>/dev/null; then
-  echo "parando o serviço systemd inemaccbot..."
-  systemctl --user stop inemaccbot
+if systemctl --user is-active --quiet arckheccbot 2>/dev/null; then
+  echo "parando o serviço systemd arckheccbot..."
+  systemctl --user stop arckheccbot
 else
-  echo "serviço systemd inemaccbot já estava parado."
+  echo "serviço systemd arckheccbot já estava parado."
 fi
 
 # Um ./start.sh em primeiro plano não é visto pelo systemd; se ficar de pé,

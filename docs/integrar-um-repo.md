@@ -8,7 +8,7 @@ primeiro job, em [`instalar-analisevideo.md`](instalar-analisevideo.md).
 ## O problema
 
 Você tem um projeto que já funciona sozinho — `analisevideo`, `musicavideo`, o
-que for. Ele nasceu sem saber que o inemaccbot existe, e não deveria ter que
+que for. Ele nasceu sem saber que o arckheccbot existe, e não deveria ter que
 saber. Você quer digitar `musicavideo: <link>` no Telegram e receber o arquivo
 de volta.
 

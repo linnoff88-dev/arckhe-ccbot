@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instalação do inemaccbot — faz o que é automatizável e PARA no que exige você.
+# Instalação do arckheccbot — faz o que é automatizável e PARA no que exige você.
 #
 # Uso:
 #   ./scripts/instalar.sh            # instala (idempotente: pode rodar de novo)
@@ -160,11 +160,11 @@ else
 fi
 
 titulo "7. systemd (unidade de USUÁRIO)"
-UNIT="$HOME/.config/systemd/user/inemaccbot.service"
+UNIT="$HOME/.config/systemd/user/arckheccbot.service"
 if [ "$CHECAR" = 1 ]; then
   [ -f "$UNIT" ] && ok "unidade instalada" || aviso "unidade ainda não instalada"
 else
-  install -D -m 0644 deploy/inemaccbot.service "$UNIT"
+  install -D -m 0644 deploy/arckheccbot.service "$UNIT"
   systemctl --user daemon-reload
   ok "unidade instalada (ainda NÃO habilitada)"
 fi
@@ -175,7 +175,7 @@ if [ ${#falta[@]} -eq 0 ]; then
   Tudo no lugar. Para ligar:
 
     ./start.sh                  # aqui no terminal, log na tela, Ctrl-C pra sair
-    systemctl --user enable --now inemaccbot    # ou como serviço
+    systemctl --user enable --now arckheccbot    # ou como serviço
     loginctl enable-linger "\$USER"
 
   No chat: /ping (com ALLOWED_CHAT_IDS=0 é ele que pareia seu chat), /ajuda, /fila.

@@ -76,7 +76,7 @@ function novoWorker(dono: string, tarefa: Tarefa): Worker {
 }
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-'));
+  dir = mkdtempSync(join(tmpdir(), 'arckheccbot-'));
   t = 1_000;
   const db = abrirDb(join(dir, 'fila.db'));
   aplicarMigrations(db, () => t, MIGRATIONS);

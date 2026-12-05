@@ -6,7 +6,7 @@
 #
 # Com PARA_REPO=1 (é o que o `preparar-repo.sh` faz), grava DENTRO do repo alvo
 # em vez de dentro do bot: o repo passa a declarar como ser plugado, e qualquer
-# instalação do inemaccbot o pluga só com o nome.
+# instalação do arckheccbot o pluga só com o nome.
 #
 # É a metade CARA do par, e roda UMA vez por repo: ler o script de um projeto e
 # decidir fila, timeout, extensão de saída e — principalmente — o prompt com as
@@ -101,7 +101,7 @@ titulo "2. Leitura pelo modelo"
 # JSON e um markdown na mesma resposta costuma sair com o markdown escapado
 # dentro do JSON, e aí um erro de escape estraga os dois.
 PROMPT_MANIFESTO="$(cat <<FIM
-Você está lendo o repositório em $FONTE para PLUGÁ-LO num bot de fila (inemaccbot).
+Você está lendo o repositório em $FONTE para PLUGÁ-LO num bot de fila (arckheccbot).
 Leia o SKILL.md, o README e — principalmente — o CÓDIGO do script executável:
 é lá que estão as armadilhas que a documentação não conta.
 

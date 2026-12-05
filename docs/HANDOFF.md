@@ -1,4 +1,4 @@
-# Handoff — inemaccbot
+# Handoff — arckheccbot
 
 **Atualizado em 2026-08-01.** A sessão de 2026-07-31/08-01 está abaixo; o
 handoff da criação do projeto (2026-07-30) segue depois dela, como histórico.
@@ -92,7 +92,7 @@ reconstruir contexto por arqueologia de git.
 
 ## 1. O que é este projeto
 
-Sucessor do `~/projetos/inemaccvbot`. **Monólito modular** — um processo, um repo, um banco:
+Sucessor do `~/projetos/arckheccvbot`. **Monólito modular** — um processo, um repo, um banco:
 
 ```
 Telegram → gateway/ → (skill direto | fluxo com estado) → fila/ → worker → função ou agente
@@ -104,7 +104,7 @@ O problema que ele resolve: no v1, o bot executava `claude -p` inline, com mutex
 sem retry, sem timeout, perdendo trabalho a cada restart. Aqui a fila é durável, o claim é
 atômico, o lease tem posse, e o desligamento não perde trabalho.
 
-**Arquitetura completa:** `docs/superpowers/specs/2026-07-30-inemaccbot-design.md` (revisão 2).
+**Arquitetura completa:** `docs/superpowers/specs/2026-07-30-arckheccbot-design.md` (revisão 2).
 Leia pelo menos §1 (camadas), §2.5 e §2.5.1 (efeito único e posse do lease), §3 (fluxos), §7 (cutover).
 
 ## 2. Estado em 2026-07-30
@@ -113,14 +113,14 @@ Leia pelo menos §1 (camadas), §2.5 e §2.5.1 (efeito único e posse do lease),
 - **Etapas 0 a 5 mergeadas, mais o promoclub/promoavatar.** Etapa 2 = fila `texto` com `kind=agent`, registry de
   skills, gateway completo (skill digitada, texto livre, pergunta, anexo, entrega).
   Plano: `docs/superpowers/plans/2026-07-30-etapa-2-texto.md`.
-- O serviço **está no ar**: `systemctl --user status inemaccbot` (unidade de USUÁRIO, em
-  `~/.config/systemd/user/`). Log em `~/projetos/inemaccbot/inemaccbot.log`.
+- O serviço **está no ar**: `systemctl --user status arckheccbot` (unidade de USUÁRIO, em
+  `~/.config/systemd/user/`). Log em `~/projetos/arckheccbot/arckheccbot.log`.
 - Serviços em 2026-07-30, ao fim da etapa 2:
 
   | serviço | active | enabled | |
   |---|---|---|---|
-  | `inemaccbot` | sim | **sim** | o novo |
-  | `inemaccvbot` | **não** | não | desligado a pedido do dono (ver abaixo) |
+  | `arckheccbot` | sim | **sim** | o novo |
+  | `arckheccvbot` | **não** | não | desligado a pedido do dono (ver abaixo) |
   | `mkivideos` | **não** | não | idem |
   | `mkitexto` | **não** | não | desligado no cutover da etapa 2 |
 
@@ -247,8 +247,8 @@ O plano de cutover está em §7 do spec. Resumo:
 | ~~3~~ | ~~fila `render`~~ | ~~`mkivideos`~~ — já estava desligado |
 | 3 | fila `render`: `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev` | `mkivideos.service` |
 | 4 | paridade operacional (help gerado, dashboard, regressões do `watcher.test.ts` do v1) | — |
-| 5 | `fluxos/` + fila `navegador` + `flow.json` no `inemaclubpromover` | `/promoclub` do v1 |
-| 6 | — | `inemaccvbot.service`, revogar o token antigo |
+| 5 | `fluxos/` + fila `navegador` + `flow.json` no `arckheclubpromover` | `/promoclub` do v1 |
+| 6 | — | `arckheccvbot.service`, revogar o token antigo |
 
 **Regra de ouro do cutover (§7.1):** nunca duas filas da mesma classe vivas. Dois renders
 simultâneos disputam a mesma GPU sem saber um do outro.
@@ -370,7 +370,7 @@ O primeiro job real é que revelou o defeito do perfil não gravado — corrigid
 
 1. `systemctl --user disable --now mkitexto` — parado e desabilitado;
 2. `transcrever`/`dublar` saíram do `config/skills.json` do v1 (commit `5e8d1cc` no
-   `inemaccvbot`, empurrado), com o teste do registro passando a guardar que não sobrou
+   `arckheccvbot`, empurrado), com o teste do registro passando a guardar que não sobrou
    skill de fila `texto`. O v1 foi rebuildado e reiniciado para carregar o registro novo —
    sem isso ele continuaria oferecendo as duas no `/help` e aceitando pedido para uma fila
    morta.

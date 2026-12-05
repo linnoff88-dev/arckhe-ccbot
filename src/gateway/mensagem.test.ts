@@ -20,7 +20,7 @@ let defs: SkillDef[];
 const t = 1_000;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-msg-'));
+  dir = mkdtempSync(join(tmpdir(), 'arckheccbot-msg-'));
   mkdirSync(join(dir, 'prompts'));
   writeFileSync(join(dir, 'prompts', 'p.md'), '{{input}} {{saida}}');
   projetos = join(dir, 'projetos');

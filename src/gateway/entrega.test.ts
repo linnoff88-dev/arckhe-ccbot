@@ -11,7 +11,7 @@ let dir: string;
 let destino: string;
 
 beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'inemaccbot-entrega-'));
+  dir = mkdtempSync(join(tmpdir(), 'arckheccbot-entrega-'));
   destino = join(dir, 'destino');
   mkdirSync(destino);
 });

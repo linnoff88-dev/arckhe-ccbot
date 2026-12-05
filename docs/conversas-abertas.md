@@ -39,14 +39,14 @@ Começar por 1 e 2 cobre "mais de um template" sem tocar em código.
 ### Imagens: quem define, e onde estão os ganhos
 
 Quem escreve o prompt de cada imagem é o **agente**, na hora, a partir das
-SOBREPOSIÇÕES/gatilho. Chama `scripts/gen-imagem.py` → **inemaimg local**.
+SOBREPOSIÇÕES/gatilho. Chama `scripts/gen-imagem.py` → **arckheimg local**.
 Não há prompt de imagem escrito em lugar nenhum.
 
 Ganhos, em ordem de impacto:
 
 1. **`steps 4` é muito baixo** (default do script, herdado do flux2-klein). 20–30
    muda a qualidade visivelmente. É um parâmetro.
-2. **Modelo melhor disponível**: o inemaimg tem `flux2-klein`, **`flux2-dev`**,
+2. **Modelo melhor disponível**: o arckheimg tem `flux2-klein`, **`flux2-dev`**,
    `ernie`, `qwen-edit-2511`. Custo: tempo de GPU.
 3. **`seed 7` fixo em tudo** — de propósito (determinismo), mas faz tudo nascer
    da mesma semente. Variar por alvo/segmento dá variedade sem perder

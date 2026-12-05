@@ -153,7 +153,7 @@ cat /tmp/codex-smoke.txt   # tem que dizer "ok"
 #    no Telegram:  transcrever: <link> | motor=codex
 
 # 4. confira no log qual motor rodou
-grep 'motor=codex' inemaccbot.log
+grep 'motor=codex' arckheccbot.log
 ```
 
 O passo 4 não é enfeite: o perfil efetivo é gravado no job e aparece no log e no

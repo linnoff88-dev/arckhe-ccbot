@@ -40,7 +40,7 @@ describe('carregarConfig', () => {
     expect(c.claudeBin).toBe('/casa/.local/bin/claude');
   });
 
-  // Os repos de domínio são clonados como irmãos do inemaccbot, então o pai do
+  // Os repos de domínio são clonados como irmãos do arckheccbot, então o pai do
   // clone acerta onde `$HOME/projetos` errava: VPS com o clone em /root, /opt
   // ou /srv, ou serviço rodando com outro usuário.
   it('PROJETOS_DIR default é a pasta que contém este clone, não o HOME', () => {
