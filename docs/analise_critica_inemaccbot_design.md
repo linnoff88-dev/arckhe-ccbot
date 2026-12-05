@@ -8,7 +8,7 @@ O desenho está bem acima da média para um sistema interno desse porte. Ele res
 - elimina watchers frágeis;
 - introduz claim atômico e lease;
 - organiza filas por tipo de recurso;
-- transforma o `/promoclub` em um caso do motor de fluxos;
+- transforma o `/brandlinks` em um caso do motor de fluxos;
 - prevê migração incremental;
 - exige testes de concorrência e recuperação.
 
@@ -384,7 +384,7 @@ Uma previsão mais segura:
 | Render | 2–3 |
 | Paridade operacional | 2 |
 | Motor de fluxos | 3–5 |
-| PromoClub e navegador | 2–4 |
+| brandlinks e navegador | 2–4 |
 | Cutover e estabilização | 1–2 |
 | **Total** | **15–24** |
 

@@ -64,7 +64,7 @@ steps`, lado a lado. Minutos de GPU, zero dinheiro.
 
 ---
 
-## Assunto 2 — A fase de navegação do promoclub gasta muito token
+## Assunto 2 — A fase de navegação do brandlinks gasta muito token
 
 ### O que foi MEDIDO (logs de sessão)
 
@@ -73,9 +73,9 @@ e as tools de navegador (`mcp__claude-in-chrome__*`), não por palavra no texto.
 
 | fluxo | fase | sess | entrada | saída | cache escrito | cache lido | TOTAL | mediana/sessão |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| promoclub | **avatar (NAVEGAÇÃO)** | 50 | 24.601 | 5.416.187 | 40.429.831 | 2.435.630.775 | **2.481.501.394** | 25.477.568 |
-| promoclub | reel* | 2 | 2.780 | 1.223.544 | 15.996.458 | 616.901.675 | 634.124.457 | 317.062.228 |
-| promoclub | texto | 39 | 2.833 | 1.605.167 | 8.656.371 | 59.685.985 | 69.950.356 | 1.465.738 |
+| brandlinks | **avatar (NAVEGAÇÃO)** | 50 | 24.601 | 5.416.187 | 40.429.831 | 2.435.630.775 | **2.481.501.394** | 25.477.568 |
+| brandlinks | reel* | 2 | 2.780 | 1.223.544 | 15.996.458 | 616.901.675 | 634.124.457 | 317.062.228 |
+| brandlinks | texto | 39 | 2.833 | 1.605.167 | 8.656.371 | 59.685.985 | 69.950.356 | 1.465.738 |
 | nossos | **reel** | 93 | 18.294 | 5.666.321 | 29.633.492 | 1.048.000.315 | **1.083.318.422** | 10.973.546 |
 | promoavatar | texto | 10 | 432 | 104.929 | 1.873.736 | 14.554.369 | 16.533.466 | 1.910.659 |
 | promoavatar3 | texto | 6 | 265 | 179.961 | 1.158.348 | 9.956.421 | 11.294.995 | 1.356.910 |
@@ -84,7 +84,7 @@ e as tools de navegador (`mcp__claude-in-chrome__*`), não por palavra no texto.
 ~10× mais barato que token novo, então o custo em dinheiro é bem menor que o
 bruto — mas o número também é sintoma: contexto enorme relido a cada passo.
 
-**\* Cuidado com a linha do reel do promoclub: unidade diferente.** São 2
+**\* Cuidado com a linha do reel do brandlinks: unidade diferente.** São 2
 sessões porque uma delas ficou **75 horas viva, com 1.404 mensagens** — uma
 conversa de três dias, não um vídeo. Ali o custo por mensagem cresceu de 57 mil
 para 778 mil tokens (13,6×) conforme o contexto acumulava. Não é comparável com
@@ -96,13 +96,13 @@ vídeo, ~11 milhões de tokens cada, 98 mensagens, 12 min. Um fluxo C# de 36
 alvos gasta ~**400 milhões** só na fase de reel.
 
 **O desenho "um job = uma sessão" é o que nos protege** da bola de neve que
-custou 632 milhões no promoclub. Não foi escolhido pensando em token, mas é o
+custou 632 milhões no brandlinks. Não foi escolhido pensando em token, mas é o
 efeito — vale registrar como propriedade, não como sorte.
 
 ### O que NÃO foi medido, e é o ponto da conversa
 
 **A fase de navegação nunca rodou.** Zero jobs `fluxo-navegador` no banco, zero
-fluxos promoclub criados. Então não há número dela — só analogia:
+fluxos brandlinks criados. Então não há número dela — só analogia:
 
 - ela dirige o estúdio por screenshots, e imagem custa caro em token;
 - o vizinho mais próximo medido é o reel (11,5 mi por execução), que também

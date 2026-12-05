@@ -1,10 +1,10 @@
-# Etapa 5 — motor de `fluxos/` (sem o promoclub)
+# Etapa 5 — motor de `fluxos/` (sem o brandlinks)
 
 Data: 2026-07-30. Spec: §3 inteiro, §7.5 (sombra), §7.6 (export/import).
 Estado de partida: `master` em `6f919c6`, 390 testes verdes, etapas 0–4 no ar.
 
 **Escopo combinado com o dono:** esta etapa entrega o MOTOR, testado com um `flow.json` de
-brinquedo. A migração do promoclub é passo separado, feito junto com ele depois — é o que
+brinquedo. A migração do brandlinks é passo separado, feito junto com ele depois — é o que
 a §6.3 já prescrevia ("flow.json de brinquedo: 3 fases, 2 alvos, uma com escopo fluxo").
 
 ## 1. O que é um fluxo, e por que ele não é uma skill
@@ -81,13 +81,13 @@ volta. Entra junto, não depois.
 
 `sombra(tipo, assunto, opts)` monta o plano de jobs e **não enfileira**: imprime fase × alvo
 × fila × tarefa. É como se confere um `flow.json` novo antes de gastar GPU — e é o que vai
-validar o promoclub quando ele chegar.
+validar o brandlinks quando ele chegar.
 
 ## 3. O que NÃO entra
 
-- **O promoclub** (`flow.json`, prompts, os 12 públicos): passo separado, com o dono.
+- **O brandlinks** (`flow.json`, prompts, os 12 públicos): passo separado, com o dono.
 - **A fila `navegador` com motor real** (`claude --chrome -p`): ela já existe e sobe ociosa
-  desde a etapa 1; o runner de navegador é do promoclub, porque é a fase dele que precisa do
+  desde a etapa 1; o runner de navegador é do brandlinks, porque é a fase dele que precisa do
   Chromium pareado. Uma fase `navegador` de teste usa o runner fake.
 - **Barreira entre fases** (§11): nenhum fluxo atual precisa. Fica o gatilho anotado.
 

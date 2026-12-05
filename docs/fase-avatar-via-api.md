@@ -166,7 +166,7 @@ Duas coisas antes de implementar:
 O que o teste de UM vídeo não responde: se o lote de 36 esbarra no limite que a
 doc chama de "trial-scale". Falta o teste de um público inteiro (3 alvos).
 
-Existe ainda uma quarta forma: a fase `fluxo-navegador` do `promoclub` (agente
+Existe ainda uma quarta forma: a fase `fluxo-navegador` do `brandlinks` (agente
 dirigindo o estúdio na aba logada). Ela existia porque era o único jeito de
 chegar aos créditos sem a mão — o OAuth chega melhor, sem aba logada, sem
 quebrar com mudança de layout e sem tokens de LLM. Fica como legado: zero jobs

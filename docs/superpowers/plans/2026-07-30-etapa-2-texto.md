@@ -148,4 +148,4 @@ Sequência do fim, sem atalho:
 
 O passo 4 mexe num serviço vivo que o dono decidiu deixar de pé — é confirmado, não presumido.
 Atenção: o repo do v1 tem alterações não commitadas em `src/config.ts`, `src/interpret.ts` e
-`src/promoclub.ts`; elas não podem ser varridas para dentro do commit de cutover.
+`src/brandlinks.ts`; elas não podem ser varridas para dentro do commit de cutover.

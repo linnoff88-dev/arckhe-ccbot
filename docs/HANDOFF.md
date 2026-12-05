@@ -17,7 +17,7 @@ em teste. 616 testes verdes ao fim.
 |---|---|---|
 | fase de fluxo aceitava QUALQUER stdout como sucesso | `fila/skills.ts` | A#3 declarou `ERRO:` e virou `done`, abrindo o portão de uma fase falhada. `resultado` virava o texto inteiro, e a fase seguinte recebia prosa onde esperava caminho |
 | filtro de alvos não chegava ao prompt | `fluxos/entrada-fase.ts` | A#4 nasceu com 1 público e o agente escreveu 12 arquivos |
-| prompt pedia caminho RELATIVO com `cwd: homedir()` | `promoavatar/prompts/fase1-texto.md` | A#1 gravou os 12 textos e o commit no repo do promoclub |
+| prompt pedia caminho RELATIVO com `cwd: homedir()` | `promoavatar/prompts/fase1-texto.md` | A#1 gravou os 12 textos e o commit no repo do brandlinks |
 | skill de PROJETO invisível | `fila/skills.ts` | A#5 falhou 2x: `ARCKHÉ AI-textos` mora em `<repo>/.claude/skills/` e o job rodava no home. Hoje o `cwd` é o repo de domínio |
 | `.err` vencia o artefato pronto | `fila/render.ts` | A#8/criadores: log dizia "Render complete", MP4 com 50 MB, job declarado morto |
 | entrega nunca rodava para fluxo | `gateway/notificar.ts` | A#8: 11 reels prontos, ZERO entregues no `livesN`. `chat_id === null` pulava entrega E aviso |
@@ -54,8 +54,8 @@ em teste. 616 testes verdes ao fim.
 
 ## ⛔ O que NÃO foi provado
 
-- **fila `navegador` / `fluxo-navegador`** — o promoclub inteiro. Último elo dos
-  quatro do handoff antigo que segue sem prova. Zero fluxos promoclub rodaram.
+- **fila `navegador` / `fluxo-navegador`** — o brandlinks inteiro. Último elo dos
+  quatro do handoff antigo que segue sem prova. Zero fluxos brandlinks rodaram.
 - **fila `cpu`** — nunca teve job. É onde `historia` vai rodar.
 - **skills `historia` e `imagem`** — registradas, testadas, nunca executadas.
 - **entrega automática no `livesN`** — corrigida, mas A#8 e A#9 foram entregues
@@ -66,9 +66,9 @@ em teste. 616 testes verdes ao fim.
 
 ## Dívida mais cara
 
-**O prompt do `promoclub` está na versão de 2026-07-30** — sem as regras de
+**O prompt do `brandlinks` está na versão de 2026-07-30** — sem as regras de
 escrita, sem `{{pasta}}`, sem `{{publicos}}`, sem os quatro gatilhos. Só canal e
-`flow.json` foram atualizados. Rodar `/promoclub` hoje produz texto velho em
+`flow.json` foram atualizados. Rodar `/brandlinks` hoje produz texto velho em
 lugar imprevisível. E ele não tem `HELP.md`.
 
 ## Documentos desta sessão
@@ -110,7 +110,7 @@ Leia pelo menos §1 (camadas), §2.5 e §2.5.1 (efeito único e posse do lease),
 ## 2. Estado em 2026-07-30
 
 - `master` empurrado. **497 testes verdes**, typecheck limpo.
-- **Etapas 0 a 5 mergeadas, mais o promoclub/promoavatar.** Etapa 2 = fila `texto` com `kind=agent`, registry de
+- **Etapas 0 a 5 mergeadas, mais o brandlinks/promoavatar.** Etapa 2 = fila `texto` com `kind=agent`, registry de
   skills, gateway completo (skill digitada, texto livre, pergunta, anexo, entrega).
   Plano: `docs/superpowers/plans/2026-07-30-etapa-2-texto.md`.
 - O serviço **está no ar**: `systemctl --user status arckheccbot` (unidade de USUÁRIO, em
@@ -126,12 +126,12 @@ Leia pelo menos §1 (camadas), §2.5 e §2.5.1 (efeito único e posse do lease),
 
   **O v1 inteiro está parado desde 2026-07-30.** Isso NÃO foi o cutover das etapas 3–6:
   foi decisão explícita do dono, que declarou não usar mais nada de lá — inclusive o
-  `/promoclub` ("pode até parar o promoclub, que não vou usar mais lá"). Ele confirmou
+  `/brandlinks` ("pode até parar o brandlinks, que não vou usar mais lá"). Ele confirmou
   depois de eu dizer, com todas as letras, que ficaria só com `transcrever`/`dublar` até as
   etapas 3 e 5 existirem.
 
   Nada foi perdido no desligamento: a fila do `mkivideos` só tinha job terminal (291 done,
-  54 failed, 19 canceled), sem nada `queued` nem `running`, e não havia fluxo de promoclub
+  54 failed, 19 canceled), sem nada `queued` nem `running`, e não havia fluxo de brandlinks
   em voo. Reverter é `systemctl --user start <serviço>` — nada foi apagado nem migrado.
 
 ### O que o bot novo faz hoje
@@ -150,7 +150,7 @@ Leia pelo menos §1 (camadas), §2.5 e §2.5.1 (efeito único e posse do lease),
 ### O que ele NÃO faz
 
 Sem `render` (etapa 3), sem `fluxos/`, `/refazer`, `/status <fluxo>`, dashboard nem
-`/promoclub`. O `interpret` conhece skills, não fluxos.
+`/brandlinks`. O `interpret` conhece skills, não fluxos.
 
 ### Etapa 3 — render (2026-07-30)
 
@@ -186,7 +186,7 @@ Consequências que valem lembrar antes de mexer:
 Da etapa 4 vieram, porque o v1 está desligado e faziam falta: duração no `/status` e na
 conclusão, e `/refazer <id>`.
 
-### Etapas 4, 5 e o promoclub (2026-07-30)
+### Etapas 4, 5 e o brandlinks (2026-07-30)
 
 - **Etapa 4 — operação.** Reentrega de notificação (`notificado_em`: uma mensagem
   perdida não some mais), métricas de verdade no `/fila` (média por tarefa,
@@ -196,8 +196,8 @@ conclusão, e `/refazer <id>`.
   feita + enfileirar a próxima" é UMA transação (gancho injetado no store, porque
   `fila/` não pode importar `fluxos/`); definição CONGELADA com o texto dos prompts
   embutido; `/refazer` seletivo; export/import; modo sombra.
-- **promoclub e promoavatar** viraram repos de domínio (`flow.json` + `prompts/`).
-  Os 12 públicos saíram do código do v1. `promoclub`: texto → avatar (navegador) →
+- **brandlinks e promoavatar** viraram repos de domínio (`flow.json` + `prompts/`).
+  Os 12 públicos saíram do código do v1. `brandlinks`: texto → avatar (navegador) →
   baixar → reel. `promoavatar`: texto → **PORTÃO** → baixar → reel, com a fase de
   avatar feita à mão no estúdio e `/aprovar A#N` como o "terminei".
 
@@ -217,7 +217,7 @@ No chat: `/ajuda <nome>` · `/<fluxo> help`.
 ### ⚠️ Armadilha que já apareceu TRÊS vezes neste projeto
 
 Código **alcançável sem implementação atrás**: o `promptDe` da etapa 1, o
-`fluxo-agente` da etapa 5 e o `fluxo-navegador` do promoclub. Nos três casos o
+`fluxo-agente` da etapa 5 e o `fluxo-navegador` do brandlinks. Nos três casos o
 validador aceitava o nome, o job era enfileirado e morria com mensagem sem
 sentido — e nos três a suíte estava verde, porque os testes ackavam os jobs à mão
 sem passar pelo worker.
@@ -247,7 +247,7 @@ O plano de cutover está em §7 do spec. Resumo:
 | ~~3~~ | ~~fila `render`~~ | ~~`mkivideos`~~ — já estava desligado |
 | 3 | fila `render`: `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev` | `mkivideos.service` |
 | 4 | paridade operacional (help gerado, dashboard, regressões do `watcher.test.ts` do v1) | — |
-| 5 | `fluxos/` + fila `navegador` + `flow.json` no `arckheclubpromover` | `/promoclub` do v1 |
+| 5 | `fluxos/` + fila `navegador` + `flow.json` no `arckhebrandlinksmover` | `/brandlinks` do v1 |
 | 6 | — | `arckheccvbot.service`, revogar o token antigo |
 
 **Regra de ouro do cutover (§7.1):** nunca duas filas da mesma classe vivas. Dois renders
@@ -376,7 +376,7 @@ O primeiro job real é que revelou o defeito do perfil não gravado — corrigid
    morta.
 
 Os três arquivos não commitados do v1 (`src/config.ts`, `src/interpret.ts`,
-`src/promoclub.ts`) e os dois docs novos **continuam fora do commit**, como previsto.
+`src/brandlinks.ts`) e os dois docs novos **continuam fora do commit**, como previsto.
 
 **Transcrever e dublar agora só existem no bot novo.**
 
@@ -389,7 +389,7 @@ código está no ar e a conferência em sombra passa nos dois. Mas os quatro elo
 com o mundo real seguem sem prova:
 
 1. **fase 1** — o prompt é novo; se o agente ignorar o contrato `RESULT:`, falha;
-2. **fase 2 do promoclub** — o `claude --chrome` nunca subiu por este runner;
+2. **fase 2 do brandlinks** — o `claude --chrome` nunca subiu por este runner;
 3. **fase 2.5** — o cliente do HeyGen nunca bateu na API de verdade;
 4. **fase 3** — a skill `reel` nunca rodou pela fila `render` nova (na etapa 3 só
    o `explicativo` foi validado de verdade).
@@ -397,7 +397,7 @@ com o mundo real seguem sem prova:
 **Ordem sugerida, do mais barato ao mais caro:**
 `/promoavatar <assunto> | alvos=mulheres` prova 1, 2.5 e 3 — os três elos que os
 dois fluxos compartilham — gastando uma fase de texto, um avatar e um reel.
-Depois `/promoclub <assunto> | alvos=mulheres` prova o elo do navegador, que é o
+Depois `/brandlinks <assunto> | alvos=mulheres` prova o elo do navegador, que é o
 único exclusivo dele. **Não rodar com 12 públicos antes disso:** se a fase 1
 falhar no contrato, o erro custa 12 vezes mais.
 
@@ -406,10 +406,10 @@ falhar no contrato, o erro custa 12 vezes mais.
 - **Onde ficam os textos escritos à mão?** Se for em `textos/<slug>/<publico>.md`
   (a convenção da skill), então `| de=avatar` — você escreve, o bot gera os
   avatares — sai de graça. Se for outro lugar, o prompt da fase 2 precisa mudar.
-- **O `promoclub` continua com a fase 2 automática?** Se na prática só o
+- **O `brandlinks` continua com a fase 2 automática?** Se na prática só o
   `promoavatar` for usado, o runner de navegador (`src/fila/runner-chrome.ts`) e
   a fila `navegador` deixam de ter dono — e vale apagar em vez de manter algo
-  frágil que ninguém exercita. O `HELP.md` do promoclub não foi escrito por causa
+  frágil que ninguém exercita. O `HELP.md` do brandlinks não foi escrito por causa
   desta dúvida (ele responde com a ajuda derivada, que está correta).
 
 ### Antigo próximo: etapa 3 (`render`)

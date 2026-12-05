@@ -783,7 +783,7 @@ es un problema de organización: abre un issue o trasládalo.
 - **Conversaciones abiertas (retomar):** `docs/conversas-abertas.md`: diseño y plantillas del reel, imágenes y costo en tokens de la fase de navegación.
 - Arquitectura: `docs/superpowers/specs/2026-07-30-arckheccbot-design.md`
 - Perfil de ejecución (motor/modelo/esfuerzo): `docs/perfil-de-execucao.md`
-- Planes: `docs/superpowers/plans/` (una etapa por archivo, de 0 a 5 + promoclub, retirado)
+- Planes: `docs/superpowers/plans/` (una etapa por archivo, de 0 a 5 + brandlinks, retirado)
 - Pruebas heredadas de la v1 y dónde quedó cada una: `docs/herdado-do-v1.md`
 - Crítica externa al diseño (respondida en §13 de la spec): `docs/analise_critica_arckheccbot_design.md`
 

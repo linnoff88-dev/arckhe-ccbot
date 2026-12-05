@@ -76,9 +76,9 @@ gravou os avatares. O portão não é o gargalo — o gargalo é uma pessoa grav
 Onde `| aprovar` FARIA sentido:
 
 - quem grava dentro da janela de 90 min, acordado;
-- no **`promoclub`**, onde a fase de avatar é do bot (navegador) e não há humano
+- no **`brandlinks`**, onde a fase de avatar é do bot (navegador) e não há humano
   no meio. Ali o auto-aprovar é o comportamento natural — mas aquela fase nunca
-  rodou por este runner, e o prompt do promoclub ainda é a versão velha.
+  rodou por este runner, e o prompt do brandlinks ainda é a versão velha.
 
 Mesma decisão de desenho do resto deste documento: liberar sem conferir é
 acelerar de olhos fechados. A versão segura confere no HeyGen antes

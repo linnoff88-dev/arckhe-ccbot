@@ -822,7 +822,7 @@ detail buried in this file, that is an organization bug â€” open an issue o
 - **Open conversations (resume):** `docs/conversas-abertas.md` â€” reel layout/templates, images, and token cost of the navigation phase
 - Architecture: `docs/superpowers/specs/2026-07-30-arckheccbot-design.md`
 - Execution profile (engine/model/effort): `docs/perfil-de-execucao.md`
-- Plans: `docs/superpowers/plans/` (one step per file, 0 to 5 + promoclub, retired)
+- Plans: `docs/superpowers/plans/` (one step per file, 0 to 5 + brandlinks, retired)
 - Tests inherited from v1 and where each ended up: `docs/herdado-do-v1.md`
 - External critique of the design (answered in §13 of the spec): `docs/analise_critica_arckheccbot_design.md`
 

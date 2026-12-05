@@ -51,9 +51,9 @@ Data: 2026-07-30, etapa 4.
 
 ## 5. Outros arquivos do v1
 
-- **`promoclub.test.ts` (413L)** — ainda NÃO tem equivalente, e é assumido: o que ele testa
+- **`brandlinks.test.ts` (413L)** — ainda NÃO tem equivalente, e é assumido: o que ele testa
   (fase, estado, retomada) é o motor de `fluxos/`, que é a etapa 5. Os casos de
-  públicos/canais viram fixture de domínio quando o promoclub for migrado. **Este é o único
+  públicos/canais viram fixture de domínio quando o brandlinks for migrado. **Este é o único
   débito conhecido desta lista, e ele tem data marcada.**
 - `parser.test.ts`, `skills.test.ts`, `interpret.test.ts`, `answer.test.ts`, `reply.test.ts`,
   `media.test.ts`, `deliver.test.ts`, `dests.test.ts` — os módulos foram portados na etapa 2

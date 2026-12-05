@@ -272,14 +272,14 @@ navegador" nem "fase de API" — só monta job.
   "max_tentativas": 2 }
 ```
 
-`escopo` vem do caso real: o promoclub gera os 12 textos em **um** job (`fluxo`) e renderiza **um job
+`escopo` vem do caso real: o brandlinks gera os 12 textos em **um** job (`fluxo`) e renderiza **um job
 por público** (`alvo`).
 
 ### 3.2 `flow.json` — vive no repo de domínio
 
 ```jsonc
 {
-  "nome": "promoclub", "prefixo": "P", "versao_def": 1,
+  "nome": "brandlinks", "prefixo": "P", "versao_def": 1,
   "alvos": {
     "mulheres":     { "canal": "lives21", "gatilho": "..." },
     "pais-lives32": { "canal": "lives32", "gatilho": "..." }
@@ -480,7 +480,7 @@ dos três. **Verificado por teste** (§6.4), não por revisão humana.
 | `help.ts` | 57 | reescreve | gerado dos registries |
 | `config.ts` | 66 | reescreve | env sem nome de produto |
 | `bot.ts` | 724 | reescreve fino | vira `gateway/` de roteamento |
-| `promoclub.ts` | 822 | divide | ~350L → `fluxos/` genérico · domínio → `flow.json` |
+| `brandlinks.ts` | 822 | divide | ~350L → `fluxos/` genérico · domínio → `flow.json` |
 | `state.ts` | 92 | descarta | substituído por `jobs.chat_id` + tabelas de fluxo |
 | `queue-client.ts` | 118 | descarta | `execFile` + regex em stdout → chamada tipada |
 | `watcher.ts` | 196 | descarta | avanço passa a ser transacional |
@@ -512,7 +512,7 @@ Achado registrado: o `mkivideos` já tem `kind: 'plan'` — job cujo trabalho é
 
 ### 5.3 Código realmente novo (~1.100–1.400L)
 
-1. `fluxos/` runtime — estado, congelamento, avanço transacional, export/import (~450L, parte adaptada do `promoclub.ts`)
+1. `fluxos/` runtime — estado, congelamento, avanço transacional, export/import (~450L, parte adaptada do `brandlinks.ts`)
 2. Loader e **validação forte** dos registries (`skills.json`, `fluxos.json`, `flow.json`) (~150L)
 3. Tarefas `kind=function` com contrato de idempotência — `heygen.baixar`, `http.get`, `ffmpeg.*` (~200L, cresce por demanda)
 4. Runners `fluxo-agente` / `fluxo-navegador` + contrato `start/heartbeat/cancel/cleanup` (~200L)
@@ -521,12 +521,12 @@ Achado registrado: o `mkivideos` já tem `kind: 'plan'` — job cujo trabalho é
 
 ### 5.4 Domínio que sai do bot
 
-`PUBLICO_LIVES` e `PUBLICO_GATILHO` (`promoclub.ts:11-33`) e os prompts das fases 1 e 2 vão para
-`arckheclubpromover/flow.json` + `arckheclubpromover/prompts/`. Trocar um público deixa de exigir
+`PUBLICO_LIVES` e `PUBLICO_GATILHO` (`brandlinks.ts:11-33`) e os prompts das fases 1 e 2 vão para
+`arckhebrandlinksmover/flow.json` + `arckhebrandlinksmover/prompts/`. Trocar um público deixa de exigir
 recompilar e reiniciar o bot.
 
 Nota: **não existe** `~/.claude/skills/ARCKHÉ AI-textos` — a "skill" citada no v1 é instrução dentro
-do `arckheclubpromover/CLAUDE.md`, executada pelo `claude -p` com cwd lá. No v2 isso passa a ser
+do `arckhebrandlinksmover/CLAUDE.md`, executada pelo `claude -p` com cwd lá. No v2 isso passa a ser
 `flow.json` + `prompts/`, sem fingir ser skill.
 
 ## 6. Testes e qualidade
@@ -573,7 +573,7 @@ impede o monólito modular de virar monólito — verificável em CI, não em re
 - `watcher.test.ts` — 443L para um arquivo de 196L, com comentários citando "finding 4": bugs de
   produção fossilizados. O `watcher.ts` morre; os casos viram regressão do avanço transacional. Caso
   sem equivalente = buraco no v2.
-- `promoclub.test.ts` (413L) — o que testa fase/estado/retomada vira teste do `fluxos/` genérico; o
+- `brandlinks.test.ts` (413L) — o que testa fase/estado/retomada vira teste do `fluxos/` genérico; o
   que testa públicos/canais vira fixture de domínio.
 
 ## 7. Cutover
@@ -589,7 +589,7 @@ validação, o serviço velho equivalente desliga na hora.
 | 1 | `io`, `cpu` | — (não existem hoje) |
 | 2 | `texto` | `mkitexto.service` |
 | 3 | `render` | `mkivideos.service` |
-| 5 | `navegador` | `/promoclub` do bot velho |
+| 5 | `navegador` | `/brandlinks` do bot velho |
 | 6 | — | `arckheccvbot.service` |
 
 ### 7.2 Etapas
@@ -608,7 +608,7 @@ validação, o serviço velho equivalente desliga na hora.
 - **4 · paridade operacional** — `help` gerado, `/furar`, `/cancelar`, `/refazer`, dashboard com
   métricas, e os casos do `watcher.test.ts` como regressão. Sem isso, desligar o velho deixa o
   sistema cego.
-- **5 · fluxos** — `fluxos/` + fila `navegador` + `flow.json`/`prompts/` no `arckheclubpromover`,
+- **5 · fluxos** — `fluxos/` + fila `navegador` + `flow.json`/`prompts/` no `arckhebrandlinksmover`,
   com definição congelada e export/import. **Pré-condições:** nenhum `P#N` em voo no velho, e
   **validação em sombra** aprovada (§7.5).
 - **6 · desligar** — `systemctl disable --now arckheccvbot`, repo v1 em modo arquivo com README
@@ -670,7 +670,7 @@ migrations/backup e sombra.
 | render | 2–3 |
 | paridade operacional (help, dashboard, métricas, regressão) | 2 |
 | motor de fluxos (estado, congelamento, export/import, sombra) | 3–5 |
-| promoclub + navegador | 2–4 |
+| brandlinks + navegador | 2–4 |
 | cutover e estabilização | 1–2 |
 | **total** | **15–24** |
 
@@ -740,7 +740,7 @@ Este documento é a arquitetura. Cada item ganha spec próprio se e quando for i
 2. `fluxos/` — validação de `flow.json`, semântica exata de `espera`/timeout, formato do export
 3. `gateway/` — gramática de comandos e prompt do `interpret`
 4. Catálogo de tarefas `kind=function` e o contrato de idempotência de cada uma
-5. Migração do `promoclub` — `flow.json` + prompts + conferência em sombra contra o v1
+5. Migração do `brandlinks` — `flow.json` + prompts + conferência em sombra contra o v1
 
 ## 13. Registro da revisão 2
 

@@ -811,7 +811,7 @@ detalhe longo dentro deste arquivo, é bug de organização â€” abra um iss
 - **Conversas abertas (retomar):** `docs/conversas-abertas.md` â€” layout/templates do reel, imagens, e o custo em tokens da fase de navegação
 - Arquitetura: `docs/superpowers/specs/2026-07-30-arckheccbot-design.md`
 - Perfil de execução (motor/modelo/esforço): `docs/perfil-de-execucao.md`
-- Planos: `docs/superpowers/plans/` (uma etapa por arquivo, 0 a 5 + promoclub, aposentado)
+- Planos: `docs/superpowers/plans/` (uma etapa por arquivo, 0 a 5 + brandlinks, aposentado)
 - Testes herdados do v1 e onde cada um foi parar: `docs/herdado-do-v1.md`
 - Crítica externa ao design (respondida na §13 do spec): `docs/analise_critica_arckheccbot_design.md`
 

@@ -5,7 +5,7 @@ README, "As CINCO rotas"). Ainda **não rodou ponta a ponta**.
 
 ## O que ela é
 
-A rota de navegação que já existia (`fluxo-navegador`, do promoclub) manda um
+A rota de navegação que já existia (`fluxo-navegador`, do brandlinks) manda um
 agente montar a cena do zero: escolher avatar, voz, cenário, conferir 16:9,
 trocar o look do público, colar a fala, gerar. São muitos passos frágeis, e cada
 um custa tokens.
@@ -44,7 +44,7 @@ Percorrido à mão no Chromium do `:99`, com as tools de navegador:
    página do vídeo, que só tem `Create Template`, `Move to` e `Delete`.
 2. **Abre na MESMA aba**, em `app.heygen.com/create-v4/<novo-id>`. Isso é um
    ganho real sobre a rota antiga: o editor abrindo em aba nova era a causa nº 1
-   de a fase 2 do promoclub travar (aba nova nasce `hidden`).
+   de a fase 2 do brandlinks travar (aba nova nasce `hidden`).
 3. **O título vem CLONADO, não vazio.** O campo mostra o *placeholder*
    "Untitled Video", mas o `.value` real vem preenchido com o título do projeto
    de origem. Um clone não renomeado vira homônimo do template. Trocar o título
@@ -52,7 +52,7 @@ Percorrido à mão no Chromium do `:99`, com as tools de navegador:
    placeholder; tem que ler o `.value` por JavaScript.
 4. **A fala também vem clonada** e precisa ser substituída.
 5. **A proporção é herdada.** Não dá para ler com segurança qual botão está
-   selecionado, então a regra "confirme que está em 16:9" do prompt do promoclub
+   selecionado, então a regra "confirme que está em 16:9" do prompt do brandlinks
    foi **removida**: era uma checagem que o agente não consegue fazer de
    verdade, e o clique de "conferir" pode mudar o que estava certo. O risco fica
    assumido e dito: **template errado erra todos os públicos em silêncio.**
@@ -77,7 +77,7 @@ limpeza é do usuário.
 ## O setup do navegador é herdado inteiro
 
 Nada aqui reinventa o navegador. Vale tudo que está em
-`arckheclubpromover/docs/setup-linux-navegador.md`, que custou caro para
+`arckhebrandlinksmover/docs/setup-linux-navegador.md`, que custou caro para
 estabilizar:
 
 - `claude --chrome` (sem a flag a extensão não é reconhecida nesta máquina

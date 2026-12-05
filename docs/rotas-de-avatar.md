@@ -22,7 +22,7 @@ the user's web account and draws on subscription credits"*.
 | **`\| api`** | o bot, pela chave de API | **~US$ 0,73/vídeo** (Avatar III) | implementado, **nunca fez chamada real** |
 | **`\| estudio`** | um SCRIPT (Playwright) clonando o template no estúdio | igual à normal, **zero token de LLM** | implementado 2026-08-06; o script gerou vídeo ponta a ponta no teste, **ainda não rodou dentro de um fluxo** |
 | **`\| navega`** | um AGENTE clonando o template no estúdio (`Edit as New`) | igual à normal, **+ ~US$ 1,25 de LLM por público** | rodou 112 jobs (A#19–A#29), mas **só existe no `promoavatar`, que está congelado** — ver ressalva abaixo |
-| **navegação** (`fluxo-navegador` montando cena do zero) | um agente escolhendo avatar, voz, cenário | igual à normal, **mais tokens ainda** | **morta**: pertencia ao fluxo `promoclub`, que saiu do `config/fluxos.json` |
+| **navegação** (`fluxo-navegador` montando cena do zero) | um agente escolhendo avatar, voz, cenário | igual à normal, **mais tokens ainda** | **morta**: pertencia ao fluxo `brandlinks`, que saiu do `config/fluxos.json` |
 
 **Ressalva do `| navega` (verificado em 2026-08-09).** O `flow.json` do
 `promoavatar3` — o domínio ativo — declara `api`, `creditos` e `estudio`, e **não**
@@ -137,7 +137,7 @@ cobrando dos dois bolsos. O motor é do domínio (`"engine": "avatar_iii"` no
    vira rate limit no meio.
 4. **Rota `| api` continua não provada** — só dá para testar com a carteira
    recarregada. Sem pressa: com créditos funcionando, a API é reserva.
-5. **Navegação**: manter como legado do `promoclub` (fluxo aposentado), não como quarta opção viva.
+5. **Navegação**: manter como legado do `brandlinks` (fluxo aposentado), não como quarta opção viva.
 
 Detalhe completo, com as travas de idempotência e de saldo:
 [`https://linnoff88-dev.github.io/arckhe-ccbot/`](https://linnoff88-dev.github.io/arckhe-ccbot/).
