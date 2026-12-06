@@ -22,7 +22,7 @@ mudou: o pipeline continua indo para segundo plano destacado gravando
 `.pid`/`.log`/`.err`, e quem vigia continua sendo `render.ts`.
 
 O que isso custava, medido em
-[`https://linnoff88-dev.github.io/arckhe-ccbot/`](https://linnoff88-dev.github.io/arckhe-ccbot/): **US$ 0,18 e
+[`https://linnoff88-dev.github.io/arckhe-ccbot/guia/`](https://linnoff88-dev.github.io/arckhe-ccbot/guia/): **US$ 0,18 e
 ~180k de cache_read por reel, para produzir ~1k de saída**.
 
 **O ganho é custo e superfície de falha, não velocidade.** Medido nos primeiros
@@ -56,7 +56,7 @@ juntas continuam saindo dobradas.
 ## Onde o custo de um fluxo realmente está
 
 Medição de 11 fluxos (A#19 a A#29, 245 jobs), em
-[`https://linnoff88-dev.github.io/arckhe-ccbot/`](https://linnoff88-dev.github.io/arckhe-ccbot/). No recorte
+[`https://linnoff88-dev.github.io/arckhe-ccbot/guia/`](https://linnoff88-dev.github.io/arckhe-ccbot/guia/). No recorte
 de cobertura 100% (A#26 e A#27, pipeline novo, todos os jobs casados):
 
 | fase | US$ | participação |

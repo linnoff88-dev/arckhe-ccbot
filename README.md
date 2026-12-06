@@ -1,4 +1,4 @@
-[![arckhe-ccbot — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ccbot/)
+[![arckhe-ccbot — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ccbot/guia/)
 
 # arckheccbot
 
@@ -906,4 +906,4 @@ acima basta.
 
 Projeto adaptado da ARCKHÉ · Marca **ARCKHÉ**
 
-Feito pelo **[ARCKHÉ.AI](https://linnoff88-dev.github.io/arckhe-ai)**.
+Feito pelo **[ARCKHÉ.AI](https://linnoff88-dev.github.io/arckhe-ai/)**.

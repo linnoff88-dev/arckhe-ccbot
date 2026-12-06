@@ -919,4 +919,4 @@ configure, and use it.
 
 Project adapted from the ARCKHÉ TDS community · **ARCKHÉ** brand
 
-Made by **[ARCKHÉ.AI](https://linnoff88-dev.github.io/arckhe-ai)**.
+Made by **[ARCKHÉ.AI](https://linnoff88-dev.github.io/arckhe-ai/)**.
