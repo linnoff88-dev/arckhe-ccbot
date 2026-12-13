@@ -1,4 +1,4 @@
-# inema-motores na VPS6 — inemaccbot + motores pelo Codex.
+# arckhe-motores na VPS6 — inemaccbot + motores pelo Codex.
 # Subir:   docker compose up -d --build      (nesta pasta, no host)
 # Log:     docker compose logs -f
 # Entrar:  docker compose exec motores bash
@@ -6,7 +6,7 @@
 # O bot fala com o Telegram por saída (long polling). Portas, só em 127.0.0.1 e expostas para a
 # tailnet pelo `tailscale serve` do host: 8202 (vídeos prontos) e 8090 (painel do yt-pub-x3).
 # Convive com OpenBot, Nod e open-webui: teto de memória e CPU abaixo.
-name: ${INEMA_INSTANCIA:-inema-motores}
+name: ${INEMA_INSTANCIA:-arckhe-motores}
 
 services:
   motores:
@@ -16,10 +16,10 @@ services:
         UID: "${INEMA_UID:-1001}"
         GID: "${INEMA_GID:-1001}"
         KOKORO_PREINSTALADO: "${KOKORO_PREINSTALADO:-0}"
-    image: ${INEMA_INSTANCIA:-inema-motores}:latest
-    container_name: ${INEMA_INSTANCIA:-inema-motores}
+    image: ${INEMA_INSTANCIA:-arckhe-motores}:latest
+    container_name: ${INEMA_INSTANCIA:-arckhe-motores}
     # O painel do x3 só aceita o Host com o nome da máquina: use o nome curto da tailnet (X3_PAINEL_HOST no .env).
-    hostname: ${X3_PAINEL_HOST:-${INEMA_INSTANCIA:-inema-motores}}
+    hostname: ${X3_PAINEL_HOST:-${INEMA_INSTANCIA:-arckhe-motores}}
     restart: unless-stopped
     init: true
     stop_grace_period: 120s
@@ -52,12 +52,12 @@ services:
       HEYGEN_ENGINE: ${HEYGEN_ENGINE:-avatar_iii}
       HEYGEN_AVATAR_ID: ${HEYGEN_AVATAR_ID:-}
       HEYGEN_VOICE_ID: ${HEYGEN_VOICE_ID:-}
-      # Voz sem GPU (inema-voz): ordem de tentativa e vozes fixas das reservas.
+      # Voz sem GPU (arckhe-voz): ordem de tentativa e vozes fixas das reservas.
       VOZ_ATIVA: ${VOZ_ATIVA:-1}
       VOZ_MOTORES: ${VOZ_MOTORES:-elevenlabs,edge}
       EDGE_VOZ: ${EDGE_VOZ:-pt-BR-AntonioNeural}
       KOKORO_VOZ: ${KOKORO_VOZ:-pm_alex}
-      # HEYGEN_VIA=imagem (Nei, 03/12/2026): sem HeyGen, imagem parada + voz do inema-voz no lugar do avatar.
+      # HEYGEN_VIA=imagem (Nei, 03/12/2026): sem HeyGen, imagem parada + voz do arckhe-voz no lugar do avatar.
       AVATAR_IMAGEM_VOZ: ${AVATAR_IMAGEM_VOZ:-edge}
       AVATAR_IMAGEM: ${AVATAR_IMAGEM:-}
       # Transcrição sem GPU: Groq turbo na porta do Whisper residente (7871) e no explicavideos (transcriber≠whisper-local).
@@ -84,14 +84,14 @@ services:
         read_only: true
         bind:
           create_host_path: false
-      # Login do Codex (conta inematds). Leitura e escrita: o token se renova sozinho.
+      # Login do Codex (conta linnoff88-dev). Leitura e escrita: o token se renova sozinho.
       - "${INEMA_HOME_HOST:-/home/nmaldaner}/.codex:/home/nmaldaner/.codex"
       # Chaves e modelos (somente leitura). O wifi/.env do host é link para cá.
-      - "${INEMA_HOME_HOST:-/home/nmaldaner}/.config/inema:/home/nmaldaner/.config/inema:ro"
+      - "${INEMA_HOME_HOST:-/home/nmaldaner}/.config/arckhe:/home/nmaldaner/.config/arckhe:ro"
       - "${INEMA_HOME_HOST:-/home/nmaldaner}/.config/yt-pubx:/home/nmaldaner/.config/yt-pubx:ro"
       # Logins do YouTube por canal do x3 (o painel grava ao autenticar): leitura e escrita.
       - "${INEMA_HOME_HOST:-/home/nmaldaner}/.config/yt-pub-x3:/home/nmaldaner/.config/yt-pub-x3"
-      # Motor compartilhado do reel (promoavatar/montar-reel.py usa ~/.claude/skills/reel-edita-inema; cópia da spark).
+      # Motor compartilhado do reel (promoavatar/montar-reel.py usa ~/.claude/skills/reel-edita-arckhe; cópia da spark).
       - "${INEMA_HOME_HOST:-/home/nmaldaner}/.claude/skills:/home/nmaldaner/.claude/skills:ro"
       # Perfil do Chromium do estúdio HeyGen (login do Nei).
       - "${INEMA_HOME_HOST:-/home/nmaldaner}/.cache/inemaccbot:/home/nmaldaner/.cache/inemaccbot"
@@ -105,7 +105,7 @@ services:
       - ./heygen-creditos.mjs:/home/nmaldaner/projetos/rtex/heygen/heygen-creditos.mjs:ro
       # Imagens pelo Codex image_gen (Nei, 07/12/2026), no lugar do inemaimg local que a VPS não tem.
       - ./gen-imagem-codex.py:/home/nmaldaner/projetos/promoavatar/scripts/gen-imagem.py:ro
-      - ./gen-imagem-codex.py:/home/nmaldaner/.claude/skills/reel-edita-inema/scripts/gen-imagem.py:ro
+      - ./gen-imagem-codex.py:/home/nmaldaner/.claude/skills/reel-edita-arckhe/scripts/gen-imagem.py:ro
       # r7ex: mesmo esquema do rtex (o r7ex.py procura heygen/heygen-studio.mjs e heygen-estudio-baixar.mjs).
       - ./heygen-api.mjs:/home/nmaldaner/projetos/r7ex/heygen/heygen-studio.mjs:ro
       - "${INEMA_PROJETOS_HOST:-../../..}/r7ex/heygen/heygen-studio.mjs:/home/nmaldaner/projetos/r7ex/heygen/heygen-studio.original-vps.mjs:ro"

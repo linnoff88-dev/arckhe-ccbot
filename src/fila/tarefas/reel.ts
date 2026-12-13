@@ -283,7 +283,7 @@ function entregarNoX3(e: EntradaReel, x3: NonNullable<EntradaReel['x3']>, ctx: C
       }
       writeFileSync(join(tmp, 'post.json'), JSON.stringify({
         tipo: 'video',
-        contexto: `Reel vertical do INEMA para o público "${e.alvo}". Escreva título e descrição só com o que a fala diz, sem inventar dados.\n\nFALA:\n${falaDoRoteiro(e.textos)}`,
+        contexto: `Reel vertical do ARCKHÉ AI para o público "${e.alvo}". Escreva título e descrição só com o que a fala diz, sem inventar dados.\n\nFALA:\n${falaDoRoteiro(e.textos)}`,
         destinos: ['youtube', 'rs'],
         quando: 'fila',
         origem: `inemaccbot/${nome}`,

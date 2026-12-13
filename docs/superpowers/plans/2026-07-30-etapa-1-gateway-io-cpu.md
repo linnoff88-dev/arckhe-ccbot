@@ -25,7 +25,7 @@ registries em JSON — isso é etapa 2.
 Valem os mesmos da etapa 0, e são inegociáveis:
 
 - Repo `~/projetos/inemaccbot`, branch nova `etapa-1` a partir de `master`. Autor
-  `inematds <inematds@gmail.com>`. Push via SSH.
+  `linnoff88-dev <linnoff88-dev@gmail.com>`. Push via SSH.
 - TypeScript `strict: true`; ESM — **todo import relativo termina em `.js`**.
 - **Relógio injetável**: nada chama `Date.now()` fora de um `agora: Agora` recebido por parâmetro.
 - **Testes usam arquivo SQLite temporário, nunca `:memory:`**; nenhum teste toca a API real do
@@ -795,7 +795,7 @@ Fecha quando **todos** valerem:
 5. **Prova de allowlist:** mensagem de chat não permitido é descartada e logada; `aoComando` não roda
 6. **Prova de prioridade:** 20 jobs `io` em paralelo e um `/furar` — o furado sai primeiro
 7. `/cancelar` num `ffmpeg.thumb` em execução não deixa processo órfão
-8. Commit + push no `origin` como `inematds`
+8. Commit + push no `origin` como `linnoff88-dev`
 
 ## Fora do escopo (etapa 2+)
 

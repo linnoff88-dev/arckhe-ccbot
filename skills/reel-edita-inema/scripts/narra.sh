@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# narra.sh — wrapper do inemavox TTS (chatterbox) para a skill reel-edita-inema.
+# narra.sh — wrapper do inemavox TTS (chatterbox) para a skill reel-edita-arckhe.
 # Voz padrao: rachel (regra global). Para narracao do proprio Nei, passar --nei <N>
 # (usa a ref de voz nei<N>.wav). Musica/SFX vem por outra via (inemavox/dlp).
 #

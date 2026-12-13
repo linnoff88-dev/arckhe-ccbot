@@ -3,12 +3,12 @@
 **mkivideos** (`~/projetos/mkivideos`) é a **fila/worker** de vídeos: recebe um job (via openpcbot/Telegram ou CLI), sobe um agente Claude headless (`claude -p`) que roda a skill, notifica e **entrega no Telegram**. Ele NÃO é uma skill nem um agente em `~/.claude/agents` — é o runner.
 
 ## Como esta skill se encaixa
-`reel-edita-inema` é uma **skill que o worker roda**, igual a `video-explicativo`. O input do job é o caminho do avatar (e/ou explicativo).
+`reel-edita-arckhe` é uma **skill que o worker roda**, igual a `video-explicativo`. O input do job é o caminho do avatar (e/ou explicativo).
 
 ## Enfileirar um reel
 ```bash
 # submete um job que roda esta skill; --enviar entrega o MP4 final no Telegram
-mkivideos add reel-edita-inema "/caminho/avatar.mp4" --enviar
+mkivideos add reel-edita-arckhe "/caminho/avatar.mp4" --enviar
 ```
 (Ajuste ao contrato real do `mkivideos add` — ver `~/projetos/mkivideos/README.md`. Se a versão do CLI exigir `--vertical`/`--dest`, passe `--dest ~/projetos/output/reels/<slug>`.)
 

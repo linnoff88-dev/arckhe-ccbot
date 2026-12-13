@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Gera o MANIFESTO de integração de um repo, com um modelo lendo o repo.
 #
-#   ./scripts/gerar-manifesto.sh https://github.com/inematds/analisevideo
+#   ./scripts/gerar-manifesto.sh https://github.com/linnoff88-dev/analisevideo
 #   ./scripts/gerar-manifesto.sh ~/projetos/analisevideo        # repo já no disco
 #
 # Com PARA_REPO=1 (é o que o `preparar-repo.sh` faz), grava DENTRO do repo alvo
@@ -57,7 +57,7 @@ titulo(){ printf '\n\033[1m%s\033[0m\n' "$1"; }
 # O motor vem por CAMINHO, como no bot: sob systemd o PATH é mínimo, e aqui a
 # regra é a mesma para não divergirem.
 MOTOR="${CLAUDE_BIN:-$HOME/.local/bin/claude}"
-[ -f "$HOME/.config/inema/modelos.env" ] && . "$HOME/.config/inema/modelos.env"  # fonte única dos modelos
+[ -f "$HOME/.config/arckhe/modelos.env" ] && . "$HOME/.config/arckhe/modelos.env"  # fonte única dos modelos
 MODELO_MANIFESTO="${INEMA_CLAUDE_MENOR:-claude-sonnet-5}"
 [ -x "$MOTOR" ] || MOTOR="$(command -v claude || true)"
 [ -n "$MOTOR" ] && [ -x "$MOTOR" ] || morre "não achei o binário do claude.

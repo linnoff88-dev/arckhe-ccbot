@@ -117,7 +117,7 @@ Hoje isso é **hardcoded no código**, em dois lugares, e nunca decidido pelo op
 
 | onde (v1) | valor | efeito |
 |---|---|---|
-| `mkivideos/src/cli-lib.ts:171` | `--model sonnet --effort low` | vale para **toda** skill de render, do `explicativo` ao `reelinematds` |
+| `mkivideos/src/cli-lib.ts:171` | `--model sonnet --effort low` | vale para **toda** skill de render, do `explicativo` ao `reellinnoff88-dev` |
 | `inemaccvbot/src/interpret.ts` | `--model claude-opus-5 --effort low` | só para interpretar texto livre |
 
 Mudar exige editar TS, recompilar e reiniciar o serviço — e o job não registra com que perfil rodou.
@@ -133,7 +133,7 @@ primeiro):
 Duas consequências que valem o custo:
 
 - tarefas de dificuldade diferente deixam de compartilhar perfil por acidente (`explicativo` em
-  sonnet/low; `reelinematds`, que tem revisor independente, em opus/high) — são linhas distintas de
+  sonnet/low; `reellinnoff88-dev`, que tem revisor independente, em opus/high) — são linhas distintas de
   um JSON, não um `if` no código;
 - **o perfil efetivo é gravado no job** e aparece no log e no `/status`: quando um render sai ruim,
   dá para saber com que modelo e esforço ele rodou, sem arqueologia de commit.
@@ -603,7 +603,7 @@ validação, o serviço velho equivalente desliga na hora.
   baratos: barato de errar.
 - **2 · `texto`** — `transcrever`, `dublar`. Porta `interpret`, `parser`, `reply`, `media`,
   `deliver`, `answer`. Compara saída com o velho → desliga `mkitexto.service`.
-- **3 · `render`** — `explicativo`, `curso`, `demo`, `reel`, `reelinematds`. Um teste real por skill
+- **3 · `render`** — `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`. Um teste real por skill
   → desliga `mkivideos.service`.
 - **4 · paridade operacional** — `help` gerado, `/furar`, `/cancelar`, `/refazer`, dashboard com
   métricas, e os casos do `watcher.test.ts` como regressão. Sem isso, desligar o velho deixa o
@@ -625,7 +625,7 @@ validação, o serviço velho equivalente desliga na hora.
   cópia crua sai inconsistente. Retenção definida + **teste de restore** na suíte (§6.2). Backup
   antes de cada deploy da etapa ≥ 2: o DB passa a carregar estado de fluxo, não só fila.
 - Unit: `KillSignal=SIGTERM`, `TimeoutStopSec=120`, para o drain caber.
-- `git push` via **SSH** se o commit tocar `.github/workflows/*` (o token `gh` da conta `inematds`
+- `git push` via **SSH** se o commit tocar `.github/workflows/*` (o token `gh` da conta `linnoff88-dev`
   não tem escopo `workflow`).
 - Etapas 1–5: dois bots no ar, **tokens e DBs diferentes**, apontando para os **mesmos repos de
   domínio** — daí a pré-condição da etapa 5.

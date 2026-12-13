@@ -10,13 +10,13 @@ INEMACCBOT is the successor to `inemaccvbot`.
 
 ## 📖 User guide
 
-Complete guide (landing page + step-by-step instructions): **https://inematds.github.io/inemaccbot/guia/en/**
+Complete guide (landing page + step-by-step instructions): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/en/**
 
-Factory in a box (the bot and the video robots on a rented server, in Docker, Codex only): **https://inematds.github.io/inemaccbot-vps-docker/guia/en/** ([inemaccbot-vps-docker](https://github.com/inematds/inemaccbot-vps-docker))
+Factory in a box (the bot and the video robots on a rented server, in Docker, Codex only): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/en/** ([inemaccbot-vps-docker](https://github.com/linnoff88-dev/arckhe-ccbot-vps-docker))
 
-Architecture map (diagrams of the bot, `promoavatar`, and `promoavatar3`, the configuration files, and where to change each thing): **https://inematds.github.io/inemaccbot/guia/en/arquitetura.html**
+Architecture map (diagrams of the bot, `promoavatar`, and `promoavatar3`, the configuration files, and where to change each thing): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/en/arquitetura.html**
 
-**Status: steps 0 to 5 complete, plus the domain workflows.** The queue is durable (SQLite in WAL mode, lease with heartbeat, drain, atomic claim), the gateway talks to Telegram, the skills run as agents (`transcrever`, `dublar`, `explicativo`, `curso`, `demo`, `reel`, `reelinematds`), and the workflow engine runs pipelines with state by phase and target, a frozen definition, a human gate, and resumption. v1 (`inemaccvbot`, `mkivideos`, `mkitexto`) is turned off.
+**Status: steps 0 to 5 complete, plus the domain workflows.** The queue is durable (SQLite in WAL mode, lease with heartbeat, drain, atomic claim), the gateway talks to Telegram, the skills run as agents (`transcrever`, `dublar`, `explicativo`, `curso`, `demo`, `reel`, `reellinnoff88-dev`), and the workflow engine runs pipelines with state by phase and target, a frozen definition, a human gate, and resumption. v1 (`inemaccvbot`, `mkivideos`, `mkitexto`) is turned off.
 
 What **intentionally does not exist**: a barrier between phases, job preemption, a global agent limit, multi-user support. See §11 of the spec — each item includes the trigger for reconsidering it.
 
@@ -80,7 +80,7 @@ the bot: without Chromium, only the `| estudio` route is unavailable.
 ### 1. Clone and install
 
 ```bash
-git clone git@github.com:inematds/inemaccbot.git ~/projetos/inemaccbot
+git clone git@github.com:linnoff88-dev/inemaccbot.git ~/projetos/inemaccbot
 cd ~/projetos/inemaccbot
 npm ci            # `ci`, not `install`: reproducible installation from the lockfile
 ```
@@ -105,14 +105,14 @@ directory:
 
 ```bash
 cd ..   # the folder containing inemaccbot
-git clone https://github.com/inematds/promoavatar.git
-git clone https://github.com/inematds/promoavatar3.git
+git clone https://github.com/linnoff88-dev/promoavatar.git
+git clone https://github.com/linnoff88-dev/promoavatar3.git
 # the other catalog flows (only if you are going to use their command)
-git clone https://github.com/inematds/musicavideo.git
-git clone https://github.com/inematds/r7ex.git
-git clone https://github.com/inematds/rtex.git
-git clone https://github.com/inematds/rtexjp.git
-git clone https://github.com/inematds/explicavideos.git
+git clone https://github.com/linnoff88-dev/musicavideo.git
+git clone https://github.com/linnoff88-dev/r7ex.git
+git clone https://github.com/linnoff88-dev/rtex.git
+git clone https://github.com/linnoff88-dev/rtexjp.git
+git clone https://github.com/linnoff88-dev/explicavideos.git
 ```
 
 Without them, the bot starts, but dozens of tests fail and `/promoavatar` and
@@ -265,7 +265,7 @@ clones from before then have no common ancestor with `origin`, and no `git pull`
 will bring in the new code (the symptom is “I pulled and nothing changed,” with
 `start.sh` simply missing). The script prints the migration steps with paths already
 filled in, preserving `.env`, the database, and untracked files. The old history
-remains in `inematds/inemaccbotx` (private).
+remains in `linnoff88-dev/inemaccbotx` (private).
 
 ### 10. On a VPS: where each file lives
 
@@ -587,7 +587,7 @@ installation can plug it in by name alone, without a local adapter.
 
 > 📘 **Complete example, from clone to first job:**
 > [**`docs/instalar-analisevideo.md`**](docs/instalar-analisevideo.md) — plug an
-> external repo ([`analisevideo`](https://github.com/inematds/analisevideo)) using
+> external repo ([`analisevideo`](https://github.com/linnoff88-dev/analisevideo)) using
 > BOTH routes, with the fields each validator requires, the vault key, and the
 > symptom → cause table for when startup refuses. The two sections below are the
 > summary; the document is the step-by-step procedure to follow manually on a VPS.
@@ -776,7 +776,7 @@ detail buried in this file, that is an organization bug — open an issue or mov
 - [`docs/arquitetura.md`](docs/arquitetura.md) — startup, shutdown, queues, `function`
   tasks, conventions. For readers changing the code.
 - [`docs/instalar-analisevideo.md`](docs/instalar-analisevideo.md) — plug an external repo
-  ([`analisevideo`](https://github.com/inematds/analisevideo)) into the bot manually
+  ([`analisevideo`](https://github.com/linnoff88-dev/analisevideo)) into the bot manually
   through both routes: catalog skill and domain repo. A template for any other
   integration.
 - [`docs/integrar-um-repo.md`](docs/integrar-um-repo.md) — **why the manifest and
@@ -809,14 +809,14 @@ detail buried in this file, that is an organization bug — open an issue or mov
 
 **Domains** (audience, trigger, channel, prompt, template — none of that belongs to the bot):
 
-- [`promoavatar3`](https://github.com/inematds/promoavatar3) — the **active** domain.
-- [`promoavatar`](https://github.com/inematds/promoavatar) — **frozen** since
+- [`promoavatar3`](https://github.com/linnoff88-dev/promoavatar3) — the **active** domain.
+- [`promoavatar`](https://github.com/linnoff88-dev/promoavatar) — **frozen** since
   2026-08-06; kept running, with no behavior changes.
-- [`musicavideo`](https://github.com/inematds/musicavideo) — `/musicavideo`: phrase → music, cover and clip, with a gate at each phase.
-- [`r7ex`](https://github.com/inematds/r7ex) — `/r7ex`: 9:16, 7-step viral reel with no human gate.
-- [`rtex`](https://github.com/inematds/rtex) — `/rtex`: 9:16 reel with N pieces, an opinion question, and a real avatar, with no human gate.
-- [`rtexjp`](https://github.com/inematds/rtexjp) — `/rtexjp`: navy-blue illustrated 9:16 reel, all local, with no human gate.
-- [`explicavideos`](https://github.com/inematds/explicavideos) — `/explicavideo`: explainer video with an avatar in 16:9, 9:16 or both, published to the channel, no human gate.
+- [`musicavideo`](https://github.com/linnoff88-dev/musicavideo) — `/musicavideo`: phrase → music, cover and clip, with a gate at each phase.
+- [`r7ex`](https://github.com/linnoff88-dev/r7ex) — `/r7ex`: 9:16, 7-step viral reel with no human gate.
+- [`rtex`](https://github.com/linnoff88-dev/rtex) — `/rtex`: 9:16 reel with N pieces, an opinion question, and a real avatar, with no human gate.
+- [`rtexjp`](https://github.com/linnoff88-dev/rtexjp) — `/rtexjp`: navy-blue illustrated 9:16 reel, all local, with no human gate.
+- [`explicavideos`](https://github.com/linnoff88-dev/explicavideos) — `/explicavideo`: explainer video with an avatar in 16:9, 9:16 or both, published to the channel, no human gate.
 - All flows, with prefix, phases and gate: [`docs/fluxos.md`](docs/fluxos.md).
 
 **History and analyses:**

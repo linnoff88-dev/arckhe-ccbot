@@ -2,7 +2,7 @@
 # Baixa os arquivos do modelo apenas quando este comando for chamado no container.
 set -euo pipefail
 
-destino="${KOKORO_DIR:-$HOME/.local/state/inema-motores/kokoro}"
+destino="${KOKORO_DIR:-$HOME/.local/state/arckhe-motores/kokoro}"
 modelo=kokoro-v1.0.onnx
 vozes=voices-v1.0.bin
 origem=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""inema-codex-ia — versão "só Codex" dos ia.yaml dos motores, sem mexer nos repos.
+"""arckhe-codex-ia — versão "só Codex" dos ia.yaml dos motores, sem mexer nos repos.
 
 Cada motor (rtex/producao, eventosextremospub/auto, finviral/auto…) escolhe o
 provedor por etapa no seu ia.yaml, e o ia_motor.py aceita trocar o arquivo pela
@@ -12,7 +12,7 @@ nível EXECUTOR do modelos.env quando a etapa era Claude ou API (a etapa já Cod
 fica como está); sai `claude_dir` e sai `alternativa` (a reserva era o Claude).
 API continua proibida: nada aqui liga `api.autorizada`.
 
-Uso: inema-codex-ia <raiz-dos-projetos> <pasta-de-saida> <repo/pasta> [...]
+Uso: arckhe-codex-ia <raiz-dos-projetos> <pasta-de-saida> <repo/pasta> [...]
 """
 import re
 import sys
@@ -52,7 +52,7 @@ def main(argv):
         d = codexizar(yaml.safe_load(origem.read_text()))
         repo, pasta = Path(alvo).parts[0], Path(alvo).parts[-1]
         destino = saida / f'{repo}-{pasta}.yaml'
-        destino.write_text('# GERADO por inema-codex-ia a partir de ' + str(origem) + ' — não editar\n'
+        destino.write_text('# GERADO por arckhe-codex-ia a partir de ' + str(origem) + ' — não editar\n'
                            + yaml.safe_dump(d, allow_unicode=True, sort_keys=False))
         chave = 'INEMA_IA_CONFIG_' + re.sub(r'[^A-Z0-9]', '_', (repo + '_' + pasta).upper())
         print(f'export {chave}={destino}')

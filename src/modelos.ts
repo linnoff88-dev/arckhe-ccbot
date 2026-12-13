@@ -3,14 +3,14 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 
 /**
- * Níveis de modelo do ecossistema INEMA — fonte única em ~/.config/inema/modelos.env
+ * Níveis de modelo do ecossistema ARCKHÉ AI — fonte única em ~/.config/arckhe/modelos.env
  * (doc: ~/projetos/wifi/MODELOS.md). Ordem: variável de ambiente → arquivo central.
  *
  * Nível neutro (`super|topo|executor|menor`) vira o ID de cada motor:
  * `INEMA_<MOTOR>_<NIVEL>` (modelo) e `INEMA_<MOTOR>_<NIVEL>_EFFORT` (esforço).
  * SUPER vazio herda TOPO.
  */
-const ARQUIVO_CENTRAL = join(homedir(), '.config', 'inema', 'modelos.env');
+const ARQUIVO_CENTRAL = join(homedir(), '.config', 'arckhe', 'modelos.env');
 
 function lerCentral(chave: string): string | undefined {
   if (process.env[chave]) return process.env[chave];

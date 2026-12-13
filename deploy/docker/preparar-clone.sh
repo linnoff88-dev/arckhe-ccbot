@@ -9,7 +9,7 @@ Uso:
   ./preparar-clone.sh atualizar [--motores]
 
 Cada caixa nova deve ficar em uma pasta de projetos própria.
-Padrão: inema-motores, portas locais 8202 e 8090.
+Padrão: arckhe-motores, portas locais 8202 e 8090.
 USO
 }
 
@@ -26,12 +26,12 @@ projetos="$(dirname "$bot")"
     erro 'Este procedimento exige um clone Git do inemaccbot.'
 [[ "$(id -u)" != 0 && "$(id -g)" != 0 ]] || erro 'Use o usuário normal que possui os clones e acessa o Docker.'
 command -v python3 >/dev/null || erro 'Instale python3 no host para gerar os catálogos.'
-exec 9>"$projetos/.inema-preparacao.lock"
+exec 9>"$projetos/.arckhe-preparacao.lock"
 flock -n 9 || erro 'Já existe uma preparação em andamento nesta pasta.'
 
 if [[ "$modo" == nova ]]; then
     [[ $# == 0 || $# == 1 || $# == 3 ]] || { uso; exit 2; }
-    nome="${1:-inema-motores}"
+    nome="${1:-arckhe-motores}"
     videos="${2:-8202}"
     painel="${3:-8090}"
     [[ "$nome" =~ ^[a-z0-9][a-z0-9-]{0,62}$ ]] || erro 'Use até 63 caracteres no nome: letras minúsculas, números e hífen.'
@@ -53,7 +53,7 @@ else
 fi
 
 repos=(promoavatar explicavideos refazvideo rtex r7ex eventosextremospub finviral saudeviral
-       advviral futviral contaviral inema-design yt-pubx yt-pub-x3)
+       advviral futviral contaviral arckhe-design yt-pubx yt-pub-x3)
 for repo in "${repos[@]}"; do
     destino="$projetos/$repo"
     if [[ -d "$destino" ]]; then
@@ -67,7 +67,7 @@ for repo in "${repos[@]}"; do
         fi
         continue
     fi
-    git clone --depth 1 --filter=blob:none "https://github.com/inematds/$repo.git" "$destino"
+    git clone --depth 1 --filter=blob:none "https://github.com/linnoff88-dev/$repo.git" "$destino"
 done
 
 for arquivo in explicavideos/engine/heygen-studio.mjs explicavideos/engine/heygen-estudio-baixar.mjs \
@@ -78,10 +78,10 @@ done
 python3 "$pasta/catalogos-vps.py"
 
 if [[ "$modo" == nova ]]; then
-    home_caixa="$projetos/.inema-home"
+    home_caixa="$projetos/.arckhe-home"
     umask 077
-    mkdir -p "$home_caixa"/{.codex,.config/inema,.config/yt-pubx,.config/yt-pub-x3,.claude/skills,.cache/inemaccbot}
-    modelos="$home_caixa/.config/inema/modelos.env"
+    mkdir -p "$home_caixa"/{.codex,.config/arckhe,.config/yt-pubx,.config/yt-pub-x3,.claude/skills,.cache/inemaccbot}
+    modelos="$home_caixa/.config/arckhe/modelos.env"
     if [[ ! -e "$modelos" && ! -L "$modelos" ]]; then
         cp "$pasta/modelos.env.exemplo" "$modelos"
     fi

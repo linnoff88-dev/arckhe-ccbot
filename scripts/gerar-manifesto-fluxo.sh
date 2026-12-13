@@ -3,7 +3,7 @@
 # lendo o repo e DESENHANDO a máquina de estados.
 #
 #   ./scripts/gerar-manifesto-fluxo.sh ~/projetos/musicaclone
-#   ./scripts/gerar-manifesto-fluxo.sh https://github.com/inematds/musicaclone
+#   ./scripts/gerar-manifesto-fluxo.sh https://github.com/linnoff88-dev/musicaclone
 #
 # Irmão do `gerar-manifesto.sh` (rota de skill), separado pelo mesmo motivo que
 # `plugar-fluxo.sh` é separado do `plugar-repo.sh`: o que sai daqui não é um
@@ -59,7 +59,7 @@ ALVO="${1:-}"
 # O motor vem por CAMINHO, como no bot: sob systemd o PATH é mínimo, e aqui a
 # regra é a mesma para não divergirem.
 MOTOR="${CLAUDE_BIN:-$HOME/.local/bin/claude}"
-[ -f "$HOME/.config/inema/modelos.env" ] && . "$HOME/.config/inema/modelos.env"  # fonte única dos modelos
+[ -f "$HOME/.config/arckhe/modelos.env" ] && . "$HOME/.config/arckhe/modelos.env"  # fonte única dos modelos
 MODELO_MANIFESTO="${INEMA_CLAUDE_MENOR:-claude-sonnet-5}"
 [ -x "$MOTOR" ] || MOTOR="$(command -v claude || true)"
 [ -n "$MOTOR" ] && [ -x "$MOTOR" ] || morre "não achei o binário do claude.

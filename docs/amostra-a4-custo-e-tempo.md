@@ -20,7 +20,7 @@ tem IA nenhuma**.
 
 ## O fluxo medido
 
-`promoavatar` A#4, 1 público (`mulheres`), assunto "INEMA Agentes HUB V".
+`promoavatar` A#4, 1 público (`mulheres`), assunto "ARCKHÉ AI Agentes HUB V".
 Três fases, três jobs, status final `feito`.
 
 | job | fase | fila | duração | resultado |

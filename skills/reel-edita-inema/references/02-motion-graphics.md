@@ -9,7 +9,7 @@ Só se entra aqui com o corte APROVADO (comporta Fase 1). Re-transcreva o corte 
 ## Arranque
 
 ```bash
-bash ~/.claude/skills/reel-edita-inema/scripts/hf.sh init motion --video corte-final.mp4 --non-interactive
+bash ~/.claude/skills/reel-edita-arckhe/scripts/hf.sh init motion --video corte-final.mp4 --non-interactive
 ```
 Reescreva `motion/index.html` em vertical: root `data-width="1080" data-height="1920"`, `data-duration` = duração do corte. O scaffold sai em 1920×1080, mude isso.
 
@@ -47,11 +47,11 @@ function snap(t){ tl.to("#vidzoom",{scale:1.08,duration:0.18,ease:"power3.out"},
 ```
 **O track de escala de `#vidzoom` é um só**: ordene reveal/push/snap por tempo e que NÃO se sobreponham (dois tweens sobre `scale` ao mesmo tempo = conflito). Durante PiP, deixe `#vidzoom` em 1.0.
 
-## Sistema de estilo (INEMA punchy — paleta da marca, ver references/estilo.md)
+## Sistema de estilo (ARCKHÉ AI punchy — paleta da marca, ver references/estilo.md)
 
 ```css
 :root{ --violet:#FACC15; --blue:#7FB0FF; --amber:#FACC15; --green:#2FE0A2; --red:#FF5470; }
-/* ↑ Paleta INEMA: acento = âmbar #FACC15 (--violet e --amber). --blue = apoio frio. */
+/* ↑ Paleta ARCKHÉ AI: acento = âmbar #FACC15 (--violet e --amber). --blue = apoio frio. */
 /* base/fundo #0E1116, texto #F7F7F2. Punch com UMA cor de acento; green/red só status. */
 /* fontes integradas: Inter (800/900 para punch) + JetBrains Mono (.mono, metadados/código/números) */
 /* fundo B-roll: scene-bg com glows radiais na cor de acento/secundária + grid sutil 64px; nunca cor chapada */

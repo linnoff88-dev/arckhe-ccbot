@@ -179,7 +179,7 @@ export const MIGRATIONS: Migration[] = [
     nome: 'perfil-efetivo',
     // O que RODOU, não o que foi pedido. `modelo` guarda o apelido do pedido
     // (`topo`, `sonnet`) ou nada, e o apelido é resolvido na hora pelo
-    // `~/.config/inema/modelos.env` — trocar o arquivo mudava o modelo de todos
+    // `~/.config/arckhe/modelos.env` — trocar o arquivo mudava o modelo de todos
     // os jobs seguintes sem deixar rastro ao lado das falhas. Estas colunas são
     // gravadas pelo worker no início da execução do agente. `cli_versao` entra
     // porque as regressões já vistas vieram da CLI (alias novo não reconhecido),

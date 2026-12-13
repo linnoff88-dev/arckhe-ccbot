@@ -5,17 +5,18 @@
 -->
 <html lang="es">
 <head>
-<link rel="canonical" href="https://inematds.github.io/inemaccbot-vps-docker/guia/es/">
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
+<link rel="canonical" href="https://linnoff88-dev.github.io/arckhe-ccbot/guia/es/">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Instala el inemaccbot completo: el bot y 7 sistemas de video listos en un Docker</title>
-<meta name="description" content="Kit gratis de INEMA. Creas un Docker en una VPS con el inemaccbot y 7 sistemas de video ya instalados (promoavatar, explicavideos, refazvideo, rtex, r7ex, radar viral y eventos extremos), todo funcionando con el Codex de tu suscripción, incluso con tu computadora apagada.">
+<meta name="description" content="Kit gratis de ARCKHÉ AI. Creas un Docker en una VPS con el inemaccbot y 7 sistemas de video ya instalados (promoavatar, explicavideos, refazvideo, rtex, r7ex, radar viral y eventos extremos), todo funcionando con el Codex de tu suscripción, incluso con tu computadora apagada.">
 <meta property="og:title" content="Instala el inemaccbot completo: el bot y 7 sistemas de video listos en un Docker">
-<meta property="og:description" content="Tus robots de video en un servidor, 24 horas, solo con Codex. Kit gratis en inema.club, directo en internet.">
-<meta property="og:image" content="https://inematds.github.io/inemaccbot/guia/docker/assets/banner-es.jpg">
-<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/inemaccbot/guia/docker/">
-<link rel="alternate" hreflang="en" href="https://inematds.github.io/inemaccbot/guia/docker/en/">
-<link rel="alternate" hreflang="es" href="https://inematds.github.io/inemaccbot/guia/docker/es/">
+<meta property="og:description" content="Tus robots de video en un servidor, 24 horas, solo con Codex. Kit gratis en arckhe, directo en internet.">
+<meta property="og:image" content="https://linnoff88-dev.github.io/arckhe-ccbot/guia/docker/assets/banner-es.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-ccbot/guia/docker/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-ccbot/guia/docker/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-ccbot/guia/docker/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -23,19 +24,19 @@
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
     --txt:#e9e9ee; --mut:#9a9aa6;
-    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
-    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
-    --link:#FACC15; --foco:#FACC15;
-    --dica:#16161e; --dica-b:#FACC15;
-    --sky:#38bdf8; --pro:#cbd5e1;
+    --fill:#6C67BD; --tinta:#0a0a14;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#6C67BD;                      /* amarelo como letra: só no escuro */
+    --link:#6C67BD; --foco:#6C67BD;
+    --dica:#16161e; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
     --txt:#1a1a22; --mut:#5b5b68;
-    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
-    --dica:#FEF9C3; --dica-b:#EAB308;
-    --sky:#0369a1; --pro:#b45309;
+    --amb-t:#1a1a22; --link:#6C67BD; --foco:#1a1a22;
+    --dica:#6C67BD; --dica-b:#6C67BD;
+    --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   *{box-sizing:border-box}
@@ -45,7 +46,7 @@
   h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
   p{margin:0}
   a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light a{text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
   svg{flex:none}
   .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -57,7 +58,7 @@
   .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
   .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
   .marca{display:inline-flex;align-items:center;gap:7px}
-  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .marca .arckhe{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
   .lang{display:inline-flex;gap:2px}
   .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
   .lang a.on{color:var(--txt);background:var(--bg2)}
@@ -66,11 +67,11 @@
   .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
   .hero h1{letter-spacing:-.03em}
   .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
-  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  body.light .nome{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .25em}
   .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
   .manchete .l{display:block;text-wrap:balance}
   .manchete em{font-style:normal;color:var(--amb-t)}
-  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#6C67BD 62%)}
   .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
   .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
@@ -163,7 +164,7 @@
   footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
   footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
   footer a{color:var(--mut)}
-  footer a.inema{color:var(--sky)}
+  footer a.arckhe{color:var(--sky)}
   .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
 
   @media (max-width:900px){
@@ -200,7 +201,7 @@
   .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
   .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
   .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
-  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#6C67BD 55%);padding:0 .2em}
   .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
   .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
   .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
@@ -282,12 +283,12 @@
   .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
   .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
   .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
-  body.light .ping{fill:#854d0e}
-  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  body.light .ping{fill:#6C67BD}
+  .tok{fill:var(--amb)} body.light .tok{fill:#6C67BD}
   .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
   .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
-  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
-  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  :root{--amb:#6C67BD;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#6C67BD;--bad:#A83426;--nd:#ffffff;--ndon:#6C67BD}
   .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
   .h-top{grid-area:top}.h-bot{grid-area:bot}
   .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -373,14 +374,12 @@
 </style>
 </head>
 <body>
-<div style="background:#FACC15;color:#0c0c10;padding:12px 16px;text-align:center;font-weight:700">Esta página se mudó a <a href="https://inematds.github.io/inemaccbot-vps-docker/guia/es/" style="color:#0c0c10;text-decoration:underline">https://inematds.github.io/inemaccbot-vps-docker/guia/es/</a></div>
+<div style="background:#6C67BD;color:#0c0c10;padding:12px 16px;text-align:center;font-weight:700">Esta página se mudó a <a href="https://linnoff88-dev.github.io/arckhe-ccbot/guia/es/" style="color:#0c0c10;text-decoration:underline">https://linnoff88-dev.github.io/arckhe-ccbot/guia/es/</a></div>
 
 
 <div class="topo"><div class="wrap">
   <span class="marca">
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <span class="sep" aria-hidden="true">-</span>
-    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+    <a class="arckhe" href="https://arckhe" target="_blank" rel="noopener">ARCKHÉ AI</a>
   </span>
   <nav class="menu" aria-label="Secciones">
     <a href="#jeitos">Qué va en la caja</a><a href="#importantes">Cuestiones</a><a href="#comecar">En la práctica</a><a href="#video">Video</a><a href="#prova">Medido</a>
@@ -408,7 +407,7 @@
       <a class="btn ghost" href="#jeitos">Ver qué va en la caja</a>
     </div>
     <ul class="fatos">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit gratis y abierto, para quien ya usa los robots de video de INEMA (o quiere empezar por ellos). Sin programar: pegas un pedido en tu IA.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit gratis y abierto, para quien ya usa los robots de video de ARCKHÉ AI (o quiere empezar por ellos). Sin programar: pegas un pedido en tu IA.</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Necesitas un servidor alquilado y la suscripción de Codex (la de ChatGPT).</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido el 2 y 3 de diciembre de 2026: 6 de 6 etapas de IA funcionaron con Codex, y tres videos de prueba salieron completos en el servidor, con voz sin tarjeta de video y una imagen en lugar del avatar. En el servidor, aún faltan tu inicio de sesión de la suscripción de HeyGen (la ruta del avatar ya está lista) y la descarga de YouTube.</span></li>
     </ul>
@@ -442,7 +441,7 @@
       <p class="usa">Usa: <b>el bot en la caja</b></p></article>
     <article class="pub"><img src="../assets/quem-aprendiz.jpg" alt="Persona aprendiendo IA observa un diagrama de cajas en la pantalla" loading="lazy" width="760" height="506">
       <h3>Estás aprendiendo IA</h3>
-      <p>Un caso real de llevar robots de IA a un servidor: qué salió bien, qué salió mal y por qué, todo medido el mismo día. ¿Todavía no tienes robots? Empieza por la <a href="https://inematds.github.io/inemaccbot/guia/es/" target="_blank" rel="noopener">guía del bot de video</a>.</p>
+      <p>Un caso real de llevar robots de IA a un servidor: qué salió bien, qué salió mal y por qué, todo medido el mismo día. ¿Todavía no tienes robots? Empieza por la <a href="https://linnoff88-dev.github.io/arckhe-ccbot/guia/es/" target="_blank" rel="noopener">guía del bot de video</a>.</p>
       <p class="usa">Usa: <b>la guía y las mediciones</b></p></article>
     <article class="pub"><img src="../assets/quem-tecnico.jpg" alt="Técnica observa un pequeño servidor con una tableta en la mano" loading="lazy" width="760" height="506">
       <h3>Montas automatizaciones</h3>
@@ -509,10 +508,10 @@
       <p class="num">Parte 1</p>
       <h3>El bot de pedidos</h3>
       <p class="bom">Para pedir video desde el celular y recibir el enlace listo.</p>
-      <p>Es inemaccbot, el bot de producción de INEMA. En la caja atiende los pedidos de reel promocional, reel de opinión, video explicativo y video rehecho a partir de otro. Se detiene en los puntos que gastan crédito y espera tu "puedes seguir".</p>
+      <p>Es inemaccbot, el bot de producción de ARCKHÉ AI. En la caja atiende los pedidos de reel promocional, reel de opinión, video explicativo y video rehecho a partir de otro. Se detiene en los puntos que gastan crédito y espera tu "puedes seguir".</p>
       <p class="analogia"><b>Como en el día a día:</b> un restaurante que solo cocinaba con el dueño en casa y pasó a funcionar en una cocina alquilada. Haces el pedido por el celular, la cocina lo prepara y el repartidor lo trae cuando está listo.</p>
       <ul class="chips"><li>pedido por Telegram</li><li>portón antes de gastar</li><li>enlace solo en tus dispositivos</li></ul>
-      <p class="origem">Viene de <a href="https://github.com/inematds/inemaccbot" target="_blank" rel="noopener">inemaccbot</a> (código abierto).</p>
+      <p class="origem">Viene de <a href="https://github.com/linnoff88-dev/arckhe-ccbot" target="_blank" rel="noopener">inemaccbot</a> (código abierto).</p>
       </div>
     </article>
     <article class="jeito-l">
@@ -538,7 +537,7 @@
       <p>Son los motores del clima (alertas y pronóstico del tiempo) y del radar viral (finanzas, salud, derecho, fútbol y contabilidad). En la caja, un reloj llama a cada uno en el horario de siempre, y un portero deja pasar solo a los que tú encendiste.</p>
       <p class="analogia"><b>Como en el día a día:</b> mudar una tienda de dirección. Solo abres la tienda nueva después de cerrar la vieja; con las dos abiertas, el cliente recibe el pedido por duplicado.</p>
       <ul class="chips"><li>29 horarios copiados</li><li>todos nacen apagados</li><li>enciendes por grupo o uno a uno</li></ul>
-      <p class="origem">Viene de <a href="https://github.com/inematds/eventosextremospub" target="_blank" rel="noopener">eventosextremospub</a> y del radar viral de INEMA.</p>
+      <p class="origem">Viene de <a href="https://github.com/linnoff88-dev/eventosextremospub" target="_blank" rel="noopener">eventosextremospub</a> y del radar viral de ARCKHÉ AI.</p>
       </div>
     </article>
     <article class="jeito-l">
@@ -561,10 +560,10 @@
       <p class="num">Parte 3</p>
       <h3>El cambio de IA, sin tocar el proyecto</h3>
       <p class="bom">Para usar una sola suscripción, sin reescribir los robots.</p>
-      <p>Cada robot de INEMA dice, en una configuración, qué IA piensa en cada etapa. La caja hace una copia de esa configuración con Codex en todas las etapas y entrega la copia al robot. En tu computadora, el original sigue igual.</p>
+      <p>Cada robot de ARCKHÉ AI dice, en una configuración, qué IA piensa en cada etapa. La caja hace una copia de esa configuración con Codex en todas las etapas y entrega la copia al robot. En tu computadora, el original sigue igual.</p>
       <p class="analogia"><b>Como en el día a día:</b> el adaptador de enchufe en el viaje. El aparato es el mismo; solo cambia el encaje en la pared.</p>
       <ul class="chips"><li>7 robots convertidos</li><li>Claude pasa a ser un aviso que falla</li><li>vuelves atrás quitando la copia</li></ul>
-      <p class="origem">Viene del patrón "proveedor por etapa" que los robots de INEMA ya usan.</p>
+      <p class="origem">Viene del patrón "proveedor por etapa" que los robots de ARCKHÉ AI ya usan.</p>
       </div>
     </article>
   </div>
@@ -638,7 +637,7 @@
         <li><div><strong>Un servidor alquilado con Docker.</strong><span>Servidor alquilado por mes (VPS), sin tarjeta de video. El nuestro tiene 4 núcleos y 15 GB de memoria y comparte espacio con otros 3 servicios. Tu IA necesita acceso a él para montar la caja.</span></div></li>
         <li><div><strong>La suscripción de Codex, con sesión iniciada en el servidor.</strong><span>Es la misma de ChatGPT. Ella paga todo el pensamiento de la caja.</span></div></li>
         <li><div><strong>Un bot nuevo en Telegram.</strong><span>Solo para el servidor; el tuyo de casa sigue siendo tuyo. Se crea en pocos minutos por BotFather, con tu IA guiándote.</span></div></li>
-        <li><div><strong>Tus robots ya funcionando en casa.</strong><span>La caja cambia dónde corren, no lo que hacen. ¿Todavía no los tienes? Empieza por la <a href="https://inematds.github.io/inemaccbot/guia/es/" target="_blank" rel="noopener">guía del bot de video</a>.</span></div></li>
+        <li><div><strong>Tus robots ya funcionando en casa.</strong><span>La caja cambia dónde corren, no lo que hacen. ¿Todavía no los tienes? Empieza por la <a href="https://linnoff88-dev.github.io/arckhe-ccbot/guia/es/" target="_blank" rel="noopener">guía del bot de video</a>.</span></div></li>
       </ul>
     </div>
     <div class="bloco">
@@ -682,7 +681,7 @@
       <h3>Elige el avatar y la voz</h3>
       <p class="mut">En HeyGen, elige un avatar y una voz de la biblioteca o crea tu Digital Twin grabando tu consentimiento. Escucha la voz antes de generar. Puedes usar tu propia voz clonada o una voz lista.</p>
       <p class="mut">Para buscar los IDs del avatar y de la voz o consultar un video ya generado, usa una clave de lectura en Developers → API keys. Consultar esos datos y descargar un archivo listo no dispara una nueva generación.</p>
-      <p><a href="https://github.com/inematds/inemaccbot/blob/master/deploy/docker/README.md#heygen-estúdio-api-ou-assinatura">Mira cómo crear la clave, copiar los IDs y activar cada opción en el README.</a></p>
+      <p><a href="https://github.com/linnoff88-dev/arckhe-ccbot/blob/master/deploy/docker/README.md#heygen-estúdio-api-ou-assinatura">Mira cómo crear la clave, copiar los IDs y activar cada opción en el README.</a></p>
     </div>
   </div>
   <div class="bloco">
@@ -695,7 +694,7 @@
       <li>La caja ya viene configurada en la ruta de la suscripción: indica los IDs de tu avatar y de tu voz. A partir de ahí, cada video descuenta de los créditos del plan.</li>
     </ol>
     <p class="mut">Si el inicio de sesión vence, el flujo avisa y se detiene, sin pasar a la billetera prepaga. Solo hay que repetir el paso 1.</p>
-    <p><a href="https://github.com/inematds/inemaccbot/blob/master/deploy/docker/README.md#entrar-pela-assinatura-créditos-do-plano">Los comandos de cada paso están en el README.</a></p>
+    <p><a href="https://github.com/linnoff88-dev/arckhe-ccbot/blob/master/deploy/docker/README.md#entrar-pela-assinatura-créditos-do-plano">Los comandos de cada paso están en el README.</a></p>
   </div>
 </div></section>
 
@@ -717,7 +716,7 @@
   <div class="duas">
     <div class="bloco">
       <h3>Cómo la imagen ocupa el lugar del avatar</h3>
-      <p class="mut">Los sistemas de video piden el avatar siempre por el mismo camino. En la caja, ese camino tiene un modo "imagen": en lugar de mandar el texto a HeyGen, genera la voz elegida, la une con una imagen fija (el emblema de INEMA.club, con zoom lento) y devuelve el video como si fuera el avatar. Nada va a HeyGen y nada se cobra allá.</p>
+      <p class="mut">Los sistemas de video piden el avatar siempre por el mismo camino. En la caja, ese camino tiene un modo "imagen": en lugar de mandar el texto a HeyGen, genera la voz elegida, la une con una imagen fija (el emblema de ARCKHÉ AI, con zoom lento) y devuelve el video como si fuera el avatar. Nada va a HeyGen y nada se cobra allá.</p>
     </div>
     <div class="bloco">
       <h3>Qué voz elegir</h3>
@@ -744,7 +743,7 @@
       <button class="btn" id="copiar" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar el pedido</span></button>
     </div>
-<pre id="pedidoTxt">Lee el README y los archivos de la carpeta deploy/docker del repositorio https://github.com/inematds/inemaccbot. Antes de cambiar cualquier cosa, comprueba qué existe en GitHub, qué hay ya en la VPS y qué robots y automatizaciones uso. Si todavía no tengo una VPS, explica cómo elegir una y cómo dar acceso por SSH.
+<pre id="pedidoTxt">Lee el README y los archivos de la carpeta deploy/docker del repositorio https://github.com/linnoff88-dev/arckhe-ccbot. Antes de cambiar cualquier cosa, comprueba qué existe en GitHub, qué hay ya en la VPS y qué robots y automatizaciones uso. Si todavía no tengo una VPS, explica cómo elegir una y cómo dar acceso por SSH.
 
 Confirma conmigo si quiero crear una caja nueva o actualizar una que ya existe. Para crear, usa el clon Git y el modo nueva del preparador. Si la máquina ya tiene otra caja, elige otra carpeta de proyectos, otro nombre y otros puertos. Cada caja usa sus propios datos, login y token del bot. Para actualizar, confirma cuál es la caja objetivo, conserva su configuración y usa git pull --ff-only si el código ya está en un clon. Si la caja viene de una copia de archivos, presenta la migración a clon antes de cambiar cualquier carpeta.
 
@@ -759,8 +758,8 @@ Después de mi OK, instala o actualiza la caja, prueba una etapa de IA de cada r
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3">
     <div class="bloco"><h3>¿Quieres solo entender, sin instalar?</h3><p class="mut">Los tres flujos animados y la tabla de arriba son toda la explicación. No hay versión en línea: la caja corre en tu servidor.</p></div>
-    <div class="bloco"><h3>¿Dónde descargar?</h3><p class="mut">No hay instalador. La caja está en el repositorio del bot (la página donde queda el código del kit), en la carpeta deploy/docker: <a href="https://github.com/inematds/inemaccbot/tree/master/deploy/docker" target="_blank" rel="noopener">github.com/inematds/inemaccbot</a>.</p></div>
-    <div class="bloco"><h3>¿Es técnico?</h3><p class="mut">La receta de la caja, los comandos, las pruebas hechas y el proceso de principio a fin están en el <a href="https://github.com/inematds/inemaccbot/blob/master/deploy/docker/README.md" target="_blank" rel="noopener">README de la caja</a> (las instrucciones técnicas, en portugués).</p></div>
+    <div class="bloco"><h3>¿Dónde descargar?</h3><p class="mut">No hay instalador. La caja está en el repositorio del bot (la página donde queda el código del kit), en la carpeta deploy/docker: <a href="https://github.com/linnoff88-dev/arckhe-ccbot/tree/master/deploy/docker" target="_blank" rel="noopener">github.com/linnoff88-dev/arckhe-ccbot</a>.</p></div>
+    <div class="bloco"><h3>¿Es técnico?</h3><p class="mut">La receta de la caja, los comandos, las pruebas hechas y el proceso de principio a fin están en el <a href="https://github.com/linnoff88-dev/arckhe-ccbot/blob/master/deploy/docker/README.md" target="_blank" rel="noopener">README de la caja</a> (las instrucciones técnicas, en portugués).</p></div>
   </div>
 </div></div></section>
 
@@ -781,7 +780,7 @@ Después de mi OK, instala o actualiza la caja, prueba una etapa de IA de cada r
     <div class="numero"><b>3</b><span>trabas medidas: tarjeta de video (ya con camino: Groq en la transcripción y voces sin tarjeta), descarga de YouTube y el avatar (sin saldo en la API y sin el login de la suscripción).</span></div>
     <div class="numero"><b>8 GB</b><span>de tope para la caja, junto a otros 3 servicios que siguieron en el aire.</span></div>
   </div>
-  <p class="sub">Pruebas del 2 de diciembre de 2026 en el servidor de INEMA. El bot encendió y cargó los tres flujos y el comando nuevo; se detuvo solo por falta del bot nuevo de Telegram, que entró en línea el mismo día. La caja volvió sola después de reiniciarse. Una ronda de ensayo del clima, sin publicar, pasó el aviso de prueba y se detuvo en la descarga de YouTube. El 3 de diciembre de 2026 salieron tres videos de prueba completos, sin publicar: un reel corto, un reel de difusión y un video explicativo, cada uno con una voz y una imagen en lugar del avatar.</p>
+  <p class="sub">Pruebas del 2 de diciembre de 2026 en el servidor de ARCKHÉ AI. El bot encendió y cargó los tres flujos y el comando nuevo; se detuvo solo por falta del bot nuevo de Telegram, que entró en línea el mismo día. La caja volvió sola después de reiniciarse. Una ronda de ensayo del clima, sin publicar, pasó el aviso de prueba y se detuvo en la descarga de YouTube. El 3 de diciembre de 2026 salieron tres videos de prueba completos, sin publicar: un reel corto, un reel de difusión y un video explicativo, cada uno con una voz y una imagen en lugar del avatar.</p>
 </div></section>
 
 <section id="perguntas"><div class="wrap"><div class="col">
@@ -798,7 +797,7 @@ Después de mi OK, instala o actualiza la caja, prueba una etapa de IA de cada r
 
 <section class="fecho"><div class="wrap">
   <h2>Y tú: ¿cuál de tus robots todavía depende de la computadora encendida?</h2>
-  <p>Ven a contar y ver otros kits gratis en <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, directo en internet.</p>
+  <p>Ven a contar y ver otros kits gratis en <a href="https://arckhe" target="_blank" rel="noopener">arckhe</a>, directo en internet.</p>
   <div class="cta"><a class="btn" href="#comecar">Ir al pedido</a></div>
 </div></section>
 
@@ -806,9 +805,9 @@ Después de mi OK, instala o actualiza la caja, prueba una etapa de IA de cada r
 
 <footer><div class="wrap">
   <nav aria-label="Pie de página">
-    <span>inemaccbot-docker · kit de INEMA</span>
-    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
-    <a href="https://github.com/inematds/inemaccbot/tree/master/deploy/docker" target="_blank" rel="noopener">GitHub</a>
+    <span>inemaccbot-docker · kit de ARCKHÉ AI</span>
+    <a class="arckhe" href="https://arckhe" target="_blank" rel="noopener">ARCKHÉ AI</a>
+    <a href="https://github.com/linnoff88-dev/arckhe-ccbot/tree/master/deploy/docker" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <button class="tema" id="tema" type="button">Tema claro</button>
 </div></footer>

@@ -1,11 +1,11 @@
 #!/bin/bash
-# systemd-run de mentira para o inema-motores (no container não existe systemd).
+# systemd-run de mentira para o arckhe-motores (no container não existe systemd).
 #
 # Os motores usam `systemd-run --user` por dois motivos: teto de memória
 # (-p MemoryMax=…) e rodar fora do processo do bot. Aqui o teto é o mem_limit do
 # container, então as -p de memória são ignoradas; o resto vira:
 #   --scope ou --wait  → roda em PRIMEIRO plano e devolve o código de saída;
-#   sem eles (serviço) → roda DESTACADO (setsid), log em ~/.local/state/inema-motores/systemd-run/<unit>.log,
+#   sem eles (serviço) → roda DESTACADO (setsid), log em ~/.local/state/arckhe-motores/systemd-run/<unit>.log,
 #                        e sai 0 na hora, como o systemd-run de verdade.
 # Respeita --setenv/-E K=V, --property=WorkingDirectory=… / -p WorkingDirectory=… e --unit.
 set -uo pipefail
@@ -25,19 +25,19 @@ while [ $# -gt 0 ]; do
       if [ "$1" = -p ] || [ "$1" = --property ]; then shift; prop="$1"; else prop="${1#--property=}"; prop="${prop#-p}"; fi
       case "$prop" in WorkingDirectory=*) cwd="${prop#WorkingDirectory=}" ;; esac ;;
     --) shift; break ;;
-    -*) echo "systemd-run (inema-motores): opção ignorada $1" >&2 ;;
+    -*) echo "systemd-run (arckhe-motores): opção ignorada $1" >&2 ;;
     *) break ;;
   esac
   shift
 done
-[ $# -gt 0 ] || { echo "systemd-run (inema-motores): sem comando" >&2; exit 2; }
+[ $# -gt 0 ] || { echo "systemd-run (arckhe-motores): sem comando" >&2; exit 2; }
 [ -n "$cwd" ] && cd "$cwd"
 for e in "${envs[@]+"${envs[@]}"}"; do export "$e"; done
 
 if [ "$scope" = 1 ] || [ "$wait" = 1 ]; then
   exec "$@"
 fi
-logs="$HOME/.local/state/inema-motores/systemd-run"; mkdir -p "$logs"
+logs="$HOME/.local/state/arckhe-motores/systemd-run"; mkdir -p "$logs"
 setsid nohup "$@" >"$logs/$unit.log" 2>&1 < /dev/null &
-echo "Running as unit: $unit.service (inema-motores, log $logs/$unit.log)" >&2
+echo "Running as unit: $unit.service (arckhe-motores, log $logs/$unit.log)" >&2
 exit 0

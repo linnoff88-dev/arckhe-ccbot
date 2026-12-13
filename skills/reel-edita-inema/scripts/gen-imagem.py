@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gen-imagem.py — wrapper do inemaimg (flux2-klein) para a skill reel-edita-inema.
+"""gen-imagem.py — wrapper do inemaimg (flux2-klein) para a skill reel-edita-arckhe.
 
 Gera uma imagem via a API HTTP local do inemaimg (POST localhost:8000/generate) e
 grava o PNG. NAO usa fal (a regra do perfil e midia 100% local). Robusto ao nome do

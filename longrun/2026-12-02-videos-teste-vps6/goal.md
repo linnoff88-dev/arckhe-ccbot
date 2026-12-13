@@ -11,7 +11,7 @@ Travas:
 - O token do bot nunca vai para o git (o repo é público).
 
 ## Critérios de pronto
-1. Guia `guia/docker` (PT/EN/ES) com a tabela da transcrição e a nota "avatar pela API do HeyGen (avatar_iii)": `curl -s https://inematds.github.io/inemaccbot/guia/docker/ | grep -c "whisper-large-v3-turbo"` → ≥ 1 (idem `/en/` e `/es/`).
+1. Guia `guia/docker` (PT/EN/ES) com a tabela da transcrição e a nota "avatar pela API do HeyGen (avatar_iii)": `curl -s https://linnoff88-dev.github.io/arckhe-ccbot/guia/docker/ | grep -c "whisper-large-v3-turbo"` → ≥ 1 (idem `/en/` e `/es/`).
 2. Chave HeyGen por API: com `HEYGEN_VIA=api`, `node engine/heygen-studio.mjs --seco` mostra o pedido da API sem abrir navegador. Sem a variável, o comportamento é o mesmo de antes (estúdio).
 3. Um vídeo por sistema (promoavatar, rtex, explicavideo, refazvideo, eventosextremos, radar-viral/nicho), com MP4 entregue no chat do Nei pelo bot da VPS. Quando o avatar falhar, o vídeo vai sem avatar, com imagem no lugar, e a mensagem diz o que falhou.
 4. A lista do que falta para rodar vídeos na VPS está escrita no README do docker e no state.md.

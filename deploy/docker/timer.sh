@@ -1,5 +1,5 @@
 #!/bin/bash
-# inema-timer <grupo> <nome> -- <comando...>
+# arckhe-timer <grupo> <nome> -- <comando...>
 #
 # Porteiro dos timers do container. O crontab chama TODOS os motores sempre;
 # quem decide se roda é a variável MOTORES_TIMERS (no .env do compose):
@@ -19,10 +19,10 @@ case "$ligados" in
   *) exit 0 ;;
 esac
 
-[ -f "$HOME/.local/state/inema-motores/ambiente.sh" ] && . "$HOME/.local/state/inema-motores/ambiente.sh"
+[ -f "$HOME/.local/state/arckhe-motores/ambiente.sh" ] && . "$HOME/.local/state/arckhe-motores/ambiente.sh"
 logs="$HOME/projetos/inemaccbot/state/timers"
-mkdir -p "$logs" "$HOME/.local/state/inema-motores/travas"
-trava="$HOME/.local/state/inema-motores/travas/$nome.lock"
+mkdir -p "$logs" "$HOME/.local/state/arckhe-motores/travas"
+trava="$HOME/.local/state/arckhe-motores/travas/$nome.lock"
 {
   echo "=== $(date '+%F %T') $nome: $*"
   flock -n "$trava" "$@"

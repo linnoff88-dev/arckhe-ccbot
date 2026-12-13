@@ -52,7 +52,7 @@ if (VIA === 'estudio') {
 
 // HEYGEN_VIA=imagem (Nei, 03/12/2026: "em vez do heygen coloca uma imagem"): NADA vai ao HeyGen. A fala vira voz pelo
 // inema-voz (motor em AVATAR_IMAGEM_VOZ, sem cair em outro), por cima de uma imagem parada (AVATAR_IMAGEM, padrão o
-// emblema INEMA.club) com zoom lento. O mp4 fica em ~/.local/state/inema-motores/avatar-imagem/<id>.mp4 e o
+// emblema ARCKHÉ.club) com zoom lento. O mp4 fica em ~/.local/state/inema-motores/avatar-imagem/<id>.mp4 e o
 // heygen-baixar-vps.mjs entrega dali quando o chamador pede o download desse id.
 if (VIA === 'imagem') {
   if (process.env.VOZ_ATIVA === '0') sair('narração desativada no Docker. Confira VOZ_ATIVA no .env');

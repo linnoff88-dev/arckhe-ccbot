@@ -3,7 +3,7 @@
 sai do Codex image_gen (assinatura, nunca API). Nei, 07/12/2026: "imagens no codex".
 
 Entra por bind-mount sobre promoavatar/scripts/gen-imagem.py e sobre a cópia da skill
-reel-edita-inema (os repos não mudam). A VPS não tem placa de vídeo, então o inemaimg
+reel-edita-arckhe (os repos não mudam). A VPS não tem placa de vídeo, então o inemaimg
 (flux2-klein local) não existe aqui.
 
 Uso (igual ao original; --model/--steps/--seed/--seed-key/--host são aceitos e ignorados):

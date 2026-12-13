@@ -1,20 +1,20 @@
-> ⚠️ **Mudou para o repo [`inemaccbot-vps-docker`](https://github.com/inematds/inemaccbot-vps-docker)** (07/12/2026). Esta pasta fica como estava até essa data, para as caixas
+> ⚠️ **Mudou para o repo [`inemaccbot-vps-docker`](https://github.com/linnoff88-dev/arckhe-ccbot-vps-docker)** (07/12/2026). Esta pasta fica como estava até essa data, para as caixas
 > que ainda sobem daqui, e **não recebe mais mudanças**: o pacote novo traz os substitutos do inemavox para o
 > refazvideo e o explicavideo pela 7871. Para migrar, veja "Mudar uma caixa da pasta antiga" no README de lá.
 
-# inema-motores — inemaccbot + motores de vídeo num Docker na VPS6, tudo pelo Codex
+# arckhe-motores — inemaccbot + motores de vídeo num Docker na VPS6, tudo pelo Codex
 
 Pedido do Nei (02/12/2026): rodar o **inemaccbot** com **promoavatar**, **explicavideos**,
 **refazvideo**, **rtex**, **radar-viral** e **eventosextremos** num Docker numa VPS, **usando o
 Codex para tudo**. Em 07/12/2026 entrou o **r7ex**, e o padrão da caixa passou a ser **avatar pelos
 créditos da assinatura HeyGen** e **imagens pelo Codex `image_gen`**.
 
-📖 Guia para leigos ("Fábrica numa caixa", PT/EN/ES): https://inematds.github.io/inemaccbot/guia/docker/
+📖 Guia para leigos ("Fábrica numa caixa", PT/EN/ES): https://linnoff88-dev.github.io/arckhe-ccbot/guia/docker/
 
 [Prompt de instalação para copiar](PROMPT-INSTALACAO.md)
 
-- **Onde:** VPS6 (4 vCPU, 15 GB, sem GPU; IP e chave em `~/projetos/wifi/VPS.md`, fora deste repo público), container `inema-motores`.
-- **IA:** só Codex (assinatura ChatGPT, conta inematds, `~/.codex` do nmaldaner montado).
+- **Onde:** VPS6 (4 vCPU, 15 GB, sem GPU; IP e chave em `~/projetos/wifi/VPS.md`, fora deste repo público), container `arckhe-motores`.
+- **IA:** só Codex (assinatura ChatGPT, conta linnoff88-dev, `~/.codex` do nmaldaner montado).
   Não há Claude no container: `claude` é um aviso que sai com 127 e diz qual passo trocar.
 - **Código:** os clones ficam na pasta de projetos que você escolher no host. Na caixa, eles
   são montados em `/home/nmaldaner/projetos`, o caminho esperado pelos motores.
@@ -29,7 +29,7 @@ que tenha acesso ao Docker.
 ```bash
 mkdir -p ~/caixas/video-1
 cd ~/caixas/video-1
-git clone https://github.com/inematds/inemaccbot.git
+git clone https://github.com/linnoff88-dev/arckhe-ccbot.git
 cd inemaccbot/deploy/docker
 ./diagnostico.sh
 ./preparar-clone.sh nova video-1 8202 8090
@@ -37,7 +37,7 @@ cd inemaccbot/deploy/docker
 
 O preparo clona os motores públicos, gera os catálogos e cria os dois arquivos `.env`.
 O login Codex, as chaves e os perfis desta instalação ficam em
-`~/caixas/video-1/.inema-home`. O comando de preparo não inicia a caixa.
+`~/caixas/video-1/.arckhe-home`. O comando de preparo não inicia a caixa.
 
 Revise os limites de CPU e RAM no `.env` do Docker. Se for ligar o Telegram,
 configure um token próprio e os chats permitidos no `.env` do bot. Em seguida:
@@ -91,14 +91,14 @@ a porta local da caixa escolhida.
 | inemaccbot | processo principal (`node dist/index.js`) | `MOTOR_PADRAO=codex` (runner `codex exec`) |
 | promoavatar, rtex, r7ex, explicavideo | fluxos do bot (`/promoavatar`, `/rtex`, `/r7ex`, `/explicavideo`) | fases de agente pelo motor do bot; `rtex/producao/ia.yaml` e `r7ex/producao/ia.yaml` convertidos; críticos do explicavideos com `CRITICO_MOTOR=codex` |
 | produção do rtex e do r7ex | timers `rtex-producao` e `r7ex-producao` (grupo `producao`, a cada 5 min) | sem esse grupo em `MOTORES_TIMERS`, o `/rtex` e o `/r7ex` param na fase `producao`. A produção termina em `na_fila`; a fila do canal não roda no container |
-| imagens | `gen-imagem.py` do promoavatar e da skill `reel-edita-inema` trocado por `gen-imagem-codex.py` (bind-mount) | Codex `image_gen` (assinatura); explicavideos, rtex e r7ex já usam o Codex |
+| imagens | `gen-imagem.py` do promoavatar e da skill `reel-edita-arckhe` trocado por `gen-imagem-codex.py` (bind-mount) | Codex `image_gen` (assinatura); explicavideos, rtex e r7ex já usam o Codex |
 | refazvideo | skill nova do bot (`/refazvideo … \| avatar=sim`, regra proposta: precisa do OK do Nei) | agente Codex seguindo `refazvideo/AGENTS.md`; sem `avatar=sim` para no portão do HeyGen |
 | eventosextremos | timers `clima*` (supercronic) | `eventosextremospub/auto/ia.yaml` convertido |
 | radar-viral | timer `radar-viral` + os 5 nichos (fin, fut, conta, saúde, adv) | `*/auto/ia.yaml` convertidos |
-| tradutor central | `inema-traduz` | `INEMA_TRADUCAO_MOTOR=codex` |
+| tradutor central | `arckhe-traduz` | `INEMA_TRADUCAO_MOTOR=codex` |
 
-A conversão dos `ia.yaml` é feita no boot por `inema-codex-ia` (cópia em
-`~/.local/state/inema-motores/ia/`, apontada por `INEMA_IA_CONFIG_<REPO>_<PASTA>`): os repos
+A conversão dos `ia.yaml` é feita no boot por `arckhe-codex-ia` (cópia em
+`~/.local/state/arckhe-motores/ia/`, apontada por `INEMA_IA_CONFIG_<REPO>_<PASTA>`): os repos
 não mudam e a spark segue com a configuração dela.
 
 ## Uma caixa, ativação por recurso
@@ -121,7 +121,7 @@ aplique com `docker compose up -d`.
 |---|---|
 | Bot Telegram | Ponha um token próprio da VPS e os chats permitidos no `.env` do bot. Se só esse arquivo mudou, use `docker compose restart`. |
 | Narração | `VOZ_ATIVA=1` e `VOZ_MOTORES=edge` (ou o motor escolhido). ElevenLabs e Fish precisam da chave correspondente. |
-| Kokoro | Se quiser o modelo local pré-baixado (~340 MB), use `KOKORO_PREINSTALADO=1` antes de `docker compose up -d --build`. Se preferir baixar depois, execute `docker compose exec -T motores inema-kokoro` e os arquivos ficam no volume de estado. Para usar a voz, ligue `VOZ_ATIVA` e selecione `kokoro`. |
+| Kokoro | Se quiser o modelo local pré-baixado (~340 MB), use `KOKORO_PREINSTALADO=1` antes de `docker compose up -d --build`. Se preferir baixar depois, execute `docker compose exec -T motores arckhe-kokoro` e os arquivos ficam no volume de estado. Para usar a voz, ligue `VOZ_ATIVA` e selecione `kokoro`. |
 | Imagem e voz | `HEYGEN_VIA=imagem`, `VOZ_ATIVA=1`, `AVATAR_IMAGEM_VOZ=edge` (ou `kokoro`) e `AVATAR_IMAGEM` apontando para uma imagem acessível dentro da caixa. |
 | Avatar HeyGen | Escolha Estúdio, API pré-paga ou créditos da assinatura. Veja [como escolher avatar e voz](#heygen-estúdio-api-ou-assinatura). |
 | Transcrição Groq | `WHISPER_GROQ=1` e chave Groq autorizada na configuração privada. |
@@ -133,7 +133,7 @@ imagem atual. Rode, ainda com o container antigo ligado:
 
 ```bash
 docker compose exec -T motores sh -c '
-  destino="$HOME/.local/state/inema-motores/kokoro"
+  destino="$HOME/.local/state/arckhe-motores/kokoro"
   mkdir -p "$destino"
   cp -n /opt/kokoro/kokoro-v1.0.onnx /opt/kokoro/voices-v1.0.bin "$destino/"'
 ```
@@ -300,8 +300,8 @@ Referência: [Autenticação da CLI oficial](https://github.com/heygen-com/heyge
    da VPS não trazem edições de outra máquina (o `sincronizar.sh` não copia mais esses arquivos). Confira se a rotina ou o canal
    já são atendidos por outra caixa para evitar entregas duplicadas.
 7. ⚙️ **Rodar**: o bot atende os pedidos; o supercronic dispara os timers nos horários da spark
-   (crontab no fuso America/Sao_Paulo); `inema-timer` registra em `inemaccbot/state/timers/<nome>.log`.
-8. 🧠 **Acompanhar**: `docker compose logs -f`, `state/timers/*.log`, `docker stats inema-motores`.
+   (crontab no fuso America/Sao_Paulo); `arckhe-timer` registra em `inemaccbot/state/timers/<nome>.log`.
+8. 🧠 **Acompanhar**: `docker compose logs -f`, `state/timers/*.log`, `docker stats arckhe-motores`.
 9. 🧠 **Liberar o painel do yt-pub-x3** (uma vez): senha, redes e nome da máquina no `deploy/docker/.env`,
    pasta de logins no host, `docker compose up -d --build` e `tailscale serve --bg --tcp 8090 tcp://localhost:8090`.
    Passo a passo em [yt-pub-x3 no container](#yt-pub-x3-no-container-painel-canais-e-login).
@@ -315,7 +315,7 @@ Referência: [Autenticação da CLI oficial](https://github.com/heygen-com/heyge
 
 ## yt-pub-x3 no container: painel, canais e login
 
-O yt-pub-x3 é a fila de publicação dos motores. Aqui ele roda dentro do `inema-motores`, com banco
+O yt-pub-x3 é a fila de publicação dos motores. Aqui ele roda dentro do `arckhe-motores`, com banco
 próprio (`yt-pub-x3/data/x3.db` no host): hub (`hub.py`) e painel (`dashboard/server.py 8090 --rede`)
 sobem pelo entrypoint. Ele nasce **vazio** (nenhum canal) e em **simulação** (`X3_PUBLICAR=0`): nada sai
 para o YouTube e o bot entrega como antes, porque `resolverEntradaX3` só usa o x3 quando
@@ -466,7 +466,7 @@ docker compose exec motores codex login status
 ## Testes feitos em 02/12/2026 (VPS6)
 
 - Container `Up`, `restart: unless-stopped`, `mem_limit 8g`, `cpus 3`; volta sozinho após `docker restart`.
-- `codex exec` dentro do container → `OK` (conta inematds). Com ferramentas
+- `codex exec` dentro do container → `OK` (conta linnoff88-dev). Com ferramentas
   (`-s danger-full-access`, o modo dos agentes do bot e das etapas `agente`): rodou `ffmpeg -version`
   e gravou arquivo em `state/`.
 - `claude --version` → "claude desativado…", saída 127.
@@ -474,7 +474,7 @@ docker compose exec motores codex login status
   refazvideo) e a recuperação da fila; só para no `getMe` 401, como esperado (falta o token real).
 - `ia_motor.executar` real pelo Codex: rtex `critico`, eventosextremospub `ajuste_visual` (agente),
   finviral e saudeviral `roteiro_curto_diario` → `OK`. explicavideos `critico_motor` → `codex gpt-6.2-sol` → `OK`.
-- `inema-traduz` → tradução pelo Codex.
+- `arckhe-traduz` → tradução pelo Codex.
 - `supercronic -test` → crontab válido. Porteiro: com `MOTORES_TIMERS` vazio nada roda; com o grupo ligado, roda.
 - `systemd-run` substituto: `--scope` em primeiro plano, serviço destacado com `WorkingDirectory`/`--setenv`.
 - Link do vídeo: `http://<ip-tailscale>:8202/…` abre pela tailnet; a 8202 no IP público fica fechada.
@@ -502,9 +502,9 @@ o avatar sai **só pela API do HeyGen, engine `avatar_iii`**, a transcrição va
 |---|---|---|
 | Bot | ✅ @inemaccvps6bot no ar; entrega no chat do Nei testada | — |
 | Avatar do HeyGen | ❌ carteira da API do HeyGen com **US$ 0,02**; OAuth da CLI `heygen` (créditos da assinatura) vencido, e a CLI não está na VPS | recarregar a carteira **ou** `heygen auth login --oauth` (com `HEYGEN_NO_BROWSER=1` a CLI imprime o link) numa CLI x86 na VPS |
-| Voz sem GPU | ✅ `inema-voz`: ElevenLabs (clone do Nei), Edge, Kokoro (CPU); Fish sem chave na VPS | — |
-| Vídeo **sem** HeyGen (ensaio) | ✅ `HEYGEN_VIA=imagem`: imagem parada + voz do `inema-voz` no lugar do avatar (`AVATAR_IMAGEM_VOZ` escolhe o motor); testado em 03/12 no rtex, explicavideo e promoavatar | o padrão segue `api` |
-| Transcrição sem GPU | ✅ `inema-whisper-groq` na 7871 (Groq turbo) para rtex/r7ex/cardshorts; explicavideos com `transcriber` ≠ `whisper-local` | — |
+| Voz sem GPU | ✅ `arckhe-voz`: ElevenLabs (clone do Nei), Edge, Kokoro (CPU); Fish sem chave na VPS | — |
+| Vídeo **sem** HeyGen (ensaio) | ✅ `HEYGEN_VIA=imagem`: imagem parada + voz do `arckhe-voz` no lugar do avatar (`AVATAR_IMAGEM_VOZ` escolhe o motor); testado em 03/12 no rtex, explicavideo e promoavatar | o padrão segue `api` |
+| Transcrição sem GPU | ✅ `arckhe-whisper-groq` na 7871 (Groq turbo) para rtex/r7ex/cardshorts; explicavideos com `transcriber` ≠ `whisper-local` | — |
 | Download do YouTube (refazvideo, boletim do clima) | ❌ "not a bot" em todos os clientes do yt-dlp (default, tv_simply, web_safari, mweb, android_vr — 03/12) | cookies de uma conta logada na VPS |
 | yt-pub-x3 | ✅ no container desde 04/12: hub + painel na 8090 (Tailscale, usuário `x3`, senha no `.env`), banco próprio e vazio, **sem canal e em simulação** (`X3_PUBLICAR=0`). O x3 da spark não muda | publicar de verdade: escolher os canais da VPS (saem da fila da spark, senão dois hubs publicam no mesmo canal), pôr `canais/<canal>.yaml` + login pelo painel e `X3_PUBLICAR=1` |
 | Metricool / Blotato | ⏸ depois | — |
@@ -529,7 +529,7 @@ o avatar sai **só pela API do HeyGen, engine `avatar_iii`**, a transcrição va
   do Docker; perfil novo abre normal. Falta o Nei logar o HeyGen num perfil novo na VPS (tela `:99`).
   Até lá as fases de estúdio (promoavatar `estudio`, avatar do explicavideo/rtex/eventos) param ali.
 - **Comando à mão** (`docker compose exec motores …`) não carrega o ambiente do bot: rode
-  `. ~/.local/state/inema-motores/ambiente.sh` antes, senão o crítico do rtex cai no `claude` desativado.
+  `. ~/.local/state/arckhe-motores/ambiente.sh` antes, senão o crítico do rtex cai no `claude` desativado.
 - **Ensaio sem HeyGen:** `docker compose exec -e HEYGEN_VIA=imagem -e AVATAR_IMAGEM_VOZ=edge motores …`
   (elevenlabs | edge | kokoro | fish) — vale para explicavideos `bot/avatar.sh` e `rtex.py fazer`.
 - **Telethon**: nunca copiar a sessão da spark (AUTH_KEY_DUPLICATED derruba as duas).

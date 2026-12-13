@@ -1,22 +1,22 @@
 #!/usr/bin/env python3
-"""inema-voz — narração no container da VPS6, sem GPU (Nei, 03/12/2026: "já crie estas opções dentro do contêiner").
+"""arckhe-voz — narração no container da VPS6, sem GPU (Nei, 03/12/2026: "já crie estas opções dentro do contêiner").
 
 Motores:
   elevenlabs  API, clone da voz do Nei (ELEVENLABS_VOICE_ID = "NM2 Eventos Extremos"), eleven_multilingual_v2.
   fish        API do Fish Audio (FISH_AUDIO_API_KEY + FISH_VOICE_ID = reference_id de um clone).
   edge        Edge TTS (serviço da Microsoft, grátis), vozes fixas: pt-BR-AntonioNeural por padrão.
-  kokoro      local em CPU (modelo instalado com inema-kokoro), voz pm_alex por padrão.
+  kokoro      local em CPU (modelo instalado com arckhe-kokoro), voz pm_alex por padrão.
 
-  inema-voz --texto-arquivo fala.txt --saida voz.mp3 [--motor auto|elevenlabs|fish|edge|kokoro] [--voz ID]
+  arckhe-voz --texto-arquivo fala.txt --saida voz.mp3 [--motor auto|elevenlabs|fish|edge|kokoro] [--voz ID]
   --motor auto (padrão) tenta VOZ_MOTORES em ordem (padrão "elevenlabs,edge") e usa o primeiro que funcionar.
 Saída: o arquivo em mp3 (ou wav, pela extensão) e, na última linha, `RESULT: <arquivo> <motor> <segundos>`.
-Erro: `ERRO: <motivo>`, código 3. As chaves são lidas em runtime dos .env de ~/.config/inema (nunca impressas).
+Erro: `ERRO: <motivo>`, código 3. As chaves são lidas em runtime dos .env de ~/.config/arckhe (nunca impressas).
 """
 import argparse, json, os, re, subprocess, sys, tempfile, urllib.request
 from pathlib import Path
 
-ENVS = [os.environ.get('VOZ_ENV_PATH', ''), str(Path.home() / '.config/inema/.env'),
-        str(Path.home() / '.config/inema/openpcbotv2.env')]
+ENVS = [os.environ.get('VOZ_ENV_PATH', ''), str(Path.home() / '.config/arckhe/.env'),
+        str(Path.home() / '.config/arckhe/openpcbotv2.env')]
 
 
 def chave(nome):
@@ -80,12 +80,12 @@ def edge(texto, voz, bruto):
 def kokoro(texto, voz, bruto):
     legado = Path('/opt/kokoro')
     padrao = legado if (legado / 'kokoro-v1.0.onnx').is_file() else (
-        Path.home() / '.local/state/inema-motores/kokoro'
+        Path.home() / '.local/state/arckhe-motores/kokoro'
     )
     pasta = Path(os.environ.get('KOKORO_DIR') or padrao)
     arquivos = ('kokoro-v1.0.onnx', 'voices-v1.0.bin')
     if not all((pasta / nome).is_file() for nome in arquivos):
-        raise RuntimeError('modelo Kokoro ausente: execute inema-kokoro depois de autorizar o download')
+        raise RuntimeError('modelo Kokoro ausente: execute arckhe-kokoro depois de autorizar o download')
     from kokoro_onnx import Kokoro
     import soundfile as sf
     k = Kokoro(str(pasta / 'kokoro-v1.0.onnx'), str(pasta / 'voices-v1.0.bin'))

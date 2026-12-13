@@ -10,21 +10,21 @@ O INEMACCBOT é o sucessor do `inemaccvbot`.
 
 ## 📖 Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/inemaccbot/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/**
 
-Fábrica numa caixa (o bot e os robôs de vídeo num servidor alugado, em Docker, só com o Codex): **https://inematds.github.io/inemaccbot-vps-docker/guia/** (repo próprio: [inemaccbot-vps-docker](https://github.com/inematds/inemaccbot-vps-docker))
+Fábrica numa caixa (o bot e os robôs de vídeo num servidor alugado, em Docker, só com o Codex): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/** (repo próprio: [inemaccbot-vps-docker](https://github.com/linnoff88-dev/arckhe-ccbot-vps-docker))
 
-[Criar ou atualizar uma caixa por clone Git](https://github.com/inematds/inemaccbot-vps-docker#criar-ou-atualizar-por-clone-git) · [Prompt de instalação do Docker](https://github.com/inematds/inemaccbot-vps-docker/blob/main/PROMPT-INSTALACAO.md) · [Opções de ativação](https://github.com/inematds/inemaccbot-vps-docker#uma-caixa-ativação-por-recurso)
+[Criar ou atualizar uma caixa por clone Git](https://github.com/linnoff88-dev/arckhe-ccbot-vps-docker#criar-ou-atualizar-por-clone-git) · [Prompt de instalação do Docker](https://github.com/linnoff88-dev/arckhe-ccbot-vps-docker/blob/main/PROMPT-INSTALACAO.md) · [Opções de ativação](https://github.com/linnoff88-dev/arckhe-ccbot-vps-docker#uma-caixa-ativação-por-recurso)
 
-[HeyGen no Docker: Estúdio, API ou assinatura](https://github.com/inematds/inemaccbot-vps-docker#heygen-estúdio-api-ou-assinatura)
+[HeyGen no Docker: Estúdio, API ou assinatura](https://github.com/linnoff88-dev/arckhe-ccbot-vps-docker#heygen-estúdio-api-ou-assinatura)
 
 Mapa da arquitetura (diagramas do bot, do `promoavatar` e do `promoavatar3`, os arquivos de
-configuração e onde alterar cada coisa): **https://inematds.github.io/inemaccbot/guia/arquitetura.html**
+configuração e onde alterar cada coisa): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/arquitetura.html**
 
 **Estado: etapas 0 a 5 concluídas, mais os fluxos de domínio.** A fila é durável (SQLite em
 WAL, lease com heartbeat, drain, claim atômico), o gateway fala com o Telegram, as skills
 rodam como agente (`transcrever`, `dublar`, `explicativo`, `curso`, `demo`, `reel`,
-`reelinematds`), e o motor de fluxos executa pipelines com estado por fase e alvo,
+`reellinnoff88-dev`), e o motor de fluxos executa pipelines com estado por fase e alvo,
 definição congelada, portão humano e retomada. O v1 (`inemaccvbot`, `mkivideos`,
 `mkitexto`) está desligado.
 
@@ -49,7 +49,7 @@ scripts, e ambas têm o passo a passo manual como leitura de fundo:
   — as duas rotas, passo a passo. É o que explica o que os scripts automatizam.
 
 > 🐳 **Numa VPS, em Docker e só com o Codex** (bot + promoavatar, rtex, explicavideo, refazvideo,
-> eventosextremos, radar-viral e r7ex): repo próprio [`inemaccbot-vps-docker`](https://github.com/inematds/inemaccbot-vps-docker) desde 07/12/2026.
+> eventosextremos, radar-viral e r7ex): repo próprio [`inemaccbot-vps-docker`](https://github.com/linnoff88-dev/arckhe-ccbot-vps-docker) desde 07/12/2026.
 
 ## Instalação (passo a passo)
 
@@ -92,7 +92,7 @@ Nada disso afeta o resto do bot: sem Chromium, só a rota `| estudio` fica fora.
 ### 1. Clonar e instalar
 
 ```bash
-git clone git@github.com:inematds/inemaccbot.git ~/projetos/inemaccbot
+git clone git@github.com:linnoff88-dev/inemaccbot.git ~/projetos/inemaccbot
 cd ~/projetos/inemaccbot
 npm ci            # `ci`, não `install`: instalação reproduzível pelo lockfile
 ```
@@ -115,14 +115,14 @@ e não são submódulos — clone os dois como irmãos deste diretório:
 
 ```bash
 cd ..   # a pasta que contém o inemaccbot
-git clone https://github.com/inematds/promoavatar.git
-git clone https://github.com/inematds/promoavatar3.git
+git clone https://github.com/linnoff88-dev/promoavatar.git
+git clone https://github.com/linnoff88-dev/promoavatar3.git
 # os outros fluxos do catálogo (só se for usar o comando deles)
-git clone https://github.com/inematds/musicavideo.git
-git clone https://github.com/inematds/r7ex.git
-git clone https://github.com/inematds/rtex.git
-git clone https://github.com/inematds/rtexjp.git
-git clone https://github.com/inematds/explicavideos.git
+git clone https://github.com/linnoff88-dev/musicavideo.git
+git clone https://github.com/linnoff88-dev/r7ex.git
+git clone https://github.com/linnoff88-dev/rtex.git
+git clone https://github.com/linnoff88-dev/rtexjp.git
+git clone https://github.com/linnoff88-dev/explicavideos.git
 ```
 
 Sem eles o boot sobe, mas dezenas de testes falham e `/promoavatar` e `/promoavatar3`
@@ -268,7 +268,7 @@ partido e o público renasceu de um commit órfão — quem clonou antes não te
 comum com o `origin`, e nenhum `git pull` traz o código novo (o sintoma é "puxei e não
 veio nada", com `start.sh` simplesmente ausente). O script imprime a receita de
 migração com os caminhos já preenchidos, preservando `.env`, banco e arquivos não
-rastreados. O histórico velho continua em `inematds/inemaccbotx` (privado).
+rastreados. O histórico velho continua em `linnoff88-dev/inemaccbotx` (privado).
 
 ### 10. Numa VPS: onde cada arquivo mora
 
@@ -583,7 +583,7 @@ bot o pluga só com o nome, sem adaptador local.
 
 > 📘 **Exemplo completo, do clone ao primeiro job:**
 > [**`docs/instalar-analisevideo.md`**](docs/instalar-analisevideo.md) — plugar um repo
-> externo ([`analisevideo`](https://github.com/inematds/analisevideo)) pelas DUAS rotas,
+> externo ([`analisevideo`](https://github.com/linnoff88-dev/analisevideo)) pelas DUAS rotas,
 > com os campos que cada validador cobra, a chave no cofre, e a tabela de sintoma → causa
 > quando o boot recusa subir. As duas seções abaixo são o resumo; o documento é o passo a
 > passo que alguém segue na mão numa VPS.
@@ -770,7 +770,7 @@ detalhe longo dentro deste arquivo, é bug de organização — abra um issue ou
 - [`docs/arquitetura.md`](docs/arquitetura.md) — boot, desligamento, filas, tarefas
   `function`, convenções. Leitura de quem mexe no código.
 - [`docs/instalar-analisevideo.md`](docs/instalar-analisevideo.md) — plugar um repo
-  externo (o [`analisevideo`](https://github.com/inematds/analisevideo)) no bot, à mão,
+  externo (o [`analisevideo`](https://github.com/linnoff88-dev/analisevideo)) no bot, à mão,
   pelas duas rotas: skill de catálogo e repo de domínio. Serve de molde para qualquer
   outra integração.
 - [`docs/integrar-um-repo.md`](docs/integrar-um-repo.md) — **por que o manifesto e o
@@ -803,14 +803,14 @@ detalhe longo dentro deste arquivo, é bug de organização — abra um issue ou
 
 **Domínios** (público, gatilho, canal, prompt, template — nada disso é do bot):
 
-- [`promoavatar3`](https://github.com/inematds/promoavatar3) — o domínio **ativo**.
-- [`promoavatar`](https://github.com/inematds/promoavatar) — **congelado** desde
+- [`promoavatar3`](https://github.com/linnoff88-dev/promoavatar3) — o domínio **ativo**.
+- [`promoavatar`](https://github.com/linnoff88-dev/promoavatar) — **congelado** desde
   2026-08-06; mantido de pé, sem receber mudança de comportamento.
-- [`musicavideo`](https://github.com/inematds/musicavideo) — `/musicavideo`: frase → música, capa e clipe, com portão em cada fase.
-- [`r7ex`](https://github.com/inematds/r7ex) — `/r7ex`: reel viral 9:16 de 7 etapas, sem portão humano.
-- [`rtex`](https://github.com/inematds/rtex) — `/rtex`: reel 9:16 de N peças com pergunta de opinião e avatar real, sem portão humano.
-- [`rtexjp`](https://github.com/inematds/rtexjp) — `/rtexjp`: reel ilustrado 9:16 azul-marinho, tudo local, sem portão humano.
-- [`explicavideos`](https://github.com/inematds/explicavideos) — `/explicavideo`: explicavideo com avatar em 16:9, 9:16 ou os dois, publicado no canal, sem portão humano.
+- [`musicavideo`](https://github.com/linnoff88-dev/musicavideo) — `/musicavideo`: frase → música, capa e clipe, com portão em cada fase.
+- [`r7ex`](https://github.com/linnoff88-dev/r7ex) — `/r7ex`: reel viral 9:16 de 7 etapas, sem portão humano.
+- [`rtex`](https://github.com/linnoff88-dev/rtex) — `/rtex`: reel 9:16 de N peças com pergunta de opinião e avatar real, sem portão humano.
+- [`rtexjp`](https://github.com/linnoff88-dev/rtexjp) — `/rtexjp`: reel ilustrado 9:16 azul-marinho, tudo local, sem portão humano.
+- [`explicavideos`](https://github.com/linnoff88-dev/explicavideos) — `/explicavideo`: explicavideo com avatar em 16:9, 9:16 ou os dois, publicado no canal, sem portão humano.
 - Todos os fluxos, com prefixo, fases e portão: [`docs/fluxos.md`](docs/fluxos.md).
 
 **Histórico e análises:**

@@ -28,13 +28,13 @@ Bom para primeira versão/preview. Sem animação.
 
 ### B) COM MOVIMENTO — Hyperframes (caminho de entrega)
 Quando o topo tem **headline animado**, **legendas** sincronizadas ou o Modo 3 (painel de imagens na base):
-1. `bash ~/.claude/skills/reel-edita-inema/scripts/hf.sh init` numa pasta `motion/`, canvas **1080×1920**.
+1. `bash ~/.claude/skills/reel-edita-arckhe/scripts/hf.sh init` numa pasta `motion/`, canvas **1080×1920**.
 2. Três camadas de vídeo/painel nas bandas (use os `data-*` de tempo do motor — `02-motion-graphics.md`):
    - **topo:** headline animado (entra o gancho nos 1-3s) — ou `<img>` da imagem gerada (`gen-imagem.py`).
    - **meio:** `<video>` do avatar (recorte 1080×608, `object-fit: cover`).
    - **base:** `<video>` do explicativo, OU painel de imagens (Modo 3).
 3. Legendas na **altura do peito** sobre a faixa do meio (`07-subtitulos.md`, palavra-chave em `#FACC15`).
-4. **CTA** "Saiba mais no inema.club" nos últimos ~1.5s.
+4. **CTA** "Saiba mais no arckhe" nos últimos ~1.5s.
 5. `lint`/`check` a 0 erros + `python3 scripts/lint-timeline.py motion/index.html` (nenhum beat > 4s) antes de renderizar.
 6. Render `--quality standard` → QC com `/watch` → corrige → `--quality high`.
 

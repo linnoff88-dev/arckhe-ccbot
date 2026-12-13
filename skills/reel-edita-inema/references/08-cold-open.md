@@ -44,5 +44,5 @@ antes/depois no mesmo quadro, o detalhe humano que denuncia a mudança.
 ## Regras
 - 0-3s TÊM que fisgar: sem "oi, hoje eu vou falar de…". Vai direto no gancho.
 - Se antepor um clipe separado (raro aqui), use `ffmpeg concat` **fora** do timeline do Hyperframes (não quebra a sincronia).
-- Fecho oposto ao gancho: **CTA "Saiba mais no inema.club"** nos últimos ~1.5s.
+- Fecho oposto ao gancho: **CTA "Saiba mais no arckhe"** nos últimos ~1.5s.
 - Evite clichê de IA (nada de "O PROBLEMA/A SOLUÇÃO" como pílula).

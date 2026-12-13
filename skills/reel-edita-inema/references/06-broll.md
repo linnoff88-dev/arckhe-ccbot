@@ -1,4 +1,4 @@
-# 06-broll.md — Imagens e assets (identidade INEMA)
+# 06-broll.md — Imagens e assets (identidade ARCKHÉ AI)
 
 B-roll real por captura de site (firecrawl) está **desligado** neste perfil. As fontes visuais são:
 

@@ -1,4 +1,4 @@
-# estilo.md — Folha de marca INEMA (o coração da personalização)
+# estilo.md — Folha de marca ARCKHÉ AI (o coração da personalização)
 
 O motor consulta este arquivo em CADA vídeo. É a identidade que substitui o estilo de referência do pacote.
 
@@ -40,4 +40,4 @@ Reel 9:16 (1080×1920) em 3 faixas fixas:
 - Sem marca d'água por enquanto (`marca.logo.tiene = false`).
 
 ## CTA — fixo em todo reel
-- Fecho sempre com: **"Saiba mais no inema.club"** (âmbar sobre base escura). Recurso gratuito, online. Curto, 1-1.5s.
+- Fecho sempre com: **"Saiba mais no arckhe"** (âmbar sobre base escura). Recurso gratuito, online. Curto, 1-1.5s.

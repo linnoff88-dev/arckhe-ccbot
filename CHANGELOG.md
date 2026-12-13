@@ -9,17 +9,17 @@ Começou em 2026-08-13, com o repo já em produção: o histórico anterior est�
 `git log`, não aqui.
 
 ## 0.39.17 — 13/12/2026
-- Cópia da skill `reel-edita-inema` em `skills/`, para quem clona o repo. O comando `reel:` continua lendo
-  `~/.claude/skills/reel-edita-inema`; numa máquina nova, copie `skills/reel-edita-inema` para lá.
+- Cópia da skill `reel-edita-arckhe` em `skills/`, para quem clona o repo. O comando `reel:` continua lendo
+  `~/.claude/skills/reel-edita-arckhe`; numa máquina nova, copie `skills/reel-edita-arckhe` para lá.
 
 ## 0.39.16 — 07/12/2026
 - Caixa Docker da VPS: o repo foi renomeado para `inemaccbot-vps-docker`; README PT/EN/ES, `deploy/docker/README.md` e os avisos do `guia/docker` apontam para o endereço novo.
 
 ## 0.39.15 — 07/12/2026
-- **A caixa Docker da VPS virou repo próprio: [`inemaccbot-vps-docker`](https://github.com/inematds/inemaccbot-vps-docker)**
+- **A caixa Docker da VPS virou repo próprio: [`inemaccbot-vps-docker`](https://github.com/linnoff88-dev/arckhe-ccbot-vps-docker)**
   (pedido do Nei: "um inemaccbot em projeto separado para o docker"). O bot continua um só, aqui; o pacote
   mora ao lado (`<projetos>/inemaccbot-vps-docker`) e clona este repo. `deploy/docker` e `guia/docker` ficam como
-  estavam, com aviso de mudança, e não recebem mais mudanças. Guia novo: https://inematds.github.io/inemaccbot-vps-docker/guia/
+  estavam, com aviso de mudança, e não recebem mais mudanças. Guia novo: https://linnoff88-dev.github.io/arckhe-ccbot/guia/
 - No pacote novo: refazvideo com os recursos dos outros motores (substitutos do `baixar_v1.py`/`transcrever_v1.py`
   do inemavox, explicavideos pela 7871 com `EXPLICA_TRANSCRITOR=residente`), `biblioteca-sons` na sincronização.
   Whisper local em CPU avaliado e descartado (memória da VPS).
@@ -30,7 +30,7 @@ Começou em 2026-08-13, com o repo já em produção: o histórico anterior est�
 - Bot: `AVATAR_ROTA_PADRAO=creditos` liga a fase de créditos nos fluxos com avatar opcional (promoavatar)
   quando o pedido não escolhe rota; sem a variável (spark) nada muda. 2 testes novos.
 - Docker: imagens pelo Codex `image_gen` (`gen-imagem-codex.py` por cima do `gen-imagem.py` do promoavatar
-  e da skill `reel-edita-inema`, que usavam o inemaimg local).
+  e da skill `reel-edita-arckhe`, que usavam o inemaimg local).
 - Docker: **r7ex** entra (clone, sincronização, `ia.yaml` em Codex, `npm ci`, HeyGen pelo mesmo substituto do rtex).
 - Docker: timers `rtex-producao` e `r7ex-producao` (grupo `producao`, desligado por padrão); o `sincronizar.sh`
   não leva mais `producao/estado.json` nem `fila/fila.json` desses dois.
@@ -64,7 +64,7 @@ Começou em 2026-08-13, com o repo já em produção: o histórico anterior est�
 
 - Docker único com ativação por recurso: configuração inicial com voz, HeyGen, Groq,
   x3, horários e publicação desligados. Limites de CPU e memória definidos no `.env`.
-- Modelo de voz do Kokoro opcional no build ou sob demanda com `inema-kokoro`, no volume de estado.
+- Modelo de voz do Kokoro opcional no build ou sob demanda com `arckhe-kokoro`, no volume de estado.
 - Diagnóstico somente leitura, geração dos catálogos na VPS e prompt de instalação atualizado no guia PT/EN/ES.
 
 ## 0.34.13 — 04/12/2026
@@ -85,17 +85,17 @@ Começou em 2026-08-13, com o repo já em produção: o histórico anterior est�
 
 ## 0.33.12 — 2026-12-03
 
-- **Voz sem GPU no container** (Nei, 03/12: "já crie estas opções dentro do contêiner"): `inema-voz`
+- **Voz sem GPU no container** (Nei, 03/12: "já crie estas opções dentro do contêiner"): `arckhe-voz`
   (`deploy/docker/voz.py`) com ElevenLabs (clone do Nei), Fish, Edge TTS e Kokoro (CPU).
 - **Imagem no lugar do avatar** (Nei, 03/12: "em vez do heygen coloca uma imagem"): `HEYGEN_VIA=imagem` no
-  `heygen-api.mjs` não chama o HeyGen; gera a voz pelo `inema-voz` (motor em `AVATAR_IMAGEM_VOZ`, sem cair em
-  outro) por cima de uma imagem parada (`AVATAR_IMAGEM`, padrão o emblema INEMA.club) e devolve um id local.
+  `heygen-api.mjs` não chama o HeyGen; gera a voz pelo `arckhe-voz` (motor em `AVATAR_IMAGEM_VOZ`, sem cair em
+  outro) por cima de uma imagem parada (`AVATAR_IMAGEM`, padrão o emblema ARCKHÉ AI) e devolve um id local.
   `heygen-baixar-vps.mjs` entra por cima dos dois `heygen-estudio-baixar.mjs`: id local sai da pasta do estado,
   o resto segue para o original. O padrão continua `HEYGEN_VIA=api`.
-- **Transcrição sem GPU**: `inema-whisper-groq` sobe na 127.0.0.1:7871 com o contrato do
+- **Transcrição sem GPU**: `arckhe-whisper-groq` sobe na 127.0.0.1:7871 com o contrato do
   `inemavox/whisper_daemon.py`, pelo Groq `whisper-large-v3-turbo` (rtex/r7ex/cardshorts usam essa porta).
   No explicavideos basta `transcriber` ≠ `whisper-local` no config.
-- Compose monta `~/.claude/skills` (o `montar-reel.py` do promoavatar usa a skill `reel-edita-inema`).
+- Compose monta `~/.claude/skills` (o `montar-reel.py` do promoavatar usa a skill `reel-edita-arckhe`).
 
 ## 0.32.12 — 2026-12-03
 
@@ -111,10 +111,10 @@ Começou em 2026-08-13, com o repo já em produção: o histórico anterior est�
 ## 0.31.12 — 2026-12-02
 
 - **Docker na VPS6, tudo pelo Codex** (`deploy/docker/`, pedido do Nei): container
-  `inema-motores` com o bot (`MOTOR_PADRAO=codex`), os fluxos promoavatar/rtex/explicavideo,
+  `arckhe-motores` com o bot (`MOTOR_PADRAO=codex`), os fluxos promoavatar/rtex/explicavideo,
   a skill nova `refazvideo` e os timers do eventosextremospub e do radar-viral (supercronic,
   desligados até a virada). `claude` no container é um aviso que falha; os `ia.yaml` dos motores
-  viram Codex no boot (`inema-codex-ia`), sem mexer nos repos. Ver `deploy/docker/README.md`.
+  viram Codex no boot (`arckhe-codex-ia`), sem mexer nos repos. Ver `deploy/docker/README.md`.
 - **Skill `refazvideo`** (`prompts/refazvideo.md`): pedido → playbook do refazvideo; para no
   portão do HeyGen, salvo `| avatar=sim` no próprio comando.
 
@@ -123,7 +123,7 @@ Começou em 2026-08-13, com o repo já em produção: o histórico anterior est�
 - **Cada job de agente grava o que RODOU, não só o que foi pedido** (Nei, 30/11/2026, item 1 do
   histórico de autonomia por motor). Migration 6 acrescenta `motor_real`, `modelo_real`,
   `esforco_real` e `cli_versao` em `jobs`. O worker preenche ao iniciar o agente: o ID passado em
-  `--model` depois de resolver o nível no `~/.config/inema/modelos.env`; no codex sem `--model`, o
+  `--model` depois de resolver o nível no `~/.config/arckhe/modelos.env`; no codex sem `--model`, o
   `model` do `~/.codex/config.toml`; e a primeira linha do `--version` da CLI (cache de 10 min).
   Antes, `modelo` guardava só o apelido (`topo`, `sonnet`) ou nada, e uma troca no `modelos.env` ou
   uma CLI nova mudava todos os jobs seguintes sem rastro ao lado das falhas. Registro nunca derruba
@@ -762,7 +762,7 @@ por silêncio do contrato.
 - O `opencode` **não** foi verificado contra a CLI real (não instalada na
   máquina). O doc traz o roteiro de verificação e a tabela sintoma → conserto.
 - As skills que começam com "Use a skill X" (`explicativo`, `curso`, `demo`,
-  `reel`, `reelinematds`, `reelpromo`) são conceito de Claude Code e **falham em
+  `reel`, `reellinnoff88-dev`, `reelpromo`) são conceito de Claude Code e **falham em
   silêncio** em qualquer outro motor: elas improvisam em vez de dizer que não
   acharam a skill. Mantenha `"perfil": { "motor": "claude" }` nelas antes de
   mexer no `MOTOR_PADRAO`.
@@ -794,7 +794,7 @@ por silêncio do contrato.
   fluxo e passa `--cta` ao `montar-reel.py`. Sem `cta` declarado nada é
   passado, e vale o default do motor — comportamento inalterado para quem não
   declara.
-  Motivo: o clipe padrão é um CTA ("saiba mais em inema.club") e a variante
+  Motivo: o clipe padrão é um CTA ("saiba mais em arckhe") e a variante
   viral se organiza inteira em torno de UM pedido de engajamento; um segundo
   pedido três segundos depois compete com ele. O clipe do viral é só a marca.
 - **A variante escolhida fica gravada na definição congelada** (`variante`),

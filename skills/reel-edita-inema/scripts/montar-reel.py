@@ -176,7 +176,7 @@ def main() -> int:
         return 3
     lt = AQUI / "lint-timeline.py"
     if not lt.exists():
-        lt = Path.home() / ".claude/skills/reel-edita-inema/scripts/lint-timeline.py"
+        lt = Path.home() / ".claude/skills/reel-edita-arckhe/scripts/lint-timeline.py"
     if lt.exists():
         r = sh([sys.executable, str(lt), str(index)])
         print((r.stdout or r.stderr).strip()[-300:])

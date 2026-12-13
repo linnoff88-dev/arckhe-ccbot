@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# stack-9x16.sh — compoe o REEL EMPILHADO (1080x1920) da marca INEMA:
+# stack-9x16.sh — compoe o REEL EMPILHADO (1080x1920) da marca ARCKHÉ AI:
 #   TOPO   (0..704)     : headline (imagem PNG com texto)  OU  cartao solido + --headline "texto"
 #   MEIO   (704..1312)  : AVATAR   (video 16:9 -> 1080x608)
 #   BASE   (1312..1920) : EXPLICATIVO (video 16:9 -> 1080x608)

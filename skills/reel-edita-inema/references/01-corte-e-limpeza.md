@@ -9,22 +9,22 @@ Os timestamps do Whisper são imprecisos → cortar por eles deixa silêncios e 
 ```bash
 # 0) transcrever o bruto UMA vez (word-level). Reutilizar para tudo.
 ffmpeg -i bruto.mp4 -vn -ac 1 -b:a 64k -y edicion/bruto-audio.m4a
-bash ~/.claude/skills/reel-edita-inema/scripts/transcribe-groq.sh edicion/bruto-audio.m4a edicion/bruto-word.json
+bash ~/.claude/skills/reel-edita-arckhe/scripts/transcribe-groq.sh edicion/bruto-audio.m4a edicion/bruto-word.json
 
 # 1) ilhas + proposta última-tomada (silencedetect)
-python3 ~/.claude/skills/reel-edita-inema/scripts/islands.py \
+python3 ~/.claude/skills/reel-edita-arckhe/scripts/islands.py \
   --media bruto.mp4 --transcript edicion/bruto-word.json --out edicion/islands.json
 #    -> revise a tabela KEEP/DROP. Corrija na mão em islands.json os DROP que
 #       a heurística não pega: bloopers ("droga"), falsas partidas, tangentes, fragmentos.
 
 # 2) montar o corte (cola ilhas sem pausas; pad para dentro do silêncio)
-python3 ~/.claude/skills/reel-edita-inema/scripts/cut.py \
+python3 ~/.claude/skills/reel-edita-arckhe/scripts/cut.py \
   --islands edicion/islands.json --out edicion/corte-final.mp4
 
 # 3) COMPORTA DURA (bloqueante): re-transcrever o corte e verificar
 ffmpeg -i edicion/corte-final.mp4 -vn -ac 1 -b:a 64k -y edicion/cf.m4a
-bash ~/.claude/skills/reel-edita-inema/scripts/transcribe-groq.sh edicion/cf.m4a edicion/transcript-final.json
-python3 ~/.claude/skills/reel-edita-inema/scripts/verify-cut.py \
+bash ~/.claude/skills/reel-edita-arckhe/scripts/transcribe-groq.sh edicion/cf.m4a edicion/transcript-final.json
+python3 ~/.claude/skills/reel-edita-arckhe/scripts/verify-cut.py \
   --media edicion/corte-final.mp4 --transcript edicion/transcript-final.json
 #    exit 0 = PASSA. exit 1 = corrige islands.json (silêncio/repetição que indicar),
 #    re-cut.py, re-verifica. ITERA até exit 0. Não anime sem PASS.
@@ -42,14 +42,14 @@ O abaixo é o detector antigo (`detect-repeats.py`) e os padrões de repetição
 
 ```bash
 ffmpeg -i bruto.mp4 -vn -ac 1 -b:a 64k -y edicion/audio.m4a
-bash ~/.claude/skills/reel-edita-inema/scripts/transcribe-groq.sh edicion/audio.m4a edicion/transcript.json
+bash ~/.claude/skills/reel-edita-arckhe/scripts/transcribe-groq.sh edicion/audio.m4a edicion/transcript.json
 ```
 (Groq `whisper-large-v3-turbo`, `GROQ_API_KEY` de `Empresa/.env.local`, espanhol, granularidade palavra+segmento. Se o áudio >24MB, fatiar com `ffmpeg -f segment` e concatenar.)
 
 ## 2. Detectar repetições, falsas partidas e tomadas dobradas
 
 ```bash
-python3 ~/.claude/skills/reel-edita-inema/scripts/detect-repeats.py edicion/transcript.json
+python3 ~/.claude/skills/reel-edita-arckhe/scripts/detect-repeats.py edicion/transcript.json
 ```
 Imprime três coisas:
 - **Segmentos quase-duplicados** (near-dup, sim≥0.5) — tomadas repetidas óbvias.
@@ -95,8 +95,8 @@ auto-editor edicion/corte-content.mp4 --margin 0.18s --no-open -o edicion/corte-
 
 ```bash
 ffmpeg -i edicion/corte-final.mp4 -vn -ac 1 -b:a 64k -y edicion/audio-final.m4a
-bash ~/.claude/skills/reel-edita-inema/scripts/transcribe-groq.sh edicion/audio-final.m4a edicion/transcript-final.json
-python3 ~/.claude/skills/reel-edita-inema/scripts/detect-repeats.py edicion/transcript-final.json
+bash ~/.claude/skills/reel-edita-arckhe/scripts/transcribe-groq.sh edicion/audio-final.m4a edicion/transcript-final.json
+python3 ~/.claude/skills/reel-edita-arckhe/scripts/detect-repeats.py edicion/transcript-final.json
 ```
 Leia o texto completo do corte do começo ao fim procurando frases reiniciadas ou conceitos repetidos. **Se aparecer qualquer repetição, recorte-a (sobre o corte atual) e volte a re-verificar.** Itera até que `detect-repeats.py` só deixe os falsos positivos de contexto diferente. Só então o corte está limpo.
 

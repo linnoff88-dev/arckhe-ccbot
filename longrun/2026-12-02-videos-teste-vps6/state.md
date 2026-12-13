@@ -18,7 +18,7 @@ PRÓXIMO
 
 ## 03/12/2026 (tarde) — vídeos de teste sem HeyGen
 Pedido do Nei: "usa o elevenlabs em um video o edge em outro e kokoro em outro em vez do heygen coloca uma imagem e usa cada um dos motores".
-- Imagem reconstruída (voz.py corrigido dentro da imagem) + `HEYGEN_VIA=imagem`, `heygen-baixar-vps.mjs`, `inema-whisper-groq` (7871), skill reel-edita-inema montada. 0.33.12.
+- Imagem reconstruída (voz.py corrigido dentro da imagem) + `HEYGEN_VIA=imagem`, `heygen-baixar-vps.mjs`, `arckhe-whisper-groq` (7871), skill reel-edita-arckhe montada. 0.33.12.
 - 1/3 rtex + ElevenLabs → enviado (msg 12). Fala × roteiro 98% pelo Groq. QA reprovaria: 137 ppm, 99,8 s, trecho parado 5,1 s, -14,5 LUFS.
 - 2/3 promoavatar (A#43 jovens) + Kokoro → enviado (msg 13). 8 imagens pelo Codex image_gen (sem flux na VPS).
 - 3/3 explicavideo + Edge → em andamento (ficha → avatar.sh → visual → render, sem a parte de publicação do entrega.sh).

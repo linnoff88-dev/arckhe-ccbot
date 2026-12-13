@@ -1,12 +1,12 @@
 ---
-name: reel-edita-inema
+name: reel-edita-arckhe
 description: >-
-  Monta o REEL EMPILHADO da marca INEMA (9:16) a partir de vídeos 16:9 — topo impactante, avatar no
+  Monta o REEL EMPILHADO da marca ARCKHÉ AI (9:16) a partir de vídeos 16:9 — topo impactante, avatar no
   meio, explicativo na base. Modos: compor, gerar o explicativo, gerar visuais, e capa de impacto
   (retenção/gancho/viral). Gatilho: "faz o reel disso", ou um MP4 de avatar 16:9.
 ---
 
-# reel-edita-inema — Vídeos 16:9 → reel empilhado INEMA
+# reel-edita-arckhe — Vídeos 16:9 → reel empilhado ARCKHÉ AI
 
 Você monta um **reel 9:16** de 3 faixas (topo: headline/imagem · meio: avatar · base: explicativo). O único molde fixo é esse esqueleto de 3 faixas; **o tratamento de cada faixa se adapta ao conteúdo** (leia o vídeo, proponha, não repita molde). Sua identidade visual está em `references/estilo.md` (base `#0E1116`, acento âmbar `#FACC15`, punchy/ágil).
 
@@ -33,7 +33,7 @@ Você monta um **reel 9:16** de 3 faixas (topo: headline/imagem · meio: avatar 
   - **Modo 4 CAPA DE IMPACTO:** só avatar, mas com foco em retenção/engajamento — topo com imagem trocando por segmento + headline-choque sobreposta (cores livres), avatar com legenda palavra-a-palavra, base com hook curto, CTA no fim. Acionado quando o input mencionar **capa / impacto / viral / retenção / gancho**, ou pela flag `capa` do bot (não muda a detecção 1-3, que segue pelas peças fornecidas).
 - **Origem** das peças: caminho apontado · diretório atual · job do worker (`references/11-worker-mkivideos.md`).
 - **Workspace / saída:** `~/projetos/output/reels/<slug-do-reel>/` com `edicion/` (corte, transcripts) e `motion/` (Hyperframes). **Nunca toque no bruto.** Resolução final **1080×1920**.
-- Ao começar, verifique: `ffmpeg`, `bash ~/.claude/skills/reel-edita-inema/scripts/hf.sh --version`, `curl localhost:8000/health` (inemaimg), inemavox, `GROQ_API_KEY` (de openpcbot/.env), `/watch`.
+- Ao começar, verifique: `ffmpeg`, `bash ~/.claude/skills/reel-edita-arckhe/scripts/hf.sh --version`, `curl localhost:8000/health` (inemaimg), inemavox, `GROQ_API_KEY` (de openpcbot/.env), `/watch`.
 
 > **Por que `hf.sh` e nunca `npx hyperframes` direto.** O hyperframes existe
 > nesta máquina, no cache do npx (`~/.npm/_npx`), e roda offline. Duas coisas já
@@ -73,7 +73,7 @@ Só quando o avatar/explicativo tiver silêncios/erros/repetição:
 
 **Comece por UMA chamada, não por dez:**
 ```bash
-python3 ~/.claude/skills/reel-edita-inema/scripts/preparar.py \
+python3 ~/.claude/skills/reel-edita-arckhe/scripts/preparar.py \
   --avatar <avatar.mp4> --ws ~/projetos/output/reels/<slug> --alvo <publico> \
   --textos <repo>/textos/<REF>/<publico>.md [--explicativo <exp.mp4>]
 ```
@@ -93,7 +93,7 @@ prompts, e as capas voltaram ao clichê que a seção existe para evitar.)
 - **Todos:** gere o **headline/imagem do topo** (`06-broll.md` / `08-cold-open.md`).
 
 ## FASE 3 — COMPOR O EMPILHADO · `references/10-composicao-empilhada.md`
-- **Com movimento (entrega):** Hyperframes 1080×1920, 3 faixas de vídeo/painel + headline animado + legendas (opcionais) na **altura do peito** (`07-subtitulos.md`, palavra-chave âmbar) + CTA "Saiba mais no inema.club".
+- **Com movimento (entrega):** Hyperframes 1080×1920, 3 faixas de vídeo/painel + headline animado + legendas (opcionais) na **altura do peito** (`07-subtitulos.md`, palavra-chave âmbar) + CTA "Saiba mais no arckhe".
 - **Rápido/preview:** `scripts/stack-9x16.sh --avatar … --explainer … --out … (--top IMG | --headline "…")`.
 - Antes de renderizar: `lint`/`check` a 0 erros + `python3 scripts/lint-timeline.py motion/index.html` (nenhum beat > 4s).
 
@@ -119,6 +119,6 @@ Spawn de um subagente (tool `Agent`) que NÃO montou o reel: re-transcreve o ÁU
 - Áudio mestre = fala do avatar; explicativo em loop até a fala acabar.
 - TEXTO/LEGENDAS/rótulos na **ALTURA DO PEITO**, nunca no terço inferior.
 - Beat visual ≤4s (`lint-timeline.py`). Zero repetições/silêncios no corpo. Última tomada.
-- **CTA fixo** "Saiba mais no inema.club" no fim de todo reel.
+- **CTA fixo** "Saiba mais no arckhe" no fim de todo reel.
 - Que NÃO pareça feito por IA (sem pílulas "PROBLEMA/SOLUÇÃO", sem template repetido).
 - Determinismo Hyperframes: sem `Math.random()`/`Date.now()`; `repeat` finito; timelines `paused`. inemaimg com seed fixo.

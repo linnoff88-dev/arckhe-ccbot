@@ -1,6 +1,6 @@
-# Prompt de instalação do inema-motores
+# Prompt de instalação do arckhe-motores
 
-Leia o README e os arquivos da pasta deploy/docker do repositório https://github.com/inematds/inemaccbot. Antes de alterar qualquer coisa, confira o que existe no GitHub, o que já está na VPS e quais robôs e automações eu uso. Se eu ainda não tiver uma VPS, explique como escolher uma e como dar acesso por SSH.
+Leia o README e os arquivos da pasta deploy/docker do repositório https://github.com/linnoff88-dev/arckhe-ccbot. Antes de alterar qualquer coisa, confira o que existe no GitHub, o que já está na VPS e quais robôs e automações eu uso. Se eu ainda não tiver uma VPS, explique como escolher uma e como dar acesso por SSH.
 
 Confirme comigo se quero criar uma caixa nova ou atualizar uma que já existe. Para criar, use o clone Git e o modo nova do preparador. Se a máquina já tiver outra caixa, escolha outra pasta de projetos, outro nome e outras portas. Cada caixa usa seus próprios dados, login e token do bot. Para atualizar, confirme qual caixa é o alvo, preserve a configuração dela e use git pull --ff-only se o código já estiver em um clone. Se a caixa veio de uma cópia de arquivos, apresente a migração para clone antes de trocar qualquer pasta.
 

@@ -2,24 +2,25 @@
 
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>INEMACCBOT — Bot de Telegram para ejecutar agentes de IA</title>
 <meta content="Envía tareas a agentes de IA por Telegram. INEMACCBOT guarda la cola, reanuda las tareas después de reiniciarse y espera tu aprobación cuando el flujo lo requiere." name="description"/>
-<link href="https://inematds.github.io/inemaccbot/guia/es/" rel="canonical"/>
-<link href="https://inematds.github.io/inemaccbot/guia/" hreflang="x-default" rel="alternate"/>
+<link href="https://linnoff88-dev.github.io/arckhe-ccbot/guia/es/" rel="canonical"/>
+<link href="https://linnoff88-dev.github.io/arckhe-ccbot/guia/" hreflang="x-default" rel="alternate"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
 <style>
   :root{
     --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
     --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -39,8 +40,8 @@
   nav .brand{display:flex;align-items:center;gap:8px;font-family:Sora;font-weight:800;letter-spacing:-.02em;color:var(--amb)}
   nav .brand .emoji{font-size:1.25rem}
   nav .sep{color:var(--mut);opacity:.45}
-  nav .inema{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
-  nav .inema:hover{filter:brightness(1.15)}
+  nav .arckhe{color:var(--sky);font-weight:600;font-size:.88rem;font-family:Sora}
+  nav .arckhe:hover{filter:brightness(1.15)}
   nav .pro{color:var(--pro);font-weight:600;font-size:.88rem;font-family:Sora}
   nav .pro:hover{filter:brightness(1.15)}
   nav .clubpro{display:inline-flex;align-items:center;gap:6px}
@@ -48,7 +49,7 @@
   nav .links a.sec{color:var(--mut);white-space:nowrap} nav .links a.sec:hover{color:var(--txt)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(min-width:1181px) and (max-width:1320px){nav .wrap{gap:14px}nav .links{gap:10px}}
   @media(max-width:1180px){nav .links a.sec{display:none}}
@@ -80,7 +81,7 @@
   pre{background:#0a0a0e;border:1px solid var(--line);border-radius:12px;padding:16px 18px;overflow:auto;font-size:.86rem;line-height:1.6;color:#d6d6e0}
   pre .c{color:#6f6f7c} pre .k{color:var(--amb2)} pre .s{color:#9ece6a}
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -96,15 +97,13 @@
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:0 4px}
 </style>
-<link href="https://inematds.github.io/inemaccbot/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://inematds.github.io/inemaccbot/guia/en/" hreflang="en" rel="alternate"/><link href="https://inematds.github.io/inemaccbot/guia/es/" hreflang="es" rel="alternate"/></head>
-<body><div class="inema-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="./" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#1a1206;background:#E2A23B">ES</a></div>
+<link href="https://linnoff88-dev.github.io/arckhe-ccbot/guia/" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ccbot/guia/en/" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ccbot/guia/es/" hreflang="es" rel="alternate"/></head>
+<body><div class="arckhe-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">PT</a><a href="../en/" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e9e9ee">EN</a><a href="./" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
 <nav><div class="wrap">
 <a class="brand" href="#top"><span class="emoji">🤖</span> inemaccbot</a>
 <span class="sep">|</span>
 <span class="clubpro">
-<a class="inema" href="https://inema.club" rel="noopener" target="_blank">INEMA.CLUB</a>
-<span class="sep">-</span>
-<a class="pro" href="https://inema.pro" rel="noopener" target="_blank">PRO</a>
+<a class="arckhe" href="https://arckhe" rel="noopener" target="_blank">ARCKHÉ AI</a>
 </span>
 <div class="links">
 <a class="sec" href="#oque">Qué es</a>
@@ -116,7 +115,7 @@
 <a class="sec" href="#roadmap">Estado</a>
 <a class="sec" href="arquitetura.html">Arquitectura</a>
 <button aria-label="Cambiar tema" class="tgl" id="themeToggle" title="Cambiar tema">🌙</button>
-<a class="btn" href="https://github.com/inematds/inemaccbot" rel="noopener" target="_blank">GitHub</a>
+<a class="btn" href="https://github.com/linnoff88-dev/arckhe-ccbot" rel="noopener" target="_blank">GitHub</a>
 </div>
 </div></nav>
 <header class="hero" id="top">
@@ -128,7 +127,7 @@
 <p class="lead">Envía una tarea desde el móvil y recibe el resultado en el mismo chat. INEMACCBOT guarda la cola, reanuda las tareas después de reiniciarse y espera tu visto bueno en los pasos que requieren aprobación.</p>
 <div class="cta">
 <a class="btn" href="#guia">Empezar la guía</a>
-<a class="btn ghost" href="https://github.com/inematds/inemaccbot" rel="noopener" target="_blank">Ver en GitHub</a>
+<a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-ccbot" rel="noopener" target="_blank">Ver en GitHub</a>
 </div>
 </div>
 <figure><img alt="inemaccbot — gateway Telegram y cola duradera" src="../assets/hero.png"/></figure>
@@ -258,14 +257,14 @@ LOG_FILE=<span class="s">./inemaccbot.log</span></pre></div>
 <section id="catalogo"><div class="wrap">
 <span class="chip">Catálogo</span>
 <h2>Los flujos que ya están en el bot</h2>
-<p class="sub">Cada uno vive en su propio repo, hermano de inemaccbot. El bot solo guarda el comando y el repo (<code>config/fluxos.json</code>); fases, prompts y scripts son del dominio. <code>/&lt;fluxo&gt; help</code> explica cualquiera de ellos. Ficha de cada flujo: <a href="https://github.com/inematds/inemaccbot/blob/main/docs/fluxos.md">docs/fluxos.md</a>.</p>
-<div class="phase"><div class="tag">C#</div><div class="d"><strong>/promoavatar3 · <a href="https://github.com/inematds/promoavatar3">promoavatar3</a></strong><span>Un asunto se convierte en reels para 12 públicos, tres por público (alcance, autoridad, promocional): textos → avatar en HeyGen → descarga → reel. Se detiene en <code>/aprovar</code> después del texto y de la descarga.</span></div></div>
-<div class="phase"><div class="tag">A#</div><div class="d"><strong>/promoavatar · <a href="https://github.com/inematds/promoavatar">promoavatar</a></strong><span>El mismo camino, un video por público. Congelado desde el 06/08/2026: sigue en pie, sin cambios de comportamiento.</span></div></div>
-<div class="phase"><div class="tag">MVD#</div><div class="d"><strong>/musicavideo · <a href="https://github.com/inematds/musicavideo">musicavideo</a></strong><span>Una frase se convierte en música, portada y clip, planificados juntos. Cada fase se detiene y espera <code>/aprovar</code>, excepto la última; la música es la única parte de pago.</span></div></div>
-<div class="phase"><div class="tag">RX#</div><div class="d"><strong>/r7ex · <a href="https://github.com/inematds/r7ex">r7ex</a></strong><span>Un tema o tesis se convierte en el reel viral 9:16 de 7 etapas: ficha con puertas de control automáticas → avatar en HeyGen, montaje y revisor → cola del canal. Sin <code>/aprovar</code>: el comando vale como OK del avatar. Canal y "ahora" salen del texto.</span></div></div>
-<div class="phase"><div class="tag">RT#</div><div class="d"><strong>/rtex · <a href="https://github.com/inematds/rtex">rtex</a></strong><span>Un tema o una tesis se convierte en un reel de N piezas con pregunta de opinión y el avatar real de Nei: guion, comprobación y crítico → avatar en HeyGen, montaje, QA y revisor → cola del canal. Sin <code>/aprovar</code>: el comando cuenta como aprobación del avatar.</span></div></div>
-<div class="phase"><div class="tag">RJ#</div><div class="d"><strong>/rtexjp · <a href="https://github.com/inematds/rtexjp">rtexjp</a></strong><span>Un tema o una tesis se convierte en un reel ilustrado azul marino, todo local (voz de Nei, avatar dibujado, sin HeyGen): guion y captura de la prueba → voz, renderizado, QA visual y revisor → cola del canal.</span></div></div>
-<div class="phase"><div class="tag">EV#</div><div class="d"><strong>/explicavideo · <a href="https://github.com/inematds/explicavideos">explicavideos</a></strong><span>Un asunto se convierte en explicavideo con el avatar de Nei, en 16:9, 9:16 o los dos: ficha → avatar en HeyGen → visual v2 → render, QA y publicación en el canal (enlace en inemaytbot, archivo en v3). Sin <code>/aprovar</code>; formato y canal salen del texto.</span></div></div>
+<p class="sub">Cada uno vive en su propio repo, hermano de inemaccbot. El bot solo guarda el comando y el repo (<code>config/fluxos.json</code>); fases, prompts y scripts son del dominio. <code>/&lt;fluxo&gt; help</code> explica cualquiera de ellos. Ficha de cada flujo: <a href="https://github.com/linnoff88-dev/arckhe-ccbot/blob/main/docs/fluxos.md">docs/fluxos.md</a>.</p>
+<div class="phase"><div class="tag">C#</div><div class="d"><strong>/promoavatar3 · <a href="https://github.com/linnoff88-dev/promoavatar3">promoavatar3</a></strong><span>Un asunto se convierte en reels para 12 públicos, tres por público (alcance, autoridad, promocional): textos → avatar en HeyGen → descarga → reel. Se detiene en <code>/aprovar</code> después del texto y de la descarga.</span></div></div>
+<div class="phase"><div class="tag">A#</div><div class="d"><strong>/promoavatar · <a href="https://github.com/linnoff88-dev/promoavatar">promoavatar</a></strong><span>El mismo camino, un video por público. Congelado desde el 06/08/2026: sigue en pie, sin cambios de comportamiento.</span></div></div>
+<div class="phase"><div class="tag">MVD#</div><div class="d"><strong>/musicavideo · <a href="https://github.com/linnoff88-dev/musicavideo">musicavideo</a></strong><span>Una frase se convierte en música, portada y clip, planificados juntos. Cada fase se detiene y espera <code>/aprovar</code>, excepto la última; la música es la única parte de pago.</span></div></div>
+<div class="phase"><div class="tag">RX#</div><div class="d"><strong>/r7ex · <a href="https://github.com/linnoff88-dev/r7ex">r7ex</a></strong><span>Un tema o tesis se convierte en el reel viral 9:16 de 7 etapas: ficha con puertas de control automáticas → avatar en HeyGen, montaje y revisor → cola del canal. Sin <code>/aprovar</code>: el comando vale como OK del avatar. Canal y "ahora" salen del texto.</span></div></div>
+<div class="phase"><div class="tag">RT#</div><div class="d"><strong>/rtex · <a href="https://github.com/linnoff88-dev/rtex">rtex</a></strong><span>Un tema o una tesis se convierte en un reel de N piezas con pregunta de opinión y el avatar real de Nei: guion, comprobación y crítico → avatar en HeyGen, montaje, QA y revisor → cola del canal. Sin <code>/aprovar</code>: el comando cuenta como aprobación del avatar.</span></div></div>
+<div class="phase"><div class="tag">RJ#</div><div class="d"><strong>/rtexjp · <a href="https://github.com/linnoff88-dev/rtexjp">rtexjp</a></strong><span>Un tema o una tesis se convierte en un reel ilustrado azul marino, todo local (voz de Nei, avatar dibujado, sin HeyGen): guion y captura de la prueba → voz, renderizado, QA visual y revisor → cola del canal.</span></div></div>
+<div class="phase"><div class="tag">EV#</div><div class="d"><strong>/explicavideo · <a href="https://github.com/linnoff88-dev/explicavideos">explicavideos</a></strong><span>Un asunto se convierte en explicavideo con el avatar de Nei, en 16:9, 9:16 o los dos: ficha → avatar en HeyGen → visual v2 → render, QA y publicación en el canal (enlace en inemaytbot, archivo en v3). Sin <code>/aprovar</code>; formato y canal salen del texto.</span></div></div>
 <pre><span class="k">/r7ex hackers vão atacar todo mundo, no lives1 agora</span>
 <span class="k">/explicavideo a geleira do juízo final vai subir o mar, nos dois formatos, no lives10</span>
 <span class="k">/explicavideo &lt;assunto&gt; | portao</span>   <span class="c"># se detiene después de la ficha y del visual para que lo apruebes</span>
@@ -315,7 +314,7 @@ LOG_FILE=<span class="s">./inemaccbot.log</span></pre></div>
 <p class="sub">Etapas 0 a 5 completadas, más los flujos de dominio. La v1 (<code>inemaccvbot</code>, <code>mkivideos</code>, <code>mkitexto</code>) está desactivado.</p>
 <div class="phase"><div class="tag">Listo</div><div class="d"><strong>Cola duradera</strong><span>SQLite en WAL, lease con heartbeat, drain, claim atómico, recuperación al iniciar.</span></div></div>
 <div class="phase"><div class="tag">Listo</div><div class="d"><strong>Gateway de Telegram</strong><span>Lista de permitidos del chat, análisis puro de comandos (sin grammy), límite de mensajes y notificación cuando termina un job.</span></div></div>
-<div class="phase"><div class="tag">Listo</div><div class="d"><strong>Skills como agente</strong><span>transcribir · doblar · explicativo · curso · demo · reel · reelinematds · historia · imagen.</span></div></div>
+<div class="phase"><div class="tag">Listo</div><div class="d"><strong>Skills como agente</strong><span>transcribir · doblar · explicativo · curso · demo · reel · reellinnoff88-dev · historia · imagen.</span></div></div>
 <div class="phase"><div class="tag">Listo</div><div class="d"><strong>Motor de flujos</strong><span>Estado por fase y objetivo, definición congelada, puerta de control humana y reanudación.</span></div></div>
 <div class="phase"><div class="tag">Listo</div><div class="d"><strong>Flujos de dominio</strong><span>promoavatar3 · musicavideo · r7ex (0.24.11) · explicavideo (0.25.11). Los dos últimos corren sin puerta de control humana; <code>| portao</code> activa la aprobación.</span></div></div>
 <div class="phase"><div class="tag">Abierto</div><div class="d"><strong>Salir de Telegram</strong><span>WhatsApp, correo electrónico o chatbot: la integración del gateway ya existe; lo que bloquea es <code>chat_id</code> ser <code>INTEGER</code>. Recomendación en análisis: no reemplazar, agregar.</span></div></div>
@@ -326,8 +325,8 @@ LOG_FILE=<span class="s">./inemaccbot.log</span></pre></div>
 <div class="wrap">
 <div class="pill">TypeScript</div><div class="pill">SQLite (WAL)</div><div class="pill">grammY</div><div class="pill">vitest</div><div class="pill">systemd</div>
 <p style="margin-top:18px">inemaccbot · gateway Telegram + cola duradera ·
-      <a href="https://github.com/inematds/inemaccbot">inematds/inemaccbot</a> ·
-      <a href="https://inema.club">INEMA.CLUB</a></p>
+      <a href="https://github.com/linnoff88-dev/arckhe-ccbot">linnoff88-dev/inemaccbot</a> ·
+      <a href="https://arckhe">ARCKHÉ AI</a></p>
 </div>
 </footer>
 <script>

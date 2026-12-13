@@ -71,7 +71,7 @@ fi
 titulo "2. Repos de domínio (irmãos em $PROJETOS)"
 for r in promoavatar promoavatar3; do
   if [ -d "$PROJETOS/$r/.git" ]; then ok "$r"
-  else faca git clone "https://github.com/inematds/$r.git" "$PROJETOS/$r" && ok "$r clonado"; fi
+  else faca git clone "https://github.com/linnoff88-dev/$r.git" "$PROJETOS/$r" && ok "$r clonado"; fi
 done
 
 titulo "3. CTA (versionado nos repos de domínio desde 2026-08-08)"

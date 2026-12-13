@@ -6,13 +6,13 @@ o motor de referência quer SFX sutis, **sem música**. São sintetizados com ff
 
 Gere a paleta uma vez por projeto:
 ```bash
-bash ~/.claude/skills/reel-edita-inema/scripts/make-sfx.sh motion/sfx
+bash ~/.claude/skills/reel-edita-arckhe/scripts/make-sfx.sh motion/sfx
 ```
 Cria: `whoosh` (transições), `pop` (chips), `type` (digitação no terminal), `buzz` (erro), `boom` (impacto/reveal), `ding` (check / número certeiro), `riser` (subida antes de um reveal).
 
 Mixe os SFX no render com uma lista de eventos `[ [sfx, tempo], ... ]`:
 ```bash
-python3 ~/.claude/skills/reel-edita-inema/scripts/mix-sfx.py \
+python3 ~/.claude/skills/reel-edita-arckhe/scripts/mix-sfx.py \
   --base motion/renders/reel-full.mp4 \
   --sfx-dir motion/sfx \
   --out motion/renders/REEL-FINAL.mp4 \
@@ -36,7 +36,7 @@ de você olhar.**
 
 **PORTÃO 1 — antes de renderizar (custo ~zero):**
 ```bash
-bash ~/.claude/skills/reel-edita-inema/scripts/hf.sh lint motion/index.html          # 0 erros
+bash ~/.claude/skills/reel-edita-arckhe/scripts/hf.sh lint motion/index.html          # 0 erros
 python3 scripts/lint-timeline.py motion/index.html   # nenhum beat > 4s
 python3 scripts/verify-cut.py --media edicion/corte-final.mp4 \
         --transcript edicion/transcript-final.json   # exit 0, quando houve corte
@@ -76,8 +76,8 @@ for t in 62 75 90 93.4; do ffmpeg -ss $t -i render.mp4 -frames:v 1 -y qc/chk_$t.
 ## Render
 
 ```bash
-bash ~/.claude/skills/reel-edita-inema/scripts/hf.sh render --quality standard --output renders/reel-full.mp4   # para QC
-bash ~/.claude/skills/reel-edita-inema/scripts/hf.sh render --quality high     --output renders/reel-full-hi.mp4 # entrega final
+bash ~/.claude/skills/reel-edita-arckhe/scripts/hf.sh render --quality standard --output renders/reel-full.mp4   # para QC
+bash ~/.claude/skills/reel-edita-arckhe/scripts/hf.sh render --quality high     --output renders/reel-full-hi.mp4 # entrega final
 ```
 `draft` para iterar rápido um pedaço; `standard` para revisar; `high` para entregar. O render de ~100s leva ~2 min. Verifique a duração com `ffprobe`.
 

@@ -1,4 +1,4 @@
-# 04-recetas.md — Tratamentos (identidade INEMA)
+# 04-recetas.md — Tratamentos (identidade ARCKHÉ AI)
 
 Framework universal (não muda): **leia o vídeo → escolha/combine um tratamento → não repita molde fixo.** O esqueleto de 3 faixas (topo/meio/base) é fixo; o TRATAMENTO de cada faixa adapta ao conteúdo. Cores e framing sempre os de `estilo.md` (base `#0E1116`, acento `#FACC15`, texto `#F7F7F2`).
 
