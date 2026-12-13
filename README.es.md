@@ -1,4 +1,6 @@
 # inemaccbot
+[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ccbot/)
+
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -12,7 +14,7 @@ INEMACCBOT es el sucesor de `inemaccvbot`.
 
 Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/es/**
 
-Fábrica en una caja (el bot y los robots de video en un servidor alquilado, en Docker, solo con Codex): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/es/** ([inemaccbot-vps-docker](https://github.com/linnoff88-dev/arckhe-ccbot-vps-docker))
+Fábrica en una caja (el bot y los robots de video en un servidor alquilado, en Docker, solo con Codex): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/es/** ([inemaccbot-vps-docker](https://github.com/linnoff88-dev/arckhe-ccbot))
 
 Mapa de la arquitectura (diagramas del bot, de `promoavatar` y de `promoavatar3`, los archivos de
 configuración y dónde cambiar cada cosa): **https://linnoff88-dev.github.io/arckhe-ccbot/guia/es/arquitetura.html**
@@ -108,14 +110,14 @@ ni son submódulos: clona ambos como hermanos de este directorio:
 
 ```bash
 cd ..   # la carpeta que contiene inemaccbot
-git clone https://github.com/linnoff88-dev/promoavatar.git
-git clone https://github.com/linnoff88-dev/promoavatar3.git
+git clone https://github.com/linnoff88-dev/arckhe-promoavatar.git
+git clone https://github.com/linnoff88-dev/arckhe-promoavatar3.git
 # los otros flujos del catálogo (solo si vas a usar su comando)
-git clone https://github.com/linnoff88-dev/musicavideo.git
-git clone https://github.com/linnoff88-dev/r7ex.git
-git clone https://github.com/linnoff88-dev/rtex.git
-git clone https://github.com/linnoff88-dev/rtexjp.git
-git clone https://github.com/linnoff88-dev/explicavideos.git
+git clone https://github.com/linnoff88-dev/arckhe-musicavideo.git
+git clone https://github.com/linnoff88-dev/arckhe-r7ex.git
+git clone https://github.com/linnoff88-dev/arckhe-rtex.git
+git clone https://github.com/linnoff88-dev/arckhe-rtexjp.git
+git clone https://github.com/linnoff88-dev/arckhe-explicavideos.git
 ```
 
 Sin ellos, el bot inicia, pero docenas de pruebas fallan y `/promoavatar` y `/promoavatar3`
@@ -571,7 +573,7 @@ bot lo conecta solo con el nombre, sin un adaptador local.
 
 > 📘 **Ejemplo completo, desde el clon hasta el primer job:**
 > [**`docs/instalar-analisevideo.md`**](docs/instalar-analisevideo.md): conectar un repo
-> externo ([`analisevideo`](https://github.com/linnoff88-dev/analisevideo)) por AMBAS rutas,
+> externo ([`analisevideo`](https://github.com/linnoff88-dev/arckhe-analisevideo)) por AMBAS rutas,
 > con los campos que exige cada validador, la clave del cofre y la tabla de síntoma → causa
 > cuando el inicio se niega a continuar. Las dos secciones de abajo son el resumen; el documento
 > contiene las instrucciones paso a paso para seguir manualmente en una VPS.
@@ -770,14 +772,14 @@ es un problema de organización: abre un issue o trasládalo.
 
 **Dominios** (público, activador, canal, prompt, plantilla: nada de esto pertenece al bot):
 
-- [`promoavatar3`](https://github.com/linnoff88-dev/promoavatar3): el dominio **activo**.
-- [`promoavatar`](https://github.com/linnoff88-dev/promoavatar): **congelado** desde
+- [`promoavatar3`](https://github.com/linnoff88-dev/arckhe-promoavatar3): el dominio **activo**.
+- [`promoavatar`](https://github.com/linnoff88-dev/arckhe-promoavatar): **congelado** desde
   2026-08-06; sigue disponible, sin cambios de comportamiento.
-- [`musicavideo`](https://github.com/linnoff88-dev/musicavideo) — `/musicavideo`: frase → música, portada y clip, con puerta de control en cada fase.
-- [`r7ex`](https://github.com/linnoff88-dev/r7ex) — `/r7ex`: reel viral 9:16 de 7 etapas, sin aprobación humana.
-- [`rtex`](https://github.com/linnoff88-dev/rtex) — `/rtex`: reel 9:16 de N piezas con pregunta de opinión y avatar real, sin aprobación humana.
-- [`rtexjp`](https://github.com/linnoff88-dev/rtexjp) — `/rtexjp`: reel ilustrado 9:16 azul marino, todo local, sin aprobación humana.
-- [`explicavideos`](https://github.com/linnoff88-dev/explicavideos) — `/explicavideo`: explicavideo con avatar en 16:9, 9:16 o ambos, publicado en el canal, sin puerta de control humana.
+- [`musicavideo`](https://github.com/linnoff88-dev/arckhe-musicavideo) — `/musicavideo`: frase → música, portada y clip, con puerta de control en cada fase.
+- [`r7ex`](https://github.com/linnoff88-dev/arckhe-r7ex) — `/r7ex`: reel viral 9:16 de 7 etapas, sin aprobación humana.
+- [`rtex`](https://github.com/linnoff88-dev/arckhe-rtex) — `/rtex`: reel 9:16 de N piezas con pregunta de opinión y avatar real, sin aprobación humana.
+- [`rtexjp`](https://github.com/linnoff88-dev/arckhe-rtexjp) — `/rtexjp`: reel ilustrado 9:16 azul marino, todo local, sin aprobación humana.
+- [`explicavideos`](https://github.com/linnoff88-dev/arckhe-explicavideos) — `/explicavideo`: explicavideo con avatar en 16:9, 9:16 o ambos, publicado en el canal, sin puerta de control humana.
 - Todos los flujos, con prefijo, fases y puerta de control: [`docs/fluxos.md`](docs/fluxos.md).
 
 **Historial y análisis:**

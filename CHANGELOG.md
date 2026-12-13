@@ -16,7 +16,7 @@ Começou em 2026-08-13, com o repo já em produção: o histórico anterior est�
 - Caixa Docker da VPS: o repo foi renomeado para `inemaccbot-vps-docker`; README PT/EN/ES, `deploy/docker/README.md` e os avisos do `guia/docker` apontam para o endereço novo.
 
 ## 0.39.15 — 07/12/2026
-- **A caixa Docker da VPS virou repo próprio: [`inemaccbot-vps-docker`](https://github.com/linnoff88-dev/arckhe-ccbot-vps-docker)**
+- **A caixa Docker da VPS virou repo próprio: [`inemaccbot-vps-docker`](https://github.com/linnoff88-dev/arckhe-ccbot)**
   (pedido do Nei: "um inemaccbot em projeto separado para o docker"). O bot continua um só, aqui; o pacote
   mora ao lado (`<projetos>/inemaccbot-vps-docker`) e clona este repo. `deploy/docker` e `guia/docker` ficam como
   estavam, com aviso de mudança, e não recebem mais mudanças. Guia novo: https://linnoff88-dev.github.io/arckhe-ccbot/guia/
