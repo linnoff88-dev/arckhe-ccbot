@@ -1,5 +1,5 @@
 # inemaccbot
-[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ccbot/)
+[![ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-ccbot/guia/)
 
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
